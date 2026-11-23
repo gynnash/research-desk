@@ -4,6 +4,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -107,6 +108,29 @@ class ScheduledPublication(unittest.TestCase):
         before = self.snapshot(self.publisher)
         self.assertEqual(publish.apply(self.publisher, self.artifact)['saved_files'], 0)
         self.assertEqual(self.snapshot(self.publisher), before)
+        self.assert_no_new_calls()
+
+    def test_truncated_cycle_exports_reviewed_summaries_without_insight_approval(self):
+        # Keep only the results present before an Insight request was denied.
+        for directory in ('insights/test/agent_memory/first', 'articles/test/agent_memory/first',
+                          'reports/test/agent_memory/codex-insight/first'):
+            path = self.root / directory
+            if path.is_dir():
+                shutil.rmtree(path)
+        relative = 'reports/test/agent_memory/automation/first/receipt.yaml'
+        truncated = {'schema_version': 1, 'topic': 'agent_memory', 'cycle_id': 'first',
+                     'status': 'truncated', 'reason': 'weekly_request_limit', 'terminal': True,
+                     'writing_started': False, 'production_accepted': False}
+        store.save_yaml(self.root, relative, truncated)
+        result = self.export()
+        self.assertFalse(result['production_accepted'])
+        manifest = json.loads((self.artifact / 'manifest.json').read_text())['files']
+        self.assertTrue(set(self.result['summary_paths']).issubset(manifest))
+        self.assertTrue(any(path.startswith('collection/') for path in manifest))
+        self.assertFalse(any(path.startswith(('insights/', 'articles/')) for path in manifest))
+        self.assertEqual(publish.apply(self.publisher, self.artifact)['saved_files'],
+                         result['exported_files'])
+        self.assertEqual(store.checked_yaml(self.publisher, relative), truncated)
         self.assert_no_new_calls()
 
     def test_named_summaries_are_staged_and_pushed_to_a_local_origin(self):
