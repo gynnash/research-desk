@@ -67,6 +67,7 @@ class ResearchEntry(unittest.TestCase):
         self.insight.assert_not_called()
         self.writer.assert_not_called()
 
+    @mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.ADVISORY_PROMPT)
     def test_collection_to_detailed_reviewed_summaries_and_idempotent_resume(self):
         collection = self.collect()
         self.client.review_decisions = ['revise', 'pass', 'pass']
@@ -122,7 +123,7 @@ class ResearchEntry(unittest.TestCase):
         self.assertEqual(batch_config['budget']['max_calls_per_batch'], 100)
         self.assertEqual(len(self.client.calls), 4)
 
-    def test_new_batches_use_advisory_review_prompts(self):
+    def test_new_batches_use_original_evidence_gate_prompts(self):
         self.collect()
         concise = detailed_response()
         concise['claims'] = concise['claims'][:3]
@@ -131,9 +132,94 @@ class ResearchEntry(unittest.TestCase):
         result = self.run_research()
 
         self.assertEqual(result['status'], 'complete')
-        generation, review = batch.instructions_for(batch.ADVISORY_PROMPT)
+        generation, review = batch.instructions_for(batch.EVIDENCE_PROMPT)
         self.assertEqual([call['instructions'] for call in self.client.calls], [generation, review] * 2)
         self.assertEqual(len(self.client.calls[1]['payload']['candidate']['claims']), 3)
+
+    def test_frozen_v8_prunes_fake_missing_and_reviewer_rejected_evidence(self):
+        self.collect()
+
+        def candidate(value):
+            import re
+            raw = self.client.calls[-1]['payload']['original_material']
+            quote = re.search(r'^A1: ([^\n]+)', raw, re.M).group(1)
+            good = {'evidence_id': 'A1', 'quote': quote}
+            value.clear()
+            value.update(summary='跳过证据门槛的虚假摘要', body='虚构正文', limitations=['虚构局限'],
+                claims=[
+                    {'kind': 'fact', 'text': '合法保留观点', 'evidence': [
+                        good, {'evidence_id': 'A1', 'quote': '不存在的原文'},
+                        {'evidence_id': 'A999', 'quote': quote}]},
+                    {'kind': 'fact', 'text': '应删除无证据观点', 'evidence': []},
+                    {'kind': 'fact', 'text': '字面命中但审阅不支持', 'evidence': [good]},
+                    {'kind': 'fact', 'text': '应删除全部引文错误的观点',
+                     'evidence': [{'evidence_id': 'A1', 'quote': '原文中不存在的内容'}]},
+                ])
+
+        def review(value):
+            value['checks'][2]['verdict'] = 'unsupported'
+            value['notes'] = '虚构的审阅旁白不能进入报告'
+
+        self.client.research_mutator = candidate
+        self.client.review_mutator = review
+        result = self.run_research()
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(len(self.client.calls), 4)
+        for relative in result['summary_paths']:
+            rendered = (self.root / relative).read_text()
+            self.assertIn('合法保留观点', rendered)
+            self.assertEqual(rendered.count('原文证据（A1）'), 1)
+            for removed in ('不存在的原文', 'A999', '虚假摘要', '虚构正文', '无证据观点',
+                            '审阅不支持', '全部引文错误', '虚构局限', '虚构的审阅旁白'):
+                self.assertNotIn(removed, rendered)
+        self.assertTrue(self.run_research()['cached'])
+        self.assertEqual(len(self.client.calls), 4)
+
+    def test_v8_all_bad_evidence_drops_entire_item_without_summary(self):
+        self.collect()
+
+        def candidate(value):
+            value.clear()
+            value['body'] = '不可发布的兜底正文'
+            value['claims'] = [{'kind': 'fact', 'text': '无依据的观点',
+                'evidence': [{'evidence_id': 'A1', 'quote': '伪造的引文'}]}]
+
+        self.client.research_mutator = candidate
+        result = self.run_research()
+        self.assertEqual(result['status'], 'rejected')
+        self.assertEqual(result['summary_paths'], [])
+        self.assertEqual({item['reason'] for item in result['items']}, {'no_verified_original_evidence'})
+        self.assertEqual(len(self.client.calls), 4)
+        self.assertTrue(self.run_research()['cached'])
+        self.assertEqual(len(self.client.calls), 4)
+
+    def test_v8_original_blocks_exclude_synthetic_headers_and_allow_only_whitespace_normalization(self):
+        from batch_inputs import _section_material
+        section = {'id': 'S1', 'title': 'SYNTHETIC TITLE', 'location': '#s',
+                   'text': 'Reference starts here.\nA9: this is inside the source.  Text keeps Case.'}
+        material, locators, sections, _, _ = _section_material([section], 4000)
+        source = {'evidence': {'locators': locators, 'sections': sections}}
+        evidence = [{'evidence_id': 'A1', 'quote': quote} for quote in (
+            'Case.', 'case.', 'SYNTHETIC TITLE', 'A1:', 'starts   here. A9: this is inside')]
+        raw = json.dumps({'claims': [{'kind': 'fact', 'text': '支持的事实', 'evidence': evidence}]})
+        checked = json.dumps({'checks': [{'claim_index': 0, 'verdict': 'supported',
+            'evidence': [{**quote, 'verdict': 'supported'} for quote in evidence]}]})
+        projection = batch.evidence_projection(source, material, raw, checked)
+        self.assertEqual(projection['claims'][0]['evidence'], [
+            {'evidence_id': 'A1', 'quote': 'Case.'},
+            {'evidence_id': 'A1', 'quote': 'starts here. A9: this is inside'},
+        ])
+        finished = {'result_policy': batch.EVIDENCE_POLICY,
+                    'evidence_projection': projection, 'status': 'test_accepted'}
+        self.assertEqual(batch.read_item_result(source, finished, raw, checked, material=material)[0]['claims'],
+                         projection['claims'])
+        # Historical presentation uses the frozen projection, regardless of
+        # whether the original can still be obtained.
+        self.assertEqual(batch.read_item_result({}, finished, raw, checked)[0]['claims'],
+                         projection['claims'])
+        projection['claims'][0]['text'] = '篡改'
+        with self.assertRaises(store.OfflineError):
+            batch.read_item_result(source, finished, raw, checked, material=material)
 
     def test_resuming_v4_batch_preserves_bound_prompt_and_notes(self):
         self.collect()
@@ -151,6 +237,7 @@ class ResearchEntry(unittest.TestCase):
         self.assertEqual(len(self.client.calls), 4)
         self.assertEqual({path: path.read_bytes() for path in paths}, before)
 
+    @mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.ADVISORY_PROMPT)
     def test_review_rejection_is_recorded_without_blocking_summaries(self):
         self.collect()
         self.client.review_decisions = ['reject', 'reject']
@@ -172,6 +259,7 @@ class ResearchEntry(unittest.TestCase):
         self.assertEqual(len(self.client.calls), 4)
         self.assert_research_only()
 
+    @mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.ADVISORY_PROMPT)
     def test_partial_fields_and_review_add_per_claim_evidence_notes(self):
         self.collect()
         generated = {'summary': 98, 'body': '可阅读的概述', 'limitations': False,
@@ -307,6 +395,7 @@ class ResearchEntry(unittest.TestCase):
         self.assertEqual(len(self.client.calls), 4)
         self.assertTrue((self.root / (prefix + 'summary.yaml')).is_file())
 
+    @mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.ADVISORY_PROMPT)
     def test_interrupted_named_export_reuses_the_same_markdown(self):
         self.collect()
         save_yaml = store.save_yaml

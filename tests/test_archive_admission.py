@@ -83,7 +83,8 @@ class ArchivedFormalCycle(unittest.TestCase):
                     'url': 'https://export.arxiv.org/api/query?id_list=2610.01234v2', 'evidence_max_chars': 6000}}],
                 'deferred': [], 'production_accepted': False}
         fixed = datetime(2026, 10, 30, 1, tzinfo=timezone.utc)
-        with mock.patch.object(cycle, 'datetime', wraps=datetime) as clock, \
+        with mock.patch.object(cycle.research, 'DEFAULT_PROMPT', cycle.research.ADVISORY_PROMPT), \
+                mock.patch.object(cycle, 'datetime', wraps=datetime) as clock, \
                 mock.patch.object(discovery, 'discover', side_effect=listing), \
                 mock.patch.object(discovery, 'select_history', wraps=discovery.select_history) as history:
             clock.now.return_value = fixed

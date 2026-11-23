@@ -514,7 +514,7 @@ def run(root, config_path, cycle_id, client=None, fetcher=None, fail_after=None)
                 per_item = budget.get('max_calls_per_item', 4)
                 research_path = base + '/configs/research.yaml'
                 if config.get('reading', {}).get('mode') == 'full_text_required':
-                    version = research.ADVISORY_PROMPT
+                    version = research.DEFAULT_PROMPT
                     frozen_config = store.safe_path(root, research_path)
                     if frozen_config.exists():
                         previous = store.load_yaml(frozen_config).get('prompts', {}).get('version')

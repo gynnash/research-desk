@@ -71,7 +71,7 @@ class FulltextCycle(unittest.TestCase):
             self.run_cycle(fail_after='after_research')
         relative = 'reports/test/custom-topic/cycles/first/configs/research.yaml'
         config = store.checked_yaml(self.root, relative)
-        self.assertEqual(config['prompts']['version'], 'research-batch-v7')
+        self.assertEqual(config['prompts']['version'], 'research-batch-v8')
         config['prompts']['version'] = 'research-batch-v4'
         path = self.root / relative
         old_config = yaml.safe_dump(config, allow_unicode=True, sort_keys=False).encode()

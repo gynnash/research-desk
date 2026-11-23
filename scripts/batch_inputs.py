@@ -19,7 +19,7 @@ from sources import (SourceError, SourceResponseTooLarge, SOURCE_HOSTS, SafeFetc
                                  parse_arxiv_feed, parse_arxiv_abstract, parse_blog_article)
 
 
-SECTIONED_PROMPT_VERSIONS = {'research-batch-v4', 'research-batch-v5', 'research-batch-v6', 'research-batch-v7'}
+SECTIONED_PROMPT_VERSIONS = {'research-batch-v4', 'research-batch-v5', 'research-batch-v6', 'research-batch-v7', 'research-batch-v8'}
 FULLTEXT_PROMPT_VERSIONS = {'research-batch-v2', 'research-batch-v3', *SECTIONED_PROMPT_VERSIONS}
 
 

@@ -21,7 +21,7 @@ import note_paths as notes
 import offline as store
 
 
-SUMMARY_PROMPT_VERSION = batch.ADVISORY_PROMPT
+SUMMARY_PROMPT_VERSION = batch.EVIDENCE_PROMPT
 
 
 def settled_item(item, max_revisions):

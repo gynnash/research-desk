@@ -535,7 +535,9 @@ class RealStageIntegration(unittest.TestCase):
         system['research'].pop('selection', None)
         (root / workbench.SYSTEM_CONFIG).write_bytes(workbench._yaml(system))
         workbench.initialize(root, adopt_existing=True)
-        with tempfile.TemporaryDirectory(prefix='researchdesk-integration-sdk-') as outside:
+        version = research.batch.ADVISORY_PROMPT if advisory_feedback else research.SUMMARY_PROMPT_VERSION
+        with tempfile.TemporaryDirectory(prefix='researchdesk-integration-sdk-') as outside, \
+                patch.object(research, 'SUMMARY_PROMPT_VERSION', version):
             backend = RecordingBackend()
             if advisory_feedback:
                 backend.scripts = {

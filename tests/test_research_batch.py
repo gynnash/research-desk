@@ -8,6 +8,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import socket
 import sys
@@ -86,12 +87,16 @@ class FakeMemberClient:
             result = {'decision': decision, 'coverage_acknowledged': True,
                       'issues': [], 'checks': [
                           {'claim_index': index, 'verdict': 'supported',
-                           'evidence_ids': claim['evidence_ids']}
+                           'evidence_ids': claim.get('evidence_ids', [])}
                           for index, claim in enumerate(candidate['claims'])]}
             if decision == 'revise':
                 result['issues'] = [{'severity': 'warning', 'location': 'summary',
                                      'reason': '需要更明确的材料范围说明',
                                      'suggestion': '注明仅摘要或节选，未核验全文。'}]
+            if instructions == batch.EVIDENCE_REVIEW_INSTRUCTIONS:
+                result['checks'] = [{'claim_index': index, 'verdict': 'supported',
+                    'evidence': [{**quote, 'verdict': 'supported'} for quote in claim.get('evidence', [])]}
+                    for index, claim in enumerate(candidate.get('claims', [])) if isinstance(claim, dict)]
             if self.review_mutator:
                 self.review_mutator(result)
         else:
@@ -104,6 +109,12 @@ class FakeMemberClient:
                                       '本测试使用虚构来源样例。']}
             if self.research_mutator:
                 self.research_mutator(result)
+            if instructions == batch.EVIDENCE_RESEARCH_INSTRUCTIONS:
+                blocks = dict(re.findall(r'^(A[0-9]+): ([^\n]+)', payload['original_material'], re.M))
+                for claim in result.get('claims', []):
+                    if isinstance(claim, dict) and 'evidence' not in claim:
+                        claim['evidence'] = [{'evidence_id': ref, 'quote': blocks[ref].split('.', 1)[0]}
+                            for ref in claim.get('evidence_ids', []) if ref in blocks]
         return {'text': json.dumps(result, ensure_ascii=False),
                 'model': self.actual_model or model,
                 'response_id': 'fixture-response-%s' % len(self.calls),
