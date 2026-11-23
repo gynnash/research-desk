@@ -425,7 +425,9 @@
       if (record.writing_started) {
         const stages = element('div', 'phases');
         for (const [key, label] of [['outline', '大纲'], ['draft', '初稿'], ['candidate', '候选稿']]) {
-          stages.append(element('span', '', `${label}${progress.stages && progress.stages[key] ? ' ✓ 已审阅' : ' · 待完成'}`));
+          const phase = progress.stages && progress.stages[key];
+          const suffix = phase?.status === 'no_evidence' ? ' · 无有效引文' : phase ? ' ✓ 已审阅' : ' · 待完成';
+          stages.append(element('span', '', `${label}${suffix}`));
         }
         card.append(stages);
       }
