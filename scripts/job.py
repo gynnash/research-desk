@@ -453,7 +453,8 @@ def apply(root, artifact):
         reading_changes = reading.refresh(root)
         for relative in reading_changes:
             check_text(safe(root, relative).read_bytes(), relative, formal=True)
-    validate = subprocess.run([sys.executable, 'workflows/validate.py', '--include-test'], cwd=root,
+    validate = subprocess.run([sys.executable, 'workflows/validate.py', '--include-test', '--paths-from-stdin'],
+                              cwd=root, input=json.dumps([relative for relative, _ in additions]).encode(),
                               capture_output=True, check=False)
     if validate.returncode:
         raise JobError('published_test_schema_invalid_preserve_artifact')

@@ -156,7 +156,7 @@ Obsidian 继续阅读同一份 Markdown。`.gitignore` 只控制 Git，不能决
 
 ```sh
 python3 -B scripts/workbench.py check
-python3 -B workflows/validate.py --include-test
+python3 -B workflows/validate.py
 git check-ignore config/local/workbench.yaml config/research_topics.yaml config/research_state.yaml
 git diff --check
 ```

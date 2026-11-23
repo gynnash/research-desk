@@ -137,14 +137,10 @@ python3 scripts/writing_admission.py verify --topic example-topic --approval-id 
 运行后按四类目录阅读：`sources` 为原文、`reports` 为单篇研究、`insights` 为综合洞察、`articles` 为选题及稿件。正式准入后，`研究首页.md` 可集中列出具体文章。已有个人批注不会自动覆盖，派生阅读笔记不重复进入历史证据池。
 
 ```sh
-python3 -B workflows/validate.py --include-test
+python3 -B workflows/validate.py
 git diff --check
 ```
 
-已存在正式研究时，可只读校验阅读入口：
-
-```sh
-python3 -B scripts/reading.py --check
-```
+上述命令只检查配置与模板；发布者只检查本批次新增文件及其直接依赖，不重新审核归档。需要手动检查本批次文件时，可将明确的仓库相对路径写在命令后；测试产物加 `--include-test`。旧产物生成后保持原样，原文被删除也不会触发重查、重写或删除。
 
 [Schema](source-schema.md)、[模板](templates/)和[维护规范](maintenance.md)定义资料规则。GitHub 保存共享文件与版本；Obsidian 可选，用同一仓库或自己的同步流程阅读 Markdown。授权与 Obsidian 本地设置不进入 Git。

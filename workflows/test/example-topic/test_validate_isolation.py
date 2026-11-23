@@ -66,7 +66,9 @@ class IsolationTests(unittest.TestCase):
     def check(self, include_test=False, expected=0):
         output = StringIO()
         with redirect_stdout(output), redirect_stderr(output):
-            result = VALIDATOR.check(self.root, include_test=include_test)
+            paths = [path.relative_to(self.root).as_posix()
+                     for path in (self.root / 'sources/papers').rglob('*.md')]
+            result = VALIDATOR.check(self.root, include_test=include_test, paths=paths)
         self.assertEqual(result, expected, output.getvalue())
         return output.getvalue()
 

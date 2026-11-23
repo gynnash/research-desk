@@ -37,9 +37,11 @@ jobs:
           PYTHONPATH=tests python -m unittest test_workbench test_layered_config -v
       - name: Check one-command deployment, configuration reload and scheduled result transfer offline
         run: PYTHONPATH=tests python -m unittest test_setup test_workbench_start test_deployment test_automatic test_scheduled_publish -v
-      - name: Validate knowledge base and test isolation
-        run: python workflows/validate.py --include-test
-      - name: Check explicitly retired historical notes
+      - name: Check configuration and source isolation using offline fixtures
+        run: |
+          python workflows/validate.py
+          python -m unittest discover -s workflows/test/example-topic -v
+      - name: Check retired-note policy using fictional fixtures
         run: PYTHONPATH=tests python -m unittest test_retired_notes -v
       - name: Check Beijing research slots and catchup without model calls
         run: python -m unittest discover -s tests -p 'test_schedule.py' -v

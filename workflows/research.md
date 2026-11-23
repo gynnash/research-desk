@@ -59,9 +59,9 @@ python3 -B scripts/research.py \
 ## 校验
 
 ```sh
-python3 -B workflows/validate.py --include-test
+python3 -B workflows/validate.py
 PYTHONPATH=tests python3 -B -m unittest test_collection_only test_research_entry test_research_depth -v
 git diff --check
 ```
 
-离线验收仅验证流程，不生成真实研究成果。真实资料需要显式运行采集、Research 命令；启用方向不会自动启动定时任务。
+上述校验检查配置和模板；新的产物在生成与发布时校验，历史产物不回查。离线验收仅验证流程，不生成真实研究成果。真实资料需要显式运行采集、Research 命令；启用方向不会自动启动定时任务。

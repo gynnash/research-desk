@@ -138,6 +138,17 @@ class RecoveryJobTransfer(unittest.TestCase):
     def assert_no_publication(self):
         self.assertFalse(any(call.args[1] in {'commit', 'push'} for call in self.git.call_args_list))
 
+    def test_publisher_validates_only_current_artifact_paths(self):
+        self.artifact_for()
+        with contextlib.redirect_stdout(io.StringIO()):
+            job.apply(self.root, self.artifact)
+        self.process.assert_called_once()
+        args, kwargs = self.process.call_args
+        self.assertIn('--paths-from-stdin', args[0])
+        new = RECOVERY_BASE + '/recovery.yaml'
+        self.assertEqual(set(json.loads(kwargs['input'])), {new, new + '.sha256'})
+        self.assertNotIn(ORIGINAL_RECEIPT, json.loads(kwargs['input']))
+
     def test_explicit_recovery_uses_existing_runtime_and_original_input_id(self):
         result, summary = self.execute()
         self.assertEqual(result, 0)

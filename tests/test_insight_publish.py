@@ -73,7 +73,7 @@ class InsightPublication(unittest.TestCase):
         problems = []
         count = validate.check_insight_admissions(self.publisher, {'agent_memory': {}},
             lambda path, message: problems.append((path, message)),
-            lambda text, relative: yaml.safe_load(text.split('---', 2)[1]))
+            lambda text, relative: yaml.safe_load(text.split('---', 2)[1]), sorted(required))
         self.assertEqual(count, 1)
         self.assertEqual(problems, [])
         before = self.snapshot(self.publisher)

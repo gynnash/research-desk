@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only checks for ResearchDesk files; never collects or rewrites content."""
+"""Validate configuration and explicitly selected current-run files; never audit the archive."""
 
 import argparse
 from datetime import date
@@ -68,7 +68,7 @@ def canonical_url(value):
     return urlunsplit((parts.scheme.lower(), host, parts.path or "/", urlencode(query), ""))
 
 
-def check_workspace(root, topics, fail, frontmatter):
+def check_workspace(root, topics, fail, frontmatter, paths):
     """Check the two public reading trees against their existing fixed receipts."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
     from note_paths import summary_ids
@@ -107,18 +107,23 @@ def check_workspace(root, topics, fail, frontmatter):
             require(isinstance(expected, str) and re.fullmatch(r'[0-9a-f]{64}', expected), '文件散列无效')
             require(digest(safe(relative).read_bytes()) == expected, '回执绑定文件已变化：' + relative)
 
-    for directory in ('collection', 'summary'):
-        tree = root / directory
-        if tree.is_symlink():
-            fail(directory, '资料目录不可为符号链接')
-            continue
-        for path in tree.rglob('*'):
-            if path.is_symlink():
-                fail(path.relative_to(root).as_posix(), '资料文件或目录不可为符号链接')
+    collection_paths = [path for path in paths if path.startswith('collection/')]
+    summaries = [path for path in paths if path.startswith('summary/') and path.endswith('.md')
+                 and Path(path).name != 'README.md']
+    manifests = {path for path in collection_paths if Path(path).name == 'manifest.yaml'}
+    for relative in collection_paths:
+        parts = Path(relative).parts
+        if (len(parts) == 6 and parts[3] == 'items'
+                and parts[-1] in {'original.yaml', 'original.md', 'original.yaml.sha256'}):
+            manifests.add('/'.join(parts[:3]) + '/manifest.yaml')
+    for relative in summaries:
+        note = summary_ids(relative)
+        if note is not None:
+            topic, cycle, _ = note
+            manifests.add(f'collection/{topic}/{cycle}/manifest.yaml')
 
-    collection_tree, summary_tree = root / 'collection', root / 'summary'
-    for path in sorted(collection_tree.rglob('manifest.yaml')) if not collection_tree.is_symlink() else []:
-        relative = path.relative_to(root).as_posix()
+    for relative in sorted(manifests):
+        path = root / relative
         try:
             parts = path.relative_to(root).parts
             require(len(parts) == 4 and parts[1] in topics and identity.fullmatch(parts[2]),
@@ -171,17 +176,13 @@ def check_workspace(root, topics, fail, frontmatter):
 
     known = {record['original_markdown_path'] for record in originals.values()}
     known.update(record['original_path'] for record in originals.values())
-    collection_files = (sorted(collection_tree.rglob('*.md')) + sorted(collection_tree.rglob('original.yaml'))
-                        if not collection_tree.is_symlink() else [])
-    for path in collection_files:
-        relative = path.relative_to(root).as_posix()
-        if path.name != 'README.md' and relative not in known:
-            fail(relative, '原文未被已完成采集索引引用')
+    for relative in collection_paths:
+        name = Path(relative).name
+        if name != 'README.md' and (name.endswith('.md') or name == 'original.yaml') and relative not in known:
+            fail(relative, '原文未被本次采集索引引用')
 
-    for path in sorted(summary_tree.rglob('*.md')) if not summary_tree.is_symlink() else []:
-        if path.name == 'README.md':
-            continue
-        relative = path.relative_to(root).as_posix()
+    for relative in summaries:
+        path = root / relative
         summary_count += 1
         try:
             note = summary_ids(relative)
@@ -220,20 +221,22 @@ def check_workspace(root, topics, fail, frontmatter):
                 require(review.get('result', {}).get('model') == models['review'], '缺少已执行的审阅模型记录')
             else:
                 review_body = json.loads(review.get('result', {}).get('text', ''))
-                require(isinstance(review_body, dict) and review_body.get('decision') == 'pass', '历史独立审阅检查点没有通过')
+                require(isinstance(review_body, dict) and review_body.get('decision') == 'pass', '独立审阅检查点没有通过')
         except (ValueError, OSError, UnicodeError, yaml.YAMLError, TypeError, KeyError, AttributeError) as exc:
             fail(relative, str(exc))
     return len(originals), summary_count
 
 
-def check_insight_admissions(root, topics, fail, frontmatter):
+def check_insight_admissions(root, topics, fail, frontmatter, paths):
     """Check new formal prose through its existing accuracy-review bindings."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
     import insight_admission as admission
 
     admitted = {}
-    for path in sorted((root / 'reports').glob('*/admissions/*/accepted.yaml')):
-        relative = path.relative_to(root).as_posix()
+    for relative in paths:
+        if not re.fullmatch(r'reports/[^/]+/admissions/[^/]+/accepted[.]yaml', relative):
+            continue
+        path = root / relative
         try:
             data = yaml.load(path.read_text(encoding='utf-8'), Loader=UniqueKeyLoader)
             if not isinstance(data, dict) or data.get('mode') != admission.MODE:
@@ -245,43 +248,43 @@ def check_insight_admissions(root, topics, fail, frontmatter):
         except (OSError, UnicodeError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
             fail(relative, str(exc))
 
-    for folder in ('insights', 'articles'):
-        for topic in topics:
-            base = root / folder / topic
-            if base.is_symlink():
-                fail(base.relative_to(root).as_posix(), '正式资料目录不可为符号链接')
+    for relative in paths:
+        parts = Path(relative).parts
+        if (len(parts) < 3 or parts[0] not in {'insights', 'articles'}
+                or parts[1] not in topics or not relative.endswith('.md') or parts[-1] == 'README.md'):
+            continue
+        path = root / relative
+        try:
+            text = path.read_text(encoding='utf-8')
+            if not text.startswith('---\n'):
+                continue  # Handwritten Markdown is not an AI receipt.
+            data = frontmatter(text, relative)
+            if not (data.get('schema_version') == 2 and data.get('backend') == 'codex'
+                    and data.get('production_accepted') is True
+                    and data.get('kind') in {'insight_report', 'topic_proposal'}):
                 continue
-            for path in sorted(base.rglob('*.md')):
-                if path.name == 'README.md':
-                    continue
-                relative = path.relative_to(root).as_posix()
-                try:
-                    if path.is_symlink():
-                        raise ValueError('正式资料不可为符号链接')
-                    text = path.read_text(encoding='utf-8')
-                    if not text.startswith('---\n'):
-                        continue  # Handwritten Markdown is not an AI receipt.
-                    data = frontmatter(text, relative)
-                    if not (data.get('schema_version') == 2 and data.get('backend') == 'codex'
-                            and data.get('production_accepted') is True
-                            and data.get('kind') in {'insight_report', 'topic_proposal'}):
-                        continue
-                    plan = admitted.get((topic, data.get('cycle_id')))
-                    if plan is None or relative not in plan['output_hashes']:
-                        raise ValueError('正式洞察或选题缺少可验证的准入回执')
-                except (OSError, UnicodeError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
-                    fail(relative, str(exc))
+            topic, cycle = parts[1], data.get('cycle_id')
+            plan = admitted.get((topic, cycle))
+            if plan is None:
+                plan = admission.load(root, topic, cycle)
+                admitted[(topic, cycle)] = plan
+            if relative not in plan['output_hashes']:
+                raise ValueError('正式洞察或选题缺少可验证的准入回执')
+        except (OSError, UnicodeError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
+            fail(relative, str(exc))
     return len(admitted)
 
 
-def check_writing_admissions(root, topics, fail):
+def check_writing_admissions(root, topics, fail, paths):
     """Verify saved new-format drafts without granting fresh execution rights."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
     import writing_admission as admission
 
     count = 0
-    for path in sorted((root / 'reports').glob('*/writing-admissions/*/accepted.yaml')):
-        relative = path.relative_to(root).as_posix()
+    for relative in paths:
+        if not re.fullmatch(r'reports/[^/]+/writing-admissions/[^/]+/accepted[.]yaml', relative):
+            continue
+        path = root / relative
         try:
             data = yaml.load(path.read_text(encoding='utf-8'), Loader=UniqueKeyLoader)
             if not isinstance(data, dict) or data.get('mode') != 'frozen_writing_admission':
@@ -296,12 +299,36 @@ def check_writing_admissions(root, topics, fail):
     return count
 
 
-def check(root, include_test=False):
+def check(root, include_test=False, paths=()):
     root = Path(root).resolve()
     errors, warnings = [], []
 
     def fail(path, message):
         errors.append(f"{path}: {message}")
+
+    selected = set()
+    for path in paths:
+        if not isinstance(path, str) or not path or '\\' in path:
+            fail(path, '必须是仓库内的文件路径')
+            continue
+        relative = Path(path)
+        if (relative.is_absolute() or '..' in relative.parts or relative.as_posix() != path
+                or not relative.parts or relative.parts[0] not in
+                {'sources', 'collection', 'summary', 'reports', 'insights', 'articles'}):
+            fail(path, '必须是仓库内的研究产物文件路径')
+            continue
+        target = root
+        for part in relative.parts:
+            target /= part
+            if target.is_symlink():
+                fail(path, '资料文件和目录不可为符号链接')
+                break
+        else:
+            if not target.is_file():
+                fail(path, '资料文件不存在')
+            else:
+                selected.add(path)
+    selected = sorted(selected)
 
     def load_yaml(text, label):
         try:
@@ -367,8 +394,8 @@ def check(root, include_test=False):
         except (ValueError, OSError, RuntimeError):
             return False
 
-    # A framework checkout contains no knowledge/output directories. Writers
-    # create them when actual work starts; records are still validated below.
+    # Do not enumerate the knowledge/output trees. Writers pass their newly
+    # generated files; configuration and template checks also work without them.
     for directory in ("config", "workflows", "workflows/templates"):
         if not (root / directory).is_dir():
             fail(directory, "缺少目录")
@@ -377,10 +404,15 @@ def check(root, include_test=False):
             fail(path, "缺少文件")
 
     configs = {}
-    for path in sorted((root / "config").rglob("*")):
-        if path.is_file() and path.suffix in {".yaml", ".yml"}:
-            relative = path.relative_to(root).as_posix()
-            configs[relative] = load_yaml(read(relative), relative)
+    config_root = root / "config"
+    for entry in sorted(config_root.glob("*")):
+        if entry.name == "local":
+            continue  # Includes snapshots and ledgers from old runs.
+        candidates = entry.rglob("*") if entry.is_dir() else (entry,)
+        for path in sorted(candidates):
+            if path.is_file() and path.suffix in {".yaml", ".yml"}:
+                relative = path.relative_to(root).as_posix()
+                configs[relative] = load_yaml(read(relative), relative)
 
     topic_path = "config/research_topics.yaml"
     if topic_path in configs:
@@ -427,8 +459,9 @@ def check(root, include_test=False):
             continue
         fields(entry, {"path", "reason"}, set(), legacy_path)
         path, reason = entry.get("path"), entry.get("reason")
-        if not local_note(path, {"sources"}) or not path.startswith(("sources/papers/", "sources/blogs/")):
-            fail(legacy_path, f"旧资料路径无效或文件不存在：{path!r}")
+        if (not isinstance(path, str) or Path(path).as_posix() != path or '..' in Path(path).parts
+                or Path(path).suffix != '.md' or not path.startswith(("sources/papers/", "sources/blogs/"))):
+            fail(legacy_path, f"旧资料路径无效：{path!r}")
             continue
         if len(Path(path).parts) > 3 and Path(path).parts[2] == "test":
             fail(legacy_path, "测试目录不得加入旧资料豁免清单")
@@ -452,8 +485,10 @@ def check(root, include_test=False):
     records, ids, identities = [], {}, {}
     test_count = 0
     for folder, kind in (("papers", "paper"), ("blogs", "blog")):
-        for file in sorted((root / "sources" / folder).rglob("*.md")):
-            path = file.relative_to(root).as_posix()
+        for path in selected:
+            if not path.startswith(f'sources/{folder}/') or not path.endswith('.md'):
+                continue
+            file = root / path
             parts = Path(path).parts
             is_test = len(parts) > 3 and parts[2] == "test"
             zone = "test" if is_test else "formal"
@@ -557,8 +592,10 @@ def check(root, include_test=False):
                 identities[scoped_key] = path
 
     # Originals are extracted snapshots, not duplicate paper/blog identity cards.
-    for file in sorted((root / 'sources/originals').glob('*/*.md')):
-        path = file.relative_to(root).as_posix()
+    for path in selected:
+        if not re.fullmatch(r'sources/originals/[^/]+/[^/]+[.]md', path):
+            continue
+        file = root / path
         if file.name == 'README.md':
             continue
         data = frontmatter(read(path), path)
@@ -589,10 +626,22 @@ def check(root, include_test=False):
                 continue  # Already reported by string_list.
             if target == data.get("id"):
                 fail(path, "related_sources 不得自关联")
-            elif target not in ids:
-                fail(path, f"关联资料 ID 不存在：{target}")
-            elif ids[target][1] != zone:
-                fail(path, "正式与测试资料不得通过 related_sources 互相引用")
+            elif target in ids:
+                if ids[target][1] != zone:
+                    fail(path, "正式与测试资料不得通过 related_sources 互相引用")
+            else:
+                # Resolve an explicit dependency by stable filename only. Never
+                # re-read or re-grade historical note bodies.
+                match = re.fullmatch(r'(paper|blog)-[0-9a-f-]{36}', target)
+                if not match:
+                    fail(path, f"关联资料 ID 无效：{target}")
+                    continue
+                directory = 'sources/' + match[1] + 's'
+                bases = (f'{directory}/test/*',) if zone == 'test' else (directory, f'{directory}/*')
+                if not any(local_note(candidate.relative_to(root).as_posix(), {'sources'})
+                           for base in bases for candidate in root.glob(f'{base}/{target}.md')
+                           if zone == 'test' or candidate.parent.name != 'test'):
+                    fail(path, f"关联资料 ID 不存在或不在同一区域：{target}")
         notes = data.get("related_notes")
         for note in notes if isinstance(notes, list) else []:
             if not local_note(note, {"reports", "insights", "articles"}):
@@ -605,9 +654,10 @@ def check(root, include_test=False):
             elif note_is_test and (len(note_parts) < 4 or note_parts[2] != Path(path).parts[3]):
                 fail(path, "测试 related_notes 必须保存在同一主题的 <reports|insights|articles>/test/<topic>/ 下")
 
-    collection_count, summary_count = check_workspace(root, topics, fail, frontmatter)
-    insight_count = check_insight_admissions(root, topics, fail, frontmatter)
-    writing_count = check_writing_admissions(root, topics, fail)
+    if selected:
+        collection_count, summary_count = check_workspace(root, topics, fail, frontmatter, selected)
+        insight_count = check_insight_admissions(root, topics, fail, frontmatter, selected)
+        writing_count = check_writing_admissions(root, topics, fail, selected)
 
     for warning in warnings:
         print(f"WARN {warning}")
@@ -616,6 +666,9 @@ def check(root, include_test=False):
     if errors:
         print(f"检查失败：{len(errors)} 个问题。", file=sys.stderr)
         return 1
+    if not selected:
+        print(f"检查通过：{len(topics)} 个主题的配置和模板；未扫描任何历史产物。")
+        return 0
     test_label = f"{test_count} 条测试资料" if include_test else "测试资料未检查（使用 --include-test 纳入）"
     print(f"检查通过：{len(topics)} 个主题，{len(records) - test_count} 条正式资料，{test_label}，{collection_count} 篇采集原文，{summary_count} 篇逐篇总结，{insight_count} 轮正式洞察，{writing_count} 批正式稿件，{len(warnings)} 条旧资料豁免。")
     return 0
@@ -625,8 +678,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="仓库根目录（默认由脚本位置确定）")
     parser.add_argument("--include-test", action="store_true", help="同时校验隔离测试资料；独立查重并禁止与正式资料互链")
+    parser.add_argument("--paths-from-stdin", action="store_true", help="从标准输入读取本批次产物路径的 JSON 数组")
+    parser.add_argument("paths", nargs="*", help="明确指定本批次新增的仓库相对文件路径；不指定只检查配置和模板")
     args = parser.parse_args()
-    return check(args.root.resolve(), include_test=args.include_test)
+    paths = args.paths
+    if args.paths_from_stdin:
+        try:
+            extra = json.load(sys.stdin)
+            if not isinstance(extra, list) or any(not isinstance(path, str) for path in extra):
+                raise ValueError
+            paths += extra
+        except ValueError:
+            parser.error("--paths-from-stdin 必须提供文件路径的 JSON 字符串数组")
+    return check(args.root.resolve(), include_test=args.include_test, paths=paths)
 
 
 if __name__ == "__main__":

@@ -409,8 +409,9 @@ def apply(root, artifact):
             os.fsync(handle.fileno())
     result = _verify(root, value)
     _verify_verifications(root, value, result)
-    validate = subprocess.run([sys.executable, str(root / 'workflows/validate.py'), '--include-test'],
-                              cwd=root, capture_output=True, check=False)
+    validate = subprocess.run([sys.executable, str(root / 'workflows/validate.py'), '--include-test',
+                               '--paths-from-stdin'], cwd=root, input=json.dumps(additions).encode(),
+                              capture_output=True, check=False)
     if validate.returncode:
         raise JobError('writing_schema_check_failed_preserve_artifact')
     if additions:

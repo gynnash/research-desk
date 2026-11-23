@@ -33,10 +33,13 @@ class WorkspaceValidation(unittest.TestCase):
         self.assertEqual(self.result['status'], 'complete')
         self.calls = len(self.fixture.client.calls)
 
-    def check(self):
+    def check(self, paths=None):
+        if paths is None:
+            paths = [*self.result['summary_paths'], self.collection['collection_manifest_path'],
+                     *(record['original_markdown_path'] for record in self.collection['records'])]
         output, errors = io.StringIO(), io.StringIO()
         with redirect_stdout(output), redirect_stderr(errors):
-            status = validate.check(self.root, include_test=True)
+            status = validate.check(self.root, include_test=True, paths=paths)
         self.assertEqual(len(self.fixture.client.calls), self.calls)
         self.fixture.member.assert_not_called()
         return status, output.getvalue(), errors.getvalue()
@@ -65,6 +68,36 @@ class WorkspaceValidation(unittest.TestCase):
                     self.assertEqual(target.read_bytes(), modified)
                 finally:
                     target.write_bytes(before)
+
+    def test_old_output_with_deleted_original_and_invalid_receipt_is_not_inspected(self):
+        from unittest.mock import patch
+
+        old_collection = self.root / 'collection/agent-memory/old/manifest.yaml'
+        old_summary = self.root / 'summary/agent-memory/old/note.md'
+        old_insight = self.root / 'reports/agent-memory/admissions/old/accepted.yaml'
+        old_writing = self.root / 'reports/agent-memory/writing-admissions/old/accepted.yaml'
+        old_source = self.root / 'sources/blogs/old/missing-original.md'
+        old_config = self.root / 'config/local/automation/old/topics.yaml'
+        frozen = {path: b'unchanged legacy artifact, with no surviving original\n'
+                  for path in (old_collection, old_summary, old_insight, old_writing, old_source, old_config)}
+        for path, payload in frozen.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(payload)
+        read_text, read_bytes = Path.read_text, Path.read_bytes
+
+        def guard(method):
+            def read(path, *args, **kwargs):
+                if path in frozen:
+                    self.fail(f'Historical artifact must not be opened: {path}')
+                return method(path, *args, **kwargs)
+            return read
+
+        with patch.object(Path, 'read_text', guard(read_text)), patch.object(Path, 'read_bytes', guard(read_bytes)):
+            for paths in (None, []):
+                status, _, errors = self.check(paths)
+                self.assertEqual(status, 0, errors)
+        self.assertEqual({path: path.read_bytes() for path in frozen}, frozen)
+        self.assertEqual(self.check([old_summary.relative_to(self.root).as_posix()])[0], 1)
 
     def test_invalid_summary_scope_models_and_symlink_fail(self):
         target = self.root / self.result['summary_paths'][0]
