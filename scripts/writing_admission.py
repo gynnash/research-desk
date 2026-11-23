@@ -378,8 +378,23 @@ def verify(root, topic, approval_id, historical=False):
     root = Path(root).resolve()
     receipt_path = _base(topic, approval_id) + '/accepted.yaml'
     marker = admission._checked(root, receipt_path)
+    if historical:
+        # Finished documents remain readable without the input proof tree.
+        # For generation/admission, the separate live path still checks it.
+        plan = admission._checked(root, _base(topic, approval_id) + '/plan.yaml')
+        batch_id = writing.stable_batch_id(approval_id)
+        paths = {'articles/%s/%s-%s.md' % (topic, batch_id, stage) for stage in writing.STAGES}
+        formats = {('frozen_writing_admission', 2, 'frozen_writing_admission_plan'): _frozen_receipt,
+                   ('formal_writing_admission', 1, 'formal_writing_admission_plan'): _receipt}
+        expected_receipt = formats.get((marker.get('mode'), plan.get('schema_version'), plan.get('mode')))
+        if (expected_receipt is None or plan.get('topic') != topic or plan.get('approval_id') != approval_id
+                or plan.get('batch_id') != batch_id or set(plan.get('output_hashes', {})) != paths
+                or marker != expected_receipt(plan)):
+            raise store.OfflineError('正式 Writing 历史回执与固定产物不同')
+        admission._verify_hashes(root, marker['output_hashes'])
+        return marker
     if marker.get('mode') == 'frozen_writing_admission':
-        return _verify_frozen(root, topic, approval_id, historical=historical)
+        return _verify_frozen(root, topic, approval_id)
     value = _read_plan(root, topic, approval_id, historical)
     receipt = admission._checked(root, _base(topic, approval_id) + '/accepted.yaml')
     if receipt != _receipt(value):

@@ -174,12 +174,21 @@ def _original_excerpts(root, value, item, max_chars=2400):
     return selected, note, bindings
 
 
-def _trusted_cycle(root, topic, cycle_id):
+def _trusted_cycle(root, topic, cycle_id, fixed_sdk=False):
     base = admission._base(topic, cycle_id)
     marker = admission._checked(root, base + '/accepted.yaml')
     if marker.get('mode') == 'codex_insight_admission':
         import insight_admission as current
-        value = current.load(root, topic, cycle_id)
+        if fixed_sdk:
+            value = current.read_fixed(root, topic, cycle_id)
+            current._verify_bindings(root, value['output_hashes'])
+            paths = [base + '/plan.yaml', base + '/plan.yaml.sha256',
+                     base + '/accepted.yaml', base + '/accepted.yaml.sha256']
+            if value['candidate'].get('evidence_gate') == current.harness.ORIGINAL_QUOTES_GATE:
+                value['candidate'] = current.harness.gated_public_candidate(value['candidate'], value['review'])
+            value['proof_hashes'] = {path: store.digest(_path(root, path).read_bytes()) for path in paths}
+        else:
+            value = current.load(root, topic, cycle_id)
         return value, value['files']
     # Refuse the creation branch of admission._plan: previews can only read a
     # complete, previously reviewed plan and its accepted marker.
@@ -232,13 +241,13 @@ def _topic_entries(root, config):
             yield topic, match.group(1), int(match.group(2)) - 1, relative, metadata
 
 
-def _load_topic(root, config, topic_id):
+def _load_topic(root, config, topic_id, fixed_sdk=False):
     _text(topic_id, '选题 ID', 101)
     found = [entry for entry in _topic_entries(root, config) if entry[4]['id'] == topic_id]
     if len(found) != 1:
         raise store.OfflineError('未找到可确认的正式待选题')
     topic, cycle_id, number, relative, metadata = found[0]
-    value, effective = _trusted_cycle(root, topic, cycle_id)
+    value, effective = _trusted_cycle(root, topic, cycle_id, fixed_sdk=True) if fixed_sdk else _trusted_cycle(root, topic, cycle_id)
     if relative not in effective:
         raise store.OfflineError('选题不属于此正式准入的有效输出')
     candidates = value['candidate']['topics']
@@ -347,27 +356,45 @@ def _choices(config, card, choices):
     return result
 
 
-def _sdk_evidence(root, value, selected, writing_v2=False):
+def _sdk_evidence(root, value, selected, writing_v2=False, source_only=False):
     available = {item['id']: item for item in value['bundle']['sources']}
-    result, remaining = [], 8000
+    result, remaining, source_hashes = [], 8000, {}
     for identifier in selected:
         if identifier not in available:
             raise store.OfflineError('选题引用未知原文')
         item = available[identifier]
+        blocks, checked = [], {}
+        if source_only:
+            from insight_inputs import _codex_summary
+            try:
+                source = _codex_summary(root, item['summary_path'], value['topic'], checked, evidence_gated=True)
+                if (source['source_id'], source['original_path']) != (item['source_id'], item['original_path']):
+                    continue
+                if any(value['input_hashes'].get(path) != digest for path, digest in checked.items()):
+                    continue
+                blocks = source['original_quote_blocks']
+            except (OSError, ValueError, KeyError, TypeError, store.OfflineError):
+                continue  # A lost historical source cannot authorize new facts or hide the old article.
         summary = _path(root, item['summary_path'], formal=True)
         original = _path(root, item['original_path'], formal=True)
-        if summary.read_text(encoding='utf-8') != item['summary_text'] or original.read_text(encoding='utf-8') != item['original_text']:
+        if not source_only and (summary.read_text(encoding='utf-8') != item['summary_text']
+                                or original.read_text(encoding='utf-8') != item['original_text']):
             raise store.OfflineError('已审阅原文或总结发生变化')
         summary_identity = note_paths.summary_ids(item['summary_path'])
         if summary_identity is None or summary_identity[0] != value['topic']:
             raise store.OfflineError('总结未绑定有效的研究批次')
         research_base = 'reports/test/%s/research-batches/%s/items/%s' % summary_identity
         research_result = store.checked_yaml(root, research_base + '/result.yaml')
-        from batch import advisory_result, read_item_result
+        from batch import EVIDENCE_POLICY, advisory_result, read_item_result
         candidate = store.checked_yaml(root, research_base + '/candidate.yaml')['candidate']
         checkpoints = [store.checked_yaml(root, research_base + '/checkpoints/%s-%s.yaml' % (
             role, research_result['revision_count']))['result']['text'] for role in ('research', 'review')]
-        research, _ = read_item_result(candidate, research_result, *checkpoints)
+        if research_result.get('result_policy') == EVIDENCE_POLICY:
+            import archive
+            _, material, _ = archive.load(root, candidate)
+            research, _ = read_item_result(candidate, research_result, *checkpoints, material=material)
+        else:
+            research, _ = read_item_result(candidate, research_result, *checkpoints)
         advisory = advisory_result(research_result)
         evidence = {'id': identifier, 'title': item['title'], 'path': item['summary_path'],
             'origin': 'reviewed_research', 'coverage': item['coverage'],
@@ -375,10 +402,28 @@ def _sdk_evidence(root, value, selected, writing_v2=False):
             'source_urls': [item['url']], 'source_version': None,
             'independently_reviewed': True, 'can_support_original_facts': not advisory or any(
                 claim.get('evidence_status') == 'supported' for claim in research['claims']),
-            'sha256': store.digest(summary.read_bytes()), 'text': item['summary_text'],
+            'sha256': store.digest(summary.read_bytes()), 'text': summary.read_text(encoding='utf-8') if source_only else item['summary_text'],
             'summary': research['summary'], 'claims': research['claims'], 'limitations': research['limitations'],
             'locators': []}
-        if writing_v2:
+        if source_only:
+            excerpts = []
+            local_limit = min(2400, remaining)
+            for index, block in enumerate(blocks, 1):
+                if local_limit <= 0:
+                    break
+                snippet = block[:local_limit]
+                excerpts.append({'locator_id': '%s-%s' % (identifier, index), 'location': '已归档原文正文',
+                    'text': snippet, 'reading_scope': item['coverage'], 'source_url': item['url'],
+                    'archive_path': item['original_path'], 'archive_sha256': store.digest(original.read_bytes()),
+                    'excerpt_only': True})
+                local_limit -= len(snippet)
+                remaining -= len(snippet)
+            if not excerpts:
+                continue
+            evidence.update(original_excerpts=excerpts, original_excerpt_note='仅提供已绑定的原文正文节选。',
+                            quote_source_policy='original_body_v1')
+            source_hashes.update(checked)
+        elif writing_v2:
             # Bound excerpts keep the confirmed Writing input manageable.
             original_text = item['original_text']
             from fulltext import PAPER_READING_NORMALIZED
@@ -393,11 +438,12 @@ def _sdk_evidence(root, value, selected, writing_v2=False):
                 'archive_sha256': store.digest(original.read_bytes()), 'excerpt_only': True}] if original_text else [],
                 original_excerpt_note='仅提供已审阅研究对应归档的有限正文节选；不是 Writing 对全文的重新审阅，未独立复现实验。')
         result.append(evidence)
-    return result
+    return (result, source_hashes) if source_only else result
 
 
 def _sdk_preview(root, config, topic_id, choices=None, frozen=None):
-    topic, cycle_id, relative, metadata, value, effective, raw = _load_topic(root, config, topic_id)
+    source_only = frozen is None or frozen.get('quote_source_policy') == 'original_body_v1'
+    topic, cycle_id, relative, metadata, value, effective, raw = _load_topic(root, config, topic_id, fixed_sdk=source_only)
     advisory = value.get('review_policy') == 'advisory_review'
     sources = raw.get('source_ids', [])
     if not advisory and not sources:
@@ -405,9 +451,12 @@ def _sdk_preview(root, config, topic_id, choices=None, frozen=None):
     card = dict(raw, evidence_ids=sources)
     selected = _choices(config, card, choices)
     profile = frozen.get('style_profile') if frozen is not None else style_profile(root, config['writing'])
-    evidence = _sdk_evidence(root, value, sources, profile is not None)
-    hashes = {path: expected for path, expected in value['input_hashes'].items()
-              if Path(path).parts[:1] != ('config',)}
+    if source_only:
+        evidence, hashes = _sdk_evidence(root, value, sources, profile is not None, source_only=True)
+    else:
+        evidence = _sdk_evidence(root, value, sources, profile is not None)
+        hashes = {path: expected for path, expected in value['input_hashes'].items()
+                  if Path(path).parts[:1] != ('config',)}
     hashes.update(value['output_hashes'])
     hashes.update(value['proof_hashes'])
     for item in evidence:
@@ -442,6 +491,8 @@ def _sdk_preview(root, config, topic_id, choices=None, frozen=None):
         'snapshot': {'hashes': dict(sorted(hashes.items())), 'fingerprint': store.digest(hashes)}}
     if profile is not None:
         result['style_profile'] = profile
+    if source_only:
+        result['quote_source_policy'] = 'original_body_v1'
     result['preview_sha256'] = store.digest(result)
     return result
 
@@ -535,7 +586,11 @@ def validate_preview(root, config, preview):
     sha = expected.pop('preview_sha256')
     if store.digest(expected) != sha:
         raise store.OfflineError('冻结预览内容或选项发生变化')
-    fresh = prepare_preview(root, config, preview.get('topic_id'), preview.get('choices'))
+    if preview.get('admission_mode') == 'codex_insight_admission':
+        _config(root, config)
+        fresh = _sdk_preview(root, config, preview.get('topic_id'), preview.get('choices'), frozen=preview)
+    else:
+        fresh = prepare_preview(root, config, preview.get('topic_id'), preview.get('choices'))
     if fresh != preview:
         raise store.OfflineError('选题、证据、历史资料、模型或配置已变化，请重新预览')
     return fresh

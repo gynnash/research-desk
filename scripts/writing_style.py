@@ -12,7 +12,7 @@ from urllib.parse import quote, urlsplit
 import yaml
 
 import offline as store
-from writing_results import warning_lines
+from writing_results import QUOTE_POLICY, warning_lines
 
 
 VERSION = 'writing-v2'
@@ -128,7 +128,7 @@ def render(stage, candidate, bundle, batch_id, notice):
         for paragraph in section['paragraphs']:
             numbers = paragraph_sources(paragraph)
             text = paragraph['text']
-            if paragraph['kind'] in {'fact', 'author_claim'} and numbers:
+            if (candidate.get('evidence_policy') == QUOTE_POLICY or paragraph['kind'] in {'fact', 'author_claim'}) and numbers:
                 marks = '、'.join('[%s](%s)' % (number, references[number - 1][1]) for number in numbers)
                 text += '〔' + marks + '〕'
             lines += [text, '']

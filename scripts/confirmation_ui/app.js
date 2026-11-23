@@ -389,7 +389,7 @@
       if (formal.status === 'integrity_changed') return '正式稿完整性待核对 · 文件已保留';
       const states = {queued: '已派发 · 等待执行', dispatch_unknown: '派发状态待核对',
         in_progress: '测试写作进行中', paused: '测试写作已暂停', test_accepted: '三稿已通过审阅 · TEST',
-        rejected: '独立审阅未通过', blocked: '证据不足 · 已停止', revision_required: '修订仍未通过',
+        rejected: '独立审阅未通过', blocked: '证据不足 · 已停止', no_evidence: '无有效引文 · 未生成稿件', revision_required: '修订仍未通过',
         unknown_request: '请求结果未知 · 已停止', integrity_blocked: '记录待核对 · 已停止'};
       if (states[progress.status]) return states[progress.status];
     }

@@ -9,6 +9,7 @@ from pathlib import Path
 import offline as store
 import admission
 import writing_member as writing
+import writing_results as results
 import writing_member_inputs as inputs
 
 
@@ -88,8 +89,17 @@ def _inspect_test(root, topic, approval_id, confirmation_path):
             raise store.OfflineError('Writing 回执与完整账本不一致')
         status = receipt.get('status')
         if status != 'test_accepted':
-            if status not in {'revision_required', 'rejected', 'blocked'} or receipt.get('output_hashes'):
+            if status not in {'revision_required', 'rejected', 'blocked', 'no_evidence'} or receipt.get('output_hashes'):
                 raise store.OfflineError('未审阅通过的 Writing 不能有文章产物')
+            if status == 'no_evidence':
+                from writing_job import _verify_no_evidence
+                stage = next((s for s in writing.STAGES if s not in result['stages']), None)
+                if stage is None or not results.quote_policy(manifest):
+                    raise store.OfflineError('Writing 无可用引文的状态不合法')
+                _verify_no_evidence(root, stage, [event for event in events if event['type'] == 'call_completed'],
+                                    bundle, manifest)
+                result['stages'][stage] = {'status': status, 'revision_count': 0}
+                result['reason'] = '没有观点通过原文引用与独立审阅，未生成稿件。'
             result['status'] = status
             return result
         if set(result['stages']) != set(writing.STAGES):

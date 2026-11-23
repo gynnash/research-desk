@@ -475,7 +475,7 @@ class ConfirmationStore:
             progress = current['writing']
             if progress.get('formal', {}).get('status') != 'not_admitted':
                 raise ConfirmationError('writing_already_admitted', '此批次已有正式准入记录，保留已有稿件，不能新增写作请求。')
-            if progress['status'] in {'test_accepted', 'rejected', 'blocked', 'revision_required',
+            if progress['status'] in {'test_accepted', 'rejected', 'blocked', 'revision_required', 'no_evidence',
                                       'unknown_request', 'integrity_blocked'}:
                 raise ConfirmationError('writing_stopped', '此批次已完成或需要检查执行记录，不能新增写作请求。')
             now = self.clock()

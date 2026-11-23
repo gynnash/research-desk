@@ -27,29 +27,32 @@ class FakeWriter(FakeMemberClient):
         super().__init__()
         self.catalog = [{'slug': 'fixture-writer'}, {'slug': 'fixture-writing-review'}]
         self.sparse_results = False
+        self.no_evidence = False
 
     def infer(self, model, instructions, input_text, **limits):
         request = json.loads(input_text)
         self.calls.append(request)
         if 'candidate' in request:
-            result = {'decision': 'pass', 'coverage_acknowledged': True, 'issues': [],
-                'checks': [{'section_index': si, 'paragraph_index': pi,
-                            'verdict': 'supported', 'evidence_ids': p['evidence_ids']}
-                           for si, section in enumerate(request['candidate']['sections'])
-                           for pi, p in enumerate(section['paragraphs'])]}
+            result = {'checks': [{'section_index': si, 'paragraph_index': pi, 'citation_index': ci,
+                                  'verdict': 'unsupported' if self.no_evidence or ci == 1 else 'supported'}
+                                 for si, section in enumerate(request['candidate']['sections'])
+                                 for pi, paragraph in enumerate(section['paragraphs'])
+                                 for ci, _ in enumerate(paragraph['citations'])]}
         else:
-            result = {'title': request['topic_card']['title'], 'summary': 'Offline fictional summary.',
-                'sections': [{'heading': 'Methods and evidence', 'paragraphs': [{
+            evidence = request['evidence'][0]
+            words = evidence['original_excerpts'][0]['text'].split()
+            quote = ' '.join(words[: min(20, len(words))])
+            result = {'title': request['topic_card']['title'], 'summary': 'UNVERIFIED_MODEL_SUMMARY',
+                'sections': [{'heading': 'UNVERIFIED_MODEL_HEADING', 'paragraphs': [{
                     'kind': 'author_claim', 'text': '作者讨论如何保留原文证据及解释记忆机制。' * 35,
-                    'evidence_ids': [request['evidence'][0]['id']]}]}], 'limitations': []}
-        if self.sparse_results:
-            if 'candidate' in request:
-                result = {'decision': {'unexpected': True}, 'checks': [
-                    {'section_index': 0, 'paragraph_index': 0, 'verdict': 'unsupported'}]}
-            else:
-                section = result['sections'][0]
-                section['paragraphs'].append({'kind': ['unknown'], 'text': '这条意见没有提供证据。'})
-                result = {'title': 17, 'sections': [section]}
+                    'citations': [{'source_id': evidence['id'], 'quote': quote},
+                                  {'source_id': evidence['id'], 'quote': 'FABRICATED QUOTE NOT PRESENT'}]}]}],
+                'limitations': ['UNVERIFIED_MODEL_LIMITATIONS']}
+            if self.sparse_results:
+                paragraph = result['sections'][0]['paragraphs'][0]
+                paragraph['citations'].append({'source_id': evidence['id'], 'quote': ' '.join(words[-15:])})
+                result['sections'][0]['paragraphs'].append(
+                    {'kind': 'author_claim', 'text': '这条意见没有提供证据。'})
         serialized = json.dumps(result, ensure_ascii=False)
         if self.sparse_results:
             serialized = '```json\n' + serialized + '\n```'
@@ -105,7 +108,16 @@ class WritingSDKBridge(unittest.TestCase):
         self.assertTrue(bundle['evidence'][0]['original_excerpts'])
         self.assertTrue(bundle['evidence'][0]['claims'])
         paper = next(item for item in bundle['evidence'] if item['source_ids'][0].startswith('paper-'))
-        self.assertTrue(paper['original_excerpts'][0]['text'].startswith('[S'))
+        from archive import load as load_archive
+        from fulltext import paper_body_sections
+        from note_paths import summary_ids
+        identity = summary_ids(paper['path'])
+        candidate = store.checked_yaml(self.root, 'reports/test/%s/research-batches/%s/items/%s/candidate.yaml'
+                                       % identity)['candidate']
+        _, _, archived = load_archive(self.root, candidate)
+        self.assertEqual(paper['quote_source_policy'], 'original_body_v1')
+        self.assertTrue(paper_body_sections(archived['document'])[0]['text'].startswith(
+            paper['original_excerpts'][0]['text']))
         self.assertEqual(inputs.verify_frozen_bundle(self.root, bundle), bundle)
         result = writing.run(self.root, approval, client=self.client, refresh=lambda: True, max_new_calls=6)
         self.assertEqual(result['status'], 'test_accepted')
@@ -177,9 +189,9 @@ class WritingSDKBridge(unittest.TestCase):
         self.assertEqual(deployed.apply(publisher, artifact, push=False)['saved_files'], 0)
         target = publisher / documents['documents'][-1]['path']
         content = target.read_text()
-        self.assertIn('证据引用未支持该结论', content)
-        self.assertIn('没有提供可追溯的证据', content)
-        self.assertIn('这条意见没有提供证据。', content)
+        self.assertIn('作者讨论如何保留原文证据', content)
+        for removed in ('FABRICATED QUOTE', 'UNVERIFIED_MODEL_', '这条意见没有提供证据。'):
+            self.assertNotIn(removed, content)
         target.write_text(target.read_text() + '\nHuman edits are preserved.\n')
         with self.assertRaises(Exception):
             deployed.apply(publisher, artifact, push=False)
@@ -206,8 +218,40 @@ class WritingSDKBridge(unittest.TestCase):
         subprocess.run(['git', '-C', str(publisher), 'checkout', '--detach'], check=True, capture_output=True)
         subprocess.run(['git', '-C', str(publisher), 'update-ref', '-d', 'refs/remotes/origin/main'],
                        check=True, capture_output=True)
+        for item in bundle['evidence']:
+            for relative in item['source_paths']:
+                (publisher / relative).unlink(missing_ok=True)
         self.assertEqual(formal.verify(publisher, bundle['topic'], approval, historical=True)['status'], 'accepted')
         self.assertEqual(formal.inspect(publisher, bundle['topic'], approval)['status'], 'accepted')
+
+    def test_all_citations_rejected_stops_after_first_stage_without_article(self):
+        import writing_job as job
+        manager, approval = self.approve()
+        self.client.no_evidence = True
+        bundle = inputs.prepare_bundle(self.root, approval)
+        result = writing.run(self.root, approval, client=self.client, refresh=lambda: True)
+        self.assertEqual(result['status'], 'no_evidence')
+        self.assertEqual(result['output_hashes'], {})
+        self.assertEqual(len(self.client.calls), 2)
+        self.assertEqual(job.verify_result(self.root, bundle)['status'], 'no_evidence')
+        self.assertEqual(manager.list_confirmations()[0]['writing']['status'], 'no_evidence')
+        self.assertFalse((self.root / 'articles/test' / bundle['topic'] / bundle['batch_id']).exists())
+        self.assertTrue(writing.run(self.root, approval, client=self.client, refresh=lambda: True)['cached'])
+        self.assertEqual(len(self.client.calls), 2)
+
+    def test_fresh_preview_keeps_historical_topic_and_skips_deleted_original(self):
+        cfg = page.load_config(self.root)
+        preview = page.inputs.prepare_preview(self.root, cfg, self.card)
+        self.assertTrue(preview['evidence'])
+        missing, remaining = preview['evidence'][0], preview['evidence'][1:]
+        article = self.root / preview['path']
+        before = article.read_bytes()
+        (self.root / missing['source_paths'][0]).unlink()
+        updated = page.inputs.prepare_preview(self.root, cfg, self.card)
+        self.assertEqual(article.read_bytes(), before)
+        self.assertEqual(updated['title'], preview['title'])
+        self.assertEqual([item['id'] for item in updated['evidence']], [item['id'] for item in remaining])
+        self.assertNotIn(missing['source_paths'][0], updated['snapshot']['hashes'])
 
     def test_manual_formal_entry_routes_current_approved_bundle(self):
         import writing_admission as formal

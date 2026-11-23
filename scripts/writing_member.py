@@ -50,7 +50,10 @@ def instructions(bundle, role, manifest=None):
     if role not in {'writing', 'review'}:
         raise store.OfflineError('未知 Writing 模型角色')
     if results.enabled(manifest or {}):
-        prompt = results.GENERATION if role == 'writing' else results.REVIEW
+        if results.quote_policy(manifest):
+            prompt = results.QUOTE_GENERATION if role == 'writing' else results.QUOTE_REVIEW
+        else:
+            prompt = results.GENERATION if role == 'writing' else results.REVIEW
         if _v2(bundle):
             prompt += '\n以下是已确认的表达偏好。仅供写法参考：\n' + bundle['style_profile']['text']
         return prompt
@@ -70,7 +73,7 @@ def bound_manifest(bundle, authorization, policy):
         'fingerprint': fingerprint, 'input_fingerprint': bundle['input_fingerprint'], 'models': bundle['models'],
         'budget': budget, 'authorization': authorization, 'confirmation_path': bundle['confirmation_path'],
         'confirmation_sha256': bundle['confirmation_sha256'], 'publish_authorized': False,
-        **({'result_policy': results.POLICY} if results.enabled(policy) else {})}
+        **({'result_policy': policy['result_policy']} if results.enabled(policy) else {})}
 
 
 def stable_batch_id(approval_id):
@@ -207,12 +210,16 @@ def validate_review(candidate, review, bundle):
 
 
 def candidate_for_review(value, bundle, stage, manifest):
+    if results.quote_policy(manifest):
+        return results.normalize_quoted(value, bundle['topic_card']['title'], bundle['evidence'])
     if results.enabled(manifest):
         return results.normalize(value, bundle['topic_card']['title'])
     return validate_candidate(value, bundle, stage)
 
 
 def candidate_with_review(candidate, review, bundle, manifest):
+    if results.quote_policy(manifest):
+        return results.finalize_quoted(candidate, review)
     if results.enabled(manifest):
         return results.annotate(candidate, review, bundle['evidence'], bundle['topic_card'].get('author_notes', ''))
     if validate_review(candidate, review, bundle) != 'pass':
@@ -317,6 +324,8 @@ def _call(root, base, events, client, manifest, config, bundle, stage, role, rev
         if result['usage'] != completed[0].get('usage'):
             raise store.OfflineError('模型响应与用量账本不一致')
         return _parse(result['text'], advisory=results.enabled(manifest))
+    if not results.quote_policy(manifest):
+        raise store.OfflineError('旧版 Writing 仅可复用历史响应；新增请求请用原文证据重新确认')
     finished = {event['reservation_id'] for event in events if event['type'] == 'call_completed'}
     if any(event['reservation_id'] not in finished for event in events if event['type'] == 'call_reserved'):
         raise store.OfflineError('存在结果未知的真实 Writing 请求，不自动重发')
@@ -419,6 +428,11 @@ def render(stage, candidate, bundle, batch_id):
         'production_accepted': False, 'writing_started': True, 'publish_authorized': False}
     choices = _confirmation(bundle)
     evidence = {item['id']: item for item in bundle['evidence']}
+    quote_policy = candidate.get('evidence_policy') == results.QUOTE_POLICY
+    if quote_policy:
+        used = {item for section in candidate['sections'] for paragraph in section['paragraphs']
+                for item in paragraph['evidence_ids']}
+        evidence = {key: item for key, item in evidence.items() if key in used}
     related = '、'.join('[%s](%s)' % (key, posixpath.relpath(item['path'], directory)) for key, item in evidence.items())
     lines = ['---', yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False).rstrip(), '---', '', NOTICE, '',
         '# ' + candidate['title'], '', '- 已确认角度：' + choices['angle'], '- 已确认受众：' + choices['audience'],
@@ -436,7 +450,7 @@ def render(stage, candidate, bundle, batch_id):
             lines += [prose + ('（%s）' % citations if citations else ''), '']
             lines.extend(results.warning_lines(paragraph))
     lines += ['## 来源与核验范围', '']
-    for item in bundle['evidence']:
+    for item in evidence.values():
         formal = '[正式研究资料](%s)' % posixpath.relpath(item['path'], directory)
         originals = '、'.join('[原始来源 %s](%s)' % (index + 1, url) for index, url in enumerate(item.get('source_urls', [])))
         sources = '、'.join('[来源笔记 %s](%s)' % (index + 1, posixpath.relpath(source, directory))
@@ -491,7 +505,7 @@ def run(root, approval_id, config_path=inputs.confirmation.DEFAULT_CONFIG, clien
                 previous = store.checked_yaml(root, target.relative_to(root))
                 if previous.get('backend') == 'chatgpt_plan' and previous.get('approval_id') == approval_id:
                     raise store.OfflineError('本确认已有稳定 Writing 批次，不能换批次重置请求预算')
-            policy = {'result_policy': results.POLICY}
+            policy = {'result_policy': results.QUOTE_POLICY}
             manifest = dict(bound_manifest(bundle, authorization, policy),
                             created_at=shared.now(), protected_notes=shared.notes_snapshot(root))
             store.save_yaml(root, manifest_path, manifest)
@@ -500,6 +514,8 @@ def run(root, approval_id, config_path=inputs.confirmation.DEFAULT_CONFIG, clien
         invocation_start = sum(event['type'] == 'call_reserved' for event in events)
         accepted, stages, status, outputs = {}, {}, 'test_accepted', {}
         try:
+            if results.quote_policy(manifest) and not results.quote_sources(bundle['evidence']):
+                raise store.OfflineError('写作没有可绑定的原文节选，未发送模型请求')
             if not verify_ledger(root, base, events, manifest, bundle):
                 raise store.OfflineError('存在结果未知的真实 Writing 请求，不自动重发')
             for stage in STAGES:
@@ -514,15 +530,25 @@ def run(root, approval_id, config_path=inputs.confirmation.DEFAULT_CONFIG, clien
                     candidate = _call(root, base, events, client, manifest, config, bundle, stage, 'writing', revision,
                         request, refresh, invocation_start, max_new_calls)
                     candidate = candidate_for_review(candidate, bundle, stage, manifest)
+                    if results.quote_policy(manifest) and not candidate['sections']:
+                        status = 'no_evidence'
+                        stages[stage] = {'status': status, 'revision_count': revision}
+                        break
                     review = _call(root, base, events, client, manifest, config, bundle, stage, 'review', revision,
                         dict(request, candidate=candidate), refresh, invocation_start, max_new_calls)
                     if advisory or validate_review(candidate, review, bundle) != 'revise':
                         break
+                if status == 'no_evidence':
+                    break
                 if not advisory and review['decision'] != 'pass':
                     status = {'revise': 'revision_required', 'reject': 'rejected', 'blocked': 'blocked'}[review['decision']]
                     stages[stage] = {'status': status, 'revision_count': revision}
                     break
                 candidate = candidate_with_review(candidate, review, bundle, manifest)
+                if results.quote_policy(manifest) and not candidate['sections']:
+                    status = 'no_evidence'
+                    stages[stage] = {'status': status, 'revision_count': revision}
+                    break
                 accepted[stage] = candidate
                 _active(root, bundle, refresh)
                 path = '%s/stages/%s.yaml' % (base, stage)
@@ -604,7 +630,7 @@ def main():
         print('Writing 停止：' + type(exc).__name__, file=sys.stderr)
         return 2
     print(yaml.safe_dump(result, allow_unicode=True, sort_keys=False))
-    return 0 if result['status'] == 'test_accepted' else 1
+    return 0 if result['status'] in {'test_accepted', 'no_evidence'} else 1
 
 
 if __name__ == '__main__':

@@ -232,6 +232,22 @@ def _verify_bindings(root, base, events, manifest, bundle):
     return accepted
 
 
+def _verify_no_evidence(root, stage, finished, bundle, manifest):
+    pair = {event['role']: event for event in finished if event['stage'] == stage}
+    if set(pair) not in ({'writing'}, {'writing', 'review'}) or any(
+            event['revision'] != 0 for event in pair.values()):
+        raise JobError('writing_no_evidence_missing_paired_responses')
+    later = member.STAGES[member.STAGES.index(stage) + 1:]
+    if any(event['stage'] in later for event in finished):
+        raise JobError('writing_no_evidence_requires_end_of_generation')
+    parsed = {role: member._parse(store.checked_yaml(root, event['response_path'])['result']['text'],
+                                  advisory=True) for role, event in pair.items()}
+    candidate = member.candidate_for_review(parsed['writing'], bundle, stage, manifest)
+    if candidate['sections'] and ('review' not in parsed
+            or member.candidate_with_review(candidate, parsed['review'], bundle, manifest)['sections']):
+        raise JobError('writing_no_evidence_receipt_has_supported_content')
+
+
 def _verify(root, value, bundle=None, public=False):
     bundle = bundle or inputs.prepare_bundle(root, value['approval_id'], value['config_path'])
     if public:
@@ -301,6 +317,10 @@ def _verify(root, value, bundle=None, public=False):
             checkpoint = '%s/stages/%s.yaml' % (base, stage)
             expected_stages[stage] = {'status': 'test_accepted',
                 'revision_count': store.checked_yaml(root, checkpoint)['revision'], 'checkpoint': checkpoint}
+        elif results.quote_policy(manifest) and receipt.get('status') == 'no_evidence':
+            _verify_no_evidence(root, stage, finished, bundle, manifest)
+            expected_stages[stage] = {'status': 'no_evidence', 'revision_count': 0}
+            break
         elif receipt.get('status') != 'test_accepted' and not advisory:
             reviews = [event for event in finished if event['stage'] == stage and event['role'] == 'review']
             if not reviews:
@@ -325,7 +345,9 @@ def _verify(root, value, bundle=None, public=False):
                 or set(receipt.get('stages', {})) != set(member.STAGES)
                 or any(receipt['stages'][stage].get('status') != 'test_accepted' for stage in member.STAGES)):
             raise JobError('writing_acceptance_missing_three_reviewed_artifacts')
-    elif (advisory or receipt.get('status') not in {'rejected', 'blocked', 'revision_required'}
+    elif ((not results.quote_policy(manifest) or receipt.get('status') != 'no_evidence'
+            or not any(stage['status'] == 'no_evidence' for stage in expected_stages.values()))
+            and (advisory or receipt.get('status') not in {'rejected', 'blocked', 'revision_required'})
             or receipt.get('output_hashes') or plan_exists):
         raise JobError('writing_nonaccepted_receipt_has_artifacts')
     return {'status': receipt['status'], 'completed_calls': len(finished), 'unknown_requests': False}
