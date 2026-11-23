@@ -26,6 +26,7 @@ import tempfile
 import yaml
 
 import codex
+from codex_gateway import safe_failure_observation
 from insight_inputs import prepare_codex_bundle
 import offline as store
 
@@ -482,11 +483,14 @@ def _task(directory, state, phase, config, direction, instructions, backend, con
         if existing.get('status') not in {'running', 'blocked_unknown'}:
             return existing.get('result', {'status': 'failed'})
         if not handle.get('thread_id'):
-            return {'status': 'blocked_unknown'}
+            return existing.get('result') or {'status': 'blocked_unknown',
+                    'failure_class': 'task_reserved_terminal_unknown',
+                    'failure_code': 'terminal_event_missing'}
         try:
             result = backend.inspect(handle)
         except Exception:
-            return {'status': 'blocked_unknown'}
+            return {'status': 'blocked_unknown', 'failure_class': 'inspect_failed',
+                    'failure_code': 'inspection_error'}
     else:
         if (attempt == 1 and len(tasks) + len(state.get('failed_attempts', []))
                 >= config.get('limits', {}).get('max_agent_turns', 4)):
@@ -515,15 +519,26 @@ def _task(directory, state, phase, config, direction, instructions, backend, con
                 result = backend.continue_turn(continuation, task, on_event=event_sink)
             else:
                 result = backend.start(task, on_event=event_sink)
-        except Exception as exc:
-            existing.update(status='blocked_unknown', failure_class=type(exc).__name__)
+        except Exception:
+            record = {'status': 'blocked_unknown', 'failure_class': 'backend_execution_failed',
+                      'failure_code': 'execution_state_unknown'}
+            existing.update(status=record['status'], result=record)
             _atomic(state_path, state)
-            return {'status': 'blocked_unknown'}
+            return record
     record = asdict(result)
     if record['status'] in {'unknown', 'running', 'inProgress'}:
         record['status'] = 'blocked_unknown'
     if record['status'] == 'completed' and record.get('final_response') is None:
         record['status'] = 'blocked_unknown'
+        record['failure_class'] = 'turn_output_missing'
+    code = record.get('failure_code')
+    if not isinstance(code, str) or code not in codex.SAFE_FAILURE_CODES:
+        record.pop('failure_code', None)
+    observation = safe_failure_observation(record.get('gateway_observation'))
+    if observation is not None:
+        record['gateway_observation'] = observation
+    else:
+        record.pop('gateway_observation', None)
     existing.update(status=record['status'], result=record,
                     handle={k: record[k] for k in ('thread_id', 'turn_id') if record.get(k)})
     _atomic(state_path, state)
@@ -703,7 +718,9 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                               retry_failed=retry_failed)
             if generated['status'] != 'completed':
                 return result('blocked_unknown' if generated['status'] == 'blocked_unknown' else 'failed',
-                              reason=generated.get('failure_class'))
+                              reason=generated.get('failure_class'), failure_phase='generation',
+                              failure_code=generated.get('failure_code'),
+                              gateway_observation=generated.get('gateway_observation'))
             state['candidate'] = _candidate(generated['final_response'], bundle, advisory)
             _atomic(path, state)
             if fail_after == 'generation':
@@ -715,7 +732,9 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                 retry_failed=retry_failed)
             if reviewed['status'] != 'completed':
                 return result('blocked_unknown' if reviewed['status'] == 'blocked_unknown' else 'failed',
-                              reason=reviewed.get('failure_class'))
+                              reason=reviewed.get('failure_class'), failure_phase='review',
+                              failure_code=reviewed.get('failure_code'),
+                              gateway_observation=reviewed.get('gateway_observation'))
             state['review'] = _review(reviewed['final_response'], advisory)
             _atomic(path, state)
         generated_model = state['tasks']['generation']['result'].get('observed_model')
@@ -730,7 +749,9 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                 continuation=state['tasks']['generation']['handle'], retry_failed=retry_failed)
             if revised['status'] != 'completed':
                 return result('blocked_unknown' if revised['status'] == 'blocked_unknown' else 'failed',
-                              reason=revised.get('failure_class'))
+                              reason=revised.get('failure_class'), failure_phase='revision',
+                              failure_code=revised.get('failure_code'),
+                              gateway_observation=revised.get('gateway_observation'))
             state['candidate'] = _candidate(revised['final_response'], bundle)
             _create(directory / 'input' / 'review-revision' / 'candidate.json', _json(state['candidate']))
             rereviewed = _task(directory, state, 'review_revision', config, direction,
@@ -738,7 +759,9 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                 retry_failed=retry_failed)
             if rereviewed['status'] != 'completed':
                 return result('blocked_unknown' if rereviewed['status'] == 'blocked_unknown' else 'failed',
-                              reason=rereviewed.get('failure_class'))
+                              reason=rereviewed.get('failure_class'), failure_phase='review_revision',
+                              failure_code=rereviewed.get('failure_code'),
+                              gateway_observation=rereviewed.get('gateway_observation'))
             state['final_review'] = _review(rereviewed['final_response'])
             _atomic(path, state)
             revised_model = state['tasks']['revision']['result'].get('observed_model')

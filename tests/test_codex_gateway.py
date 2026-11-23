@@ -112,6 +112,37 @@ class CodexGateway(unittest.TestCase):
         response.begin()
         return response.status, dict(response.getheaders()), response.read()
 
+    def test_budget_rejection_is_distinguished_and_does_not_reserve_or_forward(self):
+        for monthly, expected in ((True, 'monthly_request_limit'),
+                                  (False, 'task_request_limit')):
+            mocked = (100, 100) if monthly else (0, 100)
+            with self.subTest(monthly=monthly), mock.patch.object(
+                    shared, 'monthly_budget', return_value=mocked), self.make_gateway(
+                    max_requests=0) as bridge:
+                status, _, _ = self.request(bridge)
+                self.assertEqual(status, 429)
+                self.assertEqual(bridge.failure_observation('fixture-task'),
+                                 {'phase': 'reservation', 'code': expected, 'http_status': 429})
+                self.assertIsNone(bridge.failure_observation('unrelated-task'))
+                self.assertEqual(bridge.request_count('fixture-task'), 0)
+                self.assertEqual(self.client.calls, [])
+                # Separate fake case, not a rejection on a retried live task.
+                path = self.root / bridge._failure_path()
+                path.unlink()
+                path.with_suffix('.yaml.sha256').unlink()
+
+    def test_upstream_failure_records_local_request_id_without_raw_exception(self):
+        self.client.failure = RuntimeError('SECRET_UPSTREAM_BODY')
+        with self.make_gateway() as bridge:
+            status, _, body = self.request(bridge)
+            self.assertEqual(status, 502)
+            event = next(gateway._request_events(self.root))
+            recorded = bridge.failure_observation('fixture-task')
+            self.assertEqual(recorded, {'phase': 'upstream', 'code': 'upstream_unavailable',
+                'request_id': event['request_id'], 'http_status': 502})
+            self.assertNotIn('SECRET_', (self.root / bridge._failure_path()).read_text())
+            self.assertNotIn(b'SECRET_', body)
+
     def test_stream_native_tool_payload_and_identity_pass_through_without_oauth(self):
         payload = {'model': 'fixture-model', 'store': False, 'stream': True,
                    'input': [{'type': 'function_call_output', 'call_id': 'fixture', 'output': 'file text'}],

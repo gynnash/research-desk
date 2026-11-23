@@ -339,6 +339,24 @@ class ScheduledPipeline(unittest.TestCase):
         self.assertFalse(failed['terminal'])
         self.insight.assert_not_called()
 
+    def test_insight_error_code_and_phase_are_saved_without_raw_provider_values(self):
+        for cycle_id, code, expected in (
+                ('known-insight', 'response_stream_disconnected', 'response_stream_disconnected'),
+                ('private-insight', 'SECRET_PROVIDER_ERROR', None)):
+            self.insight.return_value = {'status': 'failed', 'reason': 'codex_turn_failed',
+                'failure_phase': 'generation', 'failure_code': code, 'model_request_count': 4,
+                'gateway_observation': {'code': 'monthly_request_limit', 'http_status': 429,
+                                        'request_id': 'SECRET_EXTERNAL_ID', 'raw': 'SECRET_BODY'}}
+            result = self.run_pipeline(event='manual', cycle_id=cycle_id)
+            self.assertEqual(result['status'], 'insight_incomplete')
+            self.assertFalse(result['production_accepted'])
+            persisted = store.checked_yaml(self.root, result['receipt_path'])
+            self.assertEqual(persisted['stages']['insight']['failure_phase'], 'generation')
+            self.assertEqual(persisted['stages']['insight'].get('failure_code'), expected)
+            self.assertEqual(persisted['stages']['insight']['gateway_observation'],
+                             {'phase': 'reservation', 'code': 'monthly_request_limit', 'http_status': 429})
+            self.assertNotIn('SECRET_', repr(persisted))
+
     def test_sdk_or_authorization_failure_stops_before_spending_research_calls(self):
         self.health.side_effect = store.OfflineError('SDK not ready')
         result = self.run_pipeline(event='manual', cycle_id='not-ready')

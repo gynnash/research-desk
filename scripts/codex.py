@@ -55,7 +55,50 @@ class TaskResult:
     # None means unknown, not one request per task or turn.
     model_request_count: Optional[int] = None
     failure_class: Optional[str] = None
+    failure_code: Optional[str] = None
+    gateway_observation: Optional[dict] = None
 
+
+# App-server CodexErrorInfo is a string enum or a single tagged object.
+# Never retain message, additionalDetails, or unknown values verbatim.
+_TURN_ERROR_CODES = {
+    "contextWindowExceeded": "context_window_exceeded",
+    "usageLimitExceeded": "usage_limit_exceeded",
+    "rateLimitExceeded": "rate_limit_exceeded",
+    "serverOverloaded": "server_overloaded",
+    "httpConnectionFailed": "http_connection_failed",
+    "responseStreamConnectionFailed": "response_stream_connection_failed",
+    "responseStreamDisconnected": "response_stream_disconnected",
+    "responseTooManyFailedAttempts": "response_too_many_failed_attempts",
+    "internalServerError": "internal_server_error",
+    "unauthorized": "unauthorized",
+    "badRequest": "bad_request",
+    "sandboxError": "sandbox_error",
+    "threadRollbackFailed": "thread_rollback_failed",
+}
+_TURN_FALLBACK_CODES = frozenset({
+    "turn_failed_without_error_info", "unrecognized_turn_error",
+    "command_execution_failure_observed", "event_stream_error", "terminal_event_missing",
+    "timeout_waiting_for_terminal", "turn_start_failed", "execution_state_unknown",
+    "interrupted", "inspection_error", "turn_not_available", "runtime_context_missing",
+})
+SAFE_FAILURE_CODES = frozenset(_TURN_ERROR_CODES.values()) | _TURN_FALLBACK_CODES
+
+
+def _turn_error_code(error, failed_command=False):
+    if isinstance(error, Mapping):
+        info = error.get("codexErrorInfo")
+        key = next(iter(info)) if isinstance(info, Mapping) and len(info) == 1 else info
+        if isinstance(key, str) and key in _TURN_ERROR_CODES:
+            return _TURN_ERROR_CODES[key]
+        if info is not None:
+            return "unrecognized_turn_error"
+    return "command_execution_failure_observed" if failed_command else "turn_failed_without_error_info"
+
+
+def _failed_command(item):
+    return (isinstance(item, Mapping) and item.get("type") == "commandExecution"
+            and item.get("status") in ("failed", "declined"))
 
 def _installed_version(package: str) -> Optional[str]:
     """Read distribution metadata only; never import/start the SDK runtime."""
@@ -333,12 +376,17 @@ class CodexBackend:
             getter = getattr(gateway, "observed_model", None)
         if callable(getter):
             result.observed_model = getter(task.task_id) or result.observed_model
+        if result.status != "completed":
+            observe_failure = getattr(gateway, "failure_observation", None)
+            if callable(observe_failure):
+                result.gateway_observation = observe_failure(task.task_id)
         return result
 
     def _consume(self, turn, task, gateway, on_event):
         result = TaskResult("blocked_unknown", turn.thread_id, turn.id,
                             requested_model=task.model,
-                            failure_class="turn_terminal_not_received")
+                            failure_class="turn_terminal_not_received",
+                            failure_code="terminal_event_missing")
         channel = queue.Queue()
         def read_events():
             try:
@@ -358,6 +406,7 @@ class CodexBackend:
             if remaining <= 0:
                 if timed_out:
                     result.failure_class = "timeout_terminal_unknown"
+                    result.failure_code = "timeout_waiting_for_terminal"
                     break
                 timed_out = True
                 _emit(on_event, {"type": "turn/interrupt_requested",
@@ -376,6 +425,8 @@ class CodexBackend:
             except queue.Empty:
                 continue
             if kind != "event":
+                if kind == "error":
+                    result.failure_code = "event_stream_error"
                 break
             value = _plain(event.payload)
             native = sdk_event(event, turn.thread_id, turn.id)
@@ -399,6 +450,10 @@ class CodexBackend:
                 result.final_response = _response_from_items(items) or _response_from_items(
                     completed.get("items", []))
                 result.failure_class = None if status == "completed" else "codex_turn_" + status
+                result.failure_code = (
+                    _turn_error_code(completed.get("error"), any(
+                        _failed_command(item) for item in items + (completed.get("items") or [])))
+                    if status == "failed" else "interrupted" if status == "interrupted" else None)
                 break
         return self._meter(gateway, task, result)
 
@@ -438,7 +493,8 @@ class CodexBackend:
             result = TaskResult(
                 "blocked_unknown" if turn_requested else "failed", thread_id, turn_id,
                 requested_model=task.model,
-                failure_class="codex_connection_or_journal_failed" if turn_requested else "codex_start_failed")
+                failure_class="codex_connection_or_journal_failed" if turn_requested else "codex_start_failed",
+                failure_code="execution_state_unknown" if turn_requested else "turn_start_failed")
             if thread_id is not None:
                 self._remember(task, thread_id, turn_id, result)
             return result
@@ -465,7 +521,7 @@ class CodexBackend:
             task = self._task_for_handle(handle)
             if task is None:
                 return TaskResult("blocked_unknown", *key,
-                                  failure_class="runtime_context_missing")
+                                  failure_class="runtime_context_missing", failure_code="runtime_context_missing")
             with self._session(task, read_only=True) as (client, gateway, sdk):
                 thread = client.thread_resume(
                     handle["thread_id"], approval_mode=sdk.ApprovalMode.deny_all,
@@ -475,16 +531,21 @@ class CodexBackend:
                              if turn.get("id") == handle.get("turn_id")), None)
                 if turn is None:
                     return TaskResult("blocked_unknown", *key,
-                                      failure_class="turn_not_available")
+                                      failure_class="turn_not_available", failure_code="turn_not_available")
                 status = turn.get("status")
                 result = TaskResult(
                     status if status in ("completed", "failed", "interrupted") else "blocked_unknown",
                     *key, final_response=_response_from_items(turn.get("items", [])),
                     requested_model=task.model,
-                    failure_class=None if status == "completed" else "recovered_turn_" + str(status))
+                    failure_class=None if status == "completed" else "recovered_turn_" + (
+                        status if status in ("failed", "interrupted") else "unknown"),
+                    failure_code=(_turn_error_code(turn.get("error"), any(
+                        _failed_command(item) for item in (turn.get("items") or [])))
+                        if status == "failed" else "interrupted" if status == "interrupted"
+                        else None if status == "completed" else "terminal_event_missing"))
                 return self._meter(gateway, task, result)
         except Exception:
-            return TaskResult("blocked_unknown", *key, failure_class="inspect_failed")
+            return TaskResult("blocked_unknown", *key, failure_class="inspect_failed", failure_code="inspection_error")
 
     def resume(self, handle: dict) -> TaskResult:
         return self.inspect(handle)

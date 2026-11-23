@@ -124,7 +124,7 @@ class CodexAdapterAcceptance(unittest.TestCase):
 
 
 @contextmanager
-def sdk_lifecycle_fixture(terminal='completed'):
+def sdk_lifecycle_fixture(terminal='completed', error=None, preceding_events=()):
     """Exercise the real driver through fake public SDK objects, never a process."""
     calls, threads, configurations = [], {}, []
 
@@ -148,6 +148,7 @@ def sdk_lifecycle_fixture(terminal='completed'):
         def interrupt(self):
             calls.append(('interrupt', self.id))
         def stream(self):
+            yield from preceding_events
             item = {'id': 'answer', 'type': 'agentMessage',
                     'phase': 'final_answer', 'text': 'Final fixture response.'}
             yield SimpleNamespace(method='item/completed', payload={
@@ -156,7 +157,7 @@ def sdk_lifecycle_fixture(terminal='completed'):
                 'threadId': self.thread_id, 'turnId': self.id,
                 'tokenUsage': {'total': {'totalTokens': 17}}})
             if terminal is not None:
-                result = {'id': self.id, 'status': terminal, 'items': [item]}
+                result = {'id': self.id, 'status': terminal, 'items': [item], 'error': error}
                 self.thread.turns.append(result)
                 yield SimpleNamespace(method='turn/completed', payload={
                     'threadId': self.thread_id, 'turn': result})
@@ -210,6 +211,35 @@ def sdk_lifecycle_fixture(terminal='completed'):
 
 
 class CodexPublicSdkLifecycle(unittest.TestCase):
+    def test_structured_turn_error_is_allowlisted_live_and_on_inspect(self):
+        for info, code in [
+                ('contextWindowExceeded', 'context_window_exceeded'),
+                ({'responseStreamDisconnected': {'httpStatusCode': 502}}, 'response_stream_disconnected'),
+                ('SECRET_UNKNOWN_ENUM', 'unrecognized_turn_error'),
+                (None, 'turn_failed_without_error_info')]:
+            raw = {'codexErrorInfo': info, 'message': 'SECRET_PROVIDER_MESSAGE',
+                   'additionalDetails': '/private/SECRET_LOCAL_DETAIL'}
+            events = []
+            with self.subTest(info=info), sdk_lifecycle_fixture('failed', raw) as fixture:
+                backend, profile, root, factory, _, _ = fixture
+                result = backend.start(task('generate', 'generation'), events.append)
+                self.assertEqual(result.failure_class, 'codex_turn_failed')
+                self.assertEqual(result.failure_code, code)
+                self.assertNotIn('SECRET_', repr((result, events)))
+                reader = codex.CodexBackend(profile, root, factory)
+                recovered = reader.inspect({'thread_id': result.thread_id, 'turn_id': result.turn_id})
+                self.assertEqual(recovered.failure_code, code)
+                self.assertNotIn('SECRET_', repr(recovered))
+
+    def test_other_turn_failure_does_not_override_matching_terminal(self):
+        mismatch = SimpleNamespace(method='turn/completed', payload={'turn': {
+            'id': 'different-turn', 'status': 'failed',
+            'error': {'codexErrorInfo': 'unauthorized'}}})
+        with sdk_lifecycle_fixture('completed', preceding_events=[mismatch]) as fixture:
+            result = fixture[0].start(task('generate', 'generation'))
+            self.assertEqual(result.status, 'completed')
+            self.assertIsNone(result.failure_code)
+
     def test_completed_stream_and_cross_instance_resume_do_not_replay_a_turn(self):
         with sdk_lifecycle_fixture() as (backend, profile, root, factory, calls, configurations):
             events = []

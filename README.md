@@ -56,6 +56,8 @@ Fork 后将自己的仓库克隆到本机，在仓库根目录执行：
 
 端口冲突时可用 `./diagnose --port 8876`。无图形环境可用 `./diagnose --no-browser`。如需在任意目录直接输入 `diagnose`，可以把仓库根目录下的 `diagnose` 符号链接到自己的 PATH 目录。
 
+排查未完成的研究可先看该轮的 Research 回执和自动化尝试记录。Research 的 `unknown_request` 表示预留后没有经核验的完成记录，系统不会自动重发。回执中的 `request_diagnostic` 可显示请求角色、修订号和可核验的阶段/错误码；`exception_not_recorded` 只表示没有留下异常记录，不能据此判断是断网、进程退出还是服务端已处理。Insight 尝试记录会区分生成、审阅等阶段，并保留安全的 SDK 错误分类和独立的网关观察（如本地月度请求上限）；网关观察不等同于整个回合的失败原因。
+
 ## 运行与阅读
 
 **查看运行。** 点击向导中的「GitHub Action」。在运行详情查看 `save-checkpoints` 是否回存成果、`refresh-obsidian` 是否刷新阅读库。到点未运行时，到仓库 **Settings → Actions → Runners** 检查 Mac 是否在线。

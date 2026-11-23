@@ -17,6 +17,37 @@ import batch as shared
 import offline as store
 
 
+_GATEWAY_FAILURE_PHASES = {
+    'monthly_request_limit': 'reservation',
+    'task_request_limit': 'reservation',
+    'reservation_policy_or_ledger_error': 'reservation',
+    'upstream_http_failure': 'upstream',
+    'upstream_unavailable': 'upstream',
+    'response_stream_interrupted': 'stream',
+}
+
+
+class GatewayLimit(store.OfflineError):
+    pass
+
+
+def safe_failure_observation(value):
+    """Allow only gateway-generated enums and locally minted request UUIDs."""
+    if not isinstance(value, dict):
+        return None
+    code = value.get('code')
+    if not isinstance(code, str) or code not in _GATEWAY_FAILURE_PHASES:
+        return None
+    result = {'phase': _GATEWAY_FAILURE_PHASES[code], 'code': code}
+    identity = value.get('request_id')
+    if isinstance(identity, str) and re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', identity):
+        result['request_id'] = identity
+    status = value.get('http_status')
+    if type(status) is int and 400 <= status <= 599:
+        result['http_status'] = status
+    return result
+
+
 DEFAULT_MAX_REQUESTS = 100
 
 
@@ -130,12 +161,35 @@ class MembershipGateway:
                 models.add(value['model'])
         return next(iter(models)) if len(models) == 1 else None
 
+    def _failure_path(self):
+        return 'reports/test/%s/codex-requests/%s/gateway-failures/%s.yaml' % (
+            self.topic, self.cycle_id, store.digest(self.task_id.encode()))
+
+    def _record_failure(self, code, status=None, reservation=None):
+        value = safe_failure_observation({'code': code, 'http_status': status,
+            'request_id': reservation['request_id'] if reservation is not None else None})
+        try:
+            # Keep one bounded (first) failure observation per task, separate from accounting.
+            store.save_yaml(self.root, self._failure_path(), value)
+        except (OSError, store.OfflineError):
+            pass
+
+    def failure_observation(self, task_id):
+        if task_id != self.task_id:
+            return None
+        try:
+            return safe_failure_observation(store.checked_yaml(self.root, self._failure_path()))
+        except (OSError, store.OfflineError):
+            return None
+
     def _reserve(self, model):
         with shared.global_budget_lock(self.root):
             count, cap = shared.monthly_budget(self.root, {
                 'backend': 'chatgpt_plan', 'budget': {'month_max_calls': 100}})
-            if count >= cap or self.request_count(self.task_id) >= self.max_requests:
-                raise store.OfflineError('Codex 会员请求预算已用尽')
+            if count >= cap:
+                raise GatewayLimit('monthly_request_limit')
+            if self.request_count(self.task_id) >= self.max_requests:
+                raise GatewayLimit('task_request_limit')
             shared.ensure_cycle_room(self.root, self.topic, self.cycle_id, 'insight')
             base = 'reports/test/%s/codex-requests/%s/events' % (self.topic, self.cycle_id)
             directory = store.safe_path(self.root, base)
@@ -203,6 +257,7 @@ class MembershipGateway:
             def do_POST(self):
                 started = False
                 upstream = None
+                reservation = None
                 try:
                     self.connection.settimeout(30)
                     if self.path != '/v1/responses':
@@ -248,14 +303,20 @@ class MembershipGateway:
                             self._error(503, 'gateway_stopped')
                             return
                         reservation = gateway._reserve(payload['model'])
+                    except GatewayLimit as exc:
+                        gateway._record_failure(str(exc), 429)
+                        self._error(429, 'membership_budget_unavailable')
+                        return
                     except store.OfflineError:
+                        gateway._record_failure('reservation_policy_or_ledger_error', 429)
                         self._error(429, 'membership_budget_unavailable')
                         return
                     upstream = gateway._forward(payload, identity)
                     status = getattr(upstream, 'status', 200)
                     if status != 200:
-                        self._error(status if isinstance(status, int) and 400 <= status <= 599 else 502,
-                                    'upstream_request_failed')
+                        status = status if type(status) is int and 400 <= status <= 599 else 502
+                        gateway._record_failure('upstream_http_failure', status, reservation)
+                        self._error(status, 'upstream_request_failed')
                         return
                     self.send_response(200)
                     self.send_header('Content-Type', 'text/event-stream')
@@ -291,6 +352,10 @@ class MembershipGateway:
                 except Exception:
                     # Neither upstream exceptions nor raw responses are safe
                     # diagnostics: they can contain OAuth headers or content.
+                    if reservation is not None:
+                        gateway._record_failure(
+                            'response_stream_interrupted' if started else 'upstream_unavailable',
+                            None if started else 502, reservation)
                     if not started:
                         self._error(502, 'upstream_unavailable')
                     self.close_connection = True

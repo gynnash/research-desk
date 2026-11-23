@@ -576,6 +576,65 @@ def ensure_room(root, config, events, key, count, cycle_id=None):
         ensure_cycle_room(root, config['topic'], cycle_id, 'research', count)
 
 
+_MEMBERSHIP_FAILURE_CODES = frozenset({
+    'network_error', 'inference_timeout', 'stream_interrupted', 'stream_incomplete',
+    'stream_too_large', 'invalid_stream_event', 'invalid_completed_response',
+    'actual_model_mismatch', 'completed_output_invalid', 'input_too_large',
+    'context_length_exceeded', 'context_window_exceeded', 'rate_limit_exceeded',
+    'insufficient_quota', 'server_error', 'login_required', 'plan_permission_missing',
+    'model_not_available', 'response_too_large', 'membership_error',
+})
+_REQUEST_PHASE_CODES = {
+    'inference': _MEMBERSHIP_FAILURE_CODES | {'unexpected_error'},
+    'response_validation': {'invalid_model_result', 'empty_model_output'},
+    'checkpoint': {'checkpoint_write_failed'},
+    'completion_ledger': {'completion_record_failed'},
+}
+
+
+def _failure_path(base, reservation):
+    return '%s/items/%s/request-diagnostics/%s-%s.yaml' % (
+        base, reservation['key'], reservation['role'], reservation['revision'])
+
+
+def _record_request_failure(root, base, event, phase, code, status=None):
+    diagnostic = {'reservation_id': event['reservation_id'], 'phase': phase, 'code': code}
+    if type(status) is int and 400 <= status <= 599:
+        diagnostic['http_status'] = status
+    try:
+        store.save_yaml(root, _failure_path(base, event), diagnostic)
+    except (OSError, store.OfflineError):
+        # Recording can itself fail; never replace the original error or reservation.
+        pass
+
+
+def _unknown_request(root, base, key, relevant):
+    completed = {e['reservation_id'] for e in relevant if e['type'] == 'call_completed'}
+    pending = next((e for e in reversed(relevant) if e['type'] == 'call_reserved'
+                    and e['reservation_id'] not in completed), None)
+    if pending is None:
+        return None
+    diagnostic = {
+        'reservation_id': pending['reservation_id'], 'role': pending['role'],
+        'revision': pending['revision'], 'phase': 'reservation_recorded',
+        'code': 'exception_not_recorded',
+    }
+    defect_path = _failure_path(base, pending)
+    try:
+        recorded = store.checked_yaml(root, defect_path)
+    except (OSError, store.OfflineError):
+        recorded = None
+    if (isinstance(recorded, dict) and recorded.get('reservation_id') == pending['reservation_id']
+            and isinstance(recorded.get('phase'), str) and isinstance(recorded.get('code'), str)
+            and recorded['code'] in _REQUEST_PHASE_CODES.get(recorded['phase'], ())):
+        diagnostic.update(phase=recorded['phase'], code=recorded['code'])
+        status = recorded.get('http_status')
+        if type(status) is int and 400 <= status <= 599:
+            diagnostic['http_status'] = status
+    return {'key': key, 'status': 'blocked', 'reason': 'unknown_request',
+            'request_diagnostic': diagnostic, 'production_accepted': False}
+
+
 def call(root, base, events, client, manifest, config, candidate, material, role, revision, instructions, request):
     key = candidate['key']
     text = json.dumps(request, ensure_ascii=False)
@@ -600,23 +659,31 @@ def call(root, base, events, client, manifest, config, candidate, material, role
         raise store.OfflineError('超过本轮输入字符上限')
     ensure_room(root, config, events, key, 1, manifest.get('batch_id'))
     reservation = '%s:%s:%s' % (key, role, revision)
-    store.append_event(root, base, events, {'type': 'call_reserved', 'key': key,
-        'reservation_id': reservation, 'role': role, 'revision': revision,
-        'model_id': manifest['models'][role], 'month': now()[:7], 'at': now(), 'usage_status': 'unknown'})
+    reserved = {'type': 'call_reserved', 'key': key, 'reservation_id': reservation,
+        'role': role, 'revision': revision, 'model_id': manifest['models'][role],
+        'month': now()[:7], 'at': now(), 'usage_status': 'unknown'}
+    store.append_event(root, base, events, reserved)
     # Reservation survives every exception. Transport errors never cause automatic re-sends.
     try:
         result = client.infer(manifest['models'][role], instructions, text,
                               max_output_chars=config['budget']['max_output_chars'],
                               timeout_seconds=config['budget']['timeout_seconds'])
     except MembershipError as exc:
+        code = exc.code if exc.code in _MEMBERSHIP_FAILURE_CODES else 'membership_error'
+        _record_request_failure(root, base, reserved, 'inference', code, exc.http_status)
         if candidate['kind'] == 'paper' and (exc.http_status == 413 or exc.code in {
                 'input_too_large', 'context_length_exceeded', 'context_window_exceeded'}):
             raise PaperInputTooLarge('Paper request exceeds the model input limit') from exc
         raise
+    except Exception:
+        _record_request_failure(root, base, reserved, 'inference', 'unexpected_error')
+        raise
     if not isinstance(result, dict) or result.get('model') != manifest['models'][role]:
+        _record_request_failure(root, base, reserved, 'response_validation', 'invalid_model_result')
         raise store.OfflineError('实际模型与选定模型不一致')
     advisory_review = role == 'review' and manifest.get('prompt_version') == ADVISORY_PROMPT
     if not isinstance(result.get('text'), str) or (not result['text'].strip() and not advisory_review):
+        _record_request_failure(root, base, reserved, 'response_validation', 'empty_model_output')
         raise store.OfflineError('模型输出为空')
     usage = result.get('usage')
     usage = ({k: v for k, v in usage.items() if k in {'input_tokens', 'output_tokens', 'total_tokens'}
@@ -624,11 +691,19 @@ def call(root, base, events, client, manifest, config, candidate, material, role
     checkpoint = {'binding': binding, 'result': {'text': result['text'], 'model': result['model'],
                   'response_id': result.get('response_id'), 'usage': usage}}
     path = '%s/items/%s/checkpoints/%s-%s.yaml' % (base, key, role, revision)
-    sha = store.save_yaml(root, path, checkpoint)
-    store.append_event(root, base, events, {'type': 'call_completed', 'key': key,
-        'reservation_id': reservation, 'role': role, 'revision': revision,
-        'model_id': result['model'], 'at': now(), 'response_path': path,
-        'response_sha256': sha, 'usage': usage, 'usage_status': 'reported' if usage else 'unknown'})
+    try:
+        sha = store.save_yaml(root, path, checkpoint)
+    except Exception:
+        _record_request_failure(root, base, reserved, 'checkpoint', 'checkpoint_write_failed')
+        raise
+    try:
+        store.append_event(root, base, events, {'type': 'call_completed', 'key': key,
+            'reservation_id': reservation, 'role': role, 'revision': revision,
+            'model_id': result['model'], 'at': now(), 'response_path': path,
+            'response_sha256': sha, 'usage': usage, 'usage_status': 'reported' if usage else 'unknown'})
+    except Exception:
+        _record_request_failure(root, base, reserved, 'completion_ledger', 'completion_record_failed')
+        raise
     return checkpoint['result']
 
 
@@ -972,11 +1047,11 @@ def run(root, config_path, batch_id, client, fetcher=None, fail_after=None):
                     seen.update(plan['candidate']['identity_keys'])
                 results.append(result)
                 continue
-            done = {e['reservation_id'] for e in relevant if e['type'] == 'call_completed'}
-            if any(e['reservation_id'] not in done for e in relevant if e['type'] == 'call_reserved'):
+            unknown = _unknown_request(root, base, key, relevant)
+            if unknown:
                 plan = store.checked_yaml(root, '%s/items/%s/candidate.yaml' % (base, key))
                 seen.update(plan['candidate']['identity_keys'])
-                results.append({'key': key, 'status': 'blocked', 'reason': 'unknown_request', 'production_accepted': False})
+                results.append(unknown)
                 continue
             attempts_dir = store.safe_path(root, '%s/source-attempts/%s' % (base, key))
             attempt = len(list(attempts_dir.glob('attempt-*.yaml'))) + 1
@@ -1045,12 +1120,10 @@ def run(root, config_path, batch_id, client, fetcher=None, fail_after=None):
                                                          'source_id': candidate['source_id']})
                 except Exception as exc:
                     relevant = item_events(events, key)
-                    completed_ids = {e['reservation_id'] for e in relevant if e['type'] == 'call_completed'}
-                    unknown = any(e['reservation_id'] not in completed_ids for e in relevant if e['type'] == 'call_reserved')
-                    # Never serialize provider exceptions: they can contain credentials or response bodies.
-                    result = {'key': key, 'status': 'blocked' if unknown else 'deferred',
-                              'reason': 'unknown_request' if unknown else type(exc).__name__,
-                              'production_accepted': False}
+                    # Do not serialize provider exceptions (credentials or response bodies).
+                    result = _unknown_request(root, base, key, relevant) or {
+                        'key': key, 'status': 'deferred', 'reason': type(exc).__name__,
+                        'production_accepted': False}
             results.append(result)
             if fail_after == 'after_first_item' and len(results) == 1 and any(
                     e['type'] == 'item_finished' and e.get('key') == key for e in events):

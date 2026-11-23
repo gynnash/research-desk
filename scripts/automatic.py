@@ -17,6 +17,8 @@ import re
 import tempfile
 
 import cycle
+import codex
+from codex_gateway import safe_failure_observation
 import batch as request_budget
 import harness
 import offline as store
@@ -438,6 +440,15 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
         result['simulation'] = insight.get('simulation', False)
         result['stages']['insight'] = {'status': insight['status'],
                                        'receipt_path': insight.get('receipt_path')}
+        failure_phase = insight.get('failure_phase')
+        if failure_phase in ('generation', 'review', 'revision', 'review_revision'):
+            result['stages']['insight']['failure_phase'] = failure_phase
+        failure_code = insight.get('failure_code')
+        if isinstance(failure_code, str) and failure_code in codex.SAFE_FAILURE_CODES:
+            result['stages']['insight']['failure_code'] = failure_code
+        observation = safe_failure_observation(insight.get('gateway_observation'))
+        if observation is not None:
+            result['stages']['insight']['gateway_observation'] = observation
         insight_count = insight.get('model_request_count')
         result['insight_model_request_count'] = insight_count
         reserved = studied.get('reserved_calls')

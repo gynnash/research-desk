@@ -86,6 +86,11 @@ class ScheduledPublication(unittest.TestCase):
         private = self.root / 'reports/test/agent_memory/codex-requests/first/private.yaml'
         private.parent.mkdir(parents=True)
         private.write_text('Private request accounting must stay local.\n')
+        diagnostic = ('reports/test/agent_memory/research-batches/first/items/'
+                      'fixture/request-diagnostics/review-0.yaml')
+        safe_value = {'reservation_id': 'fixture:review:0', 'phase': 'inference',
+                      'code': 'stream_interrupted'}
+        store.save_yaml(self.root, diagnostic, safe_value)
         result = self.export()
         self.assertGreater(result['exported_files'], 20)
         manifest = json.loads((self.artifact / 'manifest.json').read_text())
@@ -94,6 +99,7 @@ class ScheduledPublication(unittest.TestCase):
         self.assertFalse(any(path.startswith('config/') or 'codex-requests' in path for path in manifest['files']))
         saved = publish.apply(self.publisher, self.artifact)
         self.assertEqual(saved['saved_files'], result['exported_files'])
+        self.assertEqual(store.checked_yaml(self.publisher, diagnostic), safe_value)
         report = (self.publisher / 'insights/test/agent_memory/first/report.md').read_text()
         self.assertIn('所引证据未支持该结论', report)
         self.assertIn('观察1', report)

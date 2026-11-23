@@ -367,6 +367,51 @@ class ConfigDrivenResearchBatch(unittest.TestCase):
         self.run_batch()
         self.assertEqual(len(self.client.calls), 3)
 
+    def test_review_error_persists_only_bounded_diagnostics_without_resending(self):
+        from membership import MembershipError
+        original = self.client.infer
+
+        def fail_review(model, *args, **kwargs):
+            if model == 'fixture-review':
+                raise MembershipError('SECRET_PROVIDER_VALUE', 429, 'SECRET_REQUEST_ID')
+            return original(model, *args, **kwargs)
+
+        self.client.infer = fail_review
+        receipt = self.run_batch()
+        item = next(x for x in receipt['items'] if x.get('reason') == 'unknown_request')
+        diagnostic = item['request_diagnostic']
+        self.assertEqual(diagnostic, {
+            'reservation_id': item['key'] + ':review:0', 'role': 'review', 'revision': 0,
+            'phase': 'inference', 'code': 'membership_error', 'http_status': 429})
+        relative = f"items/{item['key']}/request-diagnostics/review-0.yaml"
+        evidence = self.directory() / relative
+        self.assertTrue(evidence.is_file())
+        self.assertNotIn('SECRET_', evidence.read_text())
+        self.assertNotIn('SECRET_', repr(receipt))
+        self.client.infer = lambda *args, **kw: self.fail('unknown requests must not be repeated')
+        second = self.run_batch()
+        again = next(x for x in second['items'] if x['key'] == item['key'])
+        self.assertEqual(again['request_diagnostic'], diagnostic)
+
+    def test_review_abort_retains_reservation_without_inventing_a_reason(self):
+        original = self.client.infer
+
+        def abort_review(model, *args, **kwargs):
+            if model == 'fixture-review':
+                raise SystemExit(77)  # Bypass the exception-recording path.
+            return original(model, *args, **kwargs)
+
+        self.client.infer = abort_review
+        with self.assertRaises(SystemExit):
+            self.run_batch()
+        self.client.infer = original
+        receipt = self.run_batch()
+        item = next(x for x in receipt['items'] if x.get('reason') == 'unknown_request')
+        self.assertEqual(item['request_diagnostic']['phase'], 'reservation_recorded')
+        self.assertEqual(item['request_diagnostic']['code'], 'exception_not_recorded')
+        self.assertEqual(item['request_diagnostic']['role'], 'review')
+        self.assertFalse(item['production_accepted'])
+
     def test_new_batch_reuses_identical_evidence_without_spending(self):
         self.run_batch()
         result = self.run_batch(batch_id='second')
