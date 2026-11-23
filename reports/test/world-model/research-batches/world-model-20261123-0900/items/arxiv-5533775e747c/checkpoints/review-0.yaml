@@ -1,0 +1,49 @@
+binding: 0cb151d21472477c6f0b463ed78f47675af68ee0a6665029b8486e11a9eb9670
+result:
+  text: "{\n  \"checks\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A12\", \"A13\"]},\n    {\"claim_index\": 1, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A12\", \"A14\", \"A20\"]},\n    {\"claim_index\"\
+    : 2, \"verdict\": \"supported\", \"evidence_ids\": [\"A14\"]},\n    {\"claim_index\"\
+    : 3, \"verdict\": \"supported\", \"evidence_ids\": [\"A14\", \"A15\"]},\n    {\"\
+    claim_index\": 4, \"verdict\": \"supported\", \"evidence_ids\": [\"A15\", \"A16\"\
+    ]},\n    {\"claim_index\": 5, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A17\"]},\n    {\"claim_index\": 6, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A18\"]},\n    {\"claim_index\": 7, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A20\", \"A21\", \"A37\"]},\n    {\"claim_index\": 8, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A21\", \"A22\", \"A23\"]},\n    {\"claim_index\": 9, \"\
+    verdict\": \"supported\", \"evidence_ids\": [\"A25\", \"A26\", \"A27\"]},\n  \
+    \  {\"claim_index\": 10, \"verdict\": \"supported\", \"evidence_ids\": [\"A28\"\
+    , \"A32\"]},\n    {\"claim_index\": 11, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A29\", \"A30\"]},\n    {\"claim_index\": 12, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A34\", \"A35\"]},\n    {\"claim_index\": 13, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A37\"]},\n    {\"claim_index\": 14, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A38\", \"A39\"]},\n    {\"claim_index\"\
+    : 15, \"verdict\": \"supported\", \"evidence_ids\": [\"A40\", \"A41\"]},\n   \
+    \ {\"claim_index\": 16, \"verdict\": \"supported\", \"evidence_ids\": [\"A43\"\
+    , \"A44\"]},\n    {\"claim_index\": 17, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A21\", \"A22\", \"A44\"]},\n    {\"claim_index\": 18, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A45\", \"A46\"]},\n    {\"claim_index\": 19, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A45\", \"A46\"]},\n    {\"claim_index\"\
+    : 20, \"verdict\": \"supported\", \"evidence_ids\": [\"A1\"]}\n  ],\n  \"issues\"\
+    : [\n    {\n      \"location\": \"summary：存读档延续方面优于所比较基线\",\n      \"reason\"\
+    : \"规则实现和任务性能有跨方法比较支持，但存读档实验 A45–A46 比较的是三种恢复信息设置，并非 WorldRuler 与 SWM、CWM 等外部方法的存读档性能。当前概括可能混淆两类比较。\"\
+    ,\n      \"suggestion\": \"改为“规则实现和多阶段任务优于所比较方法，联合存档在恢复延续实验中优于信息保留较少的恢复设置”。\"\n\
+    \    },\n    {\n      \"location\": \"claims[1]\",\n      \"reason\": \"引用支持这一架构归类，但这是基于模块职责的合理推断，不意味着视频生成器不包含学习到的动力学或世界知识。候选已标为\
+    \ inference，分类恰当。\",\n      \"suggestion\": \"保留“从架构看”及“而不是纯粹”的限定。\"\n    },\n\
+    \    {\n      \"location\": \"claims[7]–claims[8]\",\n      \"reason\": \"公式与条件均得到引用支持；代数约束不构成实际视频正确性的保证。原文未提供属性读取器可识别性、矩阵秩或数值稳定性的实测诊断，因而这些条件在全部实际属性上的成立情况仍无法核验。\"\
+    ,\n      \"suggestion\": \"若补充实现证据，优先核查读取器验证结果、秩检查及病态矩阵处理方式。\"\n    },\n    {\n\
+    \      \"location\": \"claims[14]–claims[19]\",\n      \"reason\": \"所有列出的分数与差值均符合原文，足以支持“作者报告”的结论；但所给正文没有重复运行统计、置信区间或独立复现，不能据此确认提升的稳定性。尤其\
+    \ WorldState-Bench 的小幅提升依赖允许发布前纠正的配置。\",\n      \"suggestion\": \"保留现有作者归属和配置限定；补证时核查运行次数、评估分母、基线纠正预算及统计不确定性。\"\
+    \n    },\n    {\n      \"location\": \"claims[17]\",\n      \"reason\": \"消融支持该配置下缺少交换损失时首次出现表现下降，但不能单独证明普遍的机制性因果结论，也未隔离直接属性纠偏项与零空间视觉调整项的各自作用。候选的“在该配置下”和“可能”已有效限制推断。\"\
+    ,\n      \"suggestion\": \"不要将该结论扩大为所有硬性属性控制机制的普遍失败。\"\n    },\n    {\n      \"\
+    location\": \"claims[18]–claims[19]\",\n      \"reason\": \"恢复一致性及后续指标有直接支持，但\
+    \ A45–A46 未给出检查点数量、延续时长及 Consistency 的详细判分规则。98.17% 只能按论文所述恢复评估解释，不能证明长期交互可靠性；候选对此区分正确。\"\
+    ,\n      \"suggestion\": \"补充检查点采样方案、续接窗口数及一致性判分细则。\"\n    },\n    {\n      \"\
+    location\": \"claims[20]；整体核验范围\",\n      \"reason\": \"A1 仅证明材料列出了项目、代码和数据链接。链接有效性、资源完整性、论文外部真实性及实际实验结果均未通过当前文本核对独立核验。候选没有把这些未核验事项当作已证实事实。\"\
+    ,\n      \"suggestion\": \"继续区分“原文支持”与“外部核验或复现成功”。\"\n    }\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_09342a0e61aed14b016b04011b4a4c87d09caf7cbef83d7eca
+  usage:
+    input_tokens: 18838
+    output_tokens: 1438
+    total_tokens: 20276

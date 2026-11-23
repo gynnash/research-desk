@@ -1,0 +1,57 @@
+binding: ec2a51b0a3e18b5a6f4894046c40fcd793d2428a5f42ef4d91f8d7118ce2cb74
+result:
+  text: "{\n  \"checks\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A17\"], \"reason\": \"引用明确列出穿透、帧间隧穿和障碍物消失，并允许障碍物运动。\"},\n\
+    \    {\"claim_index\": 1, \"verdict\": \"supported\", \"evidence_ids\": [\"A5\"\
+    , \"A16\", \"A39\"], \"reason\": \"开环控制与缺少几何反馈有直接依据；分布外解释在原文中也是推测，候选恰当地保留了这一限定。\"\
+    },\n    {\"claim_index\": 2, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A16\", \"A18\", \"A20\"], \"reason\": \"候选集大小、圆盘半径、安全余量和碰撞滑动目标均有依据；训练标签的具体扫掠过程可由\
+    \ A20 补强。\"},\n    {\"claim_index\": 3, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A19\"], \"reason\": \"参数规模、128 维无空间池化投影、控制编码器、两层交叉注意力及三个预测输出均与原文一致。\"},\n\
+    \    {\"claim_index\": 4, \"verdict\": \"supported\", \"evidence_ids\": [\"A20\"\
+    , \"A21\"], \"reason\": \"训练数据规模、teacher forcing、标签来源及损失组成均得到直接支持。\"},\n    {\"\
+    claim_index\": 5, \"verdict\": \"supported\", \"evidence_ids\": [\"A22\"], \"\
+    reason\": \"式 6 确实同时要求原输入可行和意图分数容差条件，空集回退为停止；候选准确指出公式比正文概括更细。\"},\n    {\"claim_index\"\
+    : 6, \"verdict\": \"supported\", \"evidence_ids\": [\"A23\", \"A24\", \"A32\"\
+    ], \"reason\": \"两种读取时机、重跑条件及 Evoke-Turbo 的模式限制均有直接依据。\"},\n    {\"claim_index\"\
+    : 7, \"verdict\": \"supported\", \"evidence_ids\": [\"A27\"], \"reason\": \"三项任务的数据规模、5\
+    \ 秒闭环时长、开放域图片构成及无障碍对照路线均与引用一致。\"},\n    {\"claim_index\": 8, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A30\"], \"reason\": \"评估流水线和 SIS 的安全及输入一致性硬门控均明确记载；单纯停止并非充分成功的解读合理。\"\
+    },\n    {\"claim_index\": 9, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A25\", \"A34\"], \"reason\": \"漏检区间和安全输入误改率符合表 3 及作者汇总；约 4%–15% 是较优模式的概括，不代表所有模式。\"\
+    },\n    {\"claim_index\": 10, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A25\", \"A26\", \"A35\"], \"reason\": \"六模型 Coll 平均值及逐模型数字可核对，LingBot Pred 的 4%\
+    \ 也被正确区分。\"},\n    {\"claim_index\": 11, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A25\", \"A26\", \"A35\"], \"reason\": \"按各模型适用的较优模式，NoPeWorld 在五个位姿控制模型上取得最高\
+    \ SIS；外部深度在其中四个模型上违规率更低，支持折中优势而非全面安全领先。\"},\n    {\"claim_index\": 12, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A26\", \"A35\"], \"reason\": \"WorldPlay2\
+    \ 的违规率和 SIS 数值、原始后退行为及控制表现退化均有直接证据。\"},\n    {\"claim_index\": 13, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A26\", \"A36\"], \"reason\": \"目标域无需重训、迁移设置、10/12\
+    \ 比较及 Hy-Nomas 残余违规率均有依据；这是所测试场景上的迁移证据。\"},\n    {\"claim_index\": 14, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A38\", \"A39\"], \"reason\": \"提前一块仍有信号、两块前明显减弱，以及\
+    \ DiT 优于 VAE 和像素探针均由正文报告支持；时间提前实验主要在 LingBot-World 2.0 上开展。\"},\n    {\"claim_index\"\
+    : 15, \"verdict\": \"supported\", \"evidence_ids\": [\"A38\", \"A39\"], \"reason\"\
+    : \"作为证据边界推论成立：可读出的接触预测信号并不等于完整物理理解或内部因果机制证明。\"},\n    {\"claim_index\": 16, \"\
+    verdict\": \"supported\", \"evidence_ids\": [\"A41\"], \"reason\": \"计时数值、路线数和决策次数完全对应表\
+    \ 5；不推广到其他模型的限定恰当。\"},\n    {\"claim_index\": 17, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A12\", \"A18\", \"A19\", \"A32\"], \"reason\": \"不求解接触力、部署时学习近似几何约束与意图均有依据；原文只明确一种头架构服务六个模型，没有证明同一组权重跨生成器零样本复用。\"\
+    },\n    {\"claim_index\": 18, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A17\", \"A18\", \"A22\", \"A25\", \"A26\"], \"reason\": \"有限候选集、学习型可行性预测、动作忠实执行假设及非零残余违规共同支持不存在严格非穿透保证的判断。\"\
+    }\n  ],\n  \"issues\": [\n    {\n      \"location\": \"claims[11]\",\n      \"\
+    reason\": \"“五个模型上取得最高 SIS”需要按模型选择模式；HY-WorldPlay 的 Coll 仅与外部深度打平，Pred 才最高。现有引用支持结论，但正文措辞容易被理解为两种模式均领先。\"\
+    ,\n      \"suggestion\": \"补充“按各模型的较优模式；HY-WorldPlay 为 Pred，Coll 与外部深度持平”。\"\n\
+    \    },\n    {\n      \"location\": \"claims[14]\",\n      \"reason\": \"提前一块和两块的探针比较来自\
+    \ LingBot-World 2.0 的 8 个留出场景，不能据此认定六个生成器都有相同预测时域。具体 AUC、regret 和跨随机种子数据所在的补充表未完整提供。\"\
+    ,\n      \"suggestion\": \"明确该分析的模型及场景范围，并在需量化比较时补充表 S11 和相关补充实验。\"\n    },\n\
+    \    {\n      \"location\": \"claims[13] 与 limitations 中 Task 3 评估说明\",\n    \
+    \  \"reason\": \"迁移结果有文本支持，但 Task 3 无三维真值，使用两个 VLM 违规率的均值。269 段人类参考视频仅有 44 个违规案例，不能将这些结果解读为几何安全认证。\"\
+    ,\n      \"suggestion\": \"保留现有限制说明，并为其补引 A24、A25、A31。\"\n    },\n    {\n    \
+    \  \"location\": \"整体审阅范围及来源元数据\",\n      \"reason\": \"本次可以核对候选与所提供原文是否一致，但论文页面真实性、发布日期、代码和权重是否实际可用、实验能否复现均未独立核验。supported\
+    \ 表示文本证据支持，不表示实验结果已获外部验证。\",\n      \"suggestion\": \"继续采用“作者报告”的归属措辞；若需外部核验，另行检查论文版本、资源链接及复现记录。\"\
+    \n    }\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0b15e7c0e9f22318016b0400ae4e5087d0bcbfba5cbfa72e25
+  usage:
+    input_tokens: 19613
+    output_tokens: 1772
+    total_tokens: 21385

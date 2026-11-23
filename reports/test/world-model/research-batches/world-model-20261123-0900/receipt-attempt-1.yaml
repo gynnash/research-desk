@@ -1,0 +1,141 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+batch_id: world-model-20261123-0900
+status: test_accepted
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-7fe4262b0bd2
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-6ecbd927-28f8-44ad-a5f6-da61a77b72e2
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/report.md
+  report_sha256: 1f276da35d521b444e44ed837510070b3b131ba529f7e798eb989abd73ffce4a
+  finished_at: '2026-11-23T09:01:14.246587+00:00'
+  production_accepted: false
+- key: arxiv-5533775e747c
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-3f95b6a1-50f1-4f8a-9045-f8ba0b0976ed
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/report.md
+  report_sha256: 9c203adda4211e641a8af1564fb504ed7905bb91c85b46a76661e637c8e54036
+  finished_at: '2026-11-23T09:02:53.462597+00:00'
+  production_accepted: false
+- key: arxiv-ed0b5029faa9
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-3a125aef-1091-4f34-b96b-4cb19e2d449e
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/report.md
+  report_sha256: fa46e7a98ae975db1e475929d632012f409212175f850360940aea1f0fc5d55b
+  finished_at: '2026-11-23T09:04:16.168183+00:00'
+  production_accepted: false
+- key: arxiv-6c1cde3e03e1
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-39555935-3eea-49dc-ab0e-8d4d06768734
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/report.md
+  report_sha256: 816813f5143e63d8abf70fd81a5f9b31e8f792f21de93f053afaf2aebe1014c2
+  finished_at: '2026-11-23T09:05:55.609968+00:00'
+  production_accepted: false
+- key: arxiv-145446ba5ea7
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-e6783de9-ae8a-444e-9227-2f108cf574d9
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/report.md
+  report_sha256: 687d8046a392e34f779dbbcc96d5bd1a3bf57883e06e7eb67576e6075fdf29d1
+  finished_at: '2026-11-23T09:07:45.122910+00:00'
+  production_accepted: false
+reserved_calls: 10
+completed_calls: 10
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 17008
+  output_tokens: 2785
+  total_tokens: 19793
+- input_tokens: 19613
+  output_tokens: 1772
+  total_tokens: 21385
+- input_tokens: 15944
+  output_tokens: 3042
+  total_tokens: 18986
+- input_tokens: 18838
+  output_tokens: 1438
+  total_tokens: 20276
+- input_tokens: 5216
+  output_tokens: 2069
+  total_tokens: 7285
+- input_tokens: 7165
+  output_tokens: 1339
+  total_tokens: 8504
+- input_tokens: 13441
+  output_tokens: 2897
+  total_tokens: 16338
+- input_tokens: 16198
+  output_tokens: 1502
+  total_tokens: 17700
+- input_tokens: 14585
+  output_tokens: 3128
+  total_tokens: 17713
+- input_tokens: 17574
+  output_tokens: 1683
+  total_tokens: 19257
+monthly_reserved_calls: 96
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 真实会员共享额度不换算模拟单位或 API 金额；未知请求始终占用预算。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/world-model/research-batches/world-model-20261123-0900/receipt-attempt-1.yaml
+finished_at: '2026-11-23T09:07:45.308576+00:00'

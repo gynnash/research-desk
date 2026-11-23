@@ -1,0 +1,825 @@
+schema_version: 1
+mode: extracted_original
+source:
+  id: arxiv-ed0b5029faa9
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.24193v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+candidate:
+  key: arxiv-ed0b5029faa9
+  kind: paper
+  topic: world-model
+  metadata:
+    title: 'WM^MLLM: Turning MLLMs into World Models'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.24193
+    authors:
+    - Li, Baiang
+    - Xie, Enze
+    - Yu, Jincheng
+    - Wang, Jin
+    - Liu, Haozhe
+    - Li, Yitong
+    - Tian, Juanxi
+    - Heide, Felix
+    published_at: '2026-11-18'
+    arxiv_id: '2611.24193'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2611.24193
+    source_version: v1
+    content_hash: 0baab10452d3650e429de37ef256249672196950b5a8582a483889a2f176a9f8
+    evidence_sha256: 65cf64325bed2284a22874c3ace2ad6e85e44d22759d589b8e2261a65e2be038
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2611.24193v1; chars 1-109
+      text_sha256: 5873120ec0ca55dd76b9eb6845fc24a13654322c3eb9070d5656b64ba29baaf7
+      quote: \contribution [†]\affiliationfamilyProject Lead \checkdata[Project page]https://ztmotalee.github.io/wmmllm/
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2611.24193v1; chars 1-91
+      text_sha256: 60eb8fc71c592b66b7a36c126ca986486cf2125731f814f4fc462c443a16b793
+      quote: Baiang Li Enze Xie Jincheng Yu Jin Wang Haozhe Liu Yitong Li Juanxi Tian
+        Felix Heide
+    - id: A3
+      section_id: S3
+      location: https://arxiv.org/html/2611.24193v1#abstract1; chars 1-1333
+      text_sha256: 9e393223069ebc9f0cadf4a303d36cd2f7a19cab44d4b4d36162916d57277a9a
+      quote: Video world models keep
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2611.24193v1#abstract1; chars 1334-1656
+      text_sha256: 608bbc88fa3f6f435a7bb013c2b5266e3e816ed3fd1fbcb924efea922337d9c5
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/html/2611.24193v1#S1; chars 1-1184
+      text_sha256: db0c19caf46f9cf0b5efc1f7ddb53437b0341d11ef1d9a3e5c8c69cdab9f8c80
+      quote: ''
+    - id: A6
+      section_id: S4
+      location: https://arxiv.org/html/2611.24193v1#S1; chars 1185-2396
+      text_sha256: ef9859f3f9b3a8499dc0c08c815f18d1a7e793f249ce1a072649068e5f3dd2b2
+      quote: ''
+    - id: A7
+      section_id: S4
+      location: https://arxiv.org/html/2611.24193v1#S1; chars 2397-3786
+      text_sha256: bf339735615342669d4a031c42e1ea5d2b7f097a527dbc7021bab083942bad15
+      quote: ''
+    - id: A8
+      section_id: S4
+      location: https://arxiv.org/html/2611.24193v1#S1; chars 3787-5158
+      text_sha256: 455f1eec30bd93b238c2fe0cda8a56c16e3aee8d72e7aa4200ffa4a28241c0f2
+      quote: ''
+    - id: A9
+      section_id: S4
+      location: https://arxiv.org/html/2611.24193v1#S1; chars 5159-5602
+      text_sha256: 16a00d47eefc75659892dcbc6f047b4ea6f655acf1d29addc0a48c5412fe4cb8
+      quote: ''
+    - id: A10
+      section_id: S5
+      location: https://arxiv.org/html/2611.24193v1#S1.SS0.SSS0.Px1; chars 1-965
+      text_sha256: c7eb7ba55512286273da90554fa3e38e199d3613a157fd1d61d87f414928aef6
+      quote: ''
+    - id: A11
+      section_id: S6
+      location: https://arxiv.org/html/2611.24193v1#S2.SS1; chars 1-1351
+      text_sha256: 43b8b85be2b1fc7e46d6d6a701cd23b2fa97d5546b11f51234f3f08bbd6a7f84
+      quote: ''
+    - id: A12
+      section_id: S6
+      location: https://arxiv.org/html/2611.24193v1#S2.SS1; chars 1352-2407
+      text_sha256: e237a876e0810ce56b4c852abfec1bcdfd809f6179f555767d732a98c37cb2b1
+      quote: ''
+    - id: A13
+      section_id: S7
+      location: https://arxiv.org/html/2611.24193v1#S2.SS2; chars 1-1298
+      text_sha256: bb9af2ab4fcc732a5fd63c63cf7c27e97bd223679106800750d4968e9eac18f6
+      quote: ''
+    - id: A14
+      section_id: S7
+      location: https://arxiv.org/html/2611.24193v1#S2.SS2; chars 1299-1444
+      text_sha256: c36b8008aab47f5452d5c9d4c393f5d439533ffd1685c26af4ea0774ccd1cd05
+      quote: ''
+    - id: A15
+      section_id: S8
+      location: https://arxiv.org/html/2611.24193v1#S2.SS3; chars 1-1369
+      text_sha256: 676047054885cfb0c74d5bea6fee70c78b24dec165ae108ede60b049272414e8
+      quote: ''
+    - id: A16
+      section_id: S8
+      location: https://arxiv.org/html/2611.24193v1#S2.SS3; chars 1370-1637
+      text_sha256: 2507447fe44f1cdbcda46116177a2a3c7fa1e4122ec39e7328bc6de52cd36381
+      quote: ''
+    abstract_content_hash: e9d336a7cf16e9551f6996067652844e09ed523fd58bb98ad0cbd6f1abb992fc
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2611.24193v1
+    sections:
+    - id: S1
+      title: Front matter
+      location: https://arxiv.org/html/2611.24193v1
+      total_chars: 109
+      selected_chars: 109
+    - id: S2
+      title: 'WM {}^{\text{MLLM}} : Turning MLLMs into World Models'
+      location: https://arxiv.org/html/2611.24193v1
+      total_chars: 91
+      selected_chars: 91
+    - id: S3
+      title: Abstract
+      location: https://arxiv.org/html/2611.24193v1#abstract1
+      total_chars: 1656
+      selected_chars: 1656
+    - id: S4
+      title: \sectionfont 1 \sectionfont Introduction
+      location: https://arxiv.org/html/2611.24193v1#S1
+      total_chars: 5602
+      selected_chars: 5602
+    - id: S5
+      title: Contributions.
+      location: https://arxiv.org/html/2611.24193v1#S1.SS0.SSS0.Px1
+      total_chars: 965
+      selected_chars: 965
+    - id: S6
+      title: 2.1 World Representation and Memory
+      location: https://arxiv.org/html/2611.24193v1#S2.SS1
+      total_chars: 2407
+      selected_chars: 2407
+    - id: S7
+      title: 2.2 MLLM Planning and Feedback
+      location: https://arxiv.org/html/2611.24193v1#S2.SS2
+      total_chars: 1444
+      selected_chars: 1444
+    - id: S8
+      title: 2.3 Image Editing and Consistency
+      location: https://arxiv.org/html/2611.24193v1#S2.SS3
+      total_chars: 1637
+      selected_chars: 1637
+    total_chars: 13911
+    selected_chars: 13911
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2611.24193
+  - url:https://arxiv.org/abs/2611.24193
+  source_id: paper-3a125aef-1091-4f34-b96b-4cb19e2d449e
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 0baab10452d3650e429de37ef256249672196950b5a8582a483889a2f176a9f8
+  metadata_hash: b4132f84cd9a3cda4bb676d6589388987c0e9a7a7a52459fdaa3b84c335a4e2b
+  upstream_updated_at: '2026-11-18'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.24193v1
+    status: success
+    reason: extracted
+material: '[S1] Front matter (https://arxiv.org/html/2611.24193v1)
+
+  A1: \contribution
+
+
+  [†]\affiliationfamilyProject Lead
+
+
+  \checkdata[Project page]https://ztmotalee.github.io/wmmllm/
+
+  [S2] WM {}^{\text{MLLM}} : Turning MLLMs into World Models (https://arxiv.org/html/2611.24193v1)
+
+  A2: Baiang Li
+
+
+  Enze Xie
+
+
+  Jincheng Yu
+
+
+  Jin Wang
+
+
+  Haozhe Liu
+
+
+  Yitong Li
+
+
+  Juanxi Tian
+
+
+  Felix Heide
+
+  [S3] Abstract (https://arxiv.org/html/2611.24193v1#abstract1)
+
+  A3: Video world models keep the world in the context of a generator, so a revisit
+  is synthesized again and earlier edits can drift or disappear. We present WM {}^{\text{MLLM}}
+  , the first interactive world model built on multimodal large language models (MLLMs),
+  for persistent, editable world generation from a single image. WM {}^{\text{MLLM}}
+  keeps the world state outside every generator, as a panorama with a revision history,
+  and lets the MLLMs write it: they turn each request into operations on this state,
+  select where a local edit is written, and check every candidate before it becomes
+  the next state. Image generators only propose views, and video only presents them.
+  Users can walk to new places and return, edit objects through text or a box, place
+  subjects, and change lighting, weather or season. By construction, a revisit at
+  the same revision reproduces the earlier view exactly, a local edit leaves every
+  panorama pixel outside its region unchanged, and each request starts from the result
+  of the previous one. Against six world model baselines on MBench-A, WM {}^{\text{MLLM}}
+  has the highest mean on all four environment-recovery metrics (Epipolar 91.5 versus
+  0.1 to 74.0) and completes the most camera round trips (85.3% versus at most 50.9%).
+  It has the best value in all 15 CompBench columns against 15 baselines.
+
+  A4:  On 112 local edits judged blind, selecting the region to write after generation
+  raises completion from 34.8% to 83.0%. On 258 WBench and MBench-A items, all 46
+  revisits recover their earlier views, and all 97 local edits that pass the check
+  leave panorama pixels outside their region unchanged.
+
+
+  \cfttoctitlefont
+
+
+  Contents
+
+  [S4] \sectionfont 1 \sectionfont Introduction (https://arxiv.org/html/2611.24193v1#S1)
+
+  A5: Figure 1: Overview of WM {}^{\text{MLLM}} results. WM {}^{\text{MLLM}} opens
+  objects, relights scenes, walks to new places and moves subjects; each panel shows
+  one turn: video frames, the panorama state and the rendered view. After one camera
+  round trip, five baselines end on different scenes and WM {}^{\text{MLLM}} on the
+  starting view (mean pixel difference between the first and last frame, 0–255: 88.4
+  to 101.3 against 1.1).
+
+
+  A user opens a container, relights the room and turns away. Turning back should
+  show the open container under the new light (figure 1). A world model keeps a persistent
+  state of its environment that actions update [worldfoundry], so an interactive world
+  model needs three properties: a revisit shows the content saved there (return),
+  a local edit changes nothing outside its region (locality), and every request builds
+  on the result of the previous one (persistence).
+
+
+  Figure 2: WM {}^{\text{MLLM}} Overview. Pretrained models read the explicit state,
+  and only commits that pass the checks write it. (a) One MBench-A turn with two local
+  subject actions and a 45^{\circ} pan; the wedges show the editing camera (red) and
+  the camera after the pan (blue).
+
+  A6:  In steps 1–7, the MLLM marks the old and new footprints on the GPT-Image proposal,
+  which are rasterized into U_{t} and dilated into M_{t} ; the proposal is registered
+  on the stable background S_{t} and blended with weight \beta_{t} ; and the check
+  finds no panorama change outside A_{t} . We recompute steps 4–6 from the records
+  of this turn. (b) The commit writes the state \mathcal{W}_{t+1} (scene graph, revision
+  history, and the base, composite and patches of this turn), and each route changes
+  a different part of it; diamonds mark the parts that give return, locality and persistence.
+  Rotation, revisit, global change and walking come from turns 3–6 of the session
+  in figure 3.
+
+
+  Figure 3: One session in one world. The state carries every change: the light of
+  turn 3 is still there after the walk to the bell and back, and turn 8 opens the
+  drum under it. Turn 6 reproduces the view of turn 3 pixel for pixel, and turn 8
+  changes only the 2.1% of the panorama pixels in the red box. Yellow outlines mark
+  each camera; blue routes call no image generator. Turns 2 and 5 are not shown: turn
+  2 fails and keeps the state, and turn 5 tilts the camera.
+
+
+  Where the world lives decides whether these properties hold.
+
+  A7:  Video world models generate observations from camera moves, actions and event
+  prompts, and streaming variants extend them to long, interactive rollouts [genie3_research2025,
+  matrixgame3, hyworldplay, longlive]. Their world lives in the context of the generator,
+  so a revisit synthesizes the view again and earlier edits can drift or disappear;
+  after one camera round trip, five baselines, all video world models, end on a different
+  scene (figure 1, bottom row). 3D world models build an explicit scene, such as a
+  mesh or a set of Gaussian surfels, that a renderer displays from new viewpoints
+  and that supports regional edits [hunyuanworld, wonderworld, marble_official2025].
+  Among the systems with an explicit world state in section 2.3, none documents all
+  four of an MLLM planner, object edits, exact return and checks of an edit before
+  it enters the state. World models for control, such as vision-language-action models
+  [openvla, pi0] and joint-embedding predictive architectures [vjepa2], output actions
+  or embeddings and no editable images.
+
+
+  Multimodal large language models (MLLMs) and image generators such as Nano Banana
+  and GPT-Image [nanobanana, gptimage, gptimage25] understand a scene, follow detailed
+  instructions and accept both text and image inputs. We investigate whether these
+  models can be turned into an interactive world model that users keep editing and
+  exploring.
+
+
+
+  A8: WM {}^{\text{MLLM}} turns MLLMs into such a world model by keeping the world
+  state outside every generator and letting the MLLMs write it (figure 2). For each
+  scene revision, the state stores a panorama and patches at native resolution; it
+  also stores scene relations and facts observed in images. The MLLM GPT-6.1-sol [gpt61sol]
+  maps each request and optional box to operations on this state, selects where a
+  local edit is written, and checks every candidate before it becomes the next state.
+  Rotations and revisits render the state and call no image generator; GPT-Image proposes
+  candidate views, and the video generator Sol-H3 [solh3] presents transitions without
+  writing the state. Return, locality and persistence therefore follow from how each
+  turn writes the state (), whereas a video world model has to reproduce them from
+  its context. In one session of eight requests, a room keeps its new light after
+  the user walks away and back, and a later edit builds on it (figure 3).
+
+
+  A local edit is written inside a region, its support, and WM {}^{\text{MLLM}} selects
+  this support after generation. An image generator can move a subject or change its
+  silhouette beyond a region predicted in advance, so such a region can cut off part
+  of the change (). An MLLM therefore compares the source and the proposal and selects
+  the old and new footprints and necessary effects.
+
+
+
+  A9: WM {}^{\text{MLLM}} achieves state-of-the-art scene consistency and camera return
+  and the best CompBench editing scores. Against six world model baselines under the
+  same MBench evaluator, it has the highest mean on all four environment-recovery
+  metrics, with Epipolar 91.5 versus 0.1 to 74.0. It completes 85.3% of camera round
+  trips versus 0.4% to 50.9% (). On CompBench, it has the best value in all 15 metric
+  columns against 15 baselines ().
+
+  [S5] Contributions. (https://arxiv.org/html/2611.24193v1#S1.SS0.SSS0.Px1)
+
+  A10: •
+
+
+  The first interactive world model built on MLLMs. WM {}^{\text{MLLM}} composes navigation,
+  object editing, environmental change and subject placement in one world built from
+  a single image. Its state lives outside every generator, and view reuse, compositing
+  inside the support and lookup by revision give return, locality and persistence
+  by construction (, Propositions 1–3): all 46 revisits and all 97 local edits that
+  pass the check satisfy them exactly, and over 21 sequential requests in one world
+  the state keeps every earlier change ().
+
+
+  •
+
+
+  Local edits in the panorama state. An MLLM compares the source with the proposal
+  to select the old and new footprints of an object and their effects. On 112 local
+  edits, completion rises from 34.8% with support predicted before generation to 83.0%
+  with support selected after it ().
+
+
+  •
+
+
+  State-of-the-art consistency and editing. WM {}^{\text{MLLM}} leads six baselines
+  on MBench-A and 15 baselines on CompBench ().
+
+  [S6] 2.1 World Representation and Memory (https://arxiv.org/html/2611.24193v1#S2.SS1)
+
+  A11: Video world models maintain interaction by conditioning new frames on actions
+  and visual context. Genie 3 supports navigation and promptable events [genie3_research2025],
+  and LongLive updates its context cache when the prompt changes [longlive]. Camera-aware
+  context improves spatial continuity through memory retrieval in Matrix-Game 3.0
+  [matrixgame3], RGB-D generation in HunyuanWorld-Voyager [voyager], and reframing
+  of historical observations in HY-WorldPlay [hyworldplay]. WorldDirector adds planning
+  of object and camera trajectories by a language model and preserves the appearance
+  of dynamic objects that leave and return [worlddirector]. Genie 4 uses Gemini models
+  to plan and verify steps on the frames it generates [genie4_official2026].
+
+
+  Memory extends the visual context available to these generators. WorldMem retrieves
+  frames by pose and time [worldmem], Context-as-Memory by field-of-view overlap [contextasmemory],
+  and VMem through a surfel index [vmem]. Alaya-EVOKE maintains a geometry bank indexed
+  by camera [alayaevoke], while ActWorld stores event and object tokens with visual
+  anchors in a memory of constant capacity [actworld]. Other approaches use spatial
+  or planar memories or compress visual context [spmem, ppmem, worldtrace, worldt3].
+  Persistent Computational State saves and restores the generator’s runtime state
+  [pcs].
+
+  A12:  These memories condition a new synthesis on return.
+
+
+  Explicit 3D worlds support rendering and editing through scene representations.
+  HunyuanWorld 1.0 reconstructs a mesh from a panoramic proxy [hunyuanworld], and
+  WonderWorld connects scenes through Gaussian surfels [wonderworld]. Marble edits
+  and expands persistent navigable worlds by region, including weather, time of day
+  and season [marble_official2025]. HOLODECK 2.0 and PERSIST update assets or latent
+  3D state [holodeck2, persist]. State updates from language also appear in WorldWeave,
+  whose video synthesis reads an explicit 3D world [worldweave], and StateFlow, which
+  translates intent into transitions of persistent 3D state [stateflow]. WorldAgents
+  adds new views from a generator to a reconstruction after checks by a vision-language
+  model (VLM) in image and reconstruction space [worldagents]. WM {}^{\text{MLLM}}
+  uses a panorama and patches at native resolution as its editable visual state. Each
+  physical change advances the revision, and a revisit selects a view of the current
+  revision.
+
+  [S7] 2.2 MLLM Planning and Feedback (https://arxiv.org/html/2611.24193v1#S2.SS2)
+
+  A13: Visual agents connect language planning, image generation and feedback. Yang
+  et al.’s WorldGPT expands a request, edits a target image and animates the initial
+  and final frames [worldgpt_yang2024]. GenArtist plans through tool trees [genartist],
+  and EditAgent routes steps to general and task-specific editors and then judges
+  parallel candidates [editagent2026]. Agent Banana retains the editing paths that
+  pass its checks, rolls back image history and edits layers in isolation [agentbanana].
+  IMAGAgent corrects multi-turn edits through feedback from several VLM experts [imagagent2026].
+  Ge et al.’s WorldGPT learns multimodal state transitions [worldgpt_ge2024], and
+  World Agent tests whether language models update an explicit world state from events
+  in an ongoing narrative [worldagent2026].
+
+
+  Agentic video systems connect this feedback to worlds that change over time. LingBot-World
+  v2 uses a vision-language director for semantic rules, events and environmental
+  changes, with SAM tracking objects for interaction [lingbotworldv2]. Regions that
+  leave its context window tend to be regenerated on return. AgiWorld updates a world
+  state from video chunks stored with geometry in spatial memory [agiworld2026]. ATAS
+  adds clips to scene and event memories after review and state checks [atas2026].
+
+  A14:  WM {}^{\text{MLLM}} gives MLLMs control over edits and navigation in a panorama
+  state, and its transition videos read the endpoints of each turn.
+
+  [S8] 2.3 Image Editing and Consistency (https://arxiv.org/html/2611.24193v1#S2.SS3)
+
+  A15: Image editors such as Nano Banana and GPT-Image follow complex instructions
+  [nanobanana, gptimage, gptimage25]. Spherical editors extend this capability to
+  panoramas. SE360 and World-Shaper edit spherical imagery [se360, worldshaper], FocusDiff
+  edits regions of indoor panoramas [focusdiff], and Mover360 moves, inserts and removes
+  objects [mover360]. ZONE extracts the region that an edit changes as a layer and
+  blends it into the source image [zone]. WM {}^{\text{MLLM}} selects the support
+  from the source and the proposal to cover the old and new footprints of an object
+  and their effects. It installs this region in a world that later operations navigate,
+  revisit and edit again.
+
+
+  CompBench measures local, multi-object and implicit-reasoning edits [compbench].
+  Scene-memory benchmarks measure recovery after the camera leaves and returns [mbench,
+  mind], while WRBench tests whether events evolve outside the view [wrbench]. WorldFoundry
+  provides infrastructure for inference and evaluation across video, 3D, 4D and interactive
+  world systems [worldfoundry]. We evaluate both image editing and scene recovery.
+  Section 2.3 compares world representations, MLLM planning, object edits, exact return
+  and edit checks.
+
+
+  Table 1: Capability comparison. WM {}^{\text{MLLM}} combines an MLLM planner, object
+  edits, exact return and edit checks in one persistent world state.
+
+  A16:  Rows cover video world models with memory or agentic control, an agent that
+  edits and animates a target image, and systems with an explicit world state; solid,
+  half and empty circles mark capabilities that the sources document, document in
+  part or do not document ().'
+record:
+  kind: paper
+  metadata:
+    title: 'WM^MLLM: Turning MLLMs into World Models'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.24193
+    authors:
+    - Li, Baiang
+    - Xie, Enze
+    - Yu, Jincheng
+    - Wang, Jin
+    - Liu, Haozhe
+    - Li, Yitong
+    - Tian, Juanxi
+    - Heide, Felix
+    published_at: '2026-11-18'
+    arxiv_id: '2611.24193'
+    source_version: v1
+  body_text: 'Video world models keep the world in the context of a generator, so
+    a revisit is synthesized again and earlier edits can drift or disappear. We present
+    WM^MLLM, the first interactive world model built on multimodal large language
+    models (MLLMs), for persistent, editable world generation from a single image.
+    WM^MLLM keeps the world state outside every generator, as a panorama with a revision
+    history, and lets the MLLMs write it: they turn each request into operations on
+    this state, select where a local edit is written, and check every candidate before
+    it becomes the next state. Image generators only propose views, and video only
+    presents them. Users can walk to new places and return, edit objects through text
+    or a box, place subjects, and change lighting, weather or season. By construction,
+    a revisit at the same revision reproduces the earlier view exactly, a local edit
+    leaves every panorama pixel outside its region unchanged, and each request starts
+    from the result of the previous one. Against six world model baselines on MBench-A,
+    WM^MLLM has the highest mean on all four environment-recovery metrics (Epipolar
+    91.5 versus 0.1 to 74.0) and completes the most camera round trips (85.3% versus
+    at most 50.9%). It has the best value in all 15 CompBench columns against 15 baselines.
+    On 112 local edits judged blind, selecting the region to write after generation
+    raises completion from 34.8% to 83.0%. On 258 WBench and MBench-A items, all 46
+    revisits recover their earlier views, and all 97 local edits that pass the check
+    leave panorama pixels outside their region unchanged.'
+  coverage: abstract_only
+  upstream_updated_at: '2026-11-18'
+  content_hash: e9d336a7cf16e9551f6996067652844e09ed523fd58bb98ad0cbd6f1abb992fc
+  discovery_mode: explicit_seed_fallback
+document:
+  sections:
+  - id: S1
+    title: Front matter
+    text: '\contribution
+
+
+      [†]\affiliationfamilyProject Lead
+
+
+      \checkdata[Project page]https://ztmotalee.github.io/wmmllm/'
+    location: https://arxiv.org/html/2611.24193v1
+  - id: S2
+    title: 'WM {}^{\text{MLLM}} : Turning MLLMs into World Models'
+    text: 'Baiang Li
+
+
+      Enze Xie
+
+
+      Jincheng Yu
+
+
+      Jin Wang
+
+
+      Haozhe Liu
+
+
+      Yitong Li
+
+
+      Juanxi Tian
+
+
+      Felix Heide'
+    location: https://arxiv.org/html/2611.24193v1
+  - id: S3
+    title: Abstract
+    text: 'Video world models keep the world in the context of a generator, so a revisit
+      is synthesized again and earlier edits can drift or disappear. We present WM
+      {}^{\text{MLLM}} , the first interactive world model built on multimodal large
+      language models (MLLMs), for persistent, editable world generation from a single
+      image. WM {}^{\text{MLLM}} keeps the world state outside every generator, as
+      a panorama with a revision history, and lets the MLLMs write it: they turn each
+      request into operations on this state, select where a local edit is written,
+      and check every candidate before it becomes the next state. Image generators
+      only propose views, and video only presents them. Users can walk to new places
+      and return, edit objects through text or a box, place subjects, and change lighting,
+      weather or season. By construction, a revisit at the same revision reproduces
+      the earlier view exactly, a local edit leaves every panorama pixel outside its
+      region unchanged, and each request starts from the result of the previous one.
+      Against six world model baselines on MBench-A, WM {}^{\text{MLLM}} has the highest
+      mean on all four environment-recovery metrics (Epipolar 91.5 versus 0.1 to 74.0)
+      and completes the most camera round trips (85.3% versus at most 50.9%). It has
+      the best value in all 15 CompBench columns against 15 baselines. On 112 local
+      edits judged blind, selecting the region to write after generation raises completion
+      from 34.8% to 83.0%. On 258 WBench and MBench-A items, all 46 revisits recover
+      their earlier views, and all 97 local edits that pass the check leave panorama
+      pixels outside their region unchanged.
+
+
+      \cfttoctitlefont
+
+
+      Contents'
+    location: https://arxiv.org/html/2611.24193v1#abstract1
+  - id: S4
+    title: \sectionfont 1 \sectionfont Introduction
+    text: 'Figure 1: Overview of WM {}^{\text{MLLM}} results. WM {}^{\text{MLLM}}
+      opens objects, relights scenes, walks to new places and moves subjects; each
+      panel shows one turn: video frames, the panorama state and the rendered view.
+      After one camera round trip, five baselines end on different scenes and WM {}^{\text{MLLM}}
+      on the starting view (mean pixel difference between the first and last frame,
+      0–255: 88.4 to 101.3 against 1.1).
+
+
+      A user opens a container, relights the room and turns away. Turning back should
+      show the open container under the new light (figure 1). A world model keeps
+      a persistent state of its environment that actions update [worldfoundry], so
+      an interactive world model needs three properties: a revisit shows the content
+      saved there (return), a local edit changes nothing outside its region (locality),
+      and every request builds on the result of the previous one (persistence).
+
+
+      Figure 2: WM {}^{\text{MLLM}} Overview. Pretrained models read the explicit
+      state, and only commits that pass the checks write it. (a) One MBench-A turn
+      with two local subject actions and a 45^{\circ} pan; the wedges show the editing
+      camera (red) and the camera after the pan (blue). In steps 1–7, the MLLM marks
+      the old and new footprints on the GPT-Image proposal, which are rasterized into
+      U_{t} and dilated into M_{t} ; the proposal is registered on the stable background
+      S_{t} and blended with weight \beta_{t} ; and the check finds no panorama change
+      outside A_{t} . We recompute steps 4–6 from the records of this turn. (b) The
+      commit writes the state \mathcal{W}_{t+1} (scene graph, revision history, and
+      the base, composite and patches of this turn), and each route changes a different
+      part of it; diamonds mark the parts that give return, locality and persistence.
+      Rotation, revisit, global change and walking come from turns 3–6 of the session
+      in figure 3.
+
+
+      Figure 3: One session in one world. The state carries every change: the light
+      of turn 3 is still there after the walk to the bell and back, and turn 8 opens
+      the drum under it. Turn 6 reproduces the view of turn 3 pixel for pixel, and
+      turn 8 changes only the 2.1% of the panorama pixels in the red box. Yellow outlines
+      mark each camera; blue routes call no image generator. Turns 2 and 5 are not
+      shown: turn 2 fails and keeps the state, and turn 5 tilts the camera.
+
+
+      Where the world lives decides whether these properties hold. Video world models
+      generate observations from camera moves, actions and event prompts, and streaming
+      variants extend them to long, interactive rollouts [genie3_research2025, matrixgame3,
+      hyworldplay, longlive]. Their world lives in the context of the generator, so
+      a revisit synthesizes the view again and earlier edits can drift or disappear;
+      after one camera round trip, five baselines, all video world models, end on
+      a different scene (figure 1, bottom row). 3D world models build an explicit
+      scene, such as a mesh or a set of Gaussian surfels, that a renderer displays
+      from new viewpoints and that supports regional edits [hunyuanworld, wonderworld,
+      marble_official2025]. Among the systems with an explicit world state in section
+      2.3, none documents all four of an MLLM planner, object edits, exact return
+      and checks of an edit before it enters the state. World models for control,
+      such as vision-language-action models [openvla, pi0] and joint-embedding predictive
+      architectures [vjepa2], output actions or embeddings and no editable images.
+
+
+      Multimodal large language models (MLLMs) and image generators such as Nano Banana
+      and GPT-Image [nanobanana, gptimage, gptimage25] understand a scene, follow
+      detailed instructions and accept both text and image inputs. We investigate
+      whether these models can be turned into an interactive world model that users
+      keep editing and exploring.
+
+
+      WM {}^{\text{MLLM}} turns MLLMs into such a world model by keeping the world
+      state outside every generator and letting the MLLMs write it (figure 2). For
+      each scene revision, the state stores a panorama and patches at native resolution;
+      it also stores scene relations and facts observed in images. The MLLM GPT-6.1-sol
+      [gpt61sol] maps each request and optional box to operations on this state, selects
+      where a local edit is written, and checks every candidate before it becomes
+      the next state. Rotations and revisits render the state and call no image generator;
+      GPT-Image proposes candidate views, and the video generator Sol-H3 [solh3] presents
+      transitions without writing the state. Return, locality and persistence therefore
+      follow from how each turn writes the state (), whereas a video world model has
+      to reproduce them from its context. In one session of eight requests, a room
+      keeps its new light after the user walks away and back, and a later edit builds
+      on it (figure 3).
+
+
+      A local edit is written inside a region, its support, and WM {}^{\text{MLLM}}
+      selects this support after generation. An image generator can move a subject
+      or change its silhouette beyond a region predicted in advance, so such a region
+      can cut off part of the change (). An MLLM therefore compares the source and
+      the proposal and selects the old and new footprints and necessary effects.
+
+
+      WM {}^{\text{MLLM}} achieves state-of-the-art scene consistency and camera return
+      and the best CompBench editing scores. Against six world model baselines under
+      the same MBench evaluator, it has the highest mean on all four environment-recovery
+      metrics, with Epipolar 91.5 versus 0.1 to 74.0. It completes 85.3% of camera
+      round trips versus 0.4% to 50.9% (). On CompBench, it has the best value in
+      all 15 metric columns against 15 baselines ().'
+    location: https://arxiv.org/html/2611.24193v1#S1
+  - id: S5
+    title: Contributions.
+    text: '•
+
+
+      The first interactive world model built on MLLMs. WM {}^{\text{MLLM}} composes
+      navigation, object editing, environmental change and subject placement in one
+      world built from a single image. Its state lives outside every generator, and
+      view reuse, compositing inside the support and lookup by revision give return,
+      locality and persistence by construction (, Propositions 1–3): all 46 revisits
+      and all 97 local edits that pass the check satisfy them exactly, and over 21
+      sequential requests in one world the state keeps every earlier change ().
+
+
+      •
+
+
+      Local edits in the panorama state. An MLLM compares the source with the proposal
+      to select the old and new footprints of an object and their effects. On 112
+      local edits, completion rises from 34.8% with support predicted before generation
+      to 83.0% with support selected after it ().
+
+
+      •
+
+
+      State-of-the-art consistency and editing. WM {}^{\text{MLLM}} leads six baselines
+      on MBench-A and 15 baselines on CompBench ().'
+    location: https://arxiv.org/html/2611.24193v1#S1.SS0.SSS0.Px1
+  - id: S6
+    title: 2.1 World Representation and Memory
+    text: 'Video world models maintain interaction by conditioning new frames on actions
+      and visual context. Genie 3 supports navigation and promptable events [genie3_research2025],
+      and LongLive updates its context cache when the prompt changes [longlive]. Camera-aware
+      context improves spatial continuity through memory retrieval in Matrix-Game
+      3.0 [matrixgame3], RGB-D generation in HunyuanWorld-Voyager [voyager], and reframing
+      of historical observations in HY-WorldPlay [hyworldplay]. WorldDirector adds
+      planning of object and camera trajectories by a language model and preserves
+      the appearance of dynamic objects that leave and return [worlddirector]. Genie
+      4 uses Gemini models to plan and verify steps on the frames it generates [genie4_official2026].
+
+
+      Memory extends the visual context available to these generators. WorldMem retrieves
+      frames by pose and time [worldmem], Context-as-Memory by field-of-view overlap
+      [contextasmemory], and VMem through a surfel index [vmem]. Alaya-EVOKE maintains
+      a geometry bank indexed by camera [alayaevoke], while ActWorld stores event
+      and object tokens with visual anchors in a memory of constant capacity [actworld].
+      Other approaches use spatial or planar memories or compress visual context [spmem,
+      ppmem, worldtrace, worldt3]. Persistent Computational State saves and restores
+      the generator’s runtime state [pcs]. These memories condition a new synthesis
+      on return.
+
+
+      Explicit 3D worlds support rendering and editing through scene representations.
+      HunyuanWorld 1.0 reconstructs a mesh from a panoramic proxy [hunyuanworld],
+      and WonderWorld connects scenes through Gaussian surfels [wonderworld]. Marble
+      edits and expands persistent navigable worlds by region, including weather,
+      time of day and season [marble_official2025]. HOLODECK 2.0 and PERSIST update
+      assets or latent 3D state [holodeck2, persist]. State updates from language
+      also appear in WorldWeave, whose video synthesis reads an explicit 3D world
+      [worldweave], and StateFlow, which translates intent into transitions of persistent
+      3D state [stateflow]. WorldAgents adds new views from a generator to a reconstruction
+      after checks by a vision-language model (VLM) in image and reconstruction space
+      [worldagents]. WM {}^{\text{MLLM}} uses a panorama and patches at native resolution
+      as its editable visual state. Each physical change advances the revision, and
+      a revisit selects a view of the current revision.'
+    location: https://arxiv.org/html/2611.24193v1#S2.SS1
+  - id: S7
+    title: 2.2 MLLM Planning and Feedback
+    text: 'Visual agents connect language planning, image generation and feedback.
+      Yang et al.’s WorldGPT expands a request, edits a target image and animates
+      the initial and final frames [worldgpt_yang2024]. GenArtist plans through tool
+      trees [genartist], and EditAgent routes steps to general and task-specific editors
+      and then judges parallel candidates [editagent2026]. Agent Banana retains the
+      editing paths that pass its checks, rolls back image history and edits layers
+      in isolation [agentbanana]. IMAGAgent corrects multi-turn edits through feedback
+      from several VLM experts [imagagent2026]. Ge et al.’s WorldGPT learns multimodal
+      state transitions [worldgpt_ge2024], and World Agent tests whether language
+      models update an explicit world state from events in an ongoing narrative [worldagent2026].
+
+
+      Agentic video systems connect this feedback to worlds that change over time.
+      LingBot-World v2 uses a vision-language director for semantic rules, events
+      and environmental changes, with SAM tracking objects for interaction [lingbotworldv2].
+      Regions that leave its context window tend to be regenerated on return. AgiWorld
+      updates a world state from video chunks stored with geometry in spatial memory
+      [agiworld2026]. ATAS adds clips to scene and event memories after review and
+      state checks [atas2026]. WM {}^{\text{MLLM}} gives MLLMs control over edits
+      and navigation in a panorama state, and its transition videos read the endpoints
+      of each turn.'
+    location: https://arxiv.org/html/2611.24193v1#S2.SS2
+  - id: S8
+    title: 2.3 Image Editing and Consistency
+    text: 'Image editors such as Nano Banana and GPT-Image follow complex instructions
+      [nanobanana, gptimage, gptimage25]. Spherical editors extend this capability
+      to panoramas. SE360 and World-Shaper edit spherical imagery [se360, worldshaper],
+      FocusDiff edits regions of indoor panoramas [focusdiff], and Mover360 moves,
+      inserts and removes objects [mover360]. ZONE extracts the region that an edit
+      changes as a layer and blends it into the source image [zone]. WM {}^{\text{MLLM}}
+      selects the support from the source and the proposal to cover the old and new
+      footprints of an object and their effects. It installs this region in a world
+      that later operations navigate, revisit and edit again.
+
+
+      CompBench measures local, multi-object and implicit-reasoning edits [compbench].
+      Scene-memory benchmarks measure recovery after the camera leaves and returns
+      [mbench, mind], while WRBench tests whether events evolve outside the view [wrbench].
+      WorldFoundry provides infrastructure for inference and evaluation across video,
+      3D, 4D and interactive world systems [worldfoundry]. We evaluate both image
+      editing and scene recovery. Section 2.3 compares world representations, MLLM
+      planning, object edits, exact return and edit checks.
+
+
+      Table 1: Capability comparison. WM {}^{\text{MLLM}} combines an MLLM planner,
+      object edits, exact return and edit checks in one persistent world state. Rows
+      cover video world models with memory or agentic control, an agent that edits
+      and animates a target image, and systems with an explicit world state; solid,
+      half and empty circles mark capabilities that the sources document, document
+      in part or do not document ().'
+    location: https://arxiv.org/html/2611.24193v1#S2.SS3
+  format: html
+  coverage: full_text
+  source_url: https://arxiv.org/html/2611.24193v1
+  attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.24193v1
+    status: success
+    reason: extracted
+  text_sha256: 0baab10452d3650e429de37ef256249672196950b5a8582a483889a2f176a9f8
+  total_chars: 13911
+  limitations:
+  - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  extraction_scope: complete extracted document text including available references
+  http:
+    url: https://arxiv.org/html/2611.24193v1
+    requested_url: https://arxiv.org/html/2611.24193v1
+    content_type: text/html
+    fetched_at: '2026-11-23T08:59:08.940250+00:00'
+    sha256: a825fc1da9e353702953789f9c5e58296da58799b1de78030b5d4872f3b10d8e
+responses:
+- url: https://arxiv.org/abs/2611.24193v1
+  requested_url: https://arxiv.org/abs/2611.24193v1
+  content_type: text/html
+  fetched_at: '2026-11-23T08:59:05.825548+00:00'
+  status: 200
+  redirects: []
+  sha256: 3560360686daf63e99ac1a08e0e68bcf48889317c4465178552c575ff521a7a6
+- url: https://arxiv.org/html/2611.24193v1
+  requested_url: https://arxiv.org/html/2611.24193v1
+  content_type: text/html
+  fetched_at: '2026-11-23T08:59:08.940250+00:00'
+  status: 200
+  redirects: []
+  sha256: a825fc1da9e353702953789f9c5e58296da58799b1de78030b5d4872f3b10d8e
+captured_at: '2026-11-23T08:59:24.225783+00:00'

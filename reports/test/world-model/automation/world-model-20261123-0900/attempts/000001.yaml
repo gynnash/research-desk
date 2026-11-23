@@ -1,0 +1,38 @@
+schema_version: 1
+topic: world-model
+cycle_id: world-model-20261123-0900
+status: insight_incomplete
+terminal: false
+receipt_path: null
+writing_started: false
+publish_authorized: false
+production_accepted: false
+config_fingerprint: a2b0c298f6b3f68795d875f21ddb8db9c5bfe1324db4ef7c4b8d7541d58c89a9
+stages:
+  collection:
+    status: collected
+    count: 5
+    source_failures: 2
+  research:
+    status: complete
+    count: 5
+  insight:
+    status: failed
+    receipt_path: null
+collection_count: 5
+summary_count: 5
+context_path: reports/test/world-model/automation/world-model-20261123-0900/context.yaml
+context_sha256: 6bd32bd770b54b3dcde79817f4e2f04366ae5161f3e0ff64baf997f17356341f
+health:
+  membership_authorized: true
+  configured_models_available: true
+  sdk_live_ready: true
+  model_calls: 0
+research_reserved_calls: 10
+research_completed_calls: 10
+simulation: false
+insight_model_request_count: 4
+reserved_model_requests: 14
+reason: codex_turn_failed
+research_reserved_requests: 10
+attempt: 1

@@ -1,0 +1,159 @@
+schema_version: 1
+topic: world-model
+cycle_id: world-model-20261123-0900
+config_fingerprint: a2b0c298f6b3f68795d875f21ddb8db9c5bfe1324db4ef7c4b8d7541d58c89a9
+selected_topic:
+  schema_version: 1
+  topics:
+    world-model:
+      name: world model
+      enabled: true
+      description: 研究与world model直接相关的公开论文和技术文章。
+      scope:
+      - 梳理world model相关的方法、证据、实现与适用边界。
+      keywords:
+      - world model
+topics_path: config/local/automation/world-model-20261123-0900/topics.yaml
+topics_yaml_text: "schema_version: 1\ntopics:\n  world-model:\n    name: world model\n\
+  \    enabled: true\n    description: 研究与world model直接相关的公开论文和技术文章。\n    scope:\n\
+  \    - 梳理world model相关的方法、证据、实现与适用边界。\n    keywords:\n    - world model\n"
+topics_sha256: c941fb03f88265dc7c3f6fe4aaab2ab4b26f7c83deb804e9f061d4f52a3cef19
+research_config_path: config/local/automation/world-model-20261123-0900/cycle.yaml
+research_config:
+  schema_version: 1
+  mode: research_cycle_test
+  backend: chatgpt_plan
+  topic: world-model
+  topics_file: config/local/automation/world-model-20261123-0900/topics.yaml
+  archive: true
+  presentation: technical_article
+  reading:
+    mode: full_text_required
+    paper_max_chars: 200000
+    blog_max_chars: 200000
+  window:
+    mode: rolling
+    days: 60
+  selection:
+    mode: community_attention
+    min_score: 0.1
+    max_requests: 240
+  discovery:
+    max_candidates: 80
+    max_documents: 10
+    max_per_source: 5
+    max_per_kind: 5
+    evidence_max_chars: 6000
+    sources:
+    - id: arxiv
+      adapter: arxiv
+      entry_url: https://export.arxiv.org/api/query
+    - id: letta
+      adapter: letta
+      entry_url: https://www.letta.com/blog/
+      sitemap_url: https://www.letta.com/sitemap.xml
+      sitemap_max_pages: 5
+    - id: langchain
+      adapter: langchain
+      entry_url: https://www.langchain.com/blog
+      sitemap_url: https://www.langchain.com/sitemap.xml
+      sitemap_max_pages: 5
+    - id: huggingface-blog
+      adapter: rss
+      publisher: Hugging Face Blog
+      entry_url: https://huggingface.co/blog/feed.xml
+      allowed_hosts:
+      - huggingface.co
+    - id: meituan-tech
+      adapter: rss
+      publisher: 美团技术团队
+      entry_url: https://tech.meituan.com/feed/
+      allowed_hosts:
+      - tech.meituan.com
+    - id: ruanyifeng-blog
+      adapter: rss
+      publisher: 阮一峰的网络日志
+      entry_url: https://www.ruanyifeng.com/blog/atom.xml
+      allowed_hosts:
+      - www.ruanyifeng.com
+  models:
+    research: gpt-6.1-sol
+    insight: gpt-6.1-sol
+    review: gpt-6-astra
+  budget:
+    max_calls_per_cycle: 100
+    research_max_calls: 100
+    insight_max_calls: 100
+    max_calls_per_item: 100
+    max_input_chars: 600000
+    max_output_chars: 24000
+    timeout_seconds: 240
+    max_revisions: 1
+  history:
+    lookback_days: 180
+    max_documents: 30
+research_config_yaml_text: "schema_version: 1\nmode: research_cycle_test\nbackend:\
+  \ chatgpt_plan\ntopic: world-model\ntopics_file: config/local/automation/world-model-20261123-0900/topics.yaml\n\
+  archive: true\npresentation: technical_article\nreading:\n  mode: full_text_required\n\
+  \  paper_max_chars: 200000\n  blog_max_chars: 200000\nwindow:\n  mode: rolling\n\
+  \  days: 60\nselection:\n  mode: community_attention\n  min_score: 0.1\n  max_requests:\
+  \ 240\ndiscovery:\n  max_candidates: 80\n  max_documents: 10\n  max_per_source:\
+  \ 5\n  max_per_kind: 5\n  evidence_max_chars: 6000\n  sources:\n  - id: arxiv\n\
+  \    adapter: arxiv\n    entry_url: https://export.arxiv.org/api/query\n  - id:\
+  \ letta\n    adapter: letta\n    entry_url: https://www.letta.com/blog/\n    sitemap_url:\
+  \ https://www.letta.com/sitemap.xml\n    sitemap_max_pages: 5\n  - id: langchain\n\
+  \    adapter: langchain\n    entry_url: https://www.langchain.com/blog\n    sitemap_url:\
+  \ https://www.langchain.com/sitemap.xml\n    sitemap_max_pages: 5\n  - id: huggingface-blog\n\
+  \    adapter: rss\n    publisher: Hugging Face Blog\n    entry_url: https://huggingface.co/blog/feed.xml\n\
+  \    allowed_hosts:\n    - huggingface.co\n  - id: meituan-tech\n    adapter: rss\n\
+  \    publisher: 美团技术团队\n    entry_url: https://tech.meituan.com/feed/\n    allowed_hosts:\n\
+  \    - tech.meituan.com\n  - id: ruanyifeng-blog\n    adapter: rss\n    publisher:\
+  \ 阮一峰的网络日志\n    entry_url: https://www.ruanyifeng.com/blog/atom.xml\n    allowed_hosts:\n\
+  \    - www.ruanyifeng.com\nmodels:\n  research: gpt-6.1-sol\n  insight: gpt-6.1-sol\n\
+  \  review: gpt-6-astra\nbudget:\n  max_calls_per_cycle: 100\n  research_max_calls:\
+  \ 100\n  insight_max_calls: 100\n  max_calls_per_item: 100\n  max_input_chars: 600000\n\
+  \  max_output_chars: 24000\n  timeout_seconds: 240\n  max_revisions: 1\nhistory:\n\
+  \  lookback_days: 180\n  max_documents: 30\n"
+research_config_sha256: c5c014384168d5c76dedf6a5d51d5eff5ed02ff922c09da3da6bd9556da35445
+insight_config_path: config/local/automation/world-model-20261123-0900/insight.yaml
+insight_config:
+  schema_version: 1
+  mode: codex_insight_test
+  backend: codex
+  topic: world-model
+  topics_file: config/local/automation/world-model-20261123-0900/topics.yaml
+  models:
+    generation: gpt-6.1-sol
+    review: gpt-6-astra
+  codex:
+    driver: python_sdk
+    sdk_version: 0.163.0
+    runtime: bundled
+    auth_source: researchdesk_siwc
+    max_requests_per_task: 100
+    timeout_seconds: 240
+  review_policy: advisory_review
+  prompts:
+    version: codex-insight-v3
+  history:
+    lookback_days: 180
+  generation:
+    target_words:
+    - 700
+    - 1200
+    min_insights: 1
+  limits:
+    max_agent_turns: 4
+    max_revisions: 1
+insight_config_yaml_text: "schema_version: 1\nmode: codex_insight_test\nbackend: codex\n\
+  topic: world-model\ntopics_file: config/local/automation/world-model-20261123-0900/topics.yaml\n\
+  models:\n  generation: gpt-6.1-sol\n  review: gpt-6-astra\ncodex:\n  driver: python_sdk\n\
+  \  sdk_version: 0.163.0\n  runtime: bundled\n  auth_source: researchdesk_siwc\n\
+  \  max_requests_per_task: 100\n  timeout_seconds: 240\nreview_policy: advisory_review\n\
+  prompts:\n  version: codex-insight-v3\nhistory:\n  lookback_days: 180\ngeneration:\n\
+  \  target_words:\n  - 700\n  - 1200\n  min_insights: 1\nlimits:\n  max_agent_turns:\
+  \ 4\n  max_revisions: 1\n"
+insight_config_sha256: b46a75c9e89f17a652eb66b8c95e1ef088c11602275149de9ec1d252184a81e5
+writing_started: false
+publish_authorized: false
+base_commit: eedcabf5abef8b7bfaf614eafb1c7d67a92aa48b

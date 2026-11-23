@@ -1,0 +1,55 @@
+binding: 901aa579e97fb909603fb3779039a5aec6349311e966a71e1abf37232b1ddbb1
+result:
+  text: "{\n  \"checks\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A5\", \"A10\", \"A11\"], \"reason\": \"引用支持重建参照和尺度拟合可能吸收误差，也支持参照独立不等于测量过程完全不使用生成视频。\"\
+    },\n    {\"claim_index\": 1, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A14\", \"A16\"], \"reason\": \"场景、视图、深度来源及视频数量均与原文一致。\"},\n    {\"claim_index\"\
+    : 2, \"verdict\": \"supported\", \"evidence_ids\": [\"A15\", \"A17\"], \"reason\"\
+    : \"动作类型、步数、随机种子、路线配对及接口类别均有直接依据。\"},\n    {\"claim_index\": 3, \"verdict\": \"\
+    supported\", \"evidence_ids\": [\"A19\", \"A20\"], \"reason\": \"锚点构造、互斥划分、跟踪器、相机拟合及角度残差定义与原文一致。\"\
+    },\n    {\"claim_index\": 4, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A20\", \"A28\"], \"reason\": \"引用明确说明使用恢复相机、每模型20条路线的刚性对照及比值为1的含义。\"},\n    {\"\
+    claim_index\": 5, \"verdict\": \"supported\", \"evidence_ids\": [\"A21\"], \"\
+    reason\": \"校准粒度、步幅公式及不跨起始视图比较的说明均有直接支持。\"},\n    {\"claim_index\": 6, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A21\", \"A22\"], \"reason\": \"Pace ratio、评分映射、评价步数及零分规则均符合正文。\"\
+    },\n    {\"claim_index\": 7, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A25\", \"A26\"], \"reason\": \"预测路径不拟合路线参数、停滞阈值、Near条件及Composition评分范围均被引用支持。\"\
+    },\n    {\"claim_index\": 8, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A28\"], \"reason\": \"准确区分初始真实几何残差、固定深度错误与动态变形；数值和作者解释均有依据。\"},\n    {\"claim_index\"\
+    : 9, \"verdict\": \"supported\", \"evidence_ids\": [\"A29\"], \"reason\": \"两项Spearman相关系数及无排序关联的表述均与原文一致。\"\
+    },\n    {\"claim_index\": 10, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A23\", \"A27\", \"A30\"], \"reason\": \"稳定区间内的模型数量、DreamX-World比值及AlayaWorld不排名原因均有直接依据。\"\
+    },\n    {\"claim_index\": 11, \"verdict\": \"unsupported\", \"evidence_ids\":\
+    \ [\"A23\", \"A31\"], \"reason\": \"所列数值正确，但“优于除上述两者外的相机位姿接口模型”未限定指标。Matrix-Game\
+    \ 3.0的Near确实更高，但其Composition score为59.3，低于SolarWM的66.1，因此不能概括为在所列组合指标上均优于其他相机接口模型。\"\
+    },\n    {\"claim_index\": 12, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A31\", \"A32\"], \"reason\": \"停滞数量、终点误差数量、动作切换现象及跨种子误差比值均由正文报告支持；附录实验细节未提供。\"\
+    },\n    {\"claim_index\": 13, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A29\", \"A30\", \"A31\"], \"reason\": \"作为分别验证三类能力的研究建议，该推论合理；不应将其理解为三类能力已被证明统计独立。\"\
+    },\n    {\"claim_index\": 14, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A34\"], \"reason\": \"误差百分比和控制变量实验响应均与正文报告一致；误差归一化和完整扰动设置需附录才能进一步核验。\"},\n   \
+    \ {\"claim_index\": 15, \"verdict\": \"supported\", \"evidence_ids\": [\"A28\"\
+    , \"A34\", \"A35\"], \"reason\": \"统一误报率、检测率和模型区分数量均正确，并保留了固定深度错误不等于动态变形的必要限定。\"\
+    },\n    {\"claim_index\": 16, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A35\"], \"reason\": \"盲评人数、样本规模、κ、AUC和39对刚性偏好结果均有直接支持；完整人工评价流程未包含在材料中。\"},\n \
+    \   {\"claim_index\": 17, \"verdict\": \"supported\", \"evidence_ids\": [\"A23\"\
+    , \"A36\"], \"reason\": \"微调方法、训练规模、停滞率和评分改善均符合原文，并正确区分非蒸馏基础模型与表2发布模型的基线。\"},\n\
+    \    {\"claim_index\": 18, \"verdict\": \"supported\", \"evidence_ids\": [\"A36\"\
+    ], \"reason\": \"真实视图上的收益和扰动步长保留约五分之四改善有直接依据；最后一句是与实验相容的谨慎机制推论，而非已隔离验证的机制结论。\"\
+    },\n    {\"claim_index\": 19, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A28\", \"A31\", \"A37\"], \"reason\": \"原文以跨模型观察提出设计线索，候选保留相关性与因果性的区别是适当的；所提供正文没有隔离这些设计因素的受控比较。\"\
+    }\n  ],\n  \"issues\": [\n    {\n      \"location\": \"candidate.claims[11]\"\
+    ,\n      \"reason\": \"将Near排名优势泛化为组合能力或Composition score优势，会与表2中SolarWM的分数冲突。\"\
+    ,\n      \"suggestion\": \"改为“Matrix-Game 3.0的Near高于除上述两者外的相机位姿接口模型；其Composition\
+    \ score低于SolarWM，但高于其余相机位姿接口模型”。\"\n    },\n    {\n      \"location\": \"candidate.claims[18].kind\"\
+    ,\n      \"reason\": \"前半段是作者报告，最后关于持续产生运动的重要性的判断属于候选推论；整个条目标为author_claim略微混淆来源。\"\
+    ,\n      \"suggestion\": \"拆分事实报告与机制推论，或明确写成“据此可推测”。\"\n    },\n    {\n      \"\
+    location\": \"证据覆盖与独立核验范围\",\n      \"reason\": \"所给材料只有正文及附录目录，不能核验正文所引附录中的实现参数、完整消融、统计区间和人工评价流程；外部论文页面、代码、数据及复现结果也未独立核验。本次supported表示所给原文支持该陈述，不代表实验结果得到独立验证。\"\
+    ,\n      \"suggestion\": \"候选已正确披露这些限制；若用于实现或复现实验，应补充附录B、C、G、H、I、J及公开代码中的对应证据。\"\
+    \n    }\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_02aaa86aa4e1d773016b0402393e8887d0bb45adfa2aefd540
+  usage:
+    input_tokens: 17574
+    output_tokens: 1683
+    total_tokens: 19257

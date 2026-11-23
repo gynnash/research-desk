@@ -1,0 +1,153 @@
+schema_version: 1
+mode: research_cycle_test
+backend: chatgpt_plan
+cycle_id: world-model-20261123-0900
+topic: world-model
+config:
+  schema_version: 1
+  mode: research_cycle_test
+  backend: chatgpt_plan
+  topic: world-model
+  topics_file: config/local/automation/world-model-20261123-0900/topics.yaml
+  archive: true
+  presentation: technical_article
+  reading:
+    mode: full_text_required
+    paper_max_chars: 200000
+    blog_max_chars: 200000
+  window:
+    mode: rolling
+    days: 60
+  selection:
+    mode: community_attention
+    min_score: 0.1
+    max_requests: 240
+  discovery:
+    max_candidates: 80
+    max_documents: 10
+    max_per_source: 5
+    max_per_kind: 5
+    evidence_max_chars: 6000
+    sources:
+    - id: arxiv
+      adapter: arxiv
+      entry_url: https://export.arxiv.org/api/query
+    - id: letta
+      adapter: letta
+      entry_url: https://www.letta.com/blog/
+      sitemap_url: https://www.letta.com/sitemap.xml
+      sitemap_max_pages: 5
+    - id: langchain
+      adapter: langchain
+      entry_url: https://www.langchain.com/blog
+      sitemap_url: https://www.langchain.com/sitemap.xml
+      sitemap_max_pages: 5
+    - id: huggingface-blog
+      adapter: rss
+      publisher: Hugging Face Blog
+      entry_url: https://huggingface.co/blog/feed.xml
+      allowed_hosts:
+      - huggingface.co
+    - id: meituan-tech
+      adapter: rss
+      publisher: 美团技术团队
+      entry_url: https://tech.meituan.com/feed/
+      allowed_hosts:
+      - tech.meituan.com
+    - id: ruanyifeng-blog
+      adapter: rss
+      publisher: 阮一峰的网络日志
+      entry_url: https://www.ruanyifeng.com/blog/atom.xml
+      allowed_hosts:
+      - www.ruanyifeng.com
+  models:
+    research: gpt-6.1-sol
+    insight: gpt-6.1-sol
+    review: gpt-6-astra
+  budget:
+    max_calls_per_cycle: 100
+    research_max_calls: 100
+    insight_max_calls: 100
+    max_calls_per_item: 100
+    max_input_chars: 600000
+    max_output_chars: 24000
+    timeout_seconds: 240
+    max_revisions: 1
+  history:
+    lookback_days: 180
+    max_documents: 30
+  _config_path: config/local/automation/world-model-20261123-0900/cycle.yaml
+  _config_sha256: c5c014384168d5c76dedf6a5d51d5eff5ed02ff922c09da3da6bd9556da35445
+  _topics_sha256: c941fb03f88265dc7c3f6fe4aaab2ab4b26f7c83deb804e9f061d4f52a3cef19
+window_start: '2026-09-24T08:55:41.368796+00:00'
+window_end: '2026-11-23T08:55:41.368796+00:00'
+protected_notes:
+  reports/test/agent_memory/research-batches/agent_memory-20261109-0900/items/arxiv-6f0f57c922e8/report.md: b487f5db366757762a629cc6f6ca7e2ed4278b2f8256f9b4d64f45e7d7964489
+  reports/test/agent_memory/research-batches/agent_memory-20261109-0900/items/langchain-d55b0b25ce79/report.md: 8ae29152d0714e70bdd166b3f0ac61ab643f9395ebad20badcbf33c56923192d
+  reports/test/agent_memory/research-batches/agent_memory-20261109-0900/items/arxiv-c9ee1ae11513/report.md: 76e61c1be8fc6bd17ba2e96ac7173b07880fa6c648909a3f3c238e487e66f753
+  reports/test/agent_memory/research-batches/agent_memory-20261109-0900/items/arxiv-e05d9eb84420/report.md: c3fa49f010a4bfc0b5a51f5b996240443f3338b6c5cac04ef10574128622c7c1
+  reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/arxiv-4b1c2f5b3376/report.md: 282bcfbc59b9cc25caeae9afec8f4f3d63f1b2c75bcfa73260c4cb1ecf65ecfd
+  reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/langchain-7017859e4508/report.md: 852c0e5df60d78941fdf89dd953e8e8eeb53f392c70296af2d7023aca014c670
+  reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/arxiv-fb78126285ad/report.md: 3b5292e71113dc6d730da5bdd9655c1ae8e8ba8c5f7452e14d2e5497d8f7bb95
+  reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/langchain-015544c923ee/report.md: 5c19d00ac46cbd1dcb66e6a3c5bc46fc398a4dcedbc18a847393a05e48c30021
+  reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/langchain-64288aa5d653/report.md: b6c147b745fc54e72daea9cf47b8b200f9eb534fcc45494a7cc14db491486de4
+  reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/arxiv-40a9ee65c3e0/report.md: 8bfea318e1cc7b1f30607c9cfbff3c623e92689e2ee8941bd338688e51a68171
+  reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/arxiv-83570f3e148f/report.md: 7f829ce3bce3bb2fe10d60f1ff7b16c2a3b9e33b648dd3e29ae7d3a2c5ea9dfd
+  reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/langchain-fb2f55573b1a/report.md: f55ecba8165982b4e299455df4050cc3e5cd646add77814032003558042726d0
+  reports/test/agent_memory/research-batches/agent_memory-20261116-0900/items/arxiv-5c6ba19e21f2/report.md: cb7ca8c0e97e07851c10489c22cf5567a9f43c522b16d5935d3281a6c9e0e503
+  reports/test/agent_memory/research-batches/agent_memory-20261116-0900/items/arxiv-b26337f8b588/report.md: 45e1b2e39c4b73d14f35701970723799b1b12b7237c9e0859534106d039a5849
+  reports/test/agent_memory/research-batches/agent_memory-manual-20261108-145358/items/arxiv-310b98d3c9bc/report.md: 068a98bab4dd6b303ae4b09abbe8ab78694bf7a050a848f764489cbe096e70ff
+  reports/test/agent_memory/research-batches/agent_memory-manual-20261108-145358/items/arxiv-244ddaafb793/report.md: a42c424986e7fde6e131e238cb616cacd6a0b874289ba533df3fc975c92a2c5f
+  reports/test/agent_memory/research-batches/agent_memory-manual-20261108-145358/items/arxiv-1b2c6c25ca02/report.md: 87c712a70c3403b12f3c4576914de9daa3946a4c6fa88d3016bcca980f799bc3
+  reports/test/agent_memory/research-batches/agent_memory-manual-20261108-145358/items/arxiv-b3ecb03a2b96/report.md: e98b48cf9fa624351692e2d563ea609631f1b1635e2f99e7f1cff566dc03baff
+  reports/test/agent_memory/research-batches/agent_memory-manual-20261108-145358/items/arxiv-347d26e2053b/report.md: c6feb6ffdeffa4efc3e3983d318efdbb1075c10f8ff1c0a3ee19cf9c54f661f7
+  insights/agent_memory/来源标识应支持证据恢复-而不只是标注出处~agent_memory-20261109-0900/找到记忆之后-还要恢复足够的证据.md: 65231b0783095afb6eb125e0c87651bcb04e7e828a00a890b1d59f892d20de79
+  insights/agent_memory/agent_memory-manual-20261108-145358/report.md: bb83e1ce9e9d1943f8d1124c2ad6dd6d5be69f5865c75ff7f1a106819316543c
+  insights/test/agent_memory/agent_memory-20261109-0900/report.md: 567978eeacf52834f6cdd2d8d75a32e64a45caa94f0f4060feb834c063f500b8
+  insights/test/agent_memory/agent_memory-manual-20261108-145358/report.md: 02f524355fdaa9490bd92249c16d5e89dc4b2757df883dad15c71ebf729cf6d9
+  articles/agent_memory/agent_memory-manual-20261108-145358-topic-1.md: 7f590b2c625a09dd4c79937037044f3e350b6b19d8eb135be8ed79bd53bf8218
+  articles/test/agent_memory/agent_memory-manual-20261108-145358/topic-1.md: c3a8c5b4055888e24ec0f4a54efd1b79346deb4f158f09ddf4cbca34e4aeb652
+  collection/README.md: 6b28ec414625172e2b04864f463ed732671cc939f34dd9bd902e8cefd34e1710
+  collection/agent_memory/README.md: ccf55c9a7f47fe66a2376cf2541708610c13807847d61e1f17f7a531590d205a
+  collection/agent_memory/agent_memory-20261109-0900/items/arxiv-6f0f57c922e8/original.md: 3188a3fb31392918aa24fa7b952543b50a8bd91e243c3772dbd99762e02ccab0
+  collection/agent_memory/agent_memory-20261109-0900/items/langchain-d55b0b25ce79/original.md: 4ac8f9a702154b548e9c819b0cfb026310a2c225c245370a4b2c51a3714258b7
+  collection/agent_memory/agent_memory-20261109-0900/items/arxiv-c9ee1ae11513/original.md: 94be3854d7491405e98e69a221a3cb7b73b194c5840b53fc6f2462c46463a543
+  collection/agent_memory/agent_memory-20261109-0900/items/arxiv-e05d9eb84420/original.md: 96cb74b7c08061b336a9a812fc57b5ab98dda3a19da20fb625fbc3b227ca5c9e
+  collection/agent_memory/agent_memory-20261123-0900/items/arxiv-4b1c2f5b3376/original.md: bfa469418987fd85677bd45c2af2264f724d75f8fdc421e5d90972c16c352416
+  collection/agent_memory/agent_memory-20261123-0900/items/langchain-7017859e4508/original.md: 497a719fb0dd4333cf521408bfd6f65ea24de454dd0d11f7c3d07a68622aa71d
+  collection/agent_memory/agent_memory-20261123-0900/items/arxiv-96e1978f3f8e/original.md: 0abb50ff89d38dca647c0365c0d7ac25da30bad04bec4e822ddf05a3628df3ac
+  collection/agent_memory/agent_memory-20261123-0900/items/arxiv-fb78126285ad/original.md: 1a17da737070bf71e69729bb315faa8726065b2cfd025eec23580fbbfb2e33b5
+  collection/agent_memory/agent_memory-20261123-0900/items/langchain-015544c923ee/original.md: 3cee1dfbe9b1fccd4aa8d0aa59e4127057640b4c7b072a31e9eb827a2ce32aee
+  collection/agent_memory/agent_memory-20261123-0900/items/langchain-64288aa5d653/original.md: ce5cd9cbfb941c2afe48b28534727c1ebebc7dfce180df21ed7e1a4148c12beb
+  collection/agent_memory/agent_memory-20261123-0900/items/arxiv-40a9ee65c3e0/original.md: aa1229bc572afbc21f8ea9ef115bcc2d1b3e33c144bb17e8f6725e542bbb6c74
+  collection/agent_memory/agent_memory-20261123-0900/items/arxiv-83570f3e148f/original.md: 98fe58414d94c3b3bfa1c4e71ac7582239af4fdb6651641a75e86248e016d479
+  collection/agent_memory/agent_memory-20261123-0900/items/langchain-fb2f55573b1a/original.md: aa5d64a16ec6e99c335ea5c5411e59f6aeec3e329193c91814a1ca96650dc7fd
+  collection/agent_memory/agent_memory-20261116-0900/items/arxiv-d651dfeeaafe/original.md: 346213b987ed99af066e3b70c3e670b5bfbc51316fd82819f93fd4e0568e1789
+  collection/agent_memory/agent_memory-20261116-0900/items/arxiv-5c6ba19e21f2/original.md: 5f4ecdb12a2a6829eda0d480e969ff64cec9716c43e5cd84a002f291701d6ecd
+  collection/agent_memory/agent_memory-20261116-0900/items/arxiv-b26337f8b588/original.md: 0350727d4f01ff526b54e9dcf1251896368fb28b6b5215663d90e92ac6fccc3b
+  collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-310b98d3c9bc/original.md: d831abb5105ac3921fe1bddd3e2c5326ad2a8d1bc73bb13f98b956ce1fce8bd6
+  collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-244ddaafb793/original.md: 4ca3ca50b131b8b4542185625738f146dcc25ebfb109594b2c8e69659817424b
+  collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-1b2c6c25ca02/original.md: 184f29dbeca29fb50909609c5760ecbe48fad3293d79b76370bea3c32d770fa7
+  collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-b3ecb03a2b96/original.md: d5777c631ffb22fd94f4e7c3ef8b1243677809d3ded17e8fa8b9e5e0a127c061
+  collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-347d26e2053b/original.md: c44cfc81f946775ff83e0cb9578661ed5eb16a3cd85aacc48afddfd72945c934
+  summary/README.md: 7f028a3170b0f754c6be7deb8a2c6936ff0f0f045196fbf0a106d9b0ed55b5fd
+  summary/agent_memory/README.md: 327df676215679f716588f4438892a3597cbf64e9fc34cfe1063dce49b1d391c
+  summary/agent_memory/先定位经历-再检查原始证据~agent_memory-20261109-0900/按来源分配预算-再编译证据~arxiv-e05d9eb84420.md: 9efd89ce9f319203632dd72cea417f98510ec9da0021324e0a2fc8ff0a4eefff
+  summary/agent_memory/先定位经历-再检查原始证据~agent_memory-20261109-0900/比较预先抽取与按需读取~arxiv-c9ee1ae11513.md: 0d186d4690d8160d28646b2847faafa632888a69cdfae9f5c0d445a5e8208640
+  summary/agent_memory/先定位经历-再检查原始证据~agent_memory-20261109-0900/先定位经历-再检查原始证据~arxiv-6f0f57c922e8.md: 03365b7d9077122d20daf5a074f9cc4ea06147393d9451220135a252e32da991
+  summary/agent_memory/先定位经历-再检查原始证据~agent_memory-20261109-0900/共享知识与个人上下文分层保存~langchain-d55b0b25ce79.md: 36172f93ff6a6fe6fc2cd571d59cbbf0896b0c4435d245a9affc6715e676e8f0
+  summary/agent_memory/保留记录-整合索引~agent_memory-20261116-0900/保留记录-整合索引~arxiv-b26337f8b588.md: 402784fb45365269f62f8c25f41e0662d640472f065491405c5fcd24ee67fa10
+  summary/agent_memory/保留记录-整合索引~agent_memory-20261116-0900/隔离跨会话的记忆影响~arxiv-5c6ba19e21f2.md: cfcd5ce565582f6e753229a0a1a7cea232449c5fbfb99efaa1caa4649320e0fc
+  summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/RSPM-Recursive-Self-Pr~arxiv-40a9ee65c3e0.md: ad5d87e9d668f2c17770b95f694f9b546e7bf4d8b073b2c9efb69ae1ae37e1e2
+  summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/MemDerive-是面向演化历史中派生状态~arxiv-83570f3e148f.md: efb3811355c521d20497bd113c67d65540c8a8776b2a3be87f07f4272287b6ae
+  summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/本文是一篇带合成语料实验的技术博客~langchain-7017859e4508.md: 2be316b8637bdaccfc3548aad23385bf25176fe5ea4de1a8b81fbc57be9cbdf6
+  summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/本文是-LangChain-的产品与活动通讯~langchain-fb2f55573b1a.md: 10da4be894d78c76a9391f88a6d5745bae8a75b6a6477ea76f4d7b87e9b6d13b
+  summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/本文研究智能体记忆服务的读取边界~arxiv-fb78126285ad.md: 35defe8b80082a1aa2d4a46226b3ef5fa1649a84d6b54edd38e8c6670bb83077
+  summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/这是一篇-LangChain-产品更新公告~langchain-64288aa5d653.md: 44c61363c60ff431ff374399417b5175a135092f5ba9fb40e3f06a4fd915eae7
+  summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/PACE-Mem-研究多模态智能体长期记忆的~arxiv-4b1c2f5b3376.md: 334133b97b6464c384c10ad7a075f326ce03b513cb9a440537c01c7cc73766b9
+  summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/这是一篇有实质实现细节的设计智能体工程博客~langchain-015544c923ee.md: 545d86fc23dad6a66a005867bca4605fac31c80613ed0d4a322bb5f724dc3efe
+  summary/agent_memory/agent_memory-manual-20261108-145358/arxiv-b3ecb03a2b96.md: 0373fc7619ecc41ec2602aa864835f353d289cee04a262a4123fd918ed75ddd0
+  summary/agent_memory/agent_memory-manual-20261108-145358/arxiv-347d26e2053b.md: 8104f7235fc4c4e71b99cd33b2205facaaf90aa5f14e697a769c889a7224c49d
+  summary/agent_memory/agent_memory-manual-20261108-145358/arxiv-1b2c6c25ca02.md: 6213ad55eeff0f5a516fac950622b72d099bf33e315207a165eb0f7b7e9be768
+  summary/agent_memory/agent_memory-manual-20261108-145358/arxiv-244ddaafb793.md: 4ba341d5da201718d7b04bd979c2809403367b18b4a9c0d0f049a16c07f4b7de
+production_accepted: false

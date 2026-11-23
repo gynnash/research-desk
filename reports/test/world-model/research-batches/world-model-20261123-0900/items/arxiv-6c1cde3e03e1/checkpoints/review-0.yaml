@@ -1,0 +1,51 @@
+binding: 57fa59f8c1918206c8f124f64b9c6bff8265a1c884d4c4a87b73d42cac5d693f
+result:
+  text: "{\n  \"checks\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A3\", \"A4\", \"A9\"]},\n    {\"claim_index\": 1, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A11\"]},\n    {\"claim_index\": 2, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A11\", \"A24\", \"A32\", \"A35\"]},\n  \
+    \  {\"claim_index\": 3, \"verdict\": \"supported\", \"evidence_ids\": [\"A13\"\
+    ]},\n    {\"claim_index\": 4, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A14\", \"A17\"]},\n    {\"claim_index\": 5, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A15\"]},\n    {\"claim_index\": 6, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A15\", \"A16\", \"A20\"]},\n    {\"claim_index\": 7, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A18\", \"A19\"]},\n    {\"claim_index\": 8, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A15\", \"A17\", \"A19\"]},\n    {\"claim_index\"\
+    : 9, \"verdict\": \"unsupported\", \"evidence_ids\": [\"A18\"]},\n    {\"claim_index\"\
+    : 10, \"verdict\": \"supported\", \"evidence_ids\": [\"A22\", \"A36\"]},\n   \
+    \ {\"claim_index\": 11, \"verdict\": \"supported\", \"evidence_ids\": [\"A8\"\
+    , \"A9\", \"A23\", \"A24\"]},\n    {\"claim_index\": 12, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A24\", \"A25\"]},\n    {\"claim_index\": 13, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A24\", \"A25\"]},\n    {\"claim_index\"\
+    : 14, \"verdict\": \"supported\", \"evidence_ids\": [\"A26\", \"A27\"]},\n   \
+    \ {\"claim_index\": 15, \"verdict\": \"supported\", \"evidence_ids\": [\"A27\"\
+    ]},\n    {\"claim_index\": 16, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A28\"]},\n    {\"claim_index\": 17, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A29\", \"A30\"]},\n    {\"claim_index\": 18, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A9\", \"A23\", \"A26\", \"A27\"]},\n    {\"claim_index\"\
+    : 19, \"verdict\": \"supported\", \"evidence_ids\": [\"A11\", \"A13\", \"A14\"\
+    , \"A29\"]}\n  ],\n  \"issues\": [\n    {\n      \"location\": \"claims[9]\",\n\
+    \      \"reason\": \"A18 表述的是充分条件：当观测和执行动作携带扰动及上下文中所有相关结果信息时，复现真实未来分布的模型可取得零损失。候选的“还要求”将其提升为必要条件；有限特征矩也可能在该信息条件不满足时偶然匹配。关于\
+    \ play 策略观测更多、条件仅近似成立的部分有直接依据。\",\n      \"suggestion\": \"改为“作者给出一个取得零辅助损失的充分条件：……；并指出该条件在实验中仅近似成立”。\"\
+    \n    },\n    {\n      \"location\": \"claims[8]\",\n      \"reason\": \"该结论可由有限特征均值匹配及跨上下文平均的公式推出，引用足以支持其作为推论，但原文未直接展示上下文误差抵消的实验或反例。\"\
+    ,\n      \"suggestion\": \"保留 inference 标记，将误差抵消明确表述为目标形式允许的可能性，而非已观察到的现象。\"\n\
+    \    },\n    {\n      \"location\": \"claims[14]\",\n      \"reason\": \"A26 支持固定策略检查点集合和评分器，而非不同世界模型下每轮实际候选动作数值完全相同。执行轨迹及当前观测变化后，同一策略集合仍可能产生不同候选。\"\
+    ,\n      \"suggestion\": \"将“固定……候选动作集合”改为“固定由五个策略检查点构成的候选提议策略集合”。\"\n    },\n\
+    \    {\n      \"location\": \"claims[15] 与原文 A2\",\n      \"reason\": \"候选准确遵循\
+    \ A27：UR5e 增益为 8.3 个百分点，ALOHA-2 为 8.4 个百分点。但原文摘要 A2 的“up to 8.3%”与正文最大值及单位表达不完全一致。\"\
+    ,\n      \"suggestion\": \"继续采用正文逐设置数值和百分点单位，不以摘要的“最高 8.3%”概括全部规划结果。\"\n    },\n\
+    \    {\n      \"location\": \"claims[12]–claims[17]\",\n      \"reason\": \"引用支持作者报告的点估计、比较和消融结果，但提供材料没有主要结果的置信区间、多随机种子方差或显著性检验。特征定位与消融也不足以证明完整交互语义或普遍因果正确性；候选已基本保留这些边界。\"\
+    ,\n      \"suggestion\": \"若需进一步判断效果稳定性，补充各任务试验数、逐种子结果、成功率及相关系数的不确定性，并核验图3、图4原始数据。\"\
+    \n    },\n    {\n      \"location\": \"claims[19]\",\n      \"reason\": \"已知扰动及日志需求得到\
+    \ A11、A14 支持；固定特征覆盖任务变化是合理的适用性推论。对新场景和覆盖外动作“未提供明确保证”的判断应限于所给正文，不能代表已审阅被省略的附录。\"\
+    ,\n      \"suggestion\": \"将范围写为“所给正文未提供明确的分布外泛化保证”。\"\n    },\n    {\n      \"\
+    location\": \"整体核验范围与 candidate.limitations\",\n      \"reason\": \"本次核验仅确认候选与\
+    \ A1–A36 的一致性。附录、代码、原始实验数据及外部论文页面真实性未独立核验；正文对附录的指引不能替代对完整特征库、估计器推导、采样配置和训练成本的检查。候选已明确披露这些缺口。\"\
+    ,\n      \"suggestion\": \"后续复现审阅优先补充附录 A.1、A.3、A.5–A.10 和附录 B，区分正文有据与实现、理论细节尚未核验。\"\
+    \n    }\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_02afaeb88f8792d0016b0401d1395087d084ccde07015b917f
+  usage:
+    input_tokens: 16198
+    output_tokens: 1502
+    total_tokens: 17700

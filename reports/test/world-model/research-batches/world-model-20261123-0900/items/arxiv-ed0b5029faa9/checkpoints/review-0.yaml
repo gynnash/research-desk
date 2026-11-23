@@ -1,0 +1,46 @@
+binding: e4244a19e24c191073303776e144d97601accce47f62c085bb3a4ffedbb96700
+result:
+  text: "{\n  \"checks\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A5\"]},\n    {\"claim_index\": 1, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A6\", \"A8\", \"A12\"]},\n    {\"claim_index\": 2, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A8\"]},\n    {\"claim_index\": 3, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A6\", \"A8\"]},\n    {\"claim_index\": 4,\
+    \ \"verdict\": \"supported\", \"evidence_ids\": [\"A4\", \"A8\", \"A10\"]},\n\
+    \    {\"claim_index\": 5, \"verdict\": \"supported\", \"evidence_ids\": [\"A3\"\
+    , \"A8\", \"A10\"]},\n    {\"claim_index\": 6, \"verdict\": \"supported\", \"\
+    evidence_ids\": [\"A4\"]},\n    {\"claim_index\": 7, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A9\"]},\n    {\"claim_index\": 8, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A3\", \"A9\"]},\n    {\"claim_index\": 9, \"verdict\":\
+    \ \"supported\", \"evidence_ids\": [\"A6\", \"A10\"]},\n    {\"claim_index\":\
+    \ 10, \"verdict\": \"supported\", \"evidence_ids\": [\"A6\"]},\n    {\"claim_index\"\
+    : 11, \"verdict\": \"supported\", \"evidence_ids\": [\"A6\", \"A8\"]},\n    {\"\
+    claim_index\": 12, \"verdict\": \"supported\", \"evidence_ids\": [\"A4\", \"A8\"\
+    ]},\n    {\"claim_index\": 13, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A3\", \"A12\"]},\n    {\"claim_index\": 14, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A7\", \"A10\", \"A15\", \"A16\"]},\n    {\"claim_index\": 15, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A7\", \"A15\"]}\n  ],\n  \"issues\": [\n\
+    \    {\n      \"location\": \"整体审阅范围\",\n      \"reason\": \"各条结论均能获得所给文字支持，包括明确标记的作者主张及有限推论；supported\
+    \ 仅表示与所给原文一致，不表示论文真实性、实验结果或实现已经独立验证。来源网页、元数据及模型组件的实际可获取性均无法据本材料核验。\",\n      \"\
+    suggestion\": \"保留候选中“作者报告”和“所给材料”的范围限定。\"\n    },\n    {\n      \"location\"\
+    : \"reading_scope、coverage 与 candidate.limitations[0]\",\n      \"reason\": \"\
+    材料虽标为 full_text 和完整抽取，但正文实际结束于第 2.3 节及表 1 的说明，且多处交叉引用为空。候选正确识别了这一证据缺口，不能将抽取元数据视为完整方法和实验已提供的证明。\"\
+    ,\n      \"suggestion\": \"补充方法、实验、命题证明、完整表格及附录后再开展实现与结果核查。\"\n    },\n    {\n\
+    \      \"location\": \"claims[3]、claims[5]\",\n      \"reason\": \"引用支持流程概述和作者提出的结构性保证，但没有提供掩码、配准、混合、检查及修订查询的完整定义，也没有命题\
+    \ 1–3 的证明。因此只能核对作者如何描述机制，不能验证所有实现条件下均满足这些保证。\",\n      \"suggestion\": \"补充状态更新公式、提交规则及证明，区分设计保证与实现正确性。\"\
+    \n    },\n    {\n      \"location\": \"claims[4]、claims[6]、claims[7]、claims[8]\"\
+    ,\n      \"reason\": \"数值与引用一致，48.2 个百分点的计算也正确；但缺少盲评协议、完成标准、指标定义、完整结果表及统计不确定性。97\
+    \ 次局部编辑的结论仅针对通过检查的样本，候选已正确保留该条件。\",\n      \"suggestion\": \"补充样本构成、基线配置、评审流程、拒绝与重试统计，避免将状态局部性或相对排名解释为总体请求成功率。\"\
+    \n    },\n    {\n      \"location\": \"claims[9]、claims[10]、claims[11]\",\n  \
+    \    \"reason\": \"多轮示例和失败后保持状态均有文字支持；21 次请求的结果仅见贡献段陈述。由此推导生成与状态管理解耦是合理的机制分析，但单个失败示例不足以单独验证所有失败类型均能可靠回滚。\"\
+    ,\n      \"suggestion\": \"如需把失败不提交表述为经过验证的普遍性质，应补充异常处理规则及失败案例统计。\"\n    },\n\
+    \    {\n      \"location\": \"claims[12]\",\n      \"reason\": \"区域外像素不变不等于语义或物理正确，是有依据的证据边界判断。反射、阴影属于候选用于说明“必要效果”的推论性例子，原文未直接展示其处理效果。\"\
+    ,\n      \"suggestion\": \"继续保留条件式表述；若要主张系统能正确处理此类效果，需要专项案例或评测。\"\n    },\n  \
+    \  {\n      \"location\": \"claims[14]、claims[15]\",\n      \"reason\": \"引用支持作者的优先性定位及当前证据主要涉及编辑与场景恢复。表格说明采用能力是否被来源记载的口径，且实际表格行未提供，因此无法独立确认“首个”或穷尽其他系统能力；当前材料也不能用于断言本系统不具备未评测的能力。\"\
+    ,\n      \"suggestion\": \"保留“作者定位”和“尚不足以证明”的措辞，不升级为独立确认的优先性或能力缺失结论。\"\n    }\n\
+    \  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0ccba07664f150bd016b04016cf99087d0907bf612f290c6b3
+  usage:
+    input_tokens: 7165
+    output_tokens: 1339
+    total_tokens: 8504

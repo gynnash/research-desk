@@ -1,0 +1,60 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+topics_file: config/local/automation/world-model-20261123-0900/topics.yaml
+models:
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+budget:
+  max_documents: 5
+  max_calls_per_item: 100
+  max_calls_per_batch: 100
+  month_max_calls: 100
+  max_input_chars: 600000
+  max_output_chars: 24000
+  timeout_seconds: 240
+  max_revisions: 1
+prompts:
+  version: research-batch-v7
+sources:
+- id: arxiv-7fe4262b0bd2
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.27963v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-5533775e747c
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.24869v2
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-ed0b5029faa9
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.24193v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-6c1cde3e03e1
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.25980v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-145446ba5ea7
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.24408v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
