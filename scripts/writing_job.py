@@ -480,7 +480,7 @@ def main():
             result = dispatch(args.source, args.base_commit, args.approval_id, args.artifact,
                               args.max_new_calls, github_output=args.github_output)
             print(json.dumps(result))
-            return 0 if result['status'] == 'test_accepted' else 1
+            return 0 if result['status'] in {'test_accepted', 'no_evidence'} else 1
         if args.command == 'execute':
             return execute(args.root, args.state, args.approval_id, args.config, args.max_new_calls, args.fail_after)
         if args.command == 'export':
