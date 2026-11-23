@@ -1,0 +1,214 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: agent_memory
+batch_id: agent_memory-20261123-0900
+status: partial
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-fb78126285ad
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-2ed14cc8-9627-44f7-82c7-cb81c538a129
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/arxiv-fb78126285ad/report.md
+  report_sha256: 3b5292e71113dc6d730da5bdd9655c1ae8e8ba8c5f7452e14d2e5497d8f7bb95
+  finished_at: '2026-11-23T08:43:37.522701+00:00'
+  production_accepted: false
+- key: langchain-64288aa5d653
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: blog-9843c7ed-c2b0-4924-b5ca-3f4d3e676690
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/langchain-64288aa5d653/report.md
+  report_sha256: b6c147b745fc54e72daea9cf47b8b200f9eb534fcc45494a7cc14db491486de4
+  finished_at: '2026-11-23T08:44:46.840331+00:00'
+  production_accepted: false
+- key: langchain-fb2f55573b1a
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: blog-99c9cd22-2b9a-43d4-937b-943278626d59
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/langchain-fb2f55573b1a/report.md
+  report_sha256: f55ecba8165982b4e299455df4050cc3e5cd646add77814032003558042726d0
+  finished_at: '2026-11-23T08:45:29.753739+00:00'
+  production_accepted: false
+- key: arxiv-4b1c2f5b3376
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-fed625a5-923f-4473-b492-5f024671b940
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/arxiv-4b1c2f5b3376/report.md
+  report_sha256: 282bcfbc59b9cc25caeae9afec8f4f3d63f1b2c75bcfa73260c4cb1ecf65ecfd
+  finished_at: '2026-11-23T08:47:48.875086+00:00'
+  production_accepted: false
+- key: arxiv-40a9ee65c3e0
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-3e31bcb9-1548-40f1-a19f-d13854cca1ba
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/arxiv-40a9ee65c3e0/report.md
+  report_sha256: 8bfea318e1cc7b1f30607c9cfbff3c623e92689e2ee8941bd338688e51a68171
+  finished_at: '2026-11-23T08:49:10.066495+00:00'
+  production_accepted: false
+- key: arxiv-83570f3e148f
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: paper-6e5211cf-10a1-48af-8170-406fca53245c
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/arxiv-83570f3e148f/report.md
+  report_sha256: 7f829ce3bce3bb2fe10d60f1ff7b16c2a3b9e33b648dd3e29ae7d3a2c5ea9dfd
+  finished_at: '2026-11-23T08:51:27.840847+00:00'
+  production_accepted: false
+- key: arxiv-96e1978f3f8e
+  status: blocked
+  reason: unknown_request
+  production_accepted: false
+- key: langchain-015544c923ee
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: blog-f8a811f3-4616-41c3-ab3f-635dda9da865
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/langchain-015544c923ee/report.md
+  report_sha256: 5c19d00ac46cbd1dcb66e6a3c5bc46fc398a4dcedbc18a847393a05e48c30021
+  finished_at: '2026-11-23T08:54:14.347829+00:00'
+  production_accepted: false
+- key: langchain-7017859e4508
+  status: test_accepted
+  result_policy: advisory_review
+  source_id: blog-602d16c1-dd1b-4fac-8c3a-10a301280971
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/items/langchain-7017859e4508/report.md
+  report_sha256: 852c0e5df60d78941fdf89dd953e8e8eeb53f392c70296af2d7023aca014c670
+  finished_at: '2026-11-23T08:55:40.628065+00:00'
+  production_accepted: false
+reserved_calls: 18
+completed_calls: 17
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 13643
+  output_tokens: 3629
+  total_tokens: 17272
+- input_tokens: 17065
+  output_tokens: 1986
+  total_tokens: 19051
+- input_tokens: 2573
+  output_tokens: 1209
+  total_tokens: 3782
+- input_tokens: 3692
+  output_tokens: 1337
+  total_tokens: 5029
+- input_tokens: 1719
+  output_tokens: 856
+  total_tokens: 2575
+- input_tokens: 2500
+  output_tokens: 812
+  total_tokens: 3312
+- input_tokens: 15766
+  output_tokens: 3854
+  total_tokens: 19620
+- input_tokens: 19411
+  output_tokens: 2634
+  total_tokens: 22045
+- input_tokens: 3329
+  output_tokens: 2113
+  total_tokens: 5442
+- input_tokens: 5325
+  output_tokens: 1368
+  total_tokens: 6693
+- input_tokens: 27616
+  output_tokens: 4025
+  total_tokens: 31641
+- input_tokens: 31396
+  output_tokens: 2430
+  total_tokens: 33826
+- input_tokens: 12231
+  output_tokens: 3325
+  total_tokens: 15556
+- input_tokens: 6401
+  output_tokens: 2687
+  total_tokens: 9088
+- input_tokens: 8880
+  output_tokens: 1499
+  total_tokens: 10379
+- input_tokens: 3244
+  output_tokens: 2409
+  total_tokens: 5653
+- input_tokens: 5528
+  output_tokens: 1438
+  total_tokens: 6966
+monthly_reserved_calls: 86
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 真实会员共享额度不换算模拟单位或 API 金额；未知请求始终占用预算。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/agent_memory/research-batches/agent_memory-20261123-0900/receipt-attempt-1.yaml
+finished_at: '2026-11-23T08:55:40.826368+00:00'

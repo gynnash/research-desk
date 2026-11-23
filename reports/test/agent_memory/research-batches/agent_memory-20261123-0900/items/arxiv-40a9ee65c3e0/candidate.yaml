@@ -1,0 +1,131 @@
+candidate:
+  key: arxiv-40a9ee65c3e0
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: 'Let Them Sleep: Recursive Self-Pruning Memory for Long-Horizon LLM Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2610.25561
+    authors:
+    - Chauhan, Kargi
+    - Nur, Sadiba Nusrat
+    - Revankar, Pratibha
+    - Montgomery, Kyle
+    - Wang, Chenguang
+    published_at: '2026-10-18'
+    arxiv_id: '2610.25561'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2610.25561
+    source_version: v1
+    content_hash: f71d9ce5ef5c36dd37175eedfaef557751fac30d4f9a00af02156e75092fac76
+    evidence_sha256: e55cde32b83475659e93fe812bb1e59b0ffc5ed3b80c01f351d17eb69498c49b
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2610.25561v1; chars 1-187
+      text_sha256: 33e14678d58f48d6ba20f5df696eb16834df29d47adb7a8c6ed5af8e18c40a94
+      quote: 'Kargi Chauhan Affiliation: Pratibha Revankar Affiliation: Sadiba Nusrat
+        Nur Affiliation: Kyle Montgomery Affiliation: Chenguang Wang Affiliation:
+        University of California, Santa Cruz'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2610.25561v1#abstract1; chars 1-1175
+      text_sha256: 63b117f948f9487ceaabb3f26efb9faa55a66d3668b2099f217b1be35244a3ec
+      quote: Agents that run for
+    - id: A3
+      section_id: S3
+      location: https://arxiv.org/html/2610.25561v1#S1; chars 1-1389
+      text_sha256: fe6afeb7bab48329e3921edf5ef212def6bef55158217f5ab481206799390e5b
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2610.25561v1#S1; chars 1390-1795
+      text_sha256: a52deb504451ea50a86d69ab71d6f5f8dc1c9d8aa7a40c8ecf68474464ac7551
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/html/2610.25561v1#S2; chars 1-953
+      text_sha256: d90e46b509529c2c88d6811d12d8642a57744ae843307f60f41f84b9a1140b4c
+      quote: ''
+    - id: A6
+      section_id: S5
+      location: https://arxiv.org/html/2610.25561v1#S3; chars 1-1364
+      text_sha256: 022076aed9301cb3e4f1ddd6c1061fd019f28f6cead576bd25662f4f404a775c
+      quote: ''
+    - id: A7
+      section_id: S5
+      location: https://arxiv.org/html/2610.25561v1#S3; chars 1365-1702
+      text_sha256: 98e7b0c3b5d627e8d86ec2633ebd91e6b86ffac36fb8a6cb03dc060e63449ff1
+      quote: ''
+    - id: A8
+      section_id: S6
+      location: https://arxiv.org/html/2610.25561v1#S4; chars 1-1101
+      text_sha256: 360b68af5518115645ce71b28987576f9a69d1b7defac3051db30a02d5434ff6
+      quote: ''
+    abstract_content_hash: a65db8ed77fe5c837d2f91b49f971c717b08221a82f22d447a691db4fa542fb1
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2610.25561v1
+    sections:
+    - id: S1
+      title: 'Let Them Sleep: Recursive Self-Pruning Memory for Long-Horizon LLM Agents'
+      location: https://arxiv.org/html/2610.25561v1
+      total_chars: 187
+      selected_chars: 187
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2610.25561v1#abstract1
+      total_chars: 1175
+      selected_chars: 1175
+    - id: S3
+      title: 1 Memory debt
+      location: https://arxiv.org/html/2610.25561v1#S1
+      total_chars: 1795
+      selected_chars: 1795
+    - id: S4
+      title: 2 How RSPM works
+      location: https://arxiv.org/html/2610.25561v1#S2
+      total_chars: 953
+      selected_chars: 953
+    - id: S5
+      title: 3 What happened in three domains
+      location: https://arxiv.org/html/2610.25561v1#S3
+      total_chars: 1702
+      selected_chars: 1702
+    - id: S6
+      title: 4 What we take from this
+      location: https://arxiv.org/html/2610.25561v1#S4
+      total_chars: 1101
+      selected_chars: 1101
+    total_chars: 6913
+    selected_chars: 6913
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2610.25561
+  - url:https://arxiv.org/abs/2610.25561
+  source_id: paper-3e31bcb9-1548-40f1-a19f-d13854cca1ba
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: f71d9ce5ef5c36dd37175eedfaef557751fac30d4f9a00af02156e75092fac76
+  metadata_hash: ea5c706d6de4c47e29c4aac906f11a6a50bf1735627166d37eba30b1c9999619
+  upstream_updated_at: '2026-10-18'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2610.25561v1
+    status: success
+    reason: extracted
+  archive:
+    path: collection/agent_memory/agent_memory-20261123-0900/items/arxiv-40a9ee65c3e0/original.yaml
+    sha256: 88d4520b6fcd52365552fbce5e388c1882a43ce3764fc2d013e5b34d0d92eb25
+    markdown_path: collection/agent_memory/agent_memory-20261123-0900/items/arxiv-40a9ee65c3e0/original.md
+    markdown_sha256: aa1229bc572afbc21f8ea9ef115bcc2d1b3e33c144bb17e8f6725e542bbb6c74
+material_sha256: e55cde32b83475659e93fe812bb1e59b0ffc5ed3b80c01f351d17eb69498c49b
+action: research
+reason: no_completed_real_research

@@ -1,0 +1,64 @@
+binding: 79c38868b64e5cf59500823ccba7692ead04b253b9f2221ea5cf51f6da92a73b
+result:
+  text: "{\n  \"checks\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A5\"], \"reason\": \"引用直接给出两个内容修订错配实例，并说明标识符仍连接记录。\"},\n\
+    \    {\"claim_index\": 1, \"verdict\": \"supported\", \"evidence_ids\": [\"A5\"\
+    , \"A14\", \"A44\"], \"reason\": \"原文明确要求保护从首次读取覆盖到补充读取和惰性结果物化完成；这是作者对所研究读取路径的结论。\"\
+    },\n    {\"claim_index\": 2, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A7\"], \"reason\": \"与 C1 定义、历史项排除规则、派生项要求及 UNKNOWN 分类一致。\"},\n    {\"claim_index\"\
+    : 3, \"verdict\": \"supported\", \"evidence_ids\": [\"A9\"], \"reason\": \"五项评测维度、六类角色及按截止时间可用的定义均直接得到支持。\"\
+    },\n    {\"claim_index\": 4, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A8\", \"A10\"], \"reason\": \"两个分母及局部兼容完整不等于规范记录一致的区分准确。\"},\n    {\"claim_index\"\
+    : 5, \"verdict\": \"supported\", \"evidence_ids\": [\"A11\"], \"reason\": \"版本、快照导入导出流程、并行获取保留和\
+    \ mentioned_at 限制均有直接依据。\"},\n    {\"claim_index\": 6, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A12\"], \"reason\": \"测试配置及两种发布顺序得到支持；默认增量路径须保留无法增量时可回退全量重建的例外。\"\
+    },\n    {\"claim_index\": 7, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A14\"], \"reason\": \"FIFO 写队列、Double read 规则及 Gate 持锁范围均准确；两次调用是策略设计，不表示每个计划请求必定完成两次调用。\"\
+    },\n    {\"claim_index\": 8, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A15\"], \"reason\": \"奇偶代际、健康校验、错误处理、最多八次尝试和不回退 Gate 均直接支持。\"},\n    {\"claim_index\"\
+    : 9, \"verdict\": \"supported\", \"evidence_ids\": [\"A15\", \"A16\"], \"reason\"\
+    : \"资源生命周期保护与 DIRTY 恢复规则一致；恢复必须在更新的代际中成功并通过操作身份检查。\"},\n    {\"claim_index\":\
+    \ 10, \"verdict\": \"supported\", \"evidence_ids\": [\"A17\", \"A18\"], \"reason\"\
+    : \"运行数分解、单源设置、嵌入维度、更新单位和开放到达负载参数均吻合。\"},\n    {\"claim_index\": 11, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A22\"], \"reason\": \"统计汇总顺序、配对重采样次数、更新尾延迟样本数及作者关于预先冻结计划的声明均吻合；冻结声明未被独立审计。\"\
+    },\n    {\"claim_index\": 12, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A24\"], \"reason\": \"受控表格及对应机制解释支持全部具体结果；不能将受控重复次数解释为自然冲突率。\"},\n    {\"claim_index\"\
+    : 13, \"verdict\": \"supported\", \"evidence_ids\": [\"A26\", \"A27\", \"A28\"\
+    ], \"reason\": \"冲突数、计划请求分母、Double read 结果及两种保护策略各自的24,020次成功交付均准确。\"},\n    {\"\
+    claim_index\": 14, \"verdict\": \"supported\", \"evidence_ids\": [\"A26\", \"\
+    A27\"], \"reason\": \"部分返回、错误、纯读拒绝及全量重建突发条件下的拒绝数均与表格一致，适用范围限定为开放到达负载。\"},\n  \
+    \  {\"claim_index\": 15, \"verdict\": \"supported\", \"evidence_ids\": [\"A29\"\
+    ], \"reason\": \"均值运行 p95、配对差和置信区间准确；不能据此认定普遍优越是合理的审慎推断，而非额外性能实验结论。\"},\n    {\"\
+    claim_index\": 16, \"verdict\": \"supported\", \"evidence_ids\": [\"A29\", \"\
+    A30\"], \"reason\": \"382个丢弃候选的离线状态及拒绝早于更新的时间关系有直接依据，作者也明确限制拥塞归因。\"},\n    {\"\
+    claim_index\": 17, \"verdict\": \"supported\", \"evidence_ids\": [\"A19\", \"\
+    A31\", \"A32\"], \"reason\": \"P1/P2 注入位置、规范与派生内容状态、每策略每故障点50次探测及服务结果均准确。\"},\n\
+    \    {\"claim_index\": 18, \"verdict\": \"supported\", \"evidence_ids\": [\"A20\"\
+    , \"A31\", \"A32\"], \"reason\": \"80次默认重试全部经 chunks_not_tiling 全量回退恢复、随后重建无额外观测收益和顺序干预限制均得到支持。\"\
+    },\n    {\"claim_index\": 19, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A34\"], \"reason\": \"受控及自然负载计数、旧但兼容的快照视图和自然事件不足以比较频率均直接支持。\"},\n    {\"claim_index\"\
+    : 20, \"verdict\": \"supported\", \"evidence_ids\": [\"A21\", \"A34\"], \"reason\"\
+    : \"成本配对设置、全部延迟数值、筛选阈值及联合筛选未通过均准确，并正确区分单客户端速率与并发容量。\"},\n    {\"claim_index\"\
+    : 21, \"verdict\": \"supported\", \"evidence_ids\": [\"A7\", \"A9\", \"A32\",\
+    \ \"A34\"], \"reason\": \"作为推断有充分依据：原文分别定义契约，并提供局部一致但规范发布未完成及一致但较旧的实例。\"},\n \
+    \   {\"claim_index\": 22, \"verdict\": \"supported\", \"evidence_ids\": [\"A5\"\
+    , \"A9\", \"A40\", \"A43\"], \"reason\": \"对研究层级及未证明下游能力的归纳合理；扩展到其他检索系统仅是审视建议，不构成已验证的跨系统效果。\"\
+    },\n    {\"claim_index\": 23, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A37\", \"A38\", \"A39\"], \"reason\": \"多进程前提、DIRTY 可无限持续及 build-then-swap 的设计要求均为原文明确讨论，候选未将其误写成已完成实验。\"\
+    }\n  ],\n  \"issues\": [\n    {\n      \"location\": \"claims[6]\",\n      \"\
+    reason\": \"“默认更新启用增量路径”作为配置描述成立，但 A12 同时说明增量不可行时会自动全量重建，不能理解为所有默认请求均执行增量更新。\"\
+    ,\n      \"suggestion\": \"改为“默认请求尝试增量更新，无法增量时可回退全量重建；主研究的440次默认更新均实际走增量路径（A23）”。\"\
+    \n    },\n    {\n      \"location\": \"claims[7]\",\n      \"reason\": \"“无条件执行两次”表达了无条件重复的设计，但\
+    \ A14 注明成本为两次调用仅当两次均被尝试；排队拒绝等请求未必调用两次。\",\n      \"suggestion\": \"改为“策略不依据内容决定是否重复，设计上调用两次并交付第二次；请求是否实际完成两次尝试受服务结果约束”。\"\
+    \n    },\n    {\n      \"location\": \"claims[15].kind\",\n      \"reason\": \"\
+    数值与区间是作者报告；末句“不能据此认定 Epoch 普遍优于 Gate”是有依据的审阅归纳，不是引文中的直接作者结论。\",\n      \"suggestion\"\
+    : \"可将末句单列为 inference，以严格区分报告结果与综合推断。\"\n    },\n    {\n      \"location\": \"\
+    整体证据范围与 metadata\",\n      \"reason\": \"本次可核验的是候选与所提供抽取正文的一致性。外部论文身份、发布日期、在线版本、代码实现、原始日志及实验结果真实性均未独立核验；正文中的工件链接与作者声明本身不提供独立验证。\"\
+    ,\n      \"suggestion\": \"保留候选现有的非独立复现声明；如需外部真实性或可复现性判断，应另外核验论文页面、工件版本和原始运行记录。\"\
+    \n    }\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_000797fa2eb40280016b03fc700ff887d0b5b3c74528211874
+  usage:
+    input_tokens: 17065
+    output_tokens: 1986
+    total_tokens: 19051

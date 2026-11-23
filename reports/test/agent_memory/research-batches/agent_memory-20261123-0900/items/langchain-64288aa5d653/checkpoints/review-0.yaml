@@ -1,0 +1,42 @@
+binding: b58b9fd598e05a56f90ebf06a6871e32211b99b3bbcd43cdcdc1f0aa0c05f728
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence_ids\": [\"A3\"],\n      \"reason\": \"A3 明确称此前已支持持久化智能体记忆，并新增按已认证用户划定作用域的用户级上下文存储。此处支持的是厂商功能声明，而非实际行为的独立验证。\"\
+    \n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A3\"],\n      \"reason\": \"A3 明确说明用户级上下文与共享智能体级记忆保持分离，运行时不在层级间复制内容。但“分开存放”只能理解为逻辑层级分离，原文未说明物理存储架构。\"\
+    \n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A3\"],\n      \"reason\": \"A3 说明可在各层定义访问策略，并将其目的描述为避免用户级信息泄漏到对话中。正文没有提供策略示例、安全测试或泄漏率；候选正确区分了作者的安全性表述与验证证据。\"\
+    \n    },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A3\"],\n      \"reason\": \"按用户身份与共享范围区分两个记忆层级是对 A3\
+    \ 的合理概括。原文没有将其对应到情景记忆或语义记忆，也没有介绍抽取、压缩或具体记忆类型；候选明确标为推断，未冒充作者结论。\"\n    },\n   \
+    \ {\n      \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"evidence_ids\"\
+    : [\"A3\"],\n      \"reason\": \"不跨层复制内容为排除一种自动传播路径提供了依据，但不构成端到端隐私证明。关于工具、输出及其他数据流约束的缺口判断成立；“可减少”是机制层面的推断，不是测得的安全收益。\"\
+    \n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A3\"],\n      \"reason\": \"A3 明确支持智能体所有与用户所有的外部连接凭据，并以\
+    \ GitHub、Notion 为例。该段没有说明凭据权限与记忆读写权限之间的映射。\"\n    },\n    {\n      \"claim_index\"\
+    : 6,\n      \"verdict\": \"supported\",\n      \"evidence_ids\": [\"A4\", \"A5\"\
+    ],\n      \"reason\": \"A4 支持跨主智能体及子智能体聚合人类、AI 和工具消息并按时间展示；A5 支持人工评分、标记、注释及在线评估器评分。两处引用共同覆盖结论。\"\
+    \n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A4\", \"A5\"],\n      \"reason\": \"A4–A5 将 Trajectories\
+    \ 用于调试、评审、评估和训练数据准备，没有描述运行中的智能体从中检索上下文。候选限定为不能从本文直接推定长期记忆用途，并未断言产品绝无这种能力。\"\n\
+    \    },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A3\", \"A5\"],\n      \"reason\": \"A5 明确列出轨迹数据准备、监督微调、评估、模型服务与应用连接流程；A3\
+    \ 则单独介绍运行时记忆。引用支持二者在本文中作为不同功能介绍，但不证明底层实现完全独立。\"\n    },\n    {\n      \"claim_index\"\
+    : 9,\n      \"verdict\": \"supported\",\n      \"evidence_ids\": [\"A1\", \"A2\"\
+    , \"A3\", \"A4\", \"A5\", \"A6\", \"A7\"],\n      \"reason\": \"完整正文确实未报告记忆专项任务、数据集、基线、指标、安全测试或失败案例。A5\
+    \ 仅提及针对 SmithTune 工作流的内部基准并指向外链，正文未给出具体结果，不能据此证明记忆有效性。候选原引用 A3、A5 覆盖关键段落，但全文缺失性结论需结合\
+    \ A1–A7 核对。\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"location\": \"claims[1].text\"\
+    ,\n      \"reason\": \"“分开存放”可能被理解为独立数据库、物理隔离或不同存储后端，而 A3 只说明上下文层级分离与运行时不跨层复制。\"\
+    ,\n      \"suggestion\": \"改为“用户级上下文与共享智能体级记忆在逻辑层级上分离；原文未说明物理存储是否隔离”。\"\n    },\n\
+    \    {\n      \"location\": \"claims[9].evidence_ids\",\n      \"reason\": \"\
+    “本文未提供”是针对全文的缺失性判断，现有 A3、A5 引用只标出最相关段落，而非完整核对范围。\",\n      \"suggestion\": \"\
+    补充注明该判断基于 A1–A7 全文核对；内部基准的性质仍具体引用 A5。\"\n    },\n    {\n      \"location\": \"\
+    claims[0–6]、claims[8] 的证据边界\",\n      \"reason\": \"原文足以核对公告如何描述功能，但无法核验产品实际可用性、持久化行为、隔离效果或实现细节。候选\
+    \ limitations 已正确说明这一限制。\",\n      \"suggestion\": \"保留厂商陈述与独立验证之间的区分；后续若要提出性能或安全性结论，需补充实现文档、测试设置及结果。\"\
+    \n    }\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_03223b073fec202c016b03fcdfd56c87d0ae902e6f4bbe8e49
+  usage:
+    input_tokens: 3692
+    output_tokens: 1337
+    total_tokens: 5029

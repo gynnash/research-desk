@@ -1,0 +1,76 @@
+binding: ded16a6a9eec4bd587a1fdd870ffb61bcbbe38526105d599ddf78886f8574bc9
+result:
+  text: "{\n  \"checks\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A18\", \"A19\", \"A20\"], \"reason\": \"定义、差旅推导规则及计数所需的完整性条件均有直接依据。\"\
+    },\n    {\"claim_index\": 1, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A14\", \"A15\"], \"reason\": \"事件结构、系统与金标准的输入区别、截止时间及事实和规则的版本解析均与原文一致。\"},\n \
+    \   {\"claim_index\": 2, \"verdict\": \"supported\", \"evidence_ids\": [\"A18\"\
+    ], \"reason\": \"原文明示分层否定、聚合、演化规则，以及只计算查询所需状态而不物化完整闭包。\"},\n    {\"claim_index\"\
+    : 3, \"verdict\": \"supported\", \"evidence_ids\": [\"A20\", \"A24\"], \"reason\"\
+    : \"三类标签和显式完整性要求有直接依据；不能将未记录自动视为不存在，是这些语义的合理转述。\"},\n    {\"claim_index\": 4,\
+    \ \"verdict\": \"supported\", \"evidence_ids\": [\"A35\", \"A40\"], \"reason\"\
+    : \"领域、场景数、事件数、查询数、标签分布和见证规模均与表3一致。\"},\n    {\"claim_index\": 5, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A22\", \"A23\", \"A34\", \"A37\"], \"reason\"\
+    : \"构造流程、DAG结构、support与最小witness的定义均有对应证据。\"},\n    {\"claim_index\": 6, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A38\"], \"reason\": \"参数保留、实体虚构、不陈述派生状态及部分查询的关键词干扰均有直接依据。\"\
+    },\n    {\"claim_index\": 7, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A30\", \"A31\", \"A39\"], \"reason\": \"三个维度及其生成控制和测量指标均与原文一致。\"},\n    {\"claim_index\"\
+    : 8, \"verdict\": \"supported\", \"evidence_ids\": [\"A42\", \"A43\"], \"reason\"\
+    : \"确定性评分、引用精度和最佳见证召回，以及0.5阈值均准确；确实不要求完整覆盖见证。\"},\n    {\"claim_index\": 9, \"\
+    verdict\": \"supported\", \"evidence_ids\": [\"A47\", \"A48\"], \"reason\": \"\
+    两种上下文、探针和查询数量，以及固定模板和参考求值器生成金标准均有直接依据。\"},\n    {\"claim_index\": 10, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A44\", \"A45\", \"A49\", \"A50\"], \"reason\"\
+    : \"失败前沿和三类失败的描述符合定义，且准确保留了黑盒诊断的观测边界。\"},\n    {\"claim_index\": 11, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A52\", \"A53\"], \"reason\": \"两种恢复的自底向上过程、错误叶节点替换，以及检验错误是否影响答案的目的均有依据。\"\
+    },\n    {\"claim_index\": 12, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A56\", \"A57\", \"A58\", \"A60\"], \"reason\": \"查询数、检查点、增量写入和条件刷新率均准确；显式变化的概述遗漏了新事件必须属于当前查询某个见证的限制。\"\
+    },\n    {\"claim_index\": 13, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A59\", \"A60\"], \"reason\": \"系统、基线、模型名称、参数、检索粒度和参考条件均与所供正文一致；这里只能核对论文报告，不能独立确认配置实际执行情况。\"\
+    },\n    {\"claim_index\": 14, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A61\"], \"reason\": \"主实验各准确率均准确；将供给信息称为重要瓶颈且保留Oracle不完美的限定，比排他性归因更审慎。\"},\n \
+    \   {\"claim_index\": 15, \"verdict\": \"supported\", \"evidence_ids\": [\"A60\"\
+    , \"A61\"], \"reason\": \"400查询子集、预算、准确率、Oracle平均token数及reasoning比较均有直接依据。\"},\n\
+    \    {\"claim_index\": 16, \"verdict\": \"supported\", \"evidence_ids\": [\"A62\"\
+    ], \"reason\": \"所有数值与正文一致；“显著下降”仅能理解为幅度大，不能理解为经过统计显著性检验。\"},\n    {\"claim_index\"\
+    : 17, \"verdict\": \"supported\", \"evidence_ids\": [\"A64\", \"A65\"], \"reason\"\
+    : \"61%–85%、LightMem的83%以及类别可重叠均有明确依据。\"},\n    {\"claim_index\": 18, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A64\"], \"reason\": \"四个规则探针准确率与表4一致；系统间严重程度不同的判断有数据支持，但探针不直接证明内部是否保留规则。\"\
+    },\n    {\"claim_index\": 19, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A64\", \"A65\", \"A66\"], \"reason\": \"提升百分点、self恢复比例及各系统gold恢复率均准确；结论限定为辅助恢复实验所揭示的障碍。\"\
+    },\n    {\"claim_index\": 20, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A57\", \"A67\"], \"reason\": \"维护指标范围、变化数量及作者报告的汇总刷新率一致，并正确注明以先前答对为条件。\"},\n \
+    \   {\"claim_index\": 21, \"verdict\": \"supported\", \"evidence_ids\": [\"A68\"\
+    ], \"reason\": \"持续正确率数值准确，跨时间评测不能被快照质量替代是合理解释；该指标下降本身也受累计全对定义影响。\"},\n    {\"\
+    claim_index\": 22, \"verdict\": \"supported\", \"evidence_ids\": [\"A54\", \"\
+    A55\"], \"reason\": \"旧目的地、未收集国家映射、self恢复失败和gold恢复成功均符合原文示例；这是方法演示而非可归属于某个具名系统的实测个案。\"\
+    },\n    {\"claim_index\": 23, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A69\"], \"reason\": \"成本、延迟及节省来自传递更少文本的说明均与正文一致。\"},\n    {\"claim_index\": 24,\
+    \ \"verdict\": \"supported\", \"evidence_ids\": [\"A70\", \"A71\", \"A76\"], \"\
+    reason\": \"四类设计方向均为作者明确提出的启示；所供正文没有验证这些机制组成的新系统。\"},\n    {\"claim_index\": 25,\
+    \ \"verdict\": \"supported\", \"evidence_ids\": [\"A32\", \"A33\", \"A41\", \"\
+    A75\"], \"reason\": \"原文讨论三种计算放置方式、统一黑盒协议和数据库维护联系，足以支撑该项已标注为推断的综合解读；“最有价值”属于评价而非实测事实。\"\
+    },\n    {\"claim_index\": 26, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A52\", \"A65\", \"A72\"], \"reason\": \"恢复使用基准提供的分解且属于辅助条件；原文没有提供自主发现DAG或同预算部署收益的验证。\"\
+    },\n    {\"claim_index\": 27, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A59\", \"A63\"], \"reason\": \"跨基准排序反转及具体数值均有直接依据，限制外推范围的结论合理。\"}\n  ],\n  \"\
+    issues\": [\n    {\n      \"location\": \"claims[12].text\",\n      \"reason\"\
+    : \"A58对显式变化的定义不仅要求新事实包含新答案，还要求该新事件属于当前查询的某个witness。候选省略这一条件，可能把无关事件中的同值事实也算作显式变化。\"\
+    ,\n      \"suggestion\": \"改为“显式变化指检查点间到达、属于当前查询某个见证的新事件，其动作断言了包含新答案的事实；否则为隐式变化”。\"\
+    \n    },\n    {\n      \"location\": \"claims[16].text\",\n      \"reason\": \"\
+    A62支持大幅下降的描述，但所供正文没有置信区间、方差或显著性检验。\",\n      \"suggestion\": \"将“显著下降”改为“大幅下降”，与候选limitations中的统计证据限制保持一致。\"\
+    \n    },\n    {\n      \"location\": \"claims[18].text\",\n      \"reason\": \"\
+    直接证据是规则探针的返回准确率。黑盒实验不能区分规则未被存储、检索未返回或回答模型未正确使用；“规则保留”容易被理解为已直接检查内部存储。\",\n   \
+    \   \"suggestion\": \"改为“规则的可返回性是部分系统的明显弱点”，或明确将“保留不足”归为作者解释。\"\n    },\n    {\n\
+    \      \"location\": \"claims[20].text\",\n      \"reason\": \"82.4%、41.1%、83.3%和63.1%确实见于A67，但表5只有经过取整的逐系统比例，缺少条件分母和汇总权重，无法据现有文本独立重算这些汇总值。\"\
+    ,\n      \"suggestion\": \"保留“作者报告”的措辞；若需要复核汇总计算，应补充逐系统有效转移数量或逐查询输出。\"\n    },\n\
+    \    {\n      \"location\": \"claims[22].text\",\n      \"reason\": \"A54–A55是诊断机制的示例，未说明对应哪一个实际被测系统。\"\
+    ,\n      \"suggestion\": \"保持“示例”限定，不将其列为具名系统的实测失败案例。\"\n    },\n    {\n     \
+    \ \"location\": \"整体核验范围\",\n      \"reason\": \"以上supported表示所供正文支持候选表述，不代表已独立核验论文页面、模型可用性、软件配置、图像、代码或实验真实性。候选已明确承认多数相关限制。\"\
+    ,\n      \"suggestion\": \"后续复核优先获取实验制品、系统版本、逐查询结果和图表原始数据；不应把文本一致性审核表述为独立复现。\"\
+    \n    }\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_02bc464b4183caa7016b03fe5ba3f087d0b25734a6ba6ff21e
+  usage:
+    input_tokens: 31396
+    output_tokens: 2430
+    total_tokens: 33826

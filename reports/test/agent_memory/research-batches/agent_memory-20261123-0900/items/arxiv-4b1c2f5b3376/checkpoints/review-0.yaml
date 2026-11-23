@@ -1,0 +1,84 @@
+binding: a34bcb6ca15c538b729548604e2a71da1ee3f6ff6064fb24f05ec63d6f4bd2ad
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence_ids\": [\"A5\", \"A6\", \"A7\"],\n      \"\
+    reason\": \"原文明确提出连续经验中的记录相关性、相关性排序的重复与遗漏风险，以及联合决定证据组成和数量的必要性；候选正确标为作者判断。\"\n\
+    \    },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A17\", \"A27\"],\n      \"reason\": \"片段单位、多记录结构、前缀返回和最终时间排序均有直接说明；时间排序不改变成员或边界分数也有明确依据。\"\
+    \n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A11\", \"A18\", \"A20\", \"A45\"],\n      \"reason\"\
+    : \"原文将方法限定于既有记忆上的检索选择，且从存储嵌入重新计算池化。将其归为读取与上下文管理、而非持久记忆生命周期机制，是有依据且已标明的推断。\"\n\
+    \    },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A18\", \"A19\"],\n      \"reason\": \"节点类型、最高分 H 条记录、降序贪心聚类、阈值合并和带正下限的加权归一化质心均与原文一致。\"\
+    \n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A19\"],\n      \"reason\": \"公式及随文解释支持相关性聚合、类型和覆盖奖励、表示聚合，以及低分记录对最大分数和质心的不同影响。\"\
+    \n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A18\", \"A31\"],\n      \"reason\": \"检索式 SiLVR 配置、非重叠\
+    \ 30 秒区间、视觉描述与 ASR 文档，以及直接使用嵌入和查询余弦相似度均有明确依据。\"\n    },\n    {\n      \"claim_index\"\
+    : 6,\n      \"verdict\": \"supported\",\n      \"evidence_ids\": [\"A20\", \"\
+    A21\"],\n      \"reason\": \"候选准入、min-max 归一化、首项选择和后续 MMR 公式准确；最大相似度惩罚的动机也直接见于原文。\"\
+    \n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A22\"],\n      \"reason\": \"准确保留了单调性论证的条件，未将首项为零等退化情况错误纳入首步保证。\"\
+    \n    },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A23\", \"A24\", \"A25\", \"A26\"],\n      \"reason\"\
+    : \"边界分数、严格下降边界选择和深度约束与算法一致。相同下降偏向较长前缀的解释适用于原文所述归一化下降处于 (0,1) 的情形，表述宜显式保留该条件。\"\
+    \n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence_ids\": [\"A23\", \"A26\"],\n      \"reason\": \"原文将概率推导限制在正、非递增轨迹，并明确将下降规则扩展至后续非正分数。正文未提供证据充分性概率校准实验；候选正确将这一边界标为推断。\"\
+    \n    },\n    {\n      \"claim_index\": 10,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence_ids\": [\"A24\", \"A26\", \"A27\"],\n      \"reason\": \"\
+    空池处理、回退规则、最小深度不足时全部返回及后继分数用途均准确；对零检索与无界扩展能力的限制也符合算法。\"\n    },\n    {\n      \"\
+    claim_index\": 11,\n      \"verdict\": \"supported\",\n      \"evidence_ids\"\
+    : [\"A29\", \"A32\"],\n      \"reason\": \"参数数值、两个宿主的最大深度、多轮与单次检索差异均与原文一致。跨基准固定参数也得到实现说明支持。\"\
+    \n    },\n    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence_ids\": [\"A29\"],\n      \"reason\": \"数据集视频数、问题数、题型以及 SiLVR\
+    \ Web 缺失视频后的固定子集均准确。\"\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence_ids\": [\"A30\", \"A31\"],\n      \"reason\"\
+    : \"评分方式、裁判提示的隐藏信息、基准非加权平均和 Clips 的调用级统计口径均准确。\"\n    },\n    {\n      \"claim_index\"\
+    : 14,\n      \"verdict\": \"supported\",\n      \"evidence_ids\": [\"A28\", \"\
+    A29\"],\n      \"reason\": \"M3-Agent 的准确率、平均准确率和平均返回片段数均与表 I 一致。\"\n    },\n\
+    \    {\n      \"claim_index\": 15,\n      \"verdict\": \"supported\",\n      \"\
+    evidence_ids\": [\"A28\", \"A29\", \"A31\", \"A34\"],\n      \"reason\": \"SiLVR\
+    \ 数值与表 I 一致；六项准确率差值平均约为 1.6 个百分点，候选正确区分了百分点与相对百分比增幅。\"\n    },\n    {\n      \"\
+    claim_index\": 16,\n      \"verdict\": \"supported\",\n      \"evidence_ids\"\
+    : [\"A34\", \"A35\"],\n      \"reason\": \"更大固定上下文的平均成绩和 SiLVR Web 上 Fixed-8 的例外均有直接支持。\"\
+    \n    },\n    {\n      \"claim_index\": 17,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence_ids\": [\"A28\", \"A29\", \"A30\", \"A34\"],\n      \"reason\"\
+    : \"原始版本与其他变体存在阈值、候选回填和检索深度差异，因此不能将 8.0 个百分点全部归因于核心选择机制；这是合理的比较设计审慎解释。\"\n   \
+    \ },\n    {\n      \"claim_index\": 18,\n      \"verdict\": \"supported\",\n \
+    \     \"evidence_ids\": [\"A32\", \"A33\", \"A36\"],\n      \"reason\": \"组件消融与固定\
+    \ K=7 消融数值准确，支持在所测任务中证据组成和深度选择均有收益，但不构成统计显著性证明。\"\n    },\n    {\n      \"claim_index\"\
+    : 19,\n      \"verdict\": \"supported\",\n      \"evidence_ids\": [\"A33\", \"\
+    A36\", \"A37\"],\n      \"reason\": \"最强节点替代方案、准确率下降和报告深度相同均有依据；提供的正文确实未分别隔离池化内部各项机制。\"\
+    \n    },\n    {\n      \"claim_index\": 20,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence_ids\": [\"A38\", \"A39\"],\n      \"reason\": \"分组净增益、混合变化频率和作者提出的可能解释均准确，并保留了关联性措辞。\"\
+    \n    },\n    {\n      \"claim_index\": 21,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence_ids\": [\"A39\"],\n      \"reason\": \"实际变化分组属于关联分析，不能推出普遍因果优势；5,347\
+    \ 个问题、180 次纠正、100 次退化和净增 80 个正确答案均准确。\"\n    },\n    {\n      \"claim_index\"\
+    : 22,\n      \"verdict\": \"supported\",\n      \"evidence_ids\": [\"A40\"],\n\
+    \      \"reason\": \"λ 测试范围、准确率与深度范围、最大深度占比以及短前缀比例均符合正文。关于较长上下文范围内分配的概括得到分布数据支持。\"\
+    \n    },\n    {\n      \"claim_index\": 23,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence_ids\": [\"A42\", \"A43\"],\n      \"reason\": \"父母马拉松结果替换案例和保留\
+    \ £69 初始预算的三片段案例均准确，且未将第二个案例误称为纠正错误。\"\n    },\n    {\n      \"claim_index\":\
+    \ 24,\n      \"verdict\": \"supported\",\n      \"evidence_ids\": [\"A43\", \"\
+    A44\"],\n      \"reason\": \"目标比赛、两位冠军、被遗漏和新加入片段及最终错误答案均与原文一致。\"\n    },\n   \
+    \ {\n      \"claim_index\": 25,\n      \"verdict\": \"supported\",\n      \"evidence_ids\"\
+    : [\"A21\", \"A43\", \"A44\", \"A45\"],\n      \"reason\": \"MMR 的嵌入相似度惩罚与失败案例支持事实冗余代理的局限；跨轮累计证据被列为未来工作，支持将当前选择机制理解为调用内而非跨轮全局优化。\"\
+    \n    },\n    {\n      \"claim_index\": 26,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence_ids\": [\"A8\", \"A18\", \"A21\", \"A31\"],\n      \"reason\"\
+    : \"无需额外基础模型调用不排除池化和 MMR 计算；Clips 的定义也不足以支持 token、总调用数或端到端成本下降结论。\"\n    }\n \
+    \ ],\n  \"issues\": [\n    {\n      \"location\": \"candidate.claims[8]\",\n \
+    \     \"reason\": \"“相同的归一化下降更偏向较长前缀”缺少数值范围条件。A25–A26 明确在下降处于 (0,1) 时成立；扩展至后续非正分数后，归一化下降可能超过\
+    \ 1，此时取根对长度的偏好不同。\",\n      \"suggestion\": \"改为“当归一化下降处于 (0,1) 时，相同下降经 1/k 次幂变换更偏向较长前缀”。\"\
+    \n    },\n    {\n      \"location\": \"candidate.claims[18]、candidate.claims[19]及实验总结\"\
+    ,\n      \"reason\": \"数值和消融描述受到支持，但提供的正文没有置信区间、多次运行方差或显著性检验，也没有单独对照未经长度归一化的 MMR\
+    \ 最大下降规则。候选 limitations 已正确提示这些缺口。\",\n      \"suggestion\": \"保留现有限定，不将组件点估计收益升级为统计稳健性结论，也不将完整深度模块收益等同于长度归一化的独立收益。\"\
+    \n    },\n    {\n      \"location\": \"metadata、source_url、代码与实验真实性\",\n     \
+    \ \"reason\": \"本次能够核对的是所提供正文与候选的一致性；源站版本、发布日期、代码可用性及实验结果真实性未获独立核验。正文中的代码链接和用户提供的获取记录不能替代外部验证。\"\
+    ,\n      \"suggestion\": \"继续保留候选关于未核验源站、代码和数据真实性的限制；将全部实验结论理解为原文报告，而非独立复现结果。\"\
+    \n    }\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_02810bf5ee7c966b016b03fd7b916487d08f8553ca4d23b384
+  usage:
+    input_tokens: 19411
+    output_tokens: 2634
+    total_tokens: 22045

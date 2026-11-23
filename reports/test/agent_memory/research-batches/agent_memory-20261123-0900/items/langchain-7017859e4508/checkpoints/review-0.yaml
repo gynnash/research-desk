@@ -1,0 +1,49 @@
+binding: 4e881d141f17cbbbf7aba0b54d8fed76c44239616eeea0a70e57527ace0305f0
+result:
+  text: "{\n  \"checks\": [\n    {\"claim_index\": 0, \"verdict\": \"supported\",\
+    \ \"evidence_ids\": [\"A1\", \"A2\"]},\n    {\"claim_index\": 1, \"verdict\":\
+    \ \"supported\", \"evidence_ids\": [\"A2\"]},\n    {\"claim_index\": 2, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A1\", \"A2\", \"A5\", \"A9\"]},\n    {\"\
+    claim_index\": 3, \"verdict\": \"supported\", \"evidence_ids\": [\"A2\", \"A3\"\
+    ]},\n    {\"claim_index\": 4, \"verdict\": \"supported\", \"evidence_ids\": [\"\
+    A3\"]},\n    {\"claim_index\": 5, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A4\"]},\n    {\"claim_index\": 6, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A4\"]},\n    {\"claim_index\": 7, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A4\", \"A5\"]},\n    {\"claim_index\": 8, \"verdict\": \"supported\", \"\
+    evidence_ids\": [\"A5\"]},\n    {\"claim_index\": 9, \"verdict\": \"supported\"\
+    , \"evidence_ids\": [\"A5\", \"A6\", \"A7\"]},\n    {\"claim_index\": 10, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A6\"]},\n    {\"claim_index\": 11, \"verdict\"\
+    : \"supported\", \"evidence_ids\": [\"A7\", \"A8\"]},\n    {\"claim_index\": 12,\
+    \ \"verdict\": \"supported\", \"evidence_ids\": [\"A7\"]},\n    {\"claim_index\"\
+    : 13, \"verdict\": \"supported\", \"evidence_ids\": [\"A4\", \"A8\"]},\n    {\"\
+    claim_index\": 14, \"verdict\": \"supported\", \"evidence_ids\": [\"A4\", \"A8\"\
+    , \"A9\"]},\n    {\"claim_index\": 15, \"verdict\": \"supported\", \"evidence_ids\"\
+    : [\"A2\", \"A4\", \"A6\", \"A8\"]},\n    {\"claim_index\": 16, \"verdict\": \"\
+    supported\", \"evidence_ids\": [\"A9\"]}\n  ],\n  \"issues\": [\n    {\n     \
+    \ \"location\": \"checks（整体核验范围）\",\n      \"reason\": \"以上 supported 表示候选与所提供原文一致，或属于有依据且明确标注的推断；并不表示已独立验证实现、实验数据或实际性能。外链代码、图像及复现实验不在当前可核验材料内。\"\
+    ,\n      \"suggestion\": \"保留候选中“依据所提供全文，未独立复现”的范围声明。\"\n    },\n    {\n     \
+    \ \"location\": \"claims[1]、claims[15]\",\n      \"reason\": \"A2 支持哈希变化检测及随后交由模型确认、修订或撤回的机制描述；但未提供更新正确率、漏检率或冲突消解效果。claims[15]\
+    \ 中错误引用可能被固化、应分别评估各指标，是合理推断，不是已展示的失败案例。\",\n      \"suggestion\": \"继续区分机制描述、风险推断与实测结果；若补充证据，优先寻找来源变更后的声明修订与撤回评测。\"\
+    \n    },\n    {\n      \"location\": \"claims[2]\",\n      \"reason\": \"外部语义记忆与知识关系缓存的归类有原文依据，但属于分析者分类。A9\
+    \ 将语义、情景和程序性记忆的进一步应用列为探索方向，不能据此宣称本文已经验证了一般化语义记忆系统。\",\n      \"suggestion\": \"\
+    保留“更接近”的限定；压缩效果可增引 A4，其明确报告 wiki 约为原文体积的十分之一。\"\n    },\n    {\n      \"location\"\
+    : \"claims[4]—claims[8]\",\n      \"reason\": \"实验设置、指标和数字均得到引用支持，但原文未披露具体模型、评分器实现、逐题结果或统计不确定性。关键词搜索对照也不能代表全部\
+    \ RAG 方法。\",\n      \"suggestion\": \"候选 limitations 已恰当说明这些缺口；后续补证应优先获取完整配置、评分清单和逐题重复运行数据。\"\
+    \n    },\n    {\n      \"location\": \"claims[10]\",\n      \"reason\": \"不到一秒、无需额外模型调用以及解析全部显式交叉引用均为\
+    \ A6 的作者报告。原文未给出计时环境、引用解析正确率或独立人工核验；“全部解析”不等于所有关系都正确。\",\n      \"suggestion\"\
+    : \"维持“作者报告”和“测试库中”的限定，不将此结果推广为任意规模或真实文档库上的保证。\"\n    },\n    {\n      \"location\"\
+    : \"claims[11]\",\n      \"reason\": \"正文与工具注释支持导航行为，但工具注释进一步规定自动多跳行走需要 hops >\
+    \ 1 且仅指定一种边类型。候选写出单一边类型与单路径条件，但省略了 hops 参数条件。\",\n      \"suggestion\": \"可补为“当\
+    \ hops > 1、指定单一边类型且路径唯一时自动继续，遇到分支停止”。\"\n    },\n    {\n      \"location\": \"\
+    claims[12]\",\n      \"reason\": \"A7 支持四项相对改变量；可读正文未给出完整绝对指标、分题型结果及统计误差，因此不能可靠重建完整图配置结果，也不能把\
+    \ 27% 当作 27 个百分点。候选已经正确提示这一限制。\",\n      \"suggestion\": \"如补充证据，获取原始结果表，并明确改变量对应的题目集合与聚合方式；关于指标表缺失的判断继续限定为可读正文。\"\
+    \n    },\n    {\n      \"location\": \"claims[14]\",\n      \"reason\": \"经济性依赖复用的判断由\
+    \ A8、A9 支持。现有资料可以做带假设的粗略摊销估算，但不足以确定包含维护、负载构成和规模效应的实际回本点。\",\n      \"suggestion\"\
+    : \"可将“未提供可计算回本点所需的完整数据”细化为“未提供确定真实部署全生命周期回本点所需的数据”，避免暗示完全不能进行简化估算。\"\n    }\n\
+    \  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_014ecd62f9f7c16c016b03ff6b3e1487d08188be9d957a1500
+  usage:
+    input_tokens: 5528
+    output_tokens: 1438
+    total_tokens: 6966

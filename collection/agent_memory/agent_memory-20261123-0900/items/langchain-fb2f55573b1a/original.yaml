@@ -1,0 +1,200 @@
+schema_version: 1
+mode: extracted_original
+source:
+  id: langchain-fb2f55573b1a
+  adapter: langchain
+  kind: blog
+  url: https://www.langchain.com/blog/october-2026-langchain-newsletter
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+candidate:
+  key: langchain-fb2f55573b1a
+  kind: blog
+  topic: agent_memory
+  metadata:
+    title: 'October 2026: LangChain Newsletter'
+    source: LangChain
+    source_url: https://www.langchain.com/blog/october-2026-langchain-newsletter
+    authors:
+    - The LangChain Team
+    published_at: '2026-10-15'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://www.langchain.com/blog/october-2026-langchain-newsletter
+    source_version: null
+    content_hash: 74f7c6c6b7bbc3a8d53ba7320fb587445aaff993287c4c535bd59c21677e5d96
+    evidence_sha256: 251747d660cd562999c79be909953dda23c3a6e0dc52d7085f7cfce4d6b282f1
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://www.langchain.com/blog/october-2026-langchain-newsletter;
+        chars 1-1381
+      text_sha256: 18ed1e26a2f3ce365518f89785dd016a863911a640f7a530adec783683893952
+      quote: 'Any company can use AI. The ones that see lasting value will own their
+        intelligence : the model, the harness, and the context that turn'
+    - id: A2
+      section_id: S1
+      location: https://www.langchain.com/blog/october-2026-langchain-newsletter;
+        chars 1382-2709
+      text_sha256: a95a8efc85c8030d0aecf2e2c84188042c84e9e049eb9e70a004cf736aa38c31
+      quote: ''
+    - id: A3
+      section_id: S1
+      location: https://www.langchain.com/blog/october-2026-langchain-newsletter;
+        chars 2710-4009
+      text_sha256: 5e0acf0a2f1f987a212ce94006f9f5132e35983497992d1aace985462ccd9603
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://www.langchain.com/blog/october-2026-langchain-newsletter
+    sections:
+    - id: S1
+      title: 'October 2026: LangChain Newsletter'
+      location: https://www.langchain.com/blog/october-2026-langchain-newsletter
+      total_chars: 4009
+      selected_chars: 4009
+    total_chars: 4009
+    selected_chars: 4009
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://www.langchain.com/blog/october-2026-langchain-newsletter
+  source_id: blog-99c9cd22-2b9a-43d4-937b-943278626d59
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 74f7c6c6b7bbc3a8d53ba7320fb587445aaff993287c4c535bd59c21677e5d96
+  metadata_hash: c70ecea7badd62f8e7d98a2fc87b6c77d3317188d0f9c9635359e97183536e4d
+  upstream_updated_at: '2026-10-15T16:50:54.807Z'
+material: '[S1] October 2026: LangChain Newsletter (https://www.langchain.com/blog/october-2026-langchain-newsletter)
+
+  A1: Any company can use AI. The ones that see lasting value will own their intelligence
+  : the model, the harness, and the context that turn a generic model into one that
+  knows your business. At Interrupt NYC and London, we shipped new features to enable
+  teams to own their intelligence, giving them more control over how they build, understand,
+  and improve their agents in production. New in LangSmith 🔎 LangSmith AI Search :
+  Find conversations based on a semantic understanding of your traces, with questions
+  like “did the user get frustrated?” or “did PII leak?” without relying on traditional
+  filters. 🤖 Managed Deep Agents v0.9 : Build dynamic, personalized agents that are
+  tailored to each run''s context, react in Slack, have user-level memory and tool
+  use, schedule tasks, and more. Plus, built-in web search for free. 🛡️ LangSmith
+  Engine v2 : Catch issues before they reach production with Red Teaming. Engine v2
+  also detects harder-to-spot issues like inefficient agent work and metric trends,
+  and automatically tests and validates its proposed fixes. 🧭 LangSmith Trajectories
+  : Navigate trace data and follow your agent’s path with a chronological view of
+  each session across the main agent and its subagents. 🧩 LangSmith Custom Apps :
+  Build, publish, and run custom interfaces directly in LangSmith, turning recurring
+  workflows into shared tools built on your LangSmith data.
+
+  A2:  🎛️ LangSmith Fine-Tuning : Turn production trajectories into training data,
+  fine-tune models with Baseten or Fireworks, then evaluate and serve the tuned models.
+  Open source 🔧 LangChain v1.4.0 : LangChain now supports FastMCP through the langchain.mcp
+  namespace. ⚡ Building production agents with Jev and LangGraph : See how LangGraph
+  orchestrates Jev, TypeSafe AI’s decision model, to build agents that are faster
+  and cheaper to run. The Agentic Operating Model: How teams are running production
+  AI at scale The Agentic Operating Model looks at how leading teams bring people,
+  processes, and technology together to scale production AI. It covers rethinking
+  the agent development lifecycle, building continuous evaluation practices, and embedding
+  governance: what it takes to move beyond experimentation and run agents reliably
+  at scale. Join an upcoming virtual session to explore the framework and what it
+  looks like in practice. 🌍 EMEA · Oct 29 10:00 GMT / 11:00 CET Register → 🌎 North
+  America · Nov 5 10:00 AM PT / 1:00 PM ET Register → Speak the Lang Live workshops
+  on the fundamentals of building reliable agents. 🧪 Agent Evals 101: What are agent
+  evals? Wed, Oct 28 · 11:00 AM PT · Virtual Learn how to measure agent performance
+  by assessing its execution trajectory: the sequence of messages and tool calls it
+  produces.
+
+  A3:  Register now → 🧠 Agent Memory 101: Context engineering Tue, Nov 3 · 10:00 AM
+  PT · Virtual A live workshop on how agents remember. See how Deep Agents, our open
+  source agent harness, helps keep context windows lean. Register now → Upcoming events
+  Hosted by LangChain 🇩🇪 Munich, Germany · Oct 27 · 17:00–21:00 CET LangChain x Data
+  Reply Hackathon: Building with agent harnesses Register → 🤖 Chicago, IL · Oct 27
+  · 10:00 AM CT LangSmith Roadshow: Building agents with agents Register → 💻 Virtual
+  · Oct 28 · 11:00 AM PT GTM Engineering Live: How we built our design agent Register
+  → 🏛️ Vienna, VA · Oct 29 · 6:00 PM ET DMV Agent Builders Meetup Register → 🍁 Toronto,
+  ON · Nov 4 · 5:15 PM ET Own your intelligence with open‑weight models Register →
+  Hosted by the LangChain community 🇲🇽 Mexico City · Oct 29 · 5:00 PM CT Agents in
+  production Learn more → See all events → What teams are building with LangChain
+  Before, adding a feature to an early version of Zip ’s chatbot or agent took weeks,
+  and its in-house traces pipeline was missing details the team needed. Now, LangSmith
+  and LangGraph make shipping new features faster. See all customer stories → ‍ How
+  can you follow along with the Lang Latest? Check out the LangChain blog , Changelog
+  , and YouTube channel for more product and content updates.'
+record:
+  kind: blog
+  metadata:
+    title: 'October 2026: LangChain Newsletter'
+    source: LangChain
+    source_url: https://www.langchain.com/blog/october-2026-langchain-newsletter
+    authors:
+    - The LangChain Team
+    published_at: '2026-10-15'
+  body_text: 'Any company can use AI. The ones that see lasting value will own their
+    intelligence : the model, the harness, and the context that turn a generic model
+    into one that knows your business. At Interrupt NYC and London, we shipped new
+    features to enable teams to own their intelligence, giving them more control over
+    how they build, understand, and improve their agents in production. New in LangSmith
+    🔎 LangSmith AI Search : Find conversations based on a semantic understanding of
+    your traces, with questions like “did the user get frustrated?” or “did PII leak?”
+    without relying on traditional filters. 🤖 Managed Deep Agents v0.9 : Build dynamic,
+    personalized agents that are tailored to each run''s context, react in Slack,
+    have user-level memory and tool use, schedule tasks, and more. Plus, built-in
+    web search for free. 🛡️ LangSmith Engine v2 : Catch issues before they reach production
+    with Red Teaming. Engine v2 also detects harder-to-spot issues like inefficient
+    agent work and metric trends, and automatically tests and validates its proposed
+    fixes. 🧭 LangSmith Trajectories : Navigate trace data and follow your agent’s
+    path with a chronological view of each session across the main agent and its subagents.
+    🧩 LangSmith Custom Apps : Build, publish, and run custom interfaces directly in
+    LangSmith, turning recurring workflows into shared tools built on your LangSmith
+    data. 🎛️ LangSmith Fine-Tuning : Turn production trajectories into training data,
+    fine-tune models with Baseten or Fireworks, then evaluate and serve the tuned
+    models. Open source 🔧 LangChain v1.4.0 : LangChain now supports FastMCP through
+    the langchain.mcp namespace. ⚡ Building production agents with Jev and LangGraph
+    : See how LangGraph orchestrates Jev, TypeSafe AI’s decision model, to build agents
+    that are faster and cheaper to run. The Agentic Operating Model: How teams are
+    running production AI at scale The Agentic Operating Model looks at how leading
+    teams bring people, processes, and technology together to scale production AI.
+    It covers rethinking the agent development lifecycle, building continuous evaluation
+    practices, and embedding governance: what it takes to move beyond experimentation
+    and run agents reliably at scale. Join an upcoming virtual session to explore
+    the framework and what it looks like in practice. 🌍 EMEA · Oct 29 10:00 GMT /
+    11:00 CET Register → 🌎 North America · Nov 5 10:00 AM PT / 1:00 PM ET Register
+    → Speak the Lang Live workshops on the fundamentals of building reliable agents.
+    🧪 Agent Evals 101: What are agent evals? Wed, Oct 28 · 11:00 AM PT · Virtual Learn
+    how to measure agent performance by assessing its execution trajectory: the sequence
+    of messages and tool calls it produces. Register now → 🧠 Agent Memory 101: Context
+    engineering Tue, Nov 3 · 10:00 AM PT · Virtual A live workshop on how agents remember.
+    See how Deep Agents, our open source agent harness, helps keep context windows
+    lean. Register now → Upcoming events Hosted by LangChain 🇩🇪 Munich, Germany ·
+    Oct 27 · 17:00–21:00 CET LangChain x Data Reply Hackathon: Building with agent
+    harnesses Register → 🤖 Chicago, IL · Oct 27 · 10:00 AM CT LangSmith Roadshow:
+    Building agents with agents Register → 💻 Virtual · Oct 28 · 11:00 AM PT GTM Engineering
+    Live: How we built our design agent Register → 🏛️ Vienna, VA · Oct 29 · 6:00 PM
+    ET DMV Agent Builders Meetup Register → 🍁 Toronto, ON · Nov 4 · 5:15 PM ET Own
+    your intelligence with open‑weight models Register → Hosted by the LangChain community
+    🇲🇽 Mexico City · Oct 29 · 5:00 PM CT Agents in production Learn more → See all
+    events → What teams are building with LangChain Before, adding a feature to an
+    early version of Zip ’s chatbot or agent took weeks, and its in-house traces pipeline
+    was missing details the team needed. Now, LangSmith and LangGraph make shipping
+    new features faster. See all customer stories → ‍ How can you follow along with
+    the Lang Latest? Check out the LangChain blog , Changelog , and YouTube channel
+    for more product and content updates.'
+  coverage: fulltext
+  upstream_updated_at: '2026-10-15T16:50:54.807Z'
+  content_hash: 74f7c6c6b7bbc3a8d53ba7320fb587445aaff993287c4c535bd59c21677e5d96
+document: null
+responses:
+- url: https://www.langchain.com/blog/october-2026-langchain-newsletter
+  requested_url: https://www.langchain.com/blog/october-2026-langchain-newsletter
+  content_type: text/html
+  fetched_at: '2026-11-23T08:37:57.614072+00:00'
+  status: 200
+  redirects: []
+  sha256: 1b42fd2a8bb89127cd903e42f26ac3e60088383ce188fc96541b5fefa9490a58
+captured_at: '2026-11-23T08:40:57.906115+00:00'

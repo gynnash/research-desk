@@ -1,0 +1,2791 @@
+schema_version: 1
+mode: extracted_original
+source:
+  id: arxiv-fb78126285ad
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.19264v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+candidate:
+  key: arxiv-fb78126285ad
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: 'Read Boundaries in Agent Memory: Consistency, Completeness, and Repair'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.19264
+    authors:
+    - Qiu, Haoting
+    - Chen, Qibai
+    published_at: '2026-11-14'
+    arxiv_id: '2611.19264'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2611.19264
+    source_version: v1
+    content_hash: fd53f1fb90261ecc0d41cdf9c4ef92e99bd7a6f35d4df9977f29b70c123d4cb0
+    evidence_sha256: ed499688402e19b00a1a9d45a674d5161f55fccc80743f3925554bb2e973b534
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2611.19264v1; chars 1-177
+      text_sha256: 532d998ae9b5a57fad6aa3ae719edc75342a3153c33933598c09966e19d0f8ef
+      quote: 'Haoting Qiu Affiliation: Independent Researcher United States qiu.haot@northeastern.edu
+        Qibai Chen Affiliation: Independent Researcher United States qibaic@alumni.cmu.edu'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2611.19264v1#abstract1; chars 1-1355
+      text_sha256: a69b2ce38f5d40f37f3fd8138ef689e38d27927bd9796c70062bf98972a69761
+      quote: Agent-memory services assemble evidence through several reads across
+        connections
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/html/2611.19264v1#abstract1; chars 1356-1510
+      text_sha256: 49e9d9e4781ad5792dc3bbdf04cd22f677363ed14536710286937a6d7553528f
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2611.19264v1; chars 1-92
+      text_sha256: 75c6a319b96a9f8893324ea258ed421b096ef1630c4cd28bc6136c06a65b28d4
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/html/2611.19264v1#S1; chars 1-1389
+      text_sha256: 3a484d24b020babf43ce43e1bec2bea495e15c89056f796b86169680bd934a9a
+      quote: ''
+    - id: A6
+      section_id: S4
+      location: https://arxiv.org/html/2611.19264v1#S1; chars 1390-2684
+      text_sha256: c26068edbcf133bd8cc215029431bae53562209c8b4b32a2c2541ec3f81a28d8
+      quote: ''
+    - id: A7
+      section_id: S5
+      location: https://arxiv.org/html/2611.19264v1#S2.SS1; chars 1-1386
+      text_sha256: 5d441754dfda75c559dd6b4380f9276c94d073c5747f3b9b3a6e78ed73b22bcd
+      quote: ''
+    - id: A8
+      section_id: S5
+      location: https://arxiv.org/html/2611.19264v1#S2.SS1; chars 1387-1565
+      text_sha256: 61c0422e73ef318810050a9cbfc79fef1d17fc6005e90da7150c4dc0e5fb4fc1
+      quote: ''
+    - id: A9
+      section_id: S6
+      location: https://arxiv.org/html/2611.19264v1#S2.SS2; chars 1-1279
+      text_sha256: 3e41ef9a34a07e4ff521bd701e883fd217017f45c05ad56c99a612f2ffaafac2
+      quote: ''
+    - id: A10
+      section_id: S6
+      location: https://arxiv.org/html/2611.19264v1#S2.SS2; chars 1280-1593
+      text_sha256: c0fb0a086ff145b81cef7db7b702ee74a5c7cef13d5454f963f1d17526a5aed9
+      quote: ''
+    - id: A11
+      section_id: S7
+      location: https://arxiv.org/html/2611.19264v1#S3.SS1; chars 1-1089
+      text_sha256: 4414986ce2b6af9d42a5b96c6af228d90ed6e697a69679790127a52ad1c0cbc6
+      quote: ''
+    - id: A12
+      section_id: S8
+      location: https://arxiv.org/html/2611.19264v1#S3.SS2; chars 1-1397
+      text_sha256: c1d6484350a687aebc59bc306249a7d2b8072d0248a3beefc1ca03beabfa5ce4
+      quote: ''
+    - id: A13
+      section_id: S8
+      location: https://arxiv.org/html/2611.19264v1#S3.SS2; chars 1398-1724
+      text_sha256: 8fff3ecd58c8c0708d1391dccc0b34584e95f535c0091d1ceb7d29fccd6a2321
+      quote: ''
+    - id: A14
+      section_id: S9
+      location: https://arxiv.org/html/2611.19264v1#S3.SS3; chars 1-1323
+      text_sha256: 4d01baf663a5f39023297415bedc1b523e6197c44c31de448bdf506b35fbcc4f
+      quote: ''
+    - id: A15
+      section_id: S9
+      location: https://arxiv.org/html/2611.19264v1#S3.SS3; chars 1324-2331
+      text_sha256: b338740efb9f9de5d98eba65fd7812783b534a19b4eb0248bb7c752d97ce3dfd
+      quote: ''
+    - id: A16
+      section_id: S10
+      location: https://arxiv.org/html/2611.19264v1#S3.SS4; chars 1-487
+      text_sha256: 9c31f4d98be582bd381341a6a719dc08cab75830c4c5c117ef27a41a8aa8f24b
+      quote: ''
+    - id: A17
+      section_id: S11
+      location: https://arxiv.org/html/2611.19264v1#S4.SS1; chars 1-1356
+      text_sha256: b8d5e7d7553b7d649f9622a5048fd07bfa8f0b295ef81e9e64b1896651c95103
+      quote: ''
+    - id: A18
+      section_id: S11
+      location: https://arxiv.org/html/2611.19264v1#S4.SS1; chars 1357-2666
+      text_sha256: 269b39b499e3dd8b80dfeb4a80bb3e10d81e63d24e17a37e6d3ae7e762ee9002
+      quote: ''
+    - id: A19
+      section_id: S11
+      location: https://arxiv.org/html/2611.19264v1#S4.SS1; chars 2667-4001
+      text_sha256: 465a9ac40ffda07bafedb61e65c2722740ee9e9b45c569386bc3310cbeebf61a
+      quote: ''
+    - id: A20
+      section_id: S11
+      location: https://arxiv.org/html/2611.19264v1#S4.SS1; chars 4002-4375
+      text_sha256: dbcceb3c4965956bcce83fc3d2724a6594295f9603c6a376cd15d23cf053f2b7
+      quote: ''
+    - id: A21
+      section_id: S12
+      location: https://arxiv.org/html/2611.19264v1#S4.SS2; chars 1-958
+      text_sha256: 1e9d093dcbc6697dd5b2b8fb5f0774f1f6e0044b4357320b7d6e3b99259dcbff
+      quote: ''
+    - id: A22
+      section_id: S13
+      location: https://arxiv.org/html/2611.19264v1#S4.SS3; chars 1-956
+      text_sha256: 621d6b59822358341665c3860f6a2918d317a4711d9d0cb143b545aa06f44ab5
+      quote: ''
+    - id: A23
+      section_id: S14
+      location: https://arxiv.org/html/2611.19264v1#S5; chars 1-252
+      text_sha256: de776aeed9b5cc8bbd1e67ef92647f52b1e5cfb6f631669810112a3a8c0a186e
+      quote: ''
+    - id: A24
+      section_id: S15
+      location: https://arxiv.org/html/2611.19264v1#S5.SS1; chars 1-1291
+      text_sha256: 95f4d76b7fce90761962fea1167181be31a8c50c18845441107f2946f95d54cf
+      quote: ''
+    - id: A25
+      section_id: S15
+      location: https://arxiv.org/html/2611.19264v1#S5.SS1; chars 1292-1515
+      text_sha256: 1ff774421ee45f963d2ff181a00beab4a0c5ce9ef0d2b8006fe98315c14cd471
+      quote: ''
+    - id: A26
+      section_id: S16
+      location: https://arxiv.org/html/2611.19264v1#S5.SS2; chars 1-1320
+      text_sha256: f92893bc007220e7a0e76c5518ee018d0f268e4412d22a67b3dcbddddebe7b8b
+      quote: ''
+    - id: A27
+      section_id: S16
+      location: https://arxiv.org/html/2611.19264v1#S5.SS2; chars 1321-2717
+      text_sha256: aa8c6e043caa6f1590de1e2d16e539c4b70b96d308c142b15206fe3e34c4768e
+      quote: ''
+    - id: A28
+      section_id: S16
+      location: https://arxiv.org/html/2611.19264v1#S5.SS2; chars 2718-3239
+      text_sha256: b61f048ab3162276ccbf37d0d7cc5b4e9f16b89fba7663e490acd808a6576ebb
+      quote: ''
+    - id: A29
+      section_id: S17
+      location: https://arxiv.org/html/2611.19264v1#S5.SS3; chars 1-1381
+      text_sha256: 4dddf714b9c4c01f59785387b4fd7c032280ae71738c10c2086386170be04627
+      quote: ''
+    - id: A30
+      section_id: S17
+      location: https://arxiv.org/html/2611.19264v1#S5.SS3; chars 1382-2554
+      text_sha256: 8a4611b9f8603c77bc20e8fdc474d3bb04e5a1528fca137799ff394a0cd7a1b2
+      quote: ''
+    - id: A31
+      section_id: S18
+      location: https://arxiv.org/html/2611.19264v1#S5.SS4; chars 1-1400
+      text_sha256: dd918ed90d362b7ea71a30f43ac0fb5f5b9f99dd47a0f8101ac1a1dc54ecf2cd
+      quote: ''
+    - id: A32
+      section_id: S18
+      location: https://arxiv.org/html/2611.19264v1#S5.SS4; chars 1401-2723
+      text_sha256: 72cf0d68b56f2c4468a8f03cb275fc3a0e5258bf8e078874131c1d3f19f160bc
+      quote: ''
+    - id: A33
+      section_id: S18
+      location: https://arxiv.org/html/2611.19264v1#S5.SS4; chars 2724-2871
+      text_sha256: d218cb40922ac95cda0fb316b1da21d1cea3bb1ef25185bf77edc51ed8ce73f0
+      quote: ''
+    - id: A34
+      section_id: S19
+      location: https://arxiv.org/html/2611.19264v1#S5.SS5; chars 1-1350
+      text_sha256: 66824d1b01aee4021bc4e072dc115ac8f32508e6888e1c42c827bf0a5c17830d
+      quote: ''
+    - id: A35
+      section_id: S20
+      location: https://arxiv.org/html/2611.19264v1#S6; chars 1-1361
+      text_sha256: daaf6aeec4fe913c5c3421284547b26bdb443687a47844b5f09ca0d4b053be8a
+      quote: ''
+    - id: A36
+      section_id: S20
+      location: https://arxiv.org/html/2611.19264v1#S6; chars 1362-1520
+      text_sha256: 07a8c41db2cefe7e86e46ea9405cf568a1e7f2d5e1646e856e669ab8bc2fe493
+      quote: ''
+    - id: A37
+      section_id: S21
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px1; chars 1-570
+      text_sha256: 51fde8a331ce20aea4b7dd6f7d12c23ca01a4e543dae4fd0ad59e1f1db6a057c
+      quote: ''
+    - id: A38
+      section_id: S22
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px2; chars 1-426
+      text_sha256: 1734450d8192f1f4722c8208249ebbd5020eb789b2fdfa653f9637ac4f831e81
+      quote: ''
+    - id: A39
+      section_id: S23
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px3; chars 1-350
+      text_sha256: 70544949f049ae0d6849440d8d9f68fdef750880e8c94c2f79eb83efc8455bf9
+      quote: ''
+    - id: A40
+      section_id: S24
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px4; chars 1-1191
+      text_sha256: d537ede13bef61c84dc500250b313d4e6f5c61d37c38723131c08f486582246f
+      quote: ''
+    - id: A41
+      section_id: S25
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px5; chars 1-81
+      text_sha256: 7857419d51f2d4669848b9678e69b068ad6c214395dfe24dfaee4e04a2a807b8
+      quote: ''
+    - id: A42
+      section_id: S26
+      location: https://arxiv.org/html/2611.19264v1#S7; chars 1-1263
+      text_sha256: 3da8721c7edf8656071b2cd90d2f289b5ef2d6422c969547e955d8a031c49f84
+      quote: ''
+    - id: A43
+      section_id: S26
+      location: https://arxiv.org/html/2611.19264v1#S7; chars 1264-1479
+      text_sha256: 80e3f80820874036d506e3ab69460bb7423536105762cd4b9f62068cb5f7ff78
+      quote: ''
+    - id: A44
+      section_id: S27
+      location: https://arxiv.org/html/2611.19264v1#S8; chars 1-753
+      text_sha256: 6b49f925b02c556b25764f758ce9c20de79d21378edffb227da2a8489f1a76fc
+      quote: ''
+    - id: A45
+      section_id: S28
+      location: https://arxiv.org/html/2611.19264v1#Sx1; chars 1-74
+      text_sha256: 3089c50d9d7ee3f761399c157f10268a30cea4dfa164496d07e3ce6c0a6233b8
+      quote: ''
+    abstract_content_hash: 1dc00074e16298f271e4a54146301c814870b60f4f89bb349e6c48fd4eb585dd
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2611.19264v1
+    sections:
+    - id: S1
+      title: 'Read Boundaries in Agent Memory: Consistency, Completeness, and Repair'
+      location: https://arxiv.org/html/2611.19264v1
+      total_chars: 177
+      selected_chars: 177
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2611.19264v1#abstract1
+      total_chars: 1510
+      selected_chars: 1510
+    - id: S3
+      title: 'Index Terms:'
+      location: https://arxiv.org/html/2611.19264v1
+      total_chars: 92
+      selected_chars: 92
+    - id: S4
+      title: I Introduction
+      location: https://arxiv.org/html/2611.19264v1#S1
+      total_chars: 2684
+      selected_chars: 2684
+    - id: S5
+      title: II-A Source compatibility
+      location: https://arxiv.org/html/2611.19264v1#S2.SS1
+      total_chars: 1565
+      selected_chars: 1565
+    - id: S6
+      title: II-B Five complementary criteria
+      location: https://arxiv.org/html/2611.19264v1#S2.SS2
+      total_chars: 1593
+      selected_chars: 1593
+    - id: S7
+      title: 'III-A Hindsight: one snapshot across connections'
+      location: https://arxiv.org/html/2611.19264v1#S3.SS1
+      total_chars: 1089
+      selected_chars: 1089
+    - id: S8
+      title: 'III-B Cognee: incremental publication and full rebuild'
+      location: https://arxiv.org/html/2611.19264v1#S3.SS2
+      total_chars: 1724
+      selected_chars: 1724
+    - id: S9
+      title: III-C Four read policies
+      location: https://arxiv.org/html/2611.19264v1#S3.SS3
+      total_chars: 2331
+      selected_chars: 2331
+    - id: S10
+      title: III-D Failed updates leave the scope DIRTY
+      location: https://arxiv.org/html/2611.19264v1#S3.SS4
+      total_chars: 487
+      selected_chars: 487
+    - id: S11
+      title: IV-A Systems, workloads, and schedules
+      location: https://arxiv.org/html/2611.19264v1#S4.SS1
+      total_chars: 4375
+      selected_chars: 4375
+    - id: S12
+      title: IV-B Hindsight measurements
+      location: https://arxiv.org/html/2611.19264v1#S4.SS2
+      total_chars: 958
+      selected_chars: 958
+    - id: S13
+      title: IV-C Statistical summaries
+      location: https://arxiv.org/html/2611.19264v1#S4.SS3
+      total_chars: 956
+      selected_chars: 956
+    - id: S14
+      title: V Results
+      location: https://arxiv.org/html/2611.19264v1#S5
+      total_chars: 252
+      selected_chars: 252
+    - id: S15
+      title: V-A A second recall can still cross a publication window
+      location: https://arxiv.org/html/2611.19264v1#S5.SS1
+      total_chars: 1515
+      selected_chars: 1515
+    - id: S16
+      title: V-B Default updates trade missing representations for mixed versions
+      location: https://arxiv.org/html/2611.19264v1#S5.SS2
+      total_chars: 3239
+      selected_chars: 3239
+    - id: S17
+      title: V-C Epoch shifts cost between readers, writers, and repeated work
+      location: https://arxiv.org/html/2611.19264v1#S5.SS3
+      total_chars: 2554
+      selected_chars: 2554
+    - id: S18
+      title: V-D Publication state determines failed-service behavior and recovery
+      location: https://arxiv.org/html/2611.19264v1#S5.SS4
+      total_chars: 2871
+      selected_chars: 2871
+    - id: S19
+      title: V-E Hindsight snapshots repair the cross-connection attribution
+      location: https://arxiv.org/html/2611.19264v1#S5.SS5
+      total_chars: 1350
+      selected_chars: 1350
+    - id: S20
+      title: VI Service Contracts and Deployment Scope
+      location: https://arxiv.org/html/2611.19264v1#S6
+      total_chars: 1520
+      selected_chars: 1520
+    - id: S21
+      title: Publication-aware service after failure
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px1
+      total_chars: 570
+      selected_chars: 570
+    - id: S22
+      title: Build then swap
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px2
+      total_chars: 426
+      selected_chars: 426
+    - id: S23
+      title: Multiple worker processes
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px3
+      total_chars: 350
+      selected_chars: 350
+    - id: S24
+      title: Experimental scope
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px4
+      total_chars: 1191
+      selected_chars: 1191
+    - id: S25
+      title: Data availability
+      location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px5
+      total_chars: 81
+      selected_chars: 81
+    - id: S26
+      title: VII Related Work
+      location: https://arxiv.org/html/2611.19264v1#S7
+      total_chars: 1479
+      selected_chars: 1479
+    - id: S27
+      title: VIII Conclusion
+      location: https://arxiv.org/html/2611.19264v1#S8
+      total_chars: 753
+      selected_chars: 753
+    - id: S28
+      title: AI Use Statement
+      location: https://arxiv.org/html/2611.19264v1#Sx1
+      total_chars: 74
+      selected_chars: 74
+    total_chars: 37766
+    selected_chars: 37766
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2611.19264
+  - url:https://arxiv.org/abs/2611.19264
+  source_id: paper-2ed14cc8-9627-44f7-82c7-cb81c538a129
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: fd53f1fb90261ecc0d41cdf9c4ef92e99bd7a6f35d4df9977f29b70c123d4cb0
+  metadata_hash: 156bf88e611d9e470bccefdcdbc241f01446418a116c0c916c1da99bd385eaf7
+  upstream_updated_at: '2026-11-14'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.19264v1
+    status: success
+    reason: extracted
+material: "[S1] Read Boundaries in Agent Memory: Consistency, Completeness, and Repair\
+  \ (https://arxiv.org/html/2611.19264v1)\nA1: Haoting Qiu\n\nAffiliation: Independent\
+  \ Researcher\n\nUnited States\n\nqiu.haot@northeastern.edu\n\nQibai Chen\n\nAffiliation:\
+  \ Independent Researcher\n\nUnited States\n\nqibaic@alumni.cmu.edu\n[S2] Abstract\
+  \ (https://arxiv.org/html/2611.19264v1#abstract1)\nA2: Agent-memory services assemble\
+  \ evidence through several reads across connections or stores. An update between\
+  \ those reads can pair an assertion with source content from another revision. We\
+  \ protect the complete recall, including enrichment and materialization, and evaluate\
+  \ the resulting evidence and service behavior in Hindsight and Cognee. A 600-run\
+  \ Cognee study compares unprotected recall, a repeated recall, a read/write lock,\
+  \ and optimistic epoch validation under default incremental updates and full rebuilds.\
+  \ At approximately 20 recalls/s, unprotected default updates yield 199 conflicting\
+  \ responses among 12,010 scheduled recalls with spaced writes and 284 among 12,010\
+  \ with bursts. The lock and epoch validation each deliver complete, compatible evidence\
+  \ for all 24,020 default-update recalls. With default bursts, epoch validation reduces\
+  \ update p95 by 109 ms while adding 290 ms to recall p95 relative to the lock. A\
+  \ separate 160-run incremental-failure study distinguishes mixed revisions from\
+  \ complete new derived content whose canonical source record remains old. Both protected\
+  \ policies refuse service after failure; the first default retry restores all 80\
+  \ fault runs through native full-rebuild fallback. In Hindsight, a shared PostgreSQL\
+  \ snapshot removes the mismatch in ten controlled pairs, with recall p95 rising\
+  \ from 19 ms to 29 ms.\nA3:  These results identify the read boundary needed for\
+  \ coherent evidence and the publication and recovery conditions governing service\
+  \ after an update fails.\n[S3] Index Terms: (https://arxiv.org/html/2611.19264v1)\n\
+  A4: agent memory, atomic visibility, read skew, recovery, snapshot isolation, source\
+  \ attribution\n[S4] I Introduction (https://arxiv.org/html/2611.19264v1#S1)\nA5:\
+  \ A memory service may return an observation with its supporting source. In one\
+  \ Hindsight execution [1], the observation names Seattle, while resolving its parent\
+  \ identifier returns source text naming a different city. In a Cognee execution\
+  \ [2], an old Seattle/Company X passage appears beside a new San Francisco/Company\
+  \ Y graph assertion. The identifiers link the records, but their contents come from\
+  \ different source revisions. Such a return gives a caller contradictory evidence\
+  \ for citation or audit.\n\nDatabase isolation addresses incompatible reads [3],\
+  \ [4], yet the application determines which reads share its protection. A transaction\
+  \ on one connection does not cover enrichment on another; a lock released at request\
+  \ entry leaves later graph reads exposed. Protection must span the recall’s first\
+  \ read through materialization of every lazy result. An update failure creates a\
+  \ further boundary: native work can terminate with derived content and its canonical\
+  \ source record in different publication states.\n\nWe protect complete recalls\
+  \ without changing the service’s returned evidence. Hindsight connections share\
+  \ one PostgreSQL snapshot. For Cognee, we compare unprotected recall, a repeated\
+  \ recall (Double read), a read/write lock (Gate), and epoch validation (Epoch).\
+  \ Gate excludes writes through materialization; Epoch validates the completed read\
+  \ against a healthy generation.\nA6:  Both preserve an explicit failed state until\
+  \ a successful recovery reopens service.\n\nThe evaluation separates compatibility,\
+  \ completeness, freshness, waiting, and failure service. Under default-update load,\
+  \ Gate and Epoch deliver complete, compatible evidence for every scheduled recall,\
+  \ while unprotected recall conflicts in every tested workload run. Their reader\
+  \ and writer delays differ. After incremental failure, native reads can expose either\
+  \ conflicting revisions or complete new content ahead of canonical publication.\
+  \ The protected policies refuse these reads; a default retry recovers through the\
+  \ product’s full-rebuild fallback. A shared snapshot addresses the corresponding\
+  \ cross-connection attribution problem in Hindsight.\n\nThe paper contributes:\n\
+  \n•\n\nA characterization of attribution failures across PostgreSQL connections\
+  \ and of transient and failed-state publication boundaries across Cognee stores.\n\
+  \n•\n\nImplementations of recall-scoped snapshots, whole-call read/write protection,\
+  \ and bounded epoch validation, with update-completion and failure-state handling.\n\
+  \n•\n\nA 600-run Cognee comparison and a separate 160-run incremental-failure study,\
+  \ alongside Hindsight measurements, that connect evidence guarantees to availability,\
+  \ reader/writer delay, and actual recovery paths.\n[S5] II-A Source compatibility\
+  \ (https://arxiv.org/html/2611.19264v1#S2.SS1)\nA7: A native return is the response\
+  \ assembled by the memory service. Backend and worker receipts identify the versions\
+  \ behind its fields; they are used only to check the response, not to construct\
+  \ it. Let E be a return and E_{\\mathrm{cur}}=\\pi_{\\mathrm{cur}}(E) its items\
+  \ assigned current-state roles. Items explicitly marked as historical are not assigned\
+  \ current-state roles.\n\nHistory H records operations, known completion order,\
+  \ and source/parent relationships supported by the captured receipts. Let \\mathcal{C}(H)\
+  \ contain the dependency-consistent source states allowed by those records. We define\
+  \ compatibility as\n\nC_{1}(E,H)\\equiv\\exists c\\in\\mathcal{C}(H)\\;\\forall\
+  \ e\\in\\pi_{\\mathrm{cur}}(E):\\operatorname{explains}(c,e).\n\n(1)\n\nFor a raw\
+  \ item, \\operatorname{explains}(c,e) requires its bound source revision to agree\
+  \ with c . For a derived item, its recorded parent revision and publication visibility\
+  \ must also agree. For example, binding both Seattle and San Francisco as the current\
+  \ city of one source violates this contract. We evaluate C_{1} on nonempty evidence\
+  \ with resolved bindings; other returns are marked UNKNOWN. Cognee’s checker validates\
+  \ local content relationships within this source scope; it does not reconstruct\
+  \ an atomic commit history across stores. For failed updates, we separately compare\
+  \ the delivered source basis with the observed canonical Data revision.\nA8:  A\
+  \ locally compatible and complete return can differ from that canonical record.\
+  \ This additional observation leaves the compatibility and usable-by-deadline definitions\
+  \ unchanged.\n[S6] II-B Five complementary criteria (https://arxiv.org/html/2611.19264v1#S2.SS2)\n\
+  A9: Table I separates the questions asked of a repair. Cognee’s completeness contract\
+  \ requires six roles: passage, summary, city and employer graph assertions, and\
+  \ city and employer fact text. A request is usable by deadline when it returns on\
+  \ time, has compatible source bindings, and contains all six. A response missing\
+  \ a role may still answer some questions; this study measures the representation\
+  \ contract, not answer quality.\n\nTABLE I: Criteria used to evaluate a memory-service\
+  \ repair.\n\nCriterion\n\nQuestion\n\nMeasurement\n\nCompatibility\n\nDo the source\
+  \ revisions agree?\n\nC_{1} on bound evidence\n\nCompleteness\n\nAre the required\
+  \ roles present?\n\nSix role-presence flags\n\nFreshness\n\nHow old is the source\
+  \ basis?\n\nLag against observed successful-update heads\n\nWaiting\n\nWhere is\
+  \ time spent?\n\nQueue, gate, read, and update durations\n\nFailure service\n\n\
+  What follows an update failure?\n\nPartial delivery, refusal, and recovery probes\n\
+  \nFreshness measures lag against the successful-update heads observed at dispatch\
+  \ and at result materialization. Content can become visible before the update is\
+  \ acknowledged, so negative lag denotes that case. Hindsight’s complete-and-current\
+  \ criterion, C_{2} , combines compatibility, its specified representation coverage,\
+  \ and zero observed source lag.\n\n\nA10: Service rates count every scheduled request,\
+  \ including errors, queue rejections, timeouts, refusals, and exhausted retries.\
+  \ Delivered-conflict rates instead use only classifiable delivered responses and\
+  \ are undefined when nothing is delivered. Empty responses are UNKNOWN and are included\
+  \ in partial-return totals.\n[S7] III-A Hindsight: one snapshot across connections\
+  \ (https://arxiv.org/html/2611.19264v1#S3.SS1)\nA11: Hindsight 0.10.2 retrieves\
+  \ observations before a later query resolves their parent identifiers to source\
+  \ text. A source edit between those stages can change the supporting content. On\
+  \ the tested edit path, the edit plan carries the existing mentioned_at, and the\
+  \ PostgreSQL update leaves that column unchanged. Before/after responses confirm\
+  \ that behavior. Thus the equal mention times in the example cannot order its source\
+  \ revisions.\n\nOur wrapper binds all participating connections to one PostgreSQL\
+  \ view. A read-only Repeatable Read transaction exports a snapshot; each participating\
+  \ read-only transaction imports it before its first query. The exporter stays open\
+  \ through recall completion. PostgreSQL supplies snapshot export/import [5], [6],\
+  \ also used for parallel pg_dump [7]. The wrapper preserves retrieval SQL and parallel\
+  \ acquisitions. A curation check confirms the tested update path: an established\
+  \ snapshot sees the old source and observation, a fresh post-edit read sees the\
+  \ new source without the obsolete observation, and a settled read sees the matching\
+  \ new observation.\n[S8] III-B Cognee: incremental publication and full rebuild\
+  \ (https://arxiv.org/html/2611.19264v1#S3.SS2)\nA12: Cognee 1.6.2 combines SQLite,\
+  \ LanceDB, and Ladybug in the tested configuration. One process owns the complete\
+  \ set of stores, which we call the scope. With answer generation disabled, hybrid\
+  \ search returns context, evidence objects, and references. The Python update API\
+  \ defaults chunk_level_diff to True; default requests omit the argument, whereas\
+  \ full-rebuild requests pass False. Cognee also falls back to a full rebuild when\
+  \ an incremental update is not possible; branch logs distinguish incremental execution\
+  \ from fallback.\n\nThe publication sequences expose different intermediate states.\
+  \ Full rebuild withdraws representations before re-ingestion and reconstruction\
+  \ finish. Incremental update stages source content, writes new graph/vector content,\
+  \ withdraws replaced chunks, and publishes the canonical Data record. These are\
+  \ separate steps. A hybrid recall may therefore encounter old and new representations\
+  \ during publication, as the example in Fig. 1 shows.\n\nFig. 1: Cognee’s default\
+  \ update publishes through several stages. The arrows show operation order, not\
+  \ elapsed time. The excerpt is from the second recall in one controlled read-first\
+  \ execution; both passages are in the same returned context. The read-first and\
+  \ write-first schedules sample different stages, rather than delimiting a universal\
+  \ conflict window. Gate and Epoch descriptions refer to the same read-first ordering.\n\
+  A13:  The separate failure study injects P1 between new-content writing and chunk\
+  \ withdrawal, and P2 between withdrawal and canonical publication.\n\nFor chunks\
+  \ lacking source_content_hash, the checker uses text fingerprints, document identity,\
+  \ acknowledged creation, and parent/source references. Unresolved bindings receive\
+  \ UNKNOWN.\n[S9] III-C Four read policies (https://arxiv.org/html/2611.19264v1#S3.SS3)\n\
+  A14: Table II summarizes the alternatives. UNPROTECTED is the service’s ordinary\
+  \ recall; the original logs call it NATIVE. DOUBLE READ repeats the whole recall\
+  \ and delivers the second result, without a checker, backoff, or fallback. All four\
+  \ policies use the same first-in, first-out (FIFO) writer queue.\n\nTABLE II: Read\
+  \ policies. All preserve the service’s evidence. Costs include every attempted read.\n\
+  \nPolicy\n\nRead during an update\n\nAdded work or waiting\n\nUnprotected\n\nCollects\
+  \ visible evidence\n\nOne call\n\nDouble read\n\nRuns the whole recall twice; delivers\
+  \ the second\n\nTwo calls if both are attempted\n\nGate\n\nExisting readers finish;\
+  \ new readers wait\n\nReader/writer exclusion; readers share access\n\nEpoch\n\n\
+  Waits for a stable generation; validates after reading\n\nRetries a crossed update;\
+  \ writer does not wait for read body\n\nGATE uses a writer-preference read/write\
+  \ lock. A reader holds permission through the awaited search and materialization:\
+  \ fully reading any lazy results into the response. A writer holds exclusive permission\
+  \ through the entire update, status/error checks, and relevant outstanding-task\
+  \ checks. Readers can proceed together; a queued writer prevents later readers from\
+  \ entering first.\n\nEPOCH adapts the sequence-counter idea [8]. A short metadata\
+  \ lock protects generation, health, and operation identity.\nA15:  Before mutation,\
+  \ the writer advances to a higher odd generation marked WRITING, then releases the\
+  \ metadata lock. Only the matching successful operation advances to an even READY\
+  \ generation. A reader records a READY generation, collects and materializes the\
+  \ response, and checks again. It accepts only the same healthy even generation.\
+  \ If an update crosses the read, the reader discards the candidate, including any\
+  \ error it carried; a native error under a stable generation is delivered. At most\
+  \ eight attempts fit within the original request deadline. Waiting consumes deadline\
+  \ time, and Epoch never falls back to Gate.\n\nEpoch permits native reads and writes\
+  \ to overlap. The adapter retains Ladybug’s lifecycle guards, which serialize submission\
+  \ against close and drain submitted work. Those guards cover the exercised access\
+  \ path; generation validation does not replace resource-lifetime protection. A fully\
+  \ materialized response remains fixed after validation even if a new update begins\
+  \ before delivery.\n[S10] III-D Failed updates leave the scope DIRTY (https://arxiv.org/html/2611.19264v1#S3.SS4)\n\
+  A16: Both protected policies keep the scope DIRTY after an admitted mutation fails\
+  \ or its completion is uncertain. Releasing synchronization resources, cancelling\
+  \ an operation, or receiving a late success leaves that state intact. Recalls then\
+  \ receive an explicit refusal. A successful recovery in a newer generation restores\
+  \ READY; admission depends on update status and operation identity, not the offline\
+  \ content checker. Rebuilding the data and reopening the read path are distinct\
+  \ steps.\n[S11] IV-A Systems, workloads, and schedules (https://arxiv.org/html/2611.19264v1#S4.SS1)\n\
+  A17: The main Cognee evaluation comprises 600 fresh-store runs, with a separate\
+  \ 160-run incremental-failure study (Table III). Each uses one changing source with\
+  \ deterministic extraction and eight-dimensional embeddings. Each update replaces\
+  \ one chunk. The host runs Windows 11 with 16 logical CPUs and 31.2 GiB RAM, Python\
+  \ 3.12.14, LanceDB 0.39.0, Ladybug 0.19.0, and aiosqlite 0.22.1. Benchmark runs\
+  \ execute one at a time, with large offline analysis deferred until timing finishes.\n\
+  \nTABLE III: Cognee run design. Each policy/update condition starts from an isolated\
+  \ copy of the same source history.\n\nExperiment\n\nPaired variation\n\nRuns\n\n\
+  Controlled\n\n20 histories \\times 2 entrance orders \\times 2 update modes \\times\
+  \ 4 policies\n\n320\n\nOpen arrival\n\n10 seeds \\times 4 policies \\times [read-only\
+  \ + 2 write profiles (spaced, burst) \\times 2 modes]\n\n200\n\nFull-rebuild failure\
+  \ (main study)\n\n10 histories \\times 4 policies \\times [fault/control]; full\
+  \ rebuild\n\n80\n\nIncremental failure (separate study)\n\n10 histories \\times\
+  \ 2 sites \\times [fault/control] \\times 4 policies\n\n160\n\nControlled read-first\
+  \ (AR) executions pause after the old passage is retrieved and before graph-neighborhood\
+  \ collection. Write-first (AW) executions pause after an acknowledged mutation:\
+  \ nonempty vector deletion for full rebuild, or the first graph/vector mutation\
+  \ in the incremental path.\nA18:  The scheduler releases operations at the publication\
+  \ or waiting event appropriate to each policy. Epoch’s invalidation or stable-generation\
+  \ wait can release a paused writer, avoiding a circular wait for final read completion.\
+  \ A 90-second guard bounds these controlled holds.\n\nOpen-arrival runs submit approximately\
+  \ 20 recalls/s with 10% interval jitter over 60 seconds. Policies share arrival\
+  \ lists, four active recall slots, 64 pending slots, one FIFO writer, and ten warmups.\
+  \ Two write profiles differ only in update timing: the spaced profile issues three\
+  \ updates about 21 seconds apart (at 6, 27, and 48 seconds), and the burst profile\
+  \ issues four updates within 0.3 seconds (at 21, 21.1, 21.2, and 21.3 seconds).\
+  \ The read-only workload is run once per policy/seed. Each of the five conditions\
+  \ has 12,010 scheduled recalls per policy across ten seeds.\n\nRecall and update\
+  \ deadlines are 10 and 30 seconds after scheduled arrival, with a 165-second drain\
+  \ bound. Full queues reject immediately; active slots stay occupied until native\
+  \ termination, including after timeout. A monotonic nanosecond clock drives a rechecking\
+  \ wait loop: no request was dispatched early. Actual lateness, scheduled-arrival\
+  \ latency, and enqueue-based latency are all recorded; deadlines are never shifted\
+  \ to excuse a late request.\n\n\nA19: Failure runs inject one exception after the\
+  \ first completed nonempty vector deletion in a full rebuild. Five recalls probe\
+  \ the state at 0, 1, 2, 4, and 8 seconds after failure. A same-input rebuild starts\
+  \ at 15 seconds, followed by five recovery probes. Controls repeat the schedule\
+  \ without injection. The 15-second delay is an experimental trigger, separate from\
+  \ rebuild duration.\n\nThe separate incremental-failure study uses fresh stores\
+  \ and the same four policies and source change. Default requests omit chunk_level_diff.\
+  \ At P1, a one-shot ordinary exception follows acknowledged new graph/vector writes\
+  \ and precedes withdrawal of the nonempty old-chunk set. At P2, it follows that\
+  \ withdrawal and precedes canonical Data publication (Fig. 1). Native error handling\
+  \ and fallback remain active; controls record the same sites without throwing. Each\
+  \ site, condition, and policy has ten histories, giving 160 runs.\n\nEach run observes\
+  \ three stages: after the target update terminates (S0), after a same-input default\
+  \ retry (S1), and after a subsequent explicit full rebuild (S2). Five probes arrive\
+  \ at 0, 1, 2, 4, and 8 seconds after native termination, with a 10-second read deadline.\
+  \ A read-only storage checkpoint follows each probe group and records canonical\
+  \ and derived contents; it is an observer, not a protected service return.\nA20:\
+  \  R1 and R2 each start at least 15 seconds after the preceding update terminates\
+  \ and after its probes and checkpoint finish. Every run follows this sequence, including\
+  \ controls. The 30-second update deadline and 120-second drain bound preserve task\
+  \ ownership. These sequential interventions measure actual recovery paths; they\
+  \ are not independently initialized recovery arms.\n[S12] IV-B Hindsight measurements\
+  \ (https://arxiv.org/html/2611.19264v1#S4.SS2)\nA21: The archived image/report and\
+  \ configuration identify Hindsight’s PostgreSQL 17.11 and its 2–8 connection pool.\
+  \ Ten controlled pairs use four schedules in counts 3/3/2/2: ordinary update, prior\
+  \ supersession, held target derivation, and an intermediate update before held derivation.\
+  \ Twenty natural workloads per condition each complete fifteen writes and at least\
+  \ sixty recalls and run for at least fifteen seconds, within a ninety-second ceiling.\
+  \ These recall streams wait for the previous capture to finish.\n\nSnapshot cost\
+  \ is measured on five no-write pairs, each with five warmups and one hundred measured\
+  \ recalls after consolidation. Native-read time includes the recall and its connection\
+  \ behavior; total-request time also includes exporter handling, mapping, and durable\
+  \ logging. The predeclared cost screen permits a total p95 ratio of at most 1.25\
+  \ and a client-rate ratio of at least 0.80. These costs are auxiliary to the snapshot\
+  \ correctness result.\n[S13] IV-C Statistical summaries (https://arxiv.org/html/2611.19264v1#S4.SS3)\n\
+  A22: We compute each workload’s service rates and 95th-percentile latency (p95)\
+  \ before pairing seeds. Confidence intervals (CIs) are descriptive 95% percentile\
+  \ intervals from 10,000 paired cluster resamples: twenty histories within each controlled\
+  \ condition, ten whole runs per workload condition, and ten failure histories with\
+  \ probes nested. Means of run quantiles, pooled counts, and medians are labeled\
+  \ separately. An update-run p95 summarizes only three spaced or four burst writes.\
+  \ Plot bars show medians and interquartile ranges (IQRs), not CIs. Each study froze\
+  \ its execution and analysis plan before its first formal run; all planned policy\
+  \ and mode contrasts are reported. Incremental-failure rates pair ten histories\
+  \ per site and condition, with the five stage probes nested within each history.\
+  \ Its intervals use 10,000 paired-history resamples (seed 2026111302). The supplemental\
+  \ run is reported separately from the original performance comparison.\n[S14] V\
+  \ Results (https://arxiv.org/html/2611.19264v1#S5)\nA23: All 600 main-study runs\
+  \ completed. Every one of the 440 default updates executed incrementally without\
+  \ fallback. The full-rebuild group had 560 successful rebuilds and forty injected\
+  \ failures. Each successful update published its target source content.\n[S15] V-A\
+  \ A second recall can still cross a publication window (https://arxiv.org/html/2611.19264v1#S5.SS1)\n\
+  A24: Double read still returns conflicting evidence during default incremental publication.\
+  \ In all twenty default read-first histories, both the unprotected response and\
+  \ the delivered second response conflict (Table IV). The example in Fig. 1 combines\
+  \ old and new passages, mixed graph assertions, and old facts. Repeating the call\
+  \ therefore did not, by itself, wait out this controlled publication window.\n\n\
+  TABLE IV: Controlled recalls: twenty histories per cell. U = usable, X = directly\
+  \ conflicting, P = partial. AR and AW denote read-first and write-first; Full and\
+  \ Default denote full rebuilds and default incremental updates. All primary calls\
+  \ return; schedule counts are not natural frequencies.\n\nPolicy\n\nFull\n\nAR\n\
+  \nFull\n\nAW\n\nDefault\n\nAR\n\nDefault\n\nAW\n\nUnprotected\n\n20 X\n\n20 P\n\n\
+  20 X\n\n20 U\n\nDouble read\n\n20 P\n\n20 P\n\n20 X\n\n20 U\n\nGate\n\n20 U\n\n\
+  20 U\n\n20 U\n\n20 U\n\nEpoch\n\n20 U\n\n20 U\n\n20 U\n\n20 U\n\nBoth protected\
+  \ policies return complete evidence. Gate completes the acquired read on the old\
+  \ state before admitting the writer. Epoch discards a crossing candidate, waits\
+  \ for a stable generation, and accepts a new read. Across both update modes, its\
+  \ forty read-first executions discard forty conflicting candidates. Under full rebuild,\
+  \ Double read’s second call becomes compatible but lacks fact roles.\nA25:  In the\
+  \ default write-first schedule, unprotected readers can obtain a complete old response\
+  \ at the chosen first-mutation pause. This observation describes that pause, not\
+  \ every intermediate stage of incremental publication.\n[S16] V-B Default updates\
+  \ trade missing representations for mixed versions (https://arxiv.org/html/2611.19264v1#S5.SS2)\n\
+  A26: Under open-arrival load, default updates preserve all six roles but can return\
+  \ contradictory versions. Unprotected recall conflicts in every one of its twenty\
+  \ default-update runs: 199 of 12,010 scheduled recalls with spaced writes (1.66%)\
+  \ and 284 of 12,010 with bursts (2.36%). Double read also returns conflicts. Full\
+  \ rebuilds produce partial evidence and caller errors, with no directly conflicting\
+  \ delivery in these workloads. Table V reports these outcomes together with usable\
+  \ service and rejections.\n\nIn paired comparisons with full rebuilds, default updates\
+  \ raise the unprotected conflict fraction by 1.66 percentage points (pp), 95% CI\
+  \ [1.57, 1.75], for spaced writes and by 2.36 pp [2.22, 2.56] for bursts. Incremental\
+  \ processing avoids the observed deletion gaps, while phased publication still permits\
+  \ mixed-version returns.\n\nGate and Epoch each provide complete, compatible responses\
+  \ for all 24,020 scheduled default-update recalls. With full-rebuild bursts, Gate\
+  \ rejects 64 requests in one seed and Epoch serves all requests. Their paired usable-fraction\
+  \ difference is 0.53 pp, 95% CI [0, 1.60]. Unprotected, Gate, and Epoch also serve\
+  \ every read-only request; Double read’s 2,929 read-only rejections show the cost\
+  \ of unconditional extra work at this offered load.\n\nTABLE V: Open-arrival outcomes\
+  \ and work.\nA27:  Every row contains ten runs and 12,010 scheduled recalls; Full\
+  \ and Default denote full rebuilds and default incremental updates. Usable, conflict,\
+  \ partial, error, and rejection counts exhaust those requests in this experiment.\
+  \ UNKNOWN is included in partial. Attempts and discards count native calls, not\
+  \ delivered responses.\n\nCondition\n\nPolicy\n\nUsable\n\nConflict\n\nPartial\n\
+  \nError\n\nRejected\n\nCalls\n\nDiscarded\n\nRead only\n\nUnprotected\n\n12,010\n\
+  \n0\n\n0\n\n0\n\n0\n\n12,010\n\n0\n\nRead only\n\nDouble read\n\n9,081\n\n0\n\n\
+  0\n\n0\n\n2,929\n\n18,162\n\n0\n\nRead only\n\nGate\n\n12,010\n\n0\n\n0\n\n0\n\n\
+  0\n\n12,010\n\n0\n\nRead only\n\nEpoch\n\n12,010\n\n0\n\n0\n\n0\n\n0\n\n12,010\n\
+  \n0\n\nFull, spaced\n\nUnprotected\n\n11,685\n\n0\n\n144\n\n181\n\n0\n\n12,010\n\
+  \n0\n\nFull, spaced\n\nDouble read\n\n8,724\n\n0\n\n116\n\n410\n\n2,760\n\n18,500\n\
+  \n0\n\nFull, spaced\n\nGate\n\n12,010\n\n0\n\n0\n\n0\n\n0\n\n12,010\n\n0\n\nFull,\
+  \ spaced\n\nEpoch\n\n12,010\n\n0\n\n0\n\n0\n\n0\n\n12,063\n\n53\n\nFull, burst\n\
+  \nUnprotected\n\n11,541\n\n0\n\n191\n\n278\n\n0\n\n12,010\n\n0\n\nFull, burst\n\n\
+  Double read\n\n8,558\n\n0\n\n170\n\n536\n\n2,746\n\n18,528\n\n0\n\nFull, burst\n\
+  \nGate\n\n11,946\n\n0\n\n0\n\n0\n\n64\n\n11,946\n\n0\n\nFull, burst\n\nEpoch\n\n\
+  12,010\n\n0\n\n0\n\n0\n\n0\n\n12,147\n\n137\n\nDefault, spaced\n\nUnprotected\n\n\
+  11,759\n\n199\n\n0\n\n0\n\n52\n\n11,958\n\n0\n\nDefault, spaced\n\nDouble read\n\
+  \n8,746\n\n126\n\n0\n\n0\n\n3,138\n\n17,744\n\n0\n\nDefault, spaced\n\nGate\n\n\
+  12,010\n\n0\n\n0\n\n0\n\n0\n\n12,010\n\n0\n\nDefault, spaced\n\nEpoch\n\n12,010\n\
+  \n0\n\n0\n\n0\n\n0\n\n12,063\n\n53\n\nDefault, burst\n\nUnprotected\n\n11,726\n\n\
+  284\n\n0\n\n0\n\n0\n\n12,010\n\n0\n\nDefault, burst\n\n\nA28: Double read\n\n8,927\n\
+  \n166\n\n0\n\n0\n\n2,917\n\n18,186\n\n0\n\nDefault, burst\n\nGate\n\n12,010\n\n\
+  0\n\n0\n\n0\n\n0\n\n12,010\n\n0\n\nDefault, burst\n\nEpoch\n\n12,010\n\n0\n\n0\n\
+  \n0\n\n0\n\n12,149\n\n139\n\nFig. 2: Delivered-recall p95 across all 200 open-arrival\
+  \ runs. Jittered points show individual seeds; centered markers and vertical whiskers\
+  \ show the median and IQR. Time starts at scheduled arrival. Queue-rejected requests\
+  \ are excluded from this latency measure but remain in Table V. The logarithmic\
+  \ axis shows both normal service and double-read queue pressure.\n[S17] V-C Epoch\
+  \ shifts cost between readers, writers, and repeated work (https://arxiv.org/html/2611.19264v1#S5.SS3)\n\
+  A29: Epoch exchanges shorter update tails for longer recall tails under default\
+  \ bursts. Mean run recall-p95 is 1,475 ms for Epoch and 1,185 ms for Gate: a paired\
+  \ increase of 290 ms, 95% CI [48, 562]. Mean run update-p95 is lower by 109 ms [\
+  \ - 168, - 64]. Epoch lets the writer proceed without waiting for an active read\
+  \ body, but readers may wait for stability and repeat an invalidated call. Thus\
+  \ the shorter update tail comes with a longer recall tail; quantile differences\
+  \ do not identify its individual causes.\n\nFor spaced updates, the 95% CI of the\
+  \ recall-tail difference between Epoch and Gate includes zero under both update\
+  \ modes. With full-rebuild bursts, the paired difference is 188 ms, 95% CI [ - 445,\
+  \ 595]; in this condition, Gate also rejects requests. Fig. 2 shows the variation\
+  \ across seeds rather than a single aggregate latency.\n\nEpoch discards 382 candidates\
+  \ under open-arrival load: 53 and 137 for full-rebuild spaced and burst updates,\
+  \ and 53 and 139 for default spaced and burst updates. All were compatible and error-free\
+  \ in the offline checks; they were discarded because publication crossed their reads.\
+  \ This small discard count does not measure prevented errors. The forty discarded\
+  \ controlled conflicts form a separate set. No stable native error or retry-limit\
+  \ exhaustion occurred.\n\nQueueing is part of the protection cost, but also reflects\
+  \ host congestion.\nA30:  In the Gate run with rejections under full-rebuild bursts,\
+  \ the first rejection occurs at 13.809 s, before the first scheduled update at 21\
+  \ s. Four native recalls occupy the active slots and 64 requests are pending. Later,\
+  \ a selected request scheduled for 18.885 s waits until 23.174 s for a slot, then\
+  \ until 23.745 s for the fourth update to finish, and completes native retrieval\
+  \ at 23.898 s. Its 4.289 s external-queue wait and 0.571 s gate wait are distinct\
+  \ intervals. Gate-blocked readers can occupy active slots and propagate waiting\
+  \ into that queue; this trace also shows why not all congestion can be assigned\
+  \ to a writer lock.\n\nAll 240,200 workload requests are accounted for, including\
+  \ 14,606 queue rejections, with zero early dispatches, negative elapsed durations,\
+  \ or read-deadline outcomes. Among returned responses with interpretable source\
+  \ bindings, lag is known for 223,245 and unresolved for 944. No known lag is positive;\
+  \ 231 responses contain content visible before the corresponding update was acknowledged.\
+  \ These observations are relative to successful-update heads. A mixed or unbound\
+  \ response does not acquire a freshness guarantee from this summary.\n[S18] V-D\
+  \ Publication state determines failed-service behavior and recovery (https://arxiv.org/html/2611.19264v1#S5.SS4)\n\
+  A31: In the main full-rebuild failure experiment, each unprotected policy delivers\
+  \ fifty partial probes after deletion, and each protected policy refuses fifty while\
+  \ DIRTY. All four have zero usable responses at this stage. After the same-input\
+  \ rebuild, each delivers fifty usable probes; no-fault controls remain usable before\
+  \ and after their repeat rebuild.\n\nThe incremental-failure study completes all\
+  \ 160 runs, 2,400 probes, and 480 study-update calls. Every target request enters\
+  \ the incremental route. All 80 fault targets reach their designated site and fail\
+  \ through native error handling; all 80 controls finish incrementally. After P1,\
+  \ the checkpoints retain both old and new graph/vector content while canonical Data\
+  \ remains old. After P2, the derived content is new and canonical Data is still\
+  \ old. These states persist through the observed post-termination probes and checkpoint.\n\
+  \nTABLE VI: Service after incremental failure, before retry. Each policy/site cell\
+  \ contains ten histories and fifty probes. U = locally usable, X = directly conflicting,\
+  \ R = DIRTY refusal, M = delivered basis differs from the observed canonical Data.\
+  \ U and M can overlap; refusal has no delivered basis.\n\nSite\n\nPolicy\n\nU\n\n\
+  X\n\nR\n\nM\n\nP1\n\nUnprotected\n\n0\n\n50\n\n0\n\n50\n\nP1\n\nDouble read\n\n\
+  0\n\n50\n\n0\n\n50\n\nP1\n\nGate\n\n0\n\n0\n\n50\n\n0\n\nP1\n\nEpoch\n\n0\n\n0\n\
+  \n50\n\n0\n\nP2\n\nUnprotected\n\n50\n\n0\n\n0\n\n50\n\nP2\n\nDouble read\n\n50\n\
+  \n0\n\n0\n\n50\n\nP2\n\nGate\n\n0\n\nA32: \n0\n\n50\n\n0\n\nP2\n\nEpoch\n\n0\n\n\
+  0\n\n50\n\n0\n\nUnprotected and Double read each deliver fifty conflicting P1 probes.\
+  \ At P2, each delivers fifty locally complete, compatible probes whose source basis\
+  \ differs from canonical Data (Table VI). Gate and Epoch refuse every fault-stage\
+  \ probe. At P1, refusal prevents conflicting delivery; at P2, it withholds coherent\
+  \ new derived content pending successful recovery. Refusal preserves publication-aware\
+  \ admission at the cost of availability while the scope remains DIRTY.\n\nThe first\
+  \ default retry restores canonical v1 and all five usable probes in every fault\
+  \ run. All 80 retries take the native full-rebuild fallback with reason chunks_not_tiling;\
+  \ the 80 control retries return unchanged. Thus the request remains default while\
+  \ the successful recovery route is a rebuild. Gate and Epoch reopen through the\
+  \ update-status and operation-identity checks. The prescribed R2 explicitly rebuilds\
+  \ all 160 stores, after which all S2 probes remain usable. It adds no observed content\
+  \ benefit after successful R1. The fixed 15-second trigger, native recovery body,\
+  \ and observer/safety waits remain separate intervals.\n\nThis comparison identifies\
+  \ the service contract enforced by the failed-state guard: callers receive an explicit\
+  \ refusal until a successful operation restores publication and service.\nA33: \
+  \ The underlying content state can be mixed or locally coherent, so compatibility,\
+  \ canonical agreement, and availability must be reported separately.\n[S19] V-E\
+  \ Hindsight snapshots repair the cross-connection attribution (https://arxiv.org/html/2611.19264v1#S5.SS5)\n\
+  A34: Sharing one PostgreSQL snapshot removes the Hindsight mismatch in all ten controlled\
+  \ pairs: ten unprotected recalls conflict, and none of their snapshot counterparts\
+  \ does. The protected response uses an older compatible view, while a later settled\
+  \ read meets the complete-and-current criterion. Natural workloads yield too few\
+  \ events to compare frequency: one conflict in 2,551 unprotected recalls and none\
+  \ in 2,241 snapshot recalls. The workload-paired mean difference is - 0.397 events\
+  \ per thousand recalls, 95% CI [ - 1.190, 0].\n\nAcross five no-write pairs, median\
+  \ native-read p95 rises from 19.09 to 28.97 ms (1.52-fold); total-request p95 rises\
+  \ from 78.51 to 94.27 ms. The median paired total-p95 ratio is 1.206, within the\
+  \ predeclared 1.25 limit, but the one-client recall-rate ratio is 0.790, below the\
+  \ 0.80 screen. The latency condition passes and the client-rate condition does not;\
+  \ the joint screen is therefore unmet. The snapshot supplies a consistent view at\
+  \ the measured request cost. These rates measure one-client completion, not concurrent\
+  \ capacity.\n\nThese counts rely on direct source/parent evidence. Fifty-four unprotected\
+  \ and 128 snapshot labels inferred only from publication order are excluded, because\
+  \ discovering an observation after an edit does not establish when it was published.\
+  \ Their unresolved status remains recorded.\n[S20] VI Service Contracts and Deployment\
+  \ Scope (https://arxiv.org/html/2611.19264v1#S6)\nA35: Table VII summarizes what\
+  \ each criterion reveals. Snapshots retain a database view, Gate prevents overlapping\
+  \ operations, and Epoch validates a completed read.\n\nTABLE VII: Findings across\
+  \ five criteria. Hindsight and Cognee use different measurement protocols; the table\
+  \ compares protection choices rather than ranking their speed.\n\nCriterion\n\n\
+  Hindsight shared snapshot\n\nCognee comparison\n\nCompatibility\n\nControlled conflicts:\
+  \ 10/10 unprotected, 0/10 snapshot.\n\nDefault-update workloads: 199 spaced and\
+  \ 284 burst conflicts under Unprotected; zero delivered conflicts under Gate/Epoch.\n\
+  \nCompleteness\n\nAll 35 terminal checks per variant meet the complete/current target:\
+  \ ten controlled, twenty natural, five timing runs.\n\nUnprotected full rebuild\
+  \ has 144 spaced and 191 burst partial returns; Gate/Epoch deliver no partial response.\
+  \ Gate also rejects 64 recalls under full-rebuild bursts.\n\nFreshness\n\nA snapshot\
+  \ can preserve the pre-update view.\n\nNo positive lag among 223,245 interpretable\
+  \ returns; 944 unresolved. New content can precede acknowledgement.\n\nWaiting/cost\n\
+  \nNative-read p95 rises 1.52-fold; client-rate ratio 0.790 against a 0.80 screen.\n\
+  \nDefault burst, Epoch relative to Gate: recall p95 +290 ms, update p95 - 109 ms;\
+  \ 139 discarded attempts.\n\nFailure service\n\nFailed-update recovery was not evaluated.\n\
+  \nFull-rebuild failure leaves partial evidence.\nA36:  Incremental failure leaves\
+  \ mixed revisions or new derived content ahead of canonical publication. Gate/Epoch\
+  \ refuse; rebuilding restores the observed service.\n[S21] Publication-aware service\
+  \ after failure (https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px1)\nA37: A failed\
+  \ update can leave partial evidence, mixed revisions, or locally coherent new content\
+  \ ahead of canonical publication. Gate and Epoch enforce a service contract that\
+  \ requires a successful recovery before reopening. A DEGRADED interface could expose\
+  \ available content together with missing roles or publication status if callers\
+  \ can interpret those distinctions. Automatically queuing a rebuild would also require\
+  \ retry and resource-use rules. The tested guard preserves DIRTY until an explicit\
+  \ successful recovery; without that trigger it can persist indefinitely.\n[S22]\
+  \ Build then swap (https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px2)\nA38: Building\
+  \ a new generation while serving the old one is another way to protect publication.\
+  \ A hybrid recall would need to retain one generation of all database handles and\
+  \ caches; publication and old-generation reclamation would need coordinated lifetimes.\
+  \ This design adds storage, recovery, and resource-reclamation work. Atomic publication\
+  \ would also need to be paired with a consistent read view across the recall’s stages.\n\
+  [S23] Multiple worker processes (https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px3)\n\
+  A39: Our scope has one owner process. Extending either policy to several workers\
+  \ requires shared generation and health state, participation by every writer and\
+  \ background publisher, and safe backend-resource lifetimes. A shared lock alone\
+  \ would not supply all three. Epoch additionally depends on the stores tolerating\
+  \ the read/write overlap it validates.\n[S24] Experimental scope (https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px4)\n\
+  A40: The experiments use fixed versions, deterministic extraction and embeddings,\
+  \ and a single changing source. Controlled schedules establish possible executions;\
+  \ their repetitions are not independent semantic tasks or incident-rate samples.\
+  \ Fault coverage comprises the full-rebuild deletion site and two incremental publication\
+  \ sites, using ordinary exceptions rather than process crashes. Six-role coverage\
+  \ is a service contract rather than downstream answer quality. Neither policy repairs\
+  \ pre-existing inconsistency or guarantees freshness until later consumption. The\
+  \ CIs describe the sampled histories and workloads; update-run tail estimates use\
+  \ three or four writes. The desktop host had 1.71 GiB available memory in a pre-run\
+  \ snapshot, so hardware capacity should not be read as a dedicated-memory reservation;\
+  \ the cause of an early congestion episode is unmeasured. Hindsight’s exact contemporaneous\
+  \ hardware and Python/asyncpg microversions are unavailable, which limits reproduction\
+  \ of its auxiliary cost measurements. We did not test its serial single-connection\
+  \ Repeatable Read alternative, exhaustive cancellation/import failure, multi-owner\
+  \ safety, or downstream model behavior.\n[S25] Data availability (https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px5)\n\
+  A41: Code and data are available at https://github.com/hyauu/read-boundaries-artifact.\n\
+  [S26] VII Related Work (https://arxiv.org/html/2611.19264v1#S7)\nA42: Read skew\
+  \ and snapshot isolation have established database definitions [3]. RAMP provides\
+  \ atomic visibility across partitions through transaction metadata and versioned\
+  \ retrieval [4]. PostgreSQL synchronizes views across connections [5]–[7]; sequence\
+  \ counters detect reads that cross a write while requiring separate resource-lifetime\
+  \ protection [8]. We locate the operation boundaries at which these existing ideas\
+  \ apply in working memory services and measure the tradeoffs of protecting them.\
+  \ Elle’s reconstruction of dependencies from observations [9] motivates separating\
+  \ direct source bindings from uncertain publication order.\n\nAgent-memory work\
+  \ addresses related guarantees at different layers. MemTX v2 defines middleware\
+  \ with belief admission, action gating, and read-visibility levels: committed-read\
+  \ excludes staged records, and dependency-stability checks can reject records with\
+  \ ancestors pending revocation [10]. MemTxn combines source-supported update admission,\
+  \ temporal version selection, and recovery of application-visible state [11]. Khan\
+  \ studies verified concurrency-anomaly detection and prevention under deterministic-generation\
+  \ semantics [12]. SemIso specifies resource bindings and compatibility for durable\
+  \ AI workflow continuation [13].\nA43:  We examine evidence collected by existing\
+  \ Hindsight and Cognee read paths and measure how protecting those calls changes\
+  \ service behavior. End-to-end model performance of these frameworks is outside\
+  \ this comparison.\n[S27] VIII Conclusion (https://arxiv.org/html/2611.19264v1#S8)\n\
+  A44: Whole-recall protection preserves the relationship between returned evidence\
+  \ and its source revision across the tested memory-service boundaries. Hindsight’s\
+  \ shared snapshot gives participating connections one view. In Cognee, Gate and\
+  \ Epoch deliver complete, compatible evidence throughout the measured default-update\
+  \ workloads, with distinct reader and writer costs. Incremental failures expose\
+  \ a further separation: derived content can be coherent even when canonical publication\
+  \ has not completed. The failed-state guard makes that boundary explicit to callers,\
+  \ and the native rebuild path restores publication and service. Read consistency,\
+  \ publication agreement, and recovery admission together determine what a caller\
+  \ can rely on after an update.\n[S28] AI Use Statement (https://arxiv.org/html/2611.19264v1#Sx1)\n\
+  A45: AI tools were used for implementation, analysis, and manuscript polishing."
+record:
+  kind: paper
+  metadata:
+    title: 'Read Boundaries in Agent Memory: Consistency, Completeness, and Repair'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.19264
+    authors:
+    - Qiu, Haoting
+    - Chen, Qibai
+    published_at: '2026-11-14'
+    arxiv_id: '2611.19264'
+    source_version: v1
+  body_text: Agent-memory services assemble evidence through several reads across
+    connections or stores. An update between those reads can pair an assertion with
+    source content from another revision. We protect the complete recall, including
+    enrichment and materialization, and evaluate the resulting evidence and service
+    behavior in Hindsight and Cognee. A 600-run Cognee study compares unprotected
+    recall, a repeated recall, a read/write lock, and optimistic epoch validation
+    under default incremental updates and full rebuilds. At approximately 20 recalls/s,
+    unprotected default updates yield 199 conflicting responses among 12,010 scheduled
+    recalls with spaced writes and 284 among 12,010 with bursts. The lock and epoch
+    validation each deliver complete, compatible evidence for all 24,020 default-update
+    recalls. With default bursts, epoch validation reduces update p95 by 109 ms while
+    adding 290 ms to recall p95 relative to the lock. A separate 160-run incremental-failure
+    study distinguishes mixed revisions from complete new derived content whose canonical
+    source record remains old. Both protected policies refuse service after failure;
+    the first default retry restores all 80 fault runs through native full-rebuild
+    fallback. In Hindsight, a shared PostgreSQL snapshot removes the mismatch in ten
+    controlled pairs, with recall p95 rising from 19 ms to 29 ms. These results identify
+    the read boundary needed for coherent evidence and the publication and recovery
+    conditions governing service after an update fails.
+  coverage: abstract_only
+  upstream_updated_at: '2026-11-14'
+  content_hash: 1dc00074e16298f271e4a54146301c814870b60f4f89bb349e6c48fd4eb585dd
+  discovery_mode: explicit_seed_fallback
+document:
+  sections:
+  - id: S1
+    title: 'Read Boundaries in Agent Memory: Consistency, Completeness, and Repair'
+    text: 'Haoting Qiu
+
+
+      Affiliation: Independent Researcher
+
+
+      United States
+
+
+      qiu.haot@northeastern.edu
+
+
+      Qibai Chen
+
+
+      Affiliation: Independent Researcher
+
+
+      United States
+
+
+      qibaic@alumni.cmu.edu'
+    location: https://arxiv.org/html/2611.19264v1
+  - id: S2
+    title: Abstract
+    text: Agent-memory services assemble evidence through several reads across connections
+      or stores. An update between those reads can pair an assertion with source content
+      from another revision. We protect the complete recall, including enrichment
+      and materialization, and evaluate the resulting evidence and service behavior
+      in Hindsight and Cognee. A 600-run Cognee study compares unprotected recall,
+      a repeated recall, a read/write lock, and optimistic epoch validation under
+      default incremental updates and full rebuilds. At approximately 20 recalls/s,
+      unprotected default updates yield 199 conflicting responses among 12,010 scheduled
+      recalls with spaced writes and 284 among 12,010 with bursts. The lock and epoch
+      validation each deliver complete, compatible evidence for all 24,020 default-update
+      recalls. With default bursts, epoch validation reduces update p95 by 109 ms
+      while adding 290 ms to recall p95 relative to the lock. A separate 160-run incremental-failure
+      study distinguishes mixed revisions from complete new derived content whose
+      canonical source record remains old. Both protected policies refuse service
+      after failure; the first default retry restores all 80 fault runs through native
+      full-rebuild fallback. In Hindsight, a shared PostgreSQL snapshot removes the
+      mismatch in ten controlled pairs, with recall p95 rising from 19 ms to 29 ms.
+      These results identify the read boundary needed for coherent evidence and the
+      publication and recovery conditions governing service after an update fails.
+    location: https://arxiv.org/html/2611.19264v1#abstract1
+  - id: S3
+    title: 'Index Terms:'
+    text: agent memory, atomic visibility, read skew, recovery, snapshot isolation,
+      source attribution
+    location: https://arxiv.org/html/2611.19264v1
+  - id: S4
+    title: I Introduction
+    text: 'A memory service may return an observation with its supporting source.
+      In one Hindsight execution [1], the observation names Seattle, while resolving
+      its parent identifier returns source text naming a different city. In a Cognee
+      execution [2], an old Seattle/Company X passage appears beside a new San Francisco/Company
+      Y graph assertion. The identifiers link the records, but their contents come
+      from different source revisions. Such a return gives a caller contradictory
+      evidence for citation or audit.
+
+
+      Database isolation addresses incompatible reads [3], [4], yet the application
+      determines which reads share its protection. A transaction on one connection
+      does not cover enrichment on another; a lock released at request entry leaves
+      later graph reads exposed. Protection must span the recall’s first read through
+      materialization of every lazy result. An update failure creates a further boundary:
+      native work can terminate with derived content and its canonical source record
+      in different publication states.
+
+
+      We protect complete recalls without changing the service’s returned evidence.
+      Hindsight connections share one PostgreSQL snapshot. For Cognee, we compare
+      unprotected recall, a repeated recall (Double read), a read/write lock (Gate),
+      and epoch validation (Epoch). Gate excludes writes through materialization;
+      Epoch validates the completed read against a healthy generation. Both preserve
+      an explicit failed state until a successful recovery reopens service.
+
+
+      The evaluation separates compatibility, completeness, freshness, waiting, and
+      failure service. Under default-update load, Gate and Epoch deliver complete,
+      compatible evidence for every scheduled recall, while unprotected recall conflicts
+      in every tested workload run. Their reader and writer delays differ. After incremental
+      failure, native reads can expose either conflicting revisions or complete new
+      content ahead of canonical publication. The protected policies refuse these
+      reads; a default retry recovers through the product’s full-rebuild fallback.
+      A shared snapshot addresses the corresponding cross-connection attribution problem
+      in Hindsight.
+
+
+      The paper contributes:
+
+
+      •
+
+
+      A characterization of attribution failures across PostgreSQL connections and
+      of transient and failed-state publication boundaries across Cognee stores.
+
+
+      •
+
+
+      Implementations of recall-scoped snapshots, whole-call read/write protection,
+      and bounded epoch validation, with update-completion and failure-state handling.
+
+
+      •
+
+
+      A 600-run Cognee comparison and a separate 160-run incremental-failure study,
+      alongside Hindsight measurements, that connect evidence guarantees to availability,
+      reader/writer delay, and actual recovery paths.'
+    location: https://arxiv.org/html/2611.19264v1#S1
+  - id: S5
+    title: II-A Source compatibility
+    text: 'A native return is the response assembled by the memory service. Backend
+      and worker receipts identify the versions behind its fields; they are used only
+      to check the response, not to construct it. Let E be a return and E_{\mathrm{cur}}=\pi_{\mathrm{cur}}(E)
+      its items assigned current-state roles. Items explicitly marked as historical
+      are not assigned current-state roles.
+
+
+      History H records operations, known completion order, and source/parent relationships
+      supported by the captured receipts. Let \mathcal{C}(H) contain the dependency-consistent
+      source states allowed by those records. We define compatibility as
+
+
+      C_{1}(E,H)\equiv\exists c\in\mathcal{C}(H)\;\forall e\in\pi_{\mathrm{cur}}(E):\operatorname{explains}(c,e).
+
+
+      (1)
+
+
+      For a raw item, \operatorname{explains}(c,e) requires its bound source revision
+      to agree with c . For a derived item, its recorded parent revision and publication
+      visibility must also agree. For example, binding both Seattle and San Francisco
+      as the current city of one source violates this contract. We evaluate C_{1}
+      on nonempty evidence with resolved bindings; other returns are marked UNKNOWN.
+      Cognee’s checker validates local content relationships within this source scope;
+      it does not reconstruct an atomic commit history across stores. For failed updates,
+      we separately compare the delivered source basis with the observed canonical
+      Data revision. A locally compatible and complete return can differ from that
+      canonical record. This additional observation leaves the compatibility and usable-by-deadline
+      definitions unchanged.'
+    location: https://arxiv.org/html/2611.19264v1#S2.SS1
+  - id: S6
+    title: II-B Five complementary criteria
+    text: 'Table I separates the questions asked of a repair. Cognee’s completeness
+      contract requires six roles: passage, summary, city and employer graph assertions,
+      and city and employer fact text. A request is usable by deadline when it returns
+      on time, has compatible source bindings, and contains all six. A response missing
+      a role may still answer some questions; this study measures the representation
+      contract, not answer quality.
+
+
+      TABLE I: Criteria used to evaluate a memory-service repair.
+
+
+      Criterion
+
+
+      Question
+
+
+      Measurement
+
+
+      Compatibility
+
+
+      Do the source revisions agree?
+
+
+      C_{1} on bound evidence
+
+
+      Completeness
+
+
+      Are the required roles present?
+
+
+      Six role-presence flags
+
+
+      Freshness
+
+
+      How old is the source basis?
+
+
+      Lag against observed successful-update heads
+
+
+      Waiting
+
+
+      Where is time spent?
+
+
+      Queue, gate, read, and update durations
+
+
+      Failure service
+
+
+      What follows an update failure?
+
+
+      Partial delivery, refusal, and recovery probes
+
+
+      Freshness measures lag against the successful-update heads observed at dispatch
+      and at result materialization. Content can become visible before the update
+      is acknowledged, so negative lag denotes that case. Hindsight’s complete-and-current
+      criterion, C_{2} , combines compatibility, its specified representation coverage,
+      and zero observed source lag.
+
+
+      Service rates count every scheduled request, including errors, queue rejections,
+      timeouts, refusals, and exhausted retries. Delivered-conflict rates instead
+      use only classifiable delivered responses and are undefined when nothing is
+      delivered. Empty responses are UNKNOWN and are included in partial-return totals.'
+    location: https://arxiv.org/html/2611.19264v1#S2.SS2
+  - id: S7
+    title: 'III-A Hindsight: one snapshot across connections'
+    text: 'Hindsight 0.10.2 retrieves observations before a later query resolves their
+      parent identifiers to source text. A source edit between those stages can change
+      the supporting content. On the tested edit path, the edit plan carries the existing
+      mentioned_at, and the PostgreSQL update leaves that column unchanged. Before/after
+      responses confirm that behavior. Thus the equal mention times in the example
+      cannot order its source revisions.
+
+
+      Our wrapper binds all participating connections to one PostgreSQL view. A read-only
+      Repeatable Read transaction exports a snapshot; each participating read-only
+      transaction imports it before its first query. The exporter stays open through
+      recall completion. PostgreSQL supplies snapshot export/import [5], [6], also
+      used for parallel pg_dump [7]. The wrapper preserves retrieval SQL and parallel
+      acquisitions. A curation check confirms the tested update path: an established
+      snapshot sees the old source and observation, a fresh post-edit read sees the
+      new source without the obsolete observation, and a settled read sees the matching
+      new observation.'
+    location: https://arxiv.org/html/2611.19264v1#S3.SS1
+  - id: S8
+    title: 'III-B Cognee: incremental publication and full rebuild'
+    text: 'Cognee 1.6.2 combines SQLite, LanceDB, and Ladybug in the tested configuration.
+      One process owns the complete set of stores, which we call the scope. With answer
+      generation disabled, hybrid search returns context, evidence objects, and references.
+      The Python update API defaults chunk_level_diff to True; default requests omit
+      the argument, whereas full-rebuild requests pass False. Cognee also falls back
+      to a full rebuild when an incremental update is not possible; branch logs distinguish
+      incremental execution from fallback.
+
+
+      The publication sequences expose different intermediate states. Full rebuild
+      withdraws representations before re-ingestion and reconstruction finish. Incremental
+      update stages source content, writes new graph/vector content, withdraws replaced
+      chunks, and publishes the canonical Data record. These are separate steps. A
+      hybrid recall may therefore encounter old and new representations during publication,
+      as the example in Fig. 1 shows.
+
+
+      Fig. 1: Cognee’s default update publishes through several stages. The arrows
+      show operation order, not elapsed time. The excerpt is from the second recall
+      in one controlled read-first execution; both passages are in the same returned
+      context. The read-first and write-first schedules sample different stages, rather
+      than delimiting a universal conflict window. Gate and Epoch descriptions refer
+      to the same read-first ordering. The separate failure study injects P1 between
+      new-content writing and chunk withdrawal, and P2 between withdrawal and canonical
+      publication.
+
+
+      For chunks lacking source_content_hash, the checker uses text fingerprints,
+      document identity, acknowledged creation, and parent/source references. Unresolved
+      bindings receive UNKNOWN.'
+    location: https://arxiv.org/html/2611.19264v1#S3.SS2
+  - id: S9
+    title: III-C Four read policies
+    text: 'Table II summarizes the alternatives. UNPROTECTED is the service’s ordinary
+      recall; the original logs call it NATIVE. DOUBLE READ repeats the whole recall
+      and delivers the second result, without a checker, backoff, or fallback. All
+      four policies use the same first-in, first-out (FIFO) writer queue.
+
+
+      TABLE II: Read policies. All preserve the service’s evidence. Costs include
+      every attempted read.
+
+
+      Policy
+
+
+      Read during an update
+
+
+      Added work or waiting
+
+
+      Unprotected
+
+
+      Collects visible evidence
+
+
+      One call
+
+
+      Double read
+
+
+      Runs the whole recall twice; delivers the second
+
+
+      Two calls if both are attempted
+
+
+      Gate
+
+
+      Existing readers finish; new readers wait
+
+
+      Reader/writer exclusion; readers share access
+
+
+      Epoch
+
+
+      Waits for a stable generation; validates after reading
+
+
+      Retries a crossed update; writer does not wait for read body
+
+
+      GATE uses a writer-preference read/write lock. A reader holds permission through
+      the awaited search and materialization: fully reading any lazy results into
+      the response. A writer holds exclusive permission through the entire update,
+      status/error checks, and relevant outstanding-task checks. Readers can proceed
+      together; a queued writer prevents later readers from entering first.
+
+
+      EPOCH adapts the sequence-counter idea [8]. A short metadata lock protects generation,
+      health, and operation identity. Before mutation, the writer advances to a higher
+      odd generation marked WRITING, then releases the metadata lock. Only the matching
+      successful operation advances to an even READY generation. A reader records
+      a READY generation, collects and materializes the response, and checks again.
+      It accepts only the same healthy even generation. If an update crosses the read,
+      the reader discards the candidate, including any error it carried; a native
+      error under a stable generation is delivered. At most eight attempts fit within
+      the original request deadline. Waiting consumes deadline time, and Epoch never
+      falls back to Gate.
+
+
+      Epoch permits native reads and writes to overlap. The adapter retains Ladybug’s
+      lifecycle guards, which serialize submission against close and drain submitted
+      work. Those guards cover the exercised access path; generation validation does
+      not replace resource-lifetime protection. A fully materialized response remains
+      fixed after validation even if a new update begins before delivery.'
+    location: https://arxiv.org/html/2611.19264v1#S3.SS3
+  - id: S10
+    title: III-D Failed updates leave the scope DIRTY
+    text: Both protected policies keep the scope DIRTY after an admitted mutation
+      fails or its completion is uncertain. Releasing synchronization resources, cancelling
+      an operation, or receiving a late success leaves that state intact. Recalls
+      then receive an explicit refusal. A successful recovery in a newer generation
+      restores READY; admission depends on update status and operation identity, not
+      the offline content checker. Rebuilding the data and reopening the read path
+      are distinct steps.
+    location: https://arxiv.org/html/2611.19264v1#S3.SS4
+  - id: S11
+    title: IV-A Systems, workloads, and schedules
+    text: 'The main Cognee evaluation comprises 600 fresh-store runs, with a separate
+      160-run incremental-failure study (Table III). Each uses one changing source
+      with deterministic extraction and eight-dimensional embeddings. Each update
+      replaces one chunk. The host runs Windows 11 with 16 logical CPUs and 31.2 GiB
+      RAM, Python 3.12.14, LanceDB 0.39.0, Ladybug 0.19.0, and aiosqlite 0.22.1. Benchmark
+      runs execute one at a time, with large offline analysis deferred until timing
+      finishes.
+
+
+      TABLE III: Cognee run design. Each policy/update condition starts from an isolated
+      copy of the same source history.
+
+
+      Experiment
+
+
+      Paired variation
+
+
+      Runs
+
+
+      Controlled
+
+
+      20 histories \times 2 entrance orders \times 2 update modes \times 4 policies
+
+
+      320
+
+
+      Open arrival
+
+
+      10 seeds \times 4 policies \times [read-only + 2 write profiles (spaced, burst)
+      \times 2 modes]
+
+
+      200
+
+
+      Full-rebuild failure (main study)
+
+
+      10 histories \times 4 policies \times [fault/control]; full rebuild
+
+
+      80
+
+
+      Incremental failure (separate study)
+
+
+      10 histories \times 2 sites \times [fault/control] \times 4 policies
+
+
+      160
+
+
+      Controlled read-first (AR) executions pause after the old passage is retrieved
+      and before graph-neighborhood collection. Write-first (AW) executions pause
+      after an acknowledged mutation: nonempty vector deletion for full rebuild, or
+      the first graph/vector mutation in the incremental path. The scheduler releases
+      operations at the publication or waiting event appropriate to each policy. Epoch’s
+      invalidation or stable-generation wait can release a paused writer, avoiding
+      a circular wait for final read completion. A 90-second guard bounds these controlled
+      holds.
+
+
+      Open-arrival runs submit approximately 20 recalls/s with 10% interval jitter
+      over 60 seconds. Policies share arrival lists, four active recall slots, 64
+      pending slots, one FIFO writer, and ten warmups. Two write profiles differ only
+      in update timing: the spaced profile issues three updates about 21 seconds apart
+      (at 6, 27, and 48 seconds), and the burst profile issues four updates within
+      0.3 seconds (at 21, 21.1, 21.2, and 21.3 seconds). The read-only workload is
+      run once per policy/seed. Each of the five conditions has 12,010 scheduled recalls
+      per policy across ten seeds.
+
+
+      Recall and update deadlines are 10 and 30 seconds after scheduled arrival, with
+      a 165-second drain bound. Full queues reject immediately; active slots stay
+      occupied until native termination, including after timeout. A monotonic nanosecond
+      clock drives a rechecking wait loop: no request was dispatched early. Actual
+      lateness, scheduled-arrival latency, and enqueue-based latency are all recorded;
+      deadlines are never shifted to excuse a late request.
+
+
+      Failure runs inject one exception after the first completed nonempty vector
+      deletion in a full rebuild. Five recalls probe the state at 0, 1, 2, 4, and
+      8 seconds after failure. A same-input rebuild starts at 15 seconds, followed
+      by five recovery probes. Controls repeat the schedule without injection. The
+      15-second delay is an experimental trigger, separate from rebuild duration.
+
+
+      The separate incremental-failure study uses fresh stores and the same four policies
+      and source change. Default requests omit chunk_level_diff. At P1, a one-shot
+      ordinary exception follows acknowledged new graph/vector writes and precedes
+      withdrawal of the nonempty old-chunk set. At P2, it follows that withdrawal
+      and precedes canonical Data publication (Fig. 1). Native error handling and
+      fallback remain active; controls record the same sites without throwing. Each
+      site, condition, and policy has ten histories, giving 160 runs.
+
+
+      Each run observes three stages: after the target update terminates (S0), after
+      a same-input default retry (S1), and after a subsequent explicit full rebuild
+      (S2). Five probes arrive at 0, 1, 2, 4, and 8 seconds after native termination,
+      with a 10-second read deadline. A read-only storage checkpoint follows each
+      probe group and records canonical and derived contents; it is an observer, not
+      a protected service return. R1 and R2 each start at least 15 seconds after the
+      preceding update terminates and after its probes and checkpoint finish. Every
+      run follows this sequence, including controls. The 30-second update deadline
+      and 120-second drain bound preserve task ownership. These sequential interventions
+      measure actual recovery paths; they are not independently initialized recovery
+      arms.'
+    location: https://arxiv.org/html/2611.19264v1#S4.SS1
+  - id: S12
+    title: IV-B Hindsight measurements
+    text: 'The archived image/report and configuration identify Hindsight’s PostgreSQL
+      17.11 and its 2–8 connection pool. Ten controlled pairs use four schedules in
+      counts 3/3/2/2: ordinary update, prior supersession, held target derivation,
+      and an intermediate update before held derivation. Twenty natural workloads
+      per condition each complete fifteen writes and at least sixty recalls and run
+      for at least fifteen seconds, within a ninety-second ceiling. These recall streams
+      wait for the previous capture to finish.
+
+
+      Snapshot cost is measured on five no-write pairs, each with five warmups and
+      one hundred measured recalls after consolidation. Native-read time includes
+      the recall and its connection behavior; total-request time also includes exporter
+      handling, mapping, and durable logging. The predeclared cost screen permits
+      a total p95 ratio of at most 1.25 and a client-rate ratio of at least 0.80.
+      These costs are auxiliary to the snapshot correctness result.'
+    location: https://arxiv.org/html/2611.19264v1#S4.SS2
+  - id: S13
+    title: IV-C Statistical summaries
+    text: 'We compute each workload’s service rates and 95th-percentile latency (p95)
+      before pairing seeds. Confidence intervals (CIs) are descriptive 95% percentile
+      intervals from 10,000 paired cluster resamples: twenty histories within each
+      controlled condition, ten whole runs per workload condition, and ten failure
+      histories with probes nested. Means of run quantiles, pooled counts, and medians
+      are labeled separately. An update-run p95 summarizes only three spaced or four
+      burst writes. Plot bars show medians and interquartile ranges (IQRs), not CIs.
+      Each study froze its execution and analysis plan before its first formal run;
+      all planned policy and mode contrasts are reported. Incremental-failure rates
+      pair ten histories per site and condition, with the five stage probes nested
+      within each history. Its intervals use 10,000 paired-history resamples (seed
+      2026111302). The supplemental run is reported separately from the original performance
+      comparison.'
+    location: https://arxiv.org/html/2611.19264v1#S4.SS3
+  - id: S14
+    title: V Results
+    text: All 600 main-study runs completed. Every one of the 440 default updates
+      executed incrementally without fallback. The full-rebuild group had 560 successful
+      rebuilds and forty injected failures. Each successful update published its target
+      source content.
+    location: https://arxiv.org/html/2611.19264v1#S5
+  - id: S15
+    title: V-A A second recall can still cross a publication window
+    text: 'Double read still returns conflicting evidence during default incremental
+      publication. In all twenty default read-first histories, both the unprotected
+      response and the delivered second response conflict (Table IV). The example
+      in Fig. 1 combines old and new passages, mixed graph assertions, and old facts.
+      Repeating the call therefore did not, by itself, wait out this controlled publication
+      window.
+
+
+      TABLE IV: Controlled recalls: twenty histories per cell. U = usable, X = directly
+      conflicting, P = partial. AR and AW denote read-first and write-first; Full
+      and Default denote full rebuilds and default incremental updates. All primary
+      calls return; schedule counts are not natural frequencies.
+
+
+      Policy
+
+
+      Full
+
+
+      AR
+
+
+      Full
+
+
+      AW
+
+
+      Default
+
+
+      AR
+
+
+      Default
+
+
+      AW
+
+
+      Unprotected
+
+
+      20 X
+
+
+      20 P
+
+
+      20 X
+
+
+      20 U
+
+
+      Double read
+
+
+      20 P
+
+
+      20 P
+
+
+      20 X
+
+
+      20 U
+
+
+      Gate
+
+
+      20 U
+
+
+      20 U
+
+
+      20 U
+
+
+      20 U
+
+
+      Epoch
+
+
+      20 U
+
+
+      20 U
+
+
+      20 U
+
+
+      20 U
+
+
+      Both protected policies return complete evidence. Gate completes the acquired
+      read on the old state before admitting the writer. Epoch discards a crossing
+      candidate, waits for a stable generation, and accepts a new read. Across both
+      update modes, its forty read-first executions discard forty conflicting candidates.
+      Under full rebuild, Double read’s second call becomes compatible but lacks fact
+      roles. In the default write-first schedule, unprotected readers can obtain a
+      complete old response at the chosen first-mutation pause. This observation describes
+      that pause, not every intermediate stage of incremental publication.'
+    location: https://arxiv.org/html/2611.19264v1#S5.SS1
+  - id: S16
+    title: V-B Default updates trade missing representations for mixed versions
+    text: 'Under open-arrival load, default updates preserve all six roles but can
+      return contradictory versions. Unprotected recall conflicts in every one of
+      its twenty default-update runs: 199 of 12,010 scheduled recalls with spaced
+      writes (1.66%) and 284 of 12,010 with bursts (2.36%). Double read also returns
+      conflicts. Full rebuilds produce partial evidence and caller errors, with no
+      directly conflicting delivery in these workloads. Table V reports these outcomes
+      together with usable service and rejections.
+
+
+      In paired comparisons with full rebuilds, default updates raise the unprotected
+      conflict fraction by 1.66 percentage points (pp), 95% CI [1.57, 1.75], for spaced
+      writes and by 2.36 pp [2.22, 2.56] for bursts. Incremental processing avoids
+      the observed deletion gaps, while phased publication still permits mixed-version
+      returns.
+
+
+      Gate and Epoch each provide complete, compatible responses for all 24,020 scheduled
+      default-update recalls. With full-rebuild bursts, Gate rejects 64 requests in
+      one seed and Epoch serves all requests. Their paired usable-fraction difference
+      is 0.53 pp, 95% CI [0, 1.60]. Unprotected, Gate, and Epoch also serve every
+      read-only request; Double read’s 2,929 read-only rejections show the cost of
+      unconditional extra work at this offered load.
+
+
+      TABLE V: Open-arrival outcomes and work. Every row contains ten runs and 12,010
+      scheduled recalls; Full and Default denote full rebuilds and default incremental
+      updates. Usable, conflict, partial, error, and rejection counts exhaust those
+      requests in this experiment. UNKNOWN is included in partial. Attempts and discards
+      count native calls, not delivered responses.
+
+
+      Condition
+
+
+      Policy
+
+
+      Usable
+
+
+      Conflict
+
+
+      Partial
+
+
+      Error
+
+
+      Rejected
+
+
+      Calls
+
+
+      Discarded
+
+
+      Read only
+
+
+      Unprotected
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Read only
+
+
+      Double read
+
+
+      9,081
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      2,929
+
+
+      18,162
+
+
+      0
+
+
+      Read only
+
+
+      Gate
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Read only
+
+
+      Epoch
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Full, spaced
+
+
+      Unprotected
+
+
+      11,685
+
+
+      0
+
+
+      144
+
+
+      181
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Full, spaced
+
+
+      Double read
+
+
+      8,724
+
+
+      0
+
+
+      116
+
+
+      410
+
+
+      2,760
+
+
+      18,500
+
+
+      0
+
+
+      Full, spaced
+
+
+      Gate
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Full, spaced
+
+
+      Epoch
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,063
+
+
+      53
+
+
+      Full, burst
+
+
+      Unprotected
+
+
+      11,541
+
+
+      0
+
+
+      191
+
+
+      278
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Full, burst
+
+
+      Double read
+
+
+      8,558
+
+
+      0
+
+
+      170
+
+
+      536
+
+
+      2,746
+
+
+      18,528
+
+
+      0
+
+
+      Full, burst
+
+
+      Gate
+
+
+      11,946
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      64
+
+
+      11,946
+
+
+      0
+
+
+      Full, burst
+
+
+      Epoch
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,147
+
+
+      137
+
+
+      Default, spaced
+
+
+      Unprotected
+
+
+      11,759
+
+
+      199
+
+
+      0
+
+
+      0
+
+
+      52
+
+
+      11,958
+
+
+      0
+
+
+      Default, spaced
+
+
+      Double read
+
+
+      8,746
+
+
+      126
+
+
+      0
+
+
+      0
+
+
+      3,138
+
+
+      17,744
+
+
+      0
+
+
+      Default, spaced
+
+
+      Gate
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Default, spaced
+
+
+      Epoch
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,063
+
+
+      53
+
+
+      Default, burst
+
+
+      Unprotected
+
+
+      11,726
+
+
+      284
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Default, burst
+
+
+      Double read
+
+
+      8,927
+
+
+      166
+
+
+      0
+
+
+      0
+
+
+      2,917
+
+
+      18,186
+
+
+      0
+
+
+      Default, burst
+
+
+      Gate
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,010
+
+
+      0
+
+
+      Default, burst
+
+
+      Epoch
+
+
+      12,010
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      0
+
+
+      12,149
+
+
+      139
+
+
+      Fig. 2: Delivered-recall p95 across all 200 open-arrival runs. Jittered points
+      show individual seeds; centered markers and vertical whiskers show the median
+      and IQR. Time starts at scheduled arrival. Queue-rejected requests are excluded
+      from this latency measure but remain in Table V. The logarithmic axis shows
+      both normal service and double-read queue pressure.'
+    location: https://arxiv.org/html/2611.19264v1#S5.SS2
+  - id: S17
+    title: V-C Epoch shifts cost between readers, writers, and repeated work
+    text: 'Epoch exchanges shorter update tails for longer recall tails under default
+      bursts. Mean run recall-p95 is 1,475 ms for Epoch and 1,185 ms for Gate: a paired
+      increase of 290 ms, 95% CI [48, 562]. Mean run update-p95 is lower by 109 ms
+      [ - 168, - 64]. Epoch lets the writer proceed without waiting for an active
+      read body, but readers may wait for stability and repeat an invalidated call.
+      Thus the shorter update tail comes with a longer recall tail; quantile differences
+      do not identify its individual causes.
+
+
+      For spaced updates, the 95% CI of the recall-tail difference between Epoch and
+      Gate includes zero under both update modes. With full-rebuild bursts, the paired
+      difference is 188 ms, 95% CI [ - 445, 595]; in this condition, Gate also rejects
+      requests. Fig. 2 shows the variation across seeds rather than a single aggregate
+      latency.
+
+
+      Epoch discards 382 candidates under open-arrival load: 53 and 137 for full-rebuild
+      spaced and burst updates, and 53 and 139 for default spaced and burst updates.
+      All were compatible and error-free in the offline checks; they were discarded
+      because publication crossed their reads. This small discard count does not measure
+      prevented errors. The forty discarded controlled conflicts form a separate set.
+      No stable native error or retry-limit exhaustion occurred.
+
+
+      Queueing is part of the protection cost, but also reflects host congestion.
+      In the Gate run with rejections under full-rebuild bursts, the first rejection
+      occurs at 13.809 s, before the first scheduled update at 21 s. Four native recalls
+      occupy the active slots and 64 requests are pending. Later, a selected request
+      scheduled for 18.885 s waits until 23.174 s for a slot, then until 23.745 s
+      for the fourth update to finish, and completes native retrieval at 23.898 s.
+      Its 4.289 s external-queue wait and 0.571 s gate wait are distinct intervals.
+      Gate-blocked readers can occupy active slots and propagate waiting into that
+      queue; this trace also shows why not all congestion can be assigned to a writer
+      lock.
+
+
+      All 240,200 workload requests are accounted for, including 14,606 queue rejections,
+      with zero early dispatches, negative elapsed durations, or read-deadline outcomes.
+      Among returned responses with interpretable source bindings, lag is known for
+      223,245 and unresolved for 944. No known lag is positive; 231 responses contain
+      content visible before the corresponding update was acknowledged. These observations
+      are relative to successful-update heads. A mixed or unbound response does not
+      acquire a freshness guarantee from this summary.'
+    location: https://arxiv.org/html/2611.19264v1#S5.SS3
+  - id: S18
+    title: V-D Publication state determines failed-service behavior and recovery
+    text: 'In the main full-rebuild failure experiment, each unprotected policy delivers
+      fifty partial probes after deletion, and each protected policy refuses fifty
+      while DIRTY. All four have zero usable responses at this stage. After the same-input
+      rebuild, each delivers fifty usable probes; no-fault controls remain usable
+      before and after their repeat rebuild.
+
+
+      The incremental-failure study completes all 160 runs, 2,400 probes, and 480
+      study-update calls. Every target request enters the incremental route. All 80
+      fault targets reach their designated site and fail through native error handling;
+      all 80 controls finish incrementally. After P1, the checkpoints retain both
+      old and new graph/vector content while canonical Data remains old. After P2,
+      the derived content is new and canonical Data is still old. These states persist
+      through the observed post-termination probes and checkpoint.
+
+
+      TABLE VI: Service after incremental failure, before retry. Each policy/site
+      cell contains ten histories and fifty probes. U = locally usable, X = directly
+      conflicting, R = DIRTY refusal, M = delivered basis differs from the observed
+      canonical Data. U and M can overlap; refusal has no delivered basis.
+
+
+      Site
+
+
+      Policy
+
+
+      U
+
+
+      X
+
+
+      R
+
+
+      M
+
+
+      P1
+
+
+      Unprotected
+
+
+      0
+
+
+      50
+
+
+      0
+
+
+      50
+
+
+      P1
+
+
+      Double read
+
+
+      0
+
+
+      50
+
+
+      0
+
+
+      50
+
+
+      P1
+
+
+      Gate
+
+
+      0
+
+
+      0
+
+
+      50
+
+
+      0
+
+
+      P1
+
+
+      Epoch
+
+
+      0
+
+
+      0
+
+
+      50
+
+
+      0
+
+
+      P2
+
+
+      Unprotected
+
+
+      50
+
+
+      0
+
+
+      0
+
+
+      50
+
+
+      P2
+
+
+      Double read
+
+
+      50
+
+
+      0
+
+
+      0
+
+
+      50
+
+
+      P2
+
+
+      Gate
+
+
+      0
+
+
+      0
+
+
+      50
+
+
+      0
+
+
+      P2
+
+
+      Epoch
+
+
+      0
+
+
+      0
+
+
+      50
+
+
+      0
+
+
+      Unprotected and Double read each deliver fifty conflicting P1 probes. At P2,
+      each delivers fifty locally complete, compatible probes whose source basis differs
+      from canonical Data (Table VI). Gate and Epoch refuse every fault-stage probe.
+      At P1, refusal prevents conflicting delivery; at P2, it withholds coherent new
+      derived content pending successful recovery. Refusal preserves publication-aware
+      admission at the cost of availability while the scope remains DIRTY.
+
+
+      The first default retry restores canonical v1 and all five usable probes in
+      every fault run. All 80 retries take the native full-rebuild fallback with reason
+      chunks_not_tiling; the 80 control retries return unchanged. Thus the request
+      remains default while the successful recovery route is a rebuild. Gate and Epoch
+      reopen through the update-status and operation-identity checks. The prescribed
+      R2 explicitly rebuilds all 160 stores, after which all S2 probes remain usable.
+      It adds no observed content benefit after successful R1. The fixed 15-second
+      trigger, native recovery body, and observer/safety waits remain separate intervals.
+
+
+      This comparison identifies the service contract enforced by the failed-state
+      guard: callers receive an explicit refusal until a successful operation restores
+      publication and service. The underlying content state can be mixed or locally
+      coherent, so compatibility, canonical agreement, and availability must be reported
+      separately.'
+    location: https://arxiv.org/html/2611.19264v1#S5.SS4
+  - id: S19
+    title: V-E Hindsight snapshots repair the cross-connection attribution
+    text: 'Sharing one PostgreSQL snapshot removes the Hindsight mismatch in all ten
+      controlled pairs: ten unprotected recalls conflict, and none of their snapshot
+      counterparts does. The protected response uses an older compatible view, while
+      a later settled read meets the complete-and-current criterion. Natural workloads
+      yield too few events to compare frequency: one conflict in 2,551 unprotected
+      recalls and none in 2,241 snapshot recalls. The workload-paired mean difference
+      is - 0.397 events per thousand recalls, 95% CI [ - 1.190, 0].
+
+
+      Across five no-write pairs, median native-read p95 rises from 19.09 to 28.97
+      ms (1.52-fold); total-request p95 rises from 78.51 to 94.27 ms. The median paired
+      total-p95 ratio is 1.206, within the predeclared 1.25 limit, but the one-client
+      recall-rate ratio is 0.790, below the 0.80 screen. The latency condition passes
+      and the client-rate condition does not; the joint screen is therefore unmet.
+      The snapshot supplies a consistent view at the measured request cost. These
+      rates measure one-client completion, not concurrent capacity.
+
+
+      These counts rely on direct source/parent evidence. Fifty-four unprotected and
+      128 snapshot labels inferred only from publication order are excluded, because
+      discovering an observation after an edit does not establish when it was published.
+      Their unresolved status remains recorded.'
+    location: https://arxiv.org/html/2611.19264v1#S5.SS5
+  - id: S20
+    title: VI Service Contracts and Deployment Scope
+    text: 'Table VII summarizes what each criterion reveals. Snapshots retain a database
+      view, Gate prevents overlapping operations, and Epoch validates a completed
+      read.
+
+
+      TABLE VII: Findings across five criteria. Hindsight and Cognee use different
+      measurement protocols; the table compares protection choices rather than ranking
+      their speed.
+
+
+      Criterion
+
+
+      Hindsight shared snapshot
+
+
+      Cognee comparison
+
+
+      Compatibility
+
+
+      Controlled conflicts: 10/10 unprotected, 0/10 snapshot.
+
+
+      Default-update workloads: 199 spaced and 284 burst conflicts under Unprotected;
+      zero delivered conflicts under Gate/Epoch.
+
+
+      Completeness
+
+
+      All 35 terminal checks per variant meet the complete/current target: ten controlled,
+      twenty natural, five timing runs.
+
+
+      Unprotected full rebuild has 144 spaced and 191 burst partial returns; Gate/Epoch
+      deliver no partial response. Gate also rejects 64 recalls under full-rebuild
+      bursts.
+
+
+      Freshness
+
+
+      A snapshot can preserve the pre-update view.
+
+
+      No positive lag among 223,245 interpretable returns; 944 unresolved. New content
+      can precede acknowledgement.
+
+
+      Waiting/cost
+
+
+      Native-read p95 rises 1.52-fold; client-rate ratio 0.790 against a 0.80 screen.
+
+
+      Default burst, Epoch relative to Gate: recall p95 +290 ms, update p95 - 109
+      ms; 139 discarded attempts.
+
+
+      Failure service
+
+
+      Failed-update recovery was not evaluated.
+
+
+      Full-rebuild failure leaves partial evidence. Incremental failure leaves mixed
+      revisions or new derived content ahead of canonical publication. Gate/Epoch
+      refuse; rebuilding restores the observed service.'
+    location: https://arxiv.org/html/2611.19264v1#S6
+  - id: S21
+    title: Publication-aware service after failure
+    text: A failed update can leave partial evidence, mixed revisions, or locally
+      coherent new content ahead of canonical publication. Gate and Epoch enforce
+      a service contract that requires a successful recovery before reopening. A DEGRADED
+      interface could expose available content together with missing roles or publication
+      status if callers can interpret those distinctions. Automatically queuing a
+      rebuild would also require retry and resource-use rules. The tested guard preserves
+      DIRTY until an explicit successful recovery; without that trigger it can persist
+      indefinitely.
+    location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px1
+  - id: S22
+    title: Build then swap
+    text: Building a new generation while serving the old one is another way to protect
+      publication. A hybrid recall would need to retain one generation of all database
+      handles and caches; publication and old-generation reclamation would need coordinated
+      lifetimes. This design adds storage, recovery, and resource-reclamation work.
+      Atomic publication would also need to be paired with a consistent read view
+      across the recall’s stages.
+    location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px2
+  - id: S23
+    title: Multiple worker processes
+    text: Our scope has one owner process. Extending either policy to several workers
+      requires shared generation and health state, participation by every writer and
+      background publisher, and safe backend-resource lifetimes. A shared lock alone
+      would not supply all three. Epoch additionally depends on the stores tolerating
+      the read/write overlap it validates.
+    location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px3
+  - id: S24
+    title: Experimental scope
+    text: The experiments use fixed versions, deterministic extraction and embeddings,
+      and a single changing source. Controlled schedules establish possible executions;
+      their repetitions are not independent semantic tasks or incident-rate samples.
+      Fault coverage comprises the full-rebuild deletion site and two incremental
+      publication sites, using ordinary exceptions rather than process crashes. Six-role
+      coverage is a service contract rather than downstream answer quality. Neither
+      policy repairs pre-existing inconsistency or guarantees freshness until later
+      consumption. The CIs describe the sampled histories and workloads; update-run
+      tail estimates use three or four writes. The desktop host had 1.71 GiB available
+      memory in a pre-run snapshot, so hardware capacity should not be read as a dedicated-memory
+      reservation; the cause of an early congestion episode is unmeasured. Hindsight’s
+      exact contemporaneous hardware and Python/asyncpg microversions are unavailable,
+      which limits reproduction of its auxiliary cost measurements. We did not test
+      its serial single-connection Repeatable Read alternative, exhaustive cancellation/import
+      failure, multi-owner safety, or downstream model behavior.
+    location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px4
+  - id: S25
+    title: Data availability
+    text: Code and data are available at https://github.com/hyauu/read-boundaries-artifact.
+    location: https://arxiv.org/html/2611.19264v1#S6.SS0.SSS0.Px5
+  - id: S26
+    title: VII Related Work
+    text: 'Read skew and snapshot isolation have established database definitions
+      [3]. RAMP provides atomic visibility across partitions through transaction metadata
+      and versioned retrieval [4]. PostgreSQL synchronizes views across connections
+      [5]–[7]; sequence counters detect reads that cross a write while requiring separate
+      resource-lifetime protection [8]. We locate the operation boundaries at which
+      these existing ideas apply in working memory services and measure the tradeoffs
+      of protecting them. Elle’s reconstruction of dependencies from observations
+      [9] motivates separating direct source bindings from uncertain publication order.
+
+
+      Agent-memory work addresses related guarantees at different layers. MemTX v2
+      defines middleware with belief admission, action gating, and read-visibility
+      levels: committed-read excludes staged records, and dependency-stability checks
+      can reject records with ancestors pending revocation [10]. MemTxn combines source-supported
+      update admission, temporal version selection, and recovery of application-visible
+      state [11]. Khan studies verified concurrency-anomaly detection and prevention
+      under deterministic-generation semantics [12]. SemIso specifies resource bindings
+      and compatibility for durable AI workflow continuation [13]. We examine evidence
+      collected by existing Hindsight and Cognee read paths and measure how protecting
+      those calls changes service behavior. End-to-end model performance of these
+      frameworks is outside this comparison.'
+    location: https://arxiv.org/html/2611.19264v1#S7
+  - id: S27
+    title: VIII Conclusion
+    text: 'Whole-recall protection preserves the relationship between returned evidence
+      and its source revision across the tested memory-service boundaries. Hindsight’s
+      shared snapshot gives participating connections one view. In Cognee, Gate and
+      Epoch deliver complete, compatible evidence throughout the measured default-update
+      workloads, with distinct reader and writer costs. Incremental failures expose
+      a further separation: derived content can be coherent even when canonical publication
+      has not completed. The failed-state guard makes that boundary explicit to callers,
+      and the native rebuild path restores publication and service. Read consistency,
+      publication agreement, and recovery admission together determine what a caller
+      can rely on after an update.'
+    location: https://arxiv.org/html/2611.19264v1#S8
+  - id: S28
+    title: AI Use Statement
+    text: AI tools were used for implementation, analysis, and manuscript polishing.
+    location: https://arxiv.org/html/2611.19264v1#Sx1
+  - id: S29
+    title: References
+    text: '[1]
+
+
+      Vectorize, “Hindsight 0.10.2,” https://github.com/vectorize-io/hindsight/tree/9269b88417ed263e5a8350f2e416ca2b322756b1,
+      2026.
+
+
+      [2]
+
+
+      Cognee, “Cognee 1.6.2,” https://github.com/topoteretes/cognee/tree/ba3631f2ed363a6ea50d649c34c56885af6b36fe,
+      2026.
+
+
+      [3]
+
+
+      H. Berenson, P. A. Bernstein, J. Gray, J. Melton, E. J. O’Neil, and P. E. O’Neil,
+      “A critique of ANSI SQL isolation levels,” in Proc. ACM SIGMOD, 1995, pp. 1–10.
+
+
+      [4]
+
+
+      P. Bailis, A. Fekete, A. Ghodsi, J. M. Hellerstein, and I. Stoica, “Scalable
+      atomic visibility with RAMP transactions,” in Proc. ACM SIGMOD, 2014, pp. 27–38.
+
+
+      [5]
+
+
+      PostgreSQL Global Development Group, “PostgreSQL 17: Snapshot Synchronization
+      Functions,” https://www.postgresql.org/docs/17/functions-admin.html#FUNCTIONS-SNAPSHOT-SYNCHRONIZATION,
+      accessed Oct. 17, 2026.
+
+
+      [6]
+
+
+      PostgreSQL Global Development Group, “PostgreSQL 17: SET TRANSACTION,” https://www.postgresql.org/docs/17/sql-set-transaction.html,
+      accessed Oct. 17, 2026.
+
+
+      [7]
+
+
+      PostgreSQL Global Development Group, “PostgreSQL 17: pg_dump,” https://www.postgresql.org/docs/17/app-pgdump.html,
+      accessed Oct. 17, 2026.
+
+
+      [8]
+
+
+      The Linux Kernel Community, “Sequence counters and sequential locks,” https://www.kernel.org/doc/html/latest/locking/seqlock.html,
+      accessed Oct. 17, 2026.
+
+
+      [9]
+
+
+      K. Kingsbury and P. Alvaro, “Elle: Inferring isolation anomalies from experimental
+      observations,” Proc. VLDB Endow., vol. 14, no. 3, pp. 268–280, 2021.
+
+
+      [10]
+
+
+      X. Li, Y. Wang, H. Lu, Z. Chen, M. Li, P. Song, M. Zheng, and T. Cai, “MemTX:
+      Transactional belief commit for stateful agent memory,” arXiv:2607.23929v2,
+      2026.
+
+
+      [11]
+
+
+      H. Cui, Z. Tang, Z. Yao, F. Meng, Q. Ma, and W. Jia, “MemTxn: A transaction
+      boundary for source-supported updates and complete-state recovery in agent memory,”
+      arXiv:2607.27834v1, 2026.
+
+
+      [12]
+
+
+      S. Khan, “Verified detection and prevention of concurrency anomalies in multi-agent
+      large language model systems,” arXiv:2606.17182v1, 2026.
+
+
+      [13]
+
+
+      B. Mozafari, “BEGIN AI TRANSACTION: Semantic isolation for durable AI workflows,”
+      arXiv:2608.05412v1, 2026.'
+    location: https://arxiv.org/html/2611.19264v1#bib
+  format: html
+  coverage: full_text
+  source_url: https://arxiv.org/html/2611.19264v1
+  attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.19264v1
+    status: success
+    reason: extracted
+  text_sha256: fd53f1fb90261ecc0d41cdf9c4ef92e99bd7a6f35d4df9977f29b70c123d4cb0
+  total_chars: 39810
+  limitations:
+  - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  extraction_scope: complete extracted document text including available references
+  back_matter_sections:
+  - S29
+  http:
+    url: https://arxiv.org/html/2611.19264v1
+    requested_url: https://arxiv.org/html/2611.19264v1
+    content_type: text/html
+    fetched_at: '2026-11-23T08:40:30.418243+00:00'
+    sha256: 1205a4ad663b9f34fec33d865cf80d403e3e046fdd1649fc91968fc6eb573ba1
+responses:
+- url: https://arxiv.org/abs/2611.19264v1
+  requested_url: https://arxiv.org/abs/2611.19264v1
+  content_type: text/html
+  fetched_at: '2026-11-23T08:40:27.430492+00:00'
+  status: 200
+  redirects: []
+  sha256: 4d072d9b872dc28962054b2bfd95a997b599bd62f90e2f8a54c1449a5b41e52e
+- url: https://arxiv.org/html/2611.19264v1
+  requested_url: https://arxiv.org/html/2611.19264v1
+  content_type: text/html
+  fetched_at: '2026-11-23T08:40:30.418243+00:00'
+  status: 200
+  redirects: []
+  sha256: 1205a4ad663b9f34fec33d865cf80d403e3e046fdd1649fc91968fc6eb573ba1
+captured_at: '2026-11-23T08:40:56.776393+00:00'
