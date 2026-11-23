@@ -59,6 +59,15 @@ def safe_path(root, relative):
     allowed = (len(parts) >= 4 and parts[:3] in
                {('sources', 'papers', 'test'), ('sources', 'blogs', 'test')}) or (
                    len(parts) >= 3 and parts[:2] == ('reports', 'test'))
+    if parts[:3] == ('config', 'local', 'weekly-request-budget') and len(parts) >= 4:
+        slot = re.fullmatch(r'\d{8}-\d{4}', parts[3])
+        allowed = allowed or bool(
+            (slot and (len(parts) == 4
+                       or len(parts) == 5 and parts[4] in {'binding.yaml', 'binding.yaml.sha256', 'events'}
+                       or len(parts) == 6 and parts[4] == 'events'
+                       and re.fullmatch(r'\d{6}\.yaml(?:\.sha256)?', parts[5])))
+            or (len(parts) == 5 and parts[3] == 'runs'
+                and re.fullmatch(r'[1-9][0-9]{0,30}\.yaml(?:\.sha256)?', parts[4])))
     # The normal collection/Research entry points write only these bounded,
     # create-only public artifacts. Other knowledge directories stay protected.
     scoped = (len(parts) >= 2 and SAFE_ID.fullmatch(parts[1])

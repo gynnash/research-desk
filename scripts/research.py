@@ -318,6 +318,8 @@ def run(root, config_path, cycle_id, client=None, profile=None, fail_after=None)
             items.append(item)
         if items and all(settled_item(item, budget['max_revisions']) for item in items):
             status = 'complete' if paths or all(item['status'] in {'skipped', 'duplicate'} for item in items) else 'rejected'
+        elif receipt['status'] == 'truncated':
+            status = 'truncated'
         else:
             status = 'partial' if paths else 'failed'
         return {'schema_version': 1, 'mode': 'research_only', 'topic': topic, 'cycle_id': cycle_id,
@@ -325,7 +327,9 @@ def run(root, config_path, cycle_id, client=None, profile=None, fail_after=None)
                 'research_receipt_path': receipt['receipt_path'],
                 'reserved_calls': receipt['reserved_calls'], 'completed_calls': receipt['completed_calls'],
                 'cached': receipt.get('cached', False), 'discovery_status': collection.get('discovery_status'),
-                'insight_started': False, 'writing_started': False}
+                'insight_started': False, 'writing_started': False,
+                **({'weekly_budget_cutoff': True} if receipt.get('weekly_budget_cutoff') else {}),
+                **({'weekly_budget': receipt['weekly_budget']} if 'weekly_budget' in receipt else {})}
 
 
 def main(argv=None):

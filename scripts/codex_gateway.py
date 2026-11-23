@@ -15,10 +15,12 @@ from uuid import uuid4
 
 import batch as shared
 import offline as store
+import weekly_budget
 
 
 _GATEWAY_FAILURE_PHASES = {
     'monthly_request_limit': 'reservation',
+    weekly_budget.CODE: 'reservation',
     'task_request_limit': 'reservation',
     'reservation_policy_or_ledger_error': 'reservation',
     'upstream_http_failure': 'upstream',
@@ -73,9 +75,12 @@ def _request_events(root):
         yield event
 
 
-def reserved_calls(root, month):
+def reserved_calls(root, month, *, include_weekly=True):
     """Actual forwarded-request reservations, independent of task/turn count."""
-    return sum(event['month'] == month for event in _request_events(root))
+    weekly_cache = {}
+    return sum(event['month'] == month and (include_weekly or not weekly_budget.exempt_from_monthly(
+        root, event['topic'], event['cycle_id'], 'insight', event, weekly_cache, identity_field='request_id'))
+        for event in _request_events(root))
 
 
 def _json_object(pairs):
@@ -184,10 +189,15 @@ class MembershipGateway:
 
     def _reserve(self, model):
         with shared.global_budget_lock(self.root):
-            count, cap = shared.monthly_budget(self.root, {
-                'backend': 'chatgpt_plan', 'budget': {'month_max_calls': 100}})
-            if count >= cap:
-                raise GatewayLimit('monthly_request_limit')
+            request_id = str(uuid4())
+            weekly = (weekly_budget.reserve(self.root, self.topic, self.cycle_id, 'insight',
+                                             request_id, verify_only=True) if self.max_requests > 0
+                      else weekly_budget.binding_for(self.root, self.topic, self.cycle_id))
+            if weekly is None:
+                count, cap = shared.monthly_budget(self.root, {
+                    'backend': 'chatgpt_plan', 'budget': {'month_max_calls': 100}})
+                if count >= cap:
+                    raise GatewayLimit('monthly_request_limit')
             if self.request_count(self.task_id) >= self.max_requests:
                 raise GatewayLimit('task_request_limit')
             shared.ensure_cycle_room(self.root, self.topic, self.cycle_id, 'insight')
@@ -201,7 +211,10 @@ class MembershipGateway:
                 'schema_version': 1, 'type': 'request_reserved', 'backend': 'codex',
                 'topic': self.topic, 'cycle_id': self.cycle_id, 'task_id': self.task_id,
                 'phase': self.phase, 'model_id': model, 'month': at[:7], 'at': at,
-                'request_id': str(uuid4()), 'usage_status': 'unknown'}
+                'request_id': request_id, 'usage_status': 'unknown'}
+            if weekly:
+                event['weekly_budget_slot'] = weekly_budget.reserve(
+                    self.root, self.topic, self.cycle_id, 'insight', request_id)
             store.save_yaml(self.root, '%s/%06d.yaml' % (base, len(paths) + 1), event)
             return event
 
@@ -303,6 +316,10 @@ class MembershipGateway:
                             self._error(503, 'gateway_stopped')
                             return
                         reservation = gateway._reserve(payload['model'])
+                    except weekly_budget.Cutoff:
+                        gateway._record_failure(weekly_budget.CODE, 429)
+                        self._error(429, weekly_budget.CODE)
+                        return
                     except GatewayLimit as exc:
                         gateway._record_failure(str(exc), 429)
                         self._error(429, 'membership_budget_unavailable')

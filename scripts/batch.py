@@ -17,6 +17,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import offline as store
+import weekly_budget
 import batch_inputs as inputs
 from fulltext import PaperInputTooLarge
 from membership import MembershipError
@@ -223,12 +224,17 @@ def monthly_budget(root, config):
     workspace_limit = membership_monthly_limit(root)
     month = now()[:7]
     total, cap = archived_calls(root, month), workspace_limit if workspace_limit is not None else configured
-    for _, manifest, events in all_runs(root, include_insight=True, include_writing=True):
+    weekly_cache = {}
+    for base, manifest, events in all_runs(root, include_insight=True, include_writing=True):
         if manifest.get('backend') != 'chatgpt_plan':
             continue
-        relevant = [e for e in events if e.get('type') == 'call_reserved' and e.get('month') == month]
+        _, _, topic, kind, cycle_id = Path(base).parts
+        relevant = [e for e in events if e.get('type') == 'call_reserved' and e.get('month') == month
+                    and not (kind == 'research-batches' and weekly_budget.exempt_from_monthly(
+                        root, topic, cycle_id, 'research', e, weekly_cache, identity_field='reservation_id'))]
         total += len(relevant)
-        if relevant or str(manifest.get('created_at', ''))[:7] == month:
+        bound = kind == 'research-batches' and weekly_budget.binding_for(root, topic, cycle_id) is not None
+        if relevant or not bound and str(manifest.get('created_at', ''))[:7] == month:
             prior = manifest.get('budget', manifest.get('limits', {})).get('month_max_calls')
             if type(prior) is not int or prior < 1:
                 raise store.OfflineError('已有真实月度预算记录无效')
@@ -237,7 +243,7 @@ def monthly_budget(root, config):
     # A Codex task may make several Responses requests. Count its durable
     # per-request reservations alongside legacy calls, including unknown ones.
     from codex_gateway import reserved_calls
-    total += reserved_calls(root, month)
+    total += reserved_calls(root, month, include_weekly=False)
     return total, cap
 
 
@@ -567,10 +573,12 @@ def ensure_room(root, config, events, key, count, cycle_id=None):
         item_limit = cycle_policy.get('max_calls_per_item', item_limit)
         batch_limit = min(cycle_policy['research_max_calls'], budget['max_documents'] * item_limit)
     reservations = [e for e in events if e['type'] == 'call_reserved']
-    monthly, monthly_cap = monthly_budget(root, config)
+    scheduled = (cycle_id and config['backend'] == 'chatgpt_plan'
+                 and weekly_budget.binding_for(root, config['topic'], cycle_id) is not None)
+    monthly, monthly_cap = (0, 0) if scheduled else monthly_budget(root, config)
     if (len(reservations) + count > batch_limit
             or sum(e['key'] == key for e in reservations) + count > item_limit
-            or monthly + count > monthly_cap):
+            or not scheduled and monthly + count > monthly_cap):
         raise store.OfflineError('达到单项、批次或共享月度请求上限')
     if cycle_id and config['backend'] == 'chatgpt_plan':
         ensure_cycle_room(root, config['topic'], cycle_id, 'research', count)
@@ -657,11 +665,18 @@ def call(root, base, events, client, manifest, config, candidate, material, role
         if candidate['kind'] == 'paper':
             raise PaperInputTooLarge('Paper request exceeds max_input_chars')
         raise store.OfflineError('超过本轮输入字符上限')
-    ensure_room(root, config, events, key, 1, manifest.get('batch_id'))
+    cycle_id = manifest.get('batch_id')
     reservation = '%s:%s:%s' % (key, role, revision)
+    weekly = bool(config['backend'] == 'chatgpt_plan' and cycle_id
+                  and weekly_budget.reserve(root, config['topic'], cycle_id,
+                                            'research', reservation, verify_only=True))
+    ensure_room(root, config, events, key, 1, cycle_id)
     reserved = {'type': 'call_reserved', 'key': key, 'reservation_id': reservation,
         'role': role, 'revision': revision, 'model_id': manifest['models'][role],
         'month': now()[:7], 'at': now(), 'usage_status': 'unknown'}
+    if weekly:
+        reserved['weekly_budget_slot'] = weekly_budget.reserve(
+            root, config['topic'], cycle_id, 'research', reservation)
     store.append_event(root, base, events, reserved)
     # Reservation survives every exception. Transport errors never cause automatic re-sends.
     try:
@@ -959,7 +974,19 @@ def process(root, base, events, client, manifest, config, candidate, material):
                               and e['revision'] == revision for e in relevant)
         if not cached_research:
             try:
-                ensure_room(root, config, events, key, 2, manifest.get('batch_id'))
+                cycle_id = manifest.get('batch_id')
+                required = 2  # Preserve the normal generation + independent-review guard.
+                if (config['backend'] == 'chatgpt_plan' and cycle_id
+                        and weekly_budget.reserve(root, config['topic'], cycle_id, 'research',
+                            '%s:research:%s' % (key, revision), verify_only=True)):
+                    budget = weekly_budget.snapshot(root, config['topic'], cycle_id)
+                    if budget['reserved_calls'] + 1 == budget['limit']:
+                        # The 100th request may checkpoint; an unreviewed item
+                        # still cannot be promoted if its review would be 101.
+                        required = 1
+                ensure_room(root, config, events, key, required, cycle_id)
+            except weekly_budget.Cutoff:
+                raise
             except store.OfflineError:
                 if review is not None:
                     revision -= 1
@@ -1114,6 +1141,9 @@ def run(root, config_path, batch_id, client, fetcher=None, fail_after=None):
             else:
                 try:
                     result = process(root, base, events, client, manifest, config, candidate, material)
+                except weekly_budget.Cutoff:
+                    result = {'key': key, 'status': 'truncated', 'reason': weekly_budget.CODE,
+                              'production_accepted': False}
                 except PaperInputTooLarge:
                     result = finish(root, base, events, {'key': key, 'status': 'skipped',
                                                          'reason': PAPER_INPUT_SKIP,
@@ -1134,7 +1164,10 @@ def run(root, config_path, batch_id, client, fetcher=None, fail_after=None):
         verify_events(root, base, events, manifest)
         completed = [e for e in events if e['type'] == 'call_completed']
         successful = {'test_accepted', 'duplicate'}
-        if results and all(item['status'] == 'skipped' for item in results):
+        cutoff = any(item['status'] == 'truncated' for item in results)
+        if cutoff and all(item['status'] in successful | {'skipped', 'truncated'} for item in results):
+            status = 'truncated'
+        elif results and all(item['status'] == 'skipped' for item in results):
             status = 'skipped'
         elif results and all(item['status'] in successful | {'skipped'} for item in results):
             status = 'test_accepted'
@@ -1159,6 +1192,12 @@ def run(root, config_path, batch_id, client, fetcher=None, fail_after=None):
             'cost_note': '真实会员共享额度不换算模拟单位或 API 金额；未知请求始终占用预算。',
             'all_existing_notes_unchanged': True, 'formal_notes_unchanged': True,
             'receipt_path': '%s/receipt-attempt-%s.yaml' % (base, len(paths) + 1), 'finished_at': now()}
+        if cutoff:
+            receipt['weekly_budget_cutoff'] = True
+        weekly = weekly_budget.snapshot(root, topic, batch_id) if config['backend'] == 'chatgpt_plan' else None
+        if weekly is not None:
+            receipt['weekly_budget'] = weekly
+            receipt['cost_note'] = '定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。'
         store.save_yaml(root, receipt['receipt_path'], receipt)
         return receipt
 
@@ -1185,7 +1224,7 @@ def main():
         print('研究批次停止：%s' % type(exc).__name__, file=sys.stderr)
         return 2
     print(yaml.safe_dump(result, allow_unicode=True, sort_keys=False))
-    return 0 if result['status'] in {'test_accepted', 'skipped'} else 1
+    return 0 if result['status'] in {'test_accepted', 'skipped', 'truncated'} else 1
 
 
 if __name__ == '__main__':

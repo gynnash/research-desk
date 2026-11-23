@@ -412,6 +412,44 @@ class ConfigDrivenResearchBatch(unittest.TestCase):
         self.assertEqual(item['request_diagnostic']['role'], 'review')
         self.assertFalse(item['production_accepted'])
 
+    def weekly_fixture(self, reserved):
+        import weekly_budget
+        slot = '20261123-0900'
+        batch_id = 'custom-topic-' + slot
+        other_topic = 'another-topic'
+        other_batch = other_topic + '-' + slot
+        weekly_budget.bind(self.root, slot, [('custom-topic', batch_id), (other_topic, other_batch)])
+        with batch.global_budget_lock(self.root):
+            for i in range(reserved):
+                weekly_budget.reserve(self.root, other_topic, other_batch, 'insight', 'earlier-%s' % i)
+        return batch_id
+
+    def test_weekly_cutoff_preserves_completed_and_does_not_use_manual_month_bucket(self):
+        batch_id = self.weekly_fixture(98)
+        (self.root / 'config/research_state.yaml').write_text(
+            yaml.safe_dump({'schema_version': 1, 'usage_months': {batch.now()[:7]: 100}}))
+        first = self.run_batch(batch_id=batch_id)
+        self.assertEqual(first['status'], 'truncated')
+        self.assertTrue(first['weekly_budget_cutoff'])
+        self.assertEqual(first['weekly_budget']['reserved_calls'], 100)
+        self.assertEqual([item['status'] for item in first['items']], ['test_accepted', 'truncated'])
+        self.assertEqual(len(self.client.calls), 2)
+        second = self.run_batch(batch_id=batch_id)
+        self.assertEqual(second['status'], 'truncated')
+        self.assertEqual(len(self.client.calls), 2)
+        self.assertEqual(batch.monthly_budget(self.root, {'backend': 'chatgpt_plan',
+                        'budget': {'month_max_calls': 100}}), (100, 100))
+
+    def test_weekly_cutoff_does_not_hide_a_true_failure(self):
+        batch_id = self.weekly_fixture(99)
+        self.client.fail_on_call = 1
+        result = self.run_batch(batch_id=batch_id)
+        self.assertEqual(result['status'], 'failed')
+        self.assertTrue(result['weekly_budget_cutoff'])
+        self.assertEqual([item['status'] for item in result['items']], ['blocked', 'truncated'])
+        self.assertEqual(result['reserved_calls'], 1)
+        self.assertEqual(len(self.client.calls), 1)
+
     def test_new_batch_reuses_identical_evidence_without_spending(self):
         self.run_batch()
         result = self.run_batch(batch_id='second')
