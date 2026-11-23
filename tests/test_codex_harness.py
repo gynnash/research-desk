@@ -66,6 +66,8 @@ class RecordingBackend:
             requested_model=task.model, observed_model=self.observed.get(task.phase),
             usage=None, model_request_count=None,
             failure_class='connection_lost' if status == 'blocked_unknown' else None,
+            gateway_observation=value.get('gateway_observation') if wrapped else None,
+            failure_code=value.get('failure_code') if wrapped else None,
         )
 
     def _execute(self, method, task, on_event=None, thread_id=None):
@@ -179,6 +181,64 @@ class CodexHarnessAcceptance(unittest.TestCase):
         for parent in ['insights', 'articles']:
             for path in (self.root / parent).rglob('*.md'):
                 self.assertIn('test', path.relative_to(self.root).parts)
+
+    def test_weekly_ceiling_blocks_fresh_tasks_but_keeps_completed_output(self):
+        backend = RecordingBackend()
+        full = {'slot': 'fixture', 'reserved_calls': 100, 'limit': 100}
+        with patch('weekly_budget.snapshot', return_value=full):
+            stopped = self.run_harness(backend)
+        self.assertEqual((stopped['status'], stopped['reason'], stopped['failure_phase']),
+                         ('truncated', 'weekly_request_limit', 'generation'))
+        self.assertEqual(stopped['task_count'], 0)
+        self.assertEqual(backend.calls, [])
+        self.assertNotIn('receipt_path', stopped)
+
+        with patch('weekly_budget.snapshot', side_effect=[None, full]):
+            stopped = self.run_harness(backend)
+        self.assertEqual((stopped['status'], stopped['failure_phase']), ('truncated', 'review'))
+        self.assertEqual(backend.calls, [('start', 'generation')])
+
+        with patch('weekly_budget.snapshot', return_value=None):
+            complete = self.run_harness(backend)
+        with patch('weekly_budget.snapshot', side_effect=AssertionError('cached run reads cap')):
+            cached = self.run_harness(backend)
+        self.assertEqual(complete['status'], 'complete')
+        self.assertEqual(cached['output_hashes'], complete['output_hashes'])
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+
+    def test_weekly_ceiling_preserves_unknown_inspection(self):
+        backend = RecordingBackend(
+            scripts={'generation': {'_status': 'blocked_unknown'}, 'review': {'decision': 'pass'}},
+            inspected={'generation': candidate()})
+        self.assertEqual(self.run_harness(backend)['status'], 'blocked_unknown')
+        full = {'slot': 'fixture', 'reserved_calls': 100, 'limit': 100}
+        with patch('weekly_budget.snapshot', return_value=full):
+            stopped = self.run_harness(backend)
+        self.assertEqual((stopped['status'], stopped['failure_phase']), ('truncated', 'review'))
+        self.assertEqual(backend.calls, [('start', 'generation'), ('inspect', 'generation')])
+
+    def test_weekly_gateway_denial_does_not_retry_and_is_not_an_admission(self):
+        backend = RecordingBackend(scripts={'generation': candidate(), 'review': {
+            '_status': 'failed', 'failure_code': 'rate_limit_exceeded',
+            'gateway_observation': {'phase': 'reservation', 'code': 'weekly_request_limit',
+                                    'http_status': 429, 'private_detail': 'MUST_NOT_LEAK'},
+        }})
+        result = self.run_harness(backend)
+        self.assertEqual((result['status'], result['reason'], result['failure_phase']),
+                         ('truncated', 'weekly_request_limit', 'review'))
+        self.assertEqual(result['failure_code'], 'weekly_request_limit')
+        self.assertNotIn('receipt_path', result)
+        self.assertFalse(result['production_accepted'])
+        self.assertNotIn('MUST_NOT_LEAK', repr(result))
+        self.assertEqual(self.run_harness(backend, retry_failed=True)['status'], 'truncated')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+
+    def test_bad_budget_state_is_not_reported_as_exhausted(self):
+        backend = RecordingBackend()
+        with patch('weekly_budget.snapshot', side_effect=harness.store.OfflineError('bad ledger')):
+            stopped = self.run_harness(backend)
+        self.assertEqual((stopped['status'], stopped['reason']), ('failed', 'weekly_budget_unavailable'))
+        self.assertEqual(backend.calls, [])
 
     def test_unknown_generation_is_inspected_without_resending(self):
         backend = RecordingBackend(

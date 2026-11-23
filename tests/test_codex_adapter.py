@@ -124,7 +124,7 @@ class CodexAdapterAcceptance(unittest.TestCase):
 
 
 @contextmanager
-def sdk_lifecycle_fixture(terminal='completed', error=None, preceding_events=()):
+def sdk_lifecycle_fixture(terminal='completed', error=None, preceding_events=(), observation=None):
     """Exercise the real driver through fake public SDK objects, never a process."""
     calls, threads, configurations = [], {}, []
 
@@ -139,6 +139,8 @@ def sdk_lifecycle_fixture(terminal='completed', error=None, preceding_events=())
             return 2
         def response_model(self, task_id):
             return 'fixture-observed-model'
+        def failure_observation(self, task_id):
+            return observation
 
     class Turn:
         def __init__(self, thread):
@@ -211,6 +213,41 @@ def sdk_lifecycle_fixture(terminal='completed', error=None, preceding_events=())
 
 
 class CodexPublicSdkLifecycle(unittest.TestCase):
+    def test_weekly_limit_does_not_open_the_sdk(self):
+        budget = {'slot': 'fixture', 'reserved_calls': 100, 'limit': 100}
+        with sdk_lifecycle_fixture() as fixture, patch('weekly_budget.snapshot', return_value=budget):
+            result = fixture[0].start(task('generate', 'generation'))
+            self.assertEqual(result.status, 'truncated')
+            self.assertEqual(result.failure_code, 'weekly_request_limit')
+            self.assertEqual(result.model_request_count, 0)
+            self.assertEqual(fixture[4], [])
+
+    def test_only_scoped_weekly_observation_and_supported_failed_terminal_truncate(self):
+        cases = [
+            ('failed', 'rateLimitExceeded', 'weekly_request_limit', 'truncated'),
+            ('failed', 'rateLimitExceeded', 'monthly_request_limit', 'failed'),
+            ('failed', 'rateLimitExceeded', None, 'failed'),
+            ('failed', 'sandboxError', 'weekly_request_limit', 'failed'),
+            (None, None, 'weekly_request_limit', 'blocked_unknown'),
+            ('completed', None, 'weekly_request_limit', 'completed'),
+        ]
+        for terminal, error, code, expected in cases:
+            with self.subTest(terminal=terminal, error=error, code=code):
+                observation = {'code': code, 'phase': 'reservation', 'http_status': 429} if code else None
+                with sdk_lifecycle_fixture(terminal, {'codexErrorInfo': error} if error else None,
+                                           observation=observation) as fixture:
+                    backend, profile, root, factory, _, _ = fixture
+                    result = backend.start(task('generate', 'generation'))
+                    self.assertEqual(result.status, expected)
+                    if expected == 'truncated':
+                        self.assertEqual(result.failure_code, 'weekly_request_limit')
+                        self.assertEqual(result.model_request_count, 2)
+                        recovered = codex.CodexBackend(profile, root, factory).inspect({
+                            'thread_id': result.thread_id, 'turn_id': result.turn_id})
+                        self.assertEqual(recovered.status, 'truncated')
+                    elif error == 'sandboxError':
+                        self.assertEqual(result.failure_code, 'sandbox_error')
+
     def test_structured_turn_error_is_allowlisted_live_and_on_inspect(self):
         for info, code in [
                 ('contextWindowExceeded', 'context_window_exceeded'),

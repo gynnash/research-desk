@@ -457,25 +457,37 @@ def _usage(state):
 
 
 def _task(directory, state, phase, config, direction, instructions, backend, continuation=None,
-          retry_failed=False):
+          retry_failed=False, budget_cutoff=None):
     state_path = directory / 'state.json'
     tasks = state.setdefault('tasks', {})
     existing = tasks.get(phase)
     if existing and existing.get('status') == 'completed':
         return existing['result']
+    def cutoff():
+        try:
+            if budget_cutoff is not None and budget_cutoff():
+                return asdict(codex.weekly_cutoff_result())
+        except (store.OfflineError, OSError, ValueError):
+            return {'status': 'failed', 'failure_class': 'weekly_budget_unavailable',
+                    'failure_code': 'weekly_budget_unavailable'}
+
     attempt = 1
     if existing and existing.get('status') in {'failed', 'interrupted', 'cancelled', 'canceled'}:
         if not retry_failed:
             return existing.get('result', {'status': 'failed'})
-        failed = state.setdefault('failed_attempts', [])
+        failed = state.get('failed_attempts', [])
         if len(failed) >= config.get('limits', {}).get('max_failed_retries', 1):
             return {**existing.get('result', {'status': 'failed'}),
                     'failure_class': 'failed_retry_limit_reached'}
         if len(tasks) + len(failed) >= config.get('limits', {}).get('max_agent_turns', 4):
             return {'status': 'blocked', 'failure_class': 'agent_turn_limit'}
+        budget_result = cutoff()
+        if budget_result:
+            return budget_result
         # Preserve the completed failure before assigning a distinct new task.
         # Unknown/running outcomes never enter this branch, even on catchup.
-        failed.append({'phase': phase, 'task': deepcopy(existing), 'archived_at': now()})
+        state.setdefault('failed_attempts', []).append(
+            {'phase': phase, 'task': deepcopy(existing), 'archived_at': now()})
         attempt = existing.get('attempt', 1) + 1
         existing = None
     if existing:
@@ -495,6 +507,10 @@ def _task(directory, state, phase, config, direction, instructions, backend, con
         if (attempt == 1 and len(tasks) + len(state.get('failed_attempts', []))
                 >= config.get('limits', {}).get('max_agent_turns', 4)):
             return {'status': 'blocked', 'failure_class': 'agent_turn_limit'}
+        if attempt == 1:
+            budget_result = cutoff()
+            if budget_result:
+                return budget_result
         model = config['models']['review' if phase.startswith('review') else 'generation']
         suffix = phase if attempt == 1 else phase + '-attempt-' + str(attempt)
         task = codex.TaskSpec(task_id=state['task_prefix'] + '/' + suffix,
@@ -525,7 +541,7 @@ def _task(directory, state, phase, config, direction, instructions, backend, con
             existing.update(status=record['status'], result=record)
             _atomic(state_path, state)
             return record
-    record = asdict(result)
+    record = asdict(codex.classify_weekly_cutoff(result))
     if record['status'] in {'unknown', 'running', 'inProgress'}:
         record['status'] = 'blocked_unknown'
     if record['status'] == 'completed' and record.get('final_response') is None:
@@ -709,18 +725,29 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                     'backend': backend_name, 'simulation': simulated, 'writing_started': False,
                     'production_accepted': False, **usage, **extra}
 
+        def task_failure(record, phase):
+            status = 'failed'
+            if record['status'] == 'blocked_unknown':
+                status = 'blocked_unknown'
+            elif (record['status'] == 'truncated'
+                  and record.get('failure_class') == codex.WEEKLY_REQUEST_LIMIT):
+                status = 'truncated'
+            return result(status, reason=record.get('failure_class'), failure_phase=phase,
+                          failure_code=record.get('failure_code'),
+                          gateway_observation=record.get('gateway_observation'))
+
+        def budget_cutoff():
+            return codex.weekly_budget_cutoff(root, config['topic'], cycle_id)
+
         if not state.get('candidate'):
             default_targets = (3000, 4500) if prompt_version == LEGACY_PROMPT_VERSION else CONCISE_TARGET_WORDS
             targets = config.get('generation', {}).get('target_words', default_targets)
             instructions = generation_prompt.format(target_words='–'.join(map(str, targets)))
             instructions += '\n研究方向：' + _json(direction) + '\n固定输入目录：' + str(directory / 'input')
             generated = _task(directory, state, 'generation', config, direction, instructions, backend,
-                              retry_failed=retry_failed)
+                              retry_failed=retry_failed, budget_cutoff=budget_cutoff)
             if generated['status'] != 'completed':
-                return result('blocked_unknown' if generated['status'] == 'blocked_unknown' else 'failed',
-                              reason=generated.get('failure_class'), failure_phase='generation',
-                              failure_code=generated.get('failure_code'),
-                              gateway_observation=generated.get('gateway_observation'))
+                return task_failure(generated, 'generation')
             state['candidate'] = _candidate(generated['final_response'], bundle, advisory)
             _atomic(path, state)
             if fail_after == 'generation':
@@ -729,12 +756,9 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
             _create(directory / 'input' / 'review' / 'candidate.json', _json(state['candidate']))
             reviewed = _task(directory, state, 'review', config, direction,
                 review_prompt + '\n候选：' + str(directory / 'input/review/candidate.json'), backend,
-                retry_failed=retry_failed)
+                retry_failed=retry_failed, budget_cutoff=budget_cutoff)
             if reviewed['status'] != 'completed':
-                return result('blocked_unknown' if reviewed['status'] == 'blocked_unknown' else 'failed',
-                              reason=reviewed.get('failure_class'), failure_phase='review',
-                              failure_code=reviewed.get('failure_code'),
-                              gateway_observation=reviewed.get('gateway_observation'))
+                return task_failure(reviewed, 'review')
             state['review'] = _review(reviewed['final_response'], advisory)
             _atomic(path, state)
         generated_model = state['tasks']['generation']['result'].get('observed_model')
@@ -746,22 +770,16 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                 return result('failed', reason='accuracy_revision_disabled')
             revised = _task(directory, state, 'revision', config, direction,
                 revision_prompt + _json(state['review']), backend,
-                continuation=state['tasks']['generation']['handle'], retry_failed=retry_failed)
+                continuation=state['tasks']['generation']['handle'], retry_failed=retry_failed, budget_cutoff=budget_cutoff)
             if revised['status'] != 'completed':
-                return result('blocked_unknown' if revised['status'] == 'blocked_unknown' else 'failed',
-                              reason=revised.get('failure_class'), failure_phase='revision',
-                              failure_code=revised.get('failure_code'),
-                              gateway_observation=revised.get('gateway_observation'))
+                return task_failure(revised, 'revision')
             state['candidate'] = _candidate(revised['final_response'], bundle)
             _create(directory / 'input' / 'review-revision' / 'candidate.json', _json(state['candidate']))
             rereviewed = _task(directory, state, 'review_revision', config, direction,
                 review_prompt + '\n修订候选：' + str(directory / 'input/review-revision/candidate.json'), backend,
-                retry_failed=retry_failed)
+                retry_failed=retry_failed, budget_cutoff=budget_cutoff)
             if rereviewed['status'] != 'completed':
-                return result('blocked_unknown' if rereviewed['status'] == 'blocked_unknown' else 'failed',
-                              reason=rereviewed.get('failure_class'), failure_phase='review_revision',
-                              failure_code=rereviewed.get('failure_code'),
-                              gateway_observation=rereviewed.get('gateway_observation'))
+                return task_failure(rereviewed, 'review_revision')
             state['final_review'] = _review(rereviewed['final_response'])
             _atomic(path, state)
             revised_model = state['tasks']['revision']['result'].get('observed_model')

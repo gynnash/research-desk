@@ -82,7 +82,40 @@ _TURN_FALLBACK_CODES = frozenset({
     "timeout_waiting_for_terminal", "turn_start_failed", "execution_state_unknown",
     "interrupted", "inspection_error", "turn_not_available", "runtime_context_missing",
 })
-SAFE_FAILURE_CODES = frozenset(_TURN_ERROR_CODES.values()) | _TURN_FALLBACK_CODES
+WEEKLY_REQUEST_LIMIT = "weekly_request_limit"
+SAFE_FAILURE_CODES = frozenset(_TURN_ERROR_CODES.values()) | _TURN_FALLBACK_CODES | {
+    WEEKLY_REQUEST_LIMIT, "weekly_budget_unavailable",
+}
+# These generic SDK wrappers can represent a locally denied Responses call.
+# A specific unrelated terminal error (or unknown terminal state) takes priority.
+_WEEKLY_CUTOFF_SDK_CODES = frozenset({
+    None, "turn_failed_without_error_info", "unrecognized_turn_error",
+    "rate_limit_exceeded", "usage_limit_exceeded", "response_too_many_failed_attempts",
+})
+
+
+def weekly_budget_cutoff(root, topic, cycle_id):
+    """Read the slot ceiling without reserving a request or opening the SDK."""
+    from weekly_budget import snapshot
+    budget = snapshot(root, topic, cycle_id)
+    return budget is not None and budget["reserved_calls"] >= budget["limit"]
+
+
+def weekly_cutoff_result(task=None):
+    return TaskResult("truncated", requested_model=task.model if task else None,
+                      model_request_count=0, failure_class=WEEKLY_REQUEST_LIMIT,
+                      failure_code=WEEKLY_REQUEST_LIMIT)
+
+
+def classify_weekly_cutoff(result):
+    """Use only a sanitized, task-scoped gateway observation and known terminal status."""
+    from codex_gateway import safe_failure_observation
+    observation = safe_failure_observation(result.gateway_observation)
+    if (result.status == "failed" and result.failure_code in _WEEKLY_CUTOFF_SDK_CODES
+            and observation and observation["code"] == WEEKLY_REQUEST_LIMIT):
+        result.status = "truncated"
+        result.failure_class = result.failure_code = WEEKLY_REQUEST_LIMIT
+    return result
 
 
 def _turn_error_code(error, failed_command=False):
@@ -380,7 +413,7 @@ class CodexBackend:
             observe_failure = getattr(gateway, "failure_observation", None)
             if callable(observe_failure):
                 result.gateway_observation = observe_failure(task.task_id)
-        return result
+        return classify_weekly_cutoff(result) if task.stage == "insight" else result
 
     def _consume(self, turn, task, gateway, on_event):
         result = TaskResult("blocked_unknown", turn.thread_id, turn.id,
@@ -460,6 +493,15 @@ class CodexBackend:
     def _execute(self, task, on_event, handle=None):
         if not self.preflight()["live_ready"]:
             return self._blocked(handle, task, on_event)
+        if task.stage == "insight":
+            from offline import OfflineError
+            try:
+                if weekly_budget_cutoff(self.root, task.topic, task.cycle_id):
+                    return weekly_cutoff_result(task)
+            except (OfflineError, OSError, ValueError):
+                return TaskResult("failed", requested_model=task.model, model_request_count=0,
+                                  failure_class="weekly_budget_unavailable",
+                                  failure_code="weekly_budget_unavailable")
         thread_id = handle.get("thread_id") if handle else None
         turn_id = None
         turn_requested = False
