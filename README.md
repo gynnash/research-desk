@@ -62,6 +62,8 @@ Fork 后将自己的仓库克隆到本机，在仓库根目录执行：
 
 **查看运行。** 点击向导中的「GitHub Action」。在运行详情查看 `save-checkpoints` 是否回存成果、`refresh-obsidian` 是否刷新阅读库。到点未运行时，到仓库 **Settings → Actions → Runners** 检查 Mac 是否在线。
 
+每轮周定时任务的全部主题共享 **100 次模型请求**，合计 Research 和 Insight；同轮重跑不刷新。超出时只报告「截断」，照常回存已验证成果；正式产物仍需通过正常准入。[查看计数规则](workflows/membership-budget.md)。
+
 **手动运行。** 在同一工作流点 **Run workflow**，选择 `main`，再选操作：
 
 | 操作 | 用途 |
