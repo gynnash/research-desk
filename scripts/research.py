@@ -269,6 +269,14 @@ def run(root, config_path, cycle_id, client=None, profile=None, fail_after=None)
             version = prompts.get('version') if isinstance(prompts, dict) else None
             if not isinstance(version, str) or version not in batch.SECTIONED_PROMPT_VERSIONS:
                 raise store.OfflineError('已有批次的逐篇研究提示词版本无效')
+            if (client is None and SUMMARY_PROMPT_VERSION == batch.EVIDENCE_PROMPT
+                    and version != batch.EVIDENCE_PROMPT):
+                # Preserve existing outputs and their prompts. Do not construct
+                # a live client to finish the remaining old-policy model calls.
+                finished = {event['key'] for event in store.read_events(root, batch_base)
+                            if event.get('type') == 'item_finished'}
+                if any(record['key'] not in finished for record in collection['records']):
+                    raise store.OfflineError('旧研究批次尚未封存；保留已有结果，请使用新批次启用原文引用核验')
         research_config = {
             'schema_version': 1, 'mode': 'research_batch_test', 'backend': config['backend'],
             'topic': topic, 'topics_file': config['topics_file'],

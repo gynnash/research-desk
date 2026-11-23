@@ -533,6 +533,8 @@ class RealStageIntegration(unittest.TestCase):
         # explicit system policy leaves the optional attention ranking off.
         system = workbench._read(workbench.REPOSITORY / workbench.SYSTEM_CONFIG)
         system['research'].pop('selection', None)
+        # This fixture exercises transfer/replay with historical SDK v3 output.
+        system['insight'].setdefault('prompts', {})['version'] = 'codex-insight-v3'
         (root / workbench.SYSTEM_CONFIG).write_bytes(workbench._yaml(system))
         workbench.initialize(root, adopt_existing=True)
         version = research.batch.ADVISORY_PROMPT if advisory_feedback else research.SUMMARY_PROMPT_VERSION

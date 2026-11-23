@@ -221,6 +221,20 @@ class ResearchEntry(unittest.TestCase):
         with self.assertRaises(store.OfflineError):
             batch.read_item_result(source, finished, raw, checked, material=material)
 
+    def test_unsealed_old_version_refuses_live_generation_without_rewriting_saved_items(self):
+        self.collect()
+        with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.ADVISORY_PROMPT):
+            with self.assertRaises(store.SimulatedInterruption):
+                self.run_research(fail_after='after_first_item')
+        self.assertEqual(len(self.client.calls), 2)
+        before = {path.relative_to(self.root): path.read_bytes()
+                  for path in self.root.rglob('*') if path.is_file()}
+        with self.assertRaisesRegex(store.OfflineError, '旧研究批次尚未封存'):
+            research.run(self.root, self.config_path, 'first')
+        self.member.assert_not_called()
+        self.assertEqual(before, {path.relative_to(self.root): path.read_bytes()
+                                  for path in self.root.rglob('*') if path.is_file()})
+
     def test_resuming_v4_batch_preserves_bound_prompt_and_notes(self):
         self.collect()
         with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', 'research-batch-v4'):
