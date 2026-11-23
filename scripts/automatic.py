@@ -26,10 +26,11 @@ import research
 import runner
 import schedule
 import workbench
+import weekly_budget
 
 
 SUCCESS_STATUSES = {'healthy', 'skipped', 'cached', 'complete', 'collected', 'no_new', 'no_insight', 'empty',
-                    'research_rejected', 'insight_rejected'}
+                    'research_rejected', 'insight_rejected', 'truncated'}
 
 
 def _now():
@@ -278,6 +279,16 @@ def _finish(root, base, result):
     except store.OfflineError:
         result.update(research_reserved_requests=None, insight_model_request_count=None,
                       reserved_model_requests=None, budget_ledger_status='invalid')
+    try:
+        snapshot = weekly_budget.snapshot(root, result['topic'], result['cycle_id'])
+    except store.OfflineError:
+        snapshot = None
+        result['budget_ledger_status'] = 'invalid'
+    if snapshot is not None:
+        result['weekly_budget'] = snapshot
+    if result['status'] == 'truncated' and result.get('budget_ledger_status') == 'invalid':
+        # A damaged ledger must remain a real failure even after a typed cutoff.
+        result.update(status='failed', terminal=False, failed_stage='budget_ledger')
     existing = sorted((root / base / 'attempts').glob('*.yaml'))
     relative = base + '/attempts/%06d.yaml' % (len(existing) + 1)
     result = dict(result, attempt=len(existing) + 1)
@@ -328,7 +339,8 @@ def _cached_result(root, base, effective, admitter=None):
             and insight_status in {'complete', 'no_insight'}):
         # Enabling admission after a successful test or retrying failed export
         # must not rerun sources, Research, SDK generation or its review.
-        promoted = dict(result, status=insight_status, terminal=True)
+        promoted = dict(result, status='truncated' if result.get('weekly_budget_cutoff') is True
+                        else insight_status, terminal=True)
         promoted.pop('failure_type', None)
         promoted.pop('failed_stage', None)
         try:
@@ -419,6 +431,14 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
         result['stages']['research'] = {'status': studied['status'], 'count': result['summary_count']}
         result['research_reserved_calls'] = studied.get('reserved_calls')
         result['research_completed_calls'] = studied.get('completed_calls')
+        if studied.get('weekly_budget_cutoff') is True or studied['status'] == 'truncated':
+            result['weekly_budget_cutoff'] = True
+        if studied['status'] != 'truncated' and result.get('weekly_budget_cutoff') is True:
+            return _finish(root, base, dict(result, status='research_incomplete'))
+        if studied['status'] == 'truncated':
+            result['stages']['insight'] = {'status': 'skipped', 'receipt_path': None}
+            return _finish(root, base, dict(result, status='truncated', terminal=True,
+                                            reason='weekly_request_limit'))
         finished_items = studied.get('items', [])
         skipped_papers = sum(item.get('reason') == request_budget.PAPER_INPUT_SKIP for item in finished_items)
         if skipped_papers:
@@ -460,6 +480,9 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
                 dict(result, status=insight['status'], terminal=True), admitter)
             return _finish(root, base, result)
         reason = insight.get('reason')
+        if insight['status'] == 'truncated' and reason == 'weekly_request_limit':
+            result['weekly_budget_cutoff'] = True
+            return _finish(root, base, dict(result, status='truncated', terminal=True, reason=reason))
         rejected = reason == 'accuracy_review_not_passed'
         return _finish(root, base, dict(result, status='insight_rejected' if rejected else 'insight_incomplete',
                                         terminal=rejected, reason=reason))
@@ -471,7 +494,8 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
 
 def run(root, event='schedule', operation='run', cycle_id=None, publisher_context=None,
         collector=None, researcher=None, insight_runner=None, health_checker=None,
-        now=None, prepare=None, admitter=None, trigger_cron=None, trigger_timezone=None):
+        now=None, prepare=None, admitter=None, trigger_cron=None, trigger_timezone=None,
+        schedule_created_at=None, schedule_run_id=None):
     root = Path(root).resolve()
     if event not in {'schedule', 'manual'} or operation not in {'health', 'collect', 'run', 'catchup'}:
         raise store.OfflineError('自动研究事件或操作无效')
@@ -487,7 +511,9 @@ def run(root, event='schedule', operation='run', cycle_id=None, publisher_contex
         if operation == 'health':
             health = (health_checker or _health)(root, effective)
             return dict(_empty(primary), status='healthy', health=health)
-        if event == 'schedule' and trigger_cron:
+        original_occurrence = (weekly_budget.occurrence_for_run(root, schedule_run_id)
+                               if event == 'schedule' and schedule_run_id is not None else None)
+        if event == 'schedule' and trigger_cron and original_occurrence is None:
             expected, zone = automation['schedule_utc'], 'UTC'
             if 'weekly' in automation:
                 rule = schedule.weekly(automation)
@@ -497,6 +523,7 @@ def run(root, event='schedule', operation='run', cycle_id=None, publisher_contex
                 return dict(_empty(primary), reason='schedule_trigger_mismatch')
         clock = now or _now()
         scheduling = _activation(root, automation)
+        scheduled_clock = schedule_created_at or clock
 
         def execute(identity, selected=None):
             config = effective if selected is None else {
@@ -510,16 +537,36 @@ def run(root, event='schedule', operation='run', cycle_id=None, publisher_contex
 
         directions = (scheduling.get('topics')
                       if event == 'schedule' and operation == 'run' and not cycle_id else None)
-        if directions is None or len(directions) == 1:
+        scheduled_pairs = None
+        if original_occurrence is not None:
+            _, scheduled_pairs = original_occurrence
+        elif 'weekly' in scheduling and event == 'schedule' and operation == 'run' and not cycle_id:
+            slots = list(schedule.due_slots(scheduling, scheduled_clock))
+            if slots:
+                slot = slots[-1][0]
+                scheduled_pairs = [(topic, f'{topic}-{slot}') for topic in directions or [primary]]
+                weekly_budget.bind(root, slot, scheduled_pairs, run_id=schedule_run_id)
+        if scheduled_pairs and len(scheduled_pairs) == 1:
+            topic, identity = scheduled_pairs[0]
+            return execute(identity, topic)
+        if not scheduled_pairs and (directions is None or len(directions) == 1):
             identity = cycle_id or (_catchup_slot(root, scheduling, primary, clock,
                                     admission_enabled=effective['admission']['enabled']) if operation == 'catchup' else
-                                   _latest_slot(scheduling, primary, clock) if event == 'schedule' else
+                                   _latest_slot(scheduling, primary, scheduled_clock) if event == 'schedule' else
                                    primary + '-manual-' + clock.strftime('%Y%m%d-%H%M%S'))
+            if (event == 'manual' and operation in {'run', 'catchup'} and identity
+                    and 'weekly' in scheduling and identity.startswith(primary + '-')
+                    and primary in (scheduling.get('topics') or [primary])
+                    and weekly_budget.binding_for(root, primary, identity) is None):
+                slot = identity[len(primary) + 1:]
+                if slot in {name for name, _ in schedule.due_slots(scheduling, clock)}:
+                    weekly_budget.bind(root, slot, [(topic, f'{topic}-{slot}')
+                                                   for topic in (scheduling.get('topics') or [primary])])
             return execute(identity, primary if directions is not None else None)
 
         results = []
-        for topic in directions:
-            identity = _latest_slot(scheduling, topic, clock)
+        for topic, identity in scheduled_pairs or [(name, _latest_slot(scheduling, name, scheduled_clock))
+                                                  for name in directions]:
             try:
                 result = execute(identity, topic)
             except Exception as exc:
@@ -530,9 +577,17 @@ def run(root, event='schedule', operation='run', cycle_id=None, publisher_contex
             results.append(result)
         successes = sum(result['status'] in SUCCESS_STATUSES for result in results)
         status = 'complete' if successes == len(results) else 'partial' if successes else 'failed'
+        cutoff = any(result.get('weekly_budget_cutoff') is True for result in results)
+        if status == 'complete' and cutoff:
+            status = 'truncated'
         if all(result['status'] == 'skipped' for result in results):
             status = 'skipped'
         result = dict(_empty(primary), status=status, runs=results)
+        if cutoff:
+            result.update(weekly_budget_cutoff=True, reason='weekly_request_limit')
+        measured = next((run['weekly_budget'] for run in reversed(results) if 'weekly_budget' in run), None)
+        if measured is not None:
+            result['weekly_budget'] = measured
         result.pop('model_calls')
         return result
 

@@ -61,6 +61,103 @@ class ScheduledPipeline(unittest.TestCase):
         self.researcher.assert_not_called()
         self.insight.assert_not_called()
 
+    def test_weekly_cap_only_is_terminal_and_does_not_launch_insight(self):
+        self.update({'automation': {'enabled': True,
+                                    'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}}})
+        self.researcher.return_value = dict(self.researcher.return_value, status='truncated')
+        first = self.run_pipeline(schedule_run_id='42', schedule_created_at=self.now)
+        self.assertEqual(first['status'], 'truncated')
+        self.assertTrue(first['terminal'])
+        self.assertTrue(first['weekly_budget_cutoff'])
+        self.assertEqual(first['summary_count'], 1)
+        self.assertEqual(first['stages']['insight']['status'], 'skipped')
+        self.assertFalse(first['production_accepted'])
+        self.insight.assert_not_called()
+        self.now = datetime.fromisoformat('2026-11-13T09:00:00+08:00')
+        replay = self.run_pipeline(schedule_run_id='42', schedule_created_at=self.now)
+        self.assertEqual(replay['cycle_id'], first['cycle_id'])
+        self.assertEqual(replay['status'], 'truncated')
+        self.assertTrue(replay['cached'])
+        self.researcher.assert_called_once()
+        same_slot = self.run_pipeline(schedule_run_id='43',
+            schedule_created_at=datetime.fromisoformat('2026-11-06T09:00:00+08:00'))
+        self.assertEqual(same_slot['cycle_id'], first['cycle_id'])
+        self.update({'automation': {'topics': ['agent_memory', 'fixture-retrieval'],
+                                    'weekly': {'weekdays': [5], 'time': '08:45', 'timezone': 'Asia/Shanghai'}},
+                     'research_topics': {'topics': {'fixture-retrieval': {'name': 'Retrieval',
+                         'enabled': True, 'description': 'Fixture.', 'scope': ['Retrieval'],
+                         'keywords': ['retrieval']}}}})
+        frozen = self.run_pipeline(schedule_run_id='42', schedule_created_at=self.now,
+                                   trigger_cron='15 8 * * 5', trigger_timezone='Asia/Shanghai')
+        self.assertEqual(frozen['cycle_id'], first['cycle_id'])
+        self.assertEqual(frozen['status'], 'truncated')
+        self.assertNotIn('runs', frozen)
+        self.researcher.assert_called_once()
+
+    def test_weekly_resolved_once_using_original_creation_not_late_retry_clock(self):
+        self.update({'automation': {'enabled': True,
+                                    'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}}})
+        created = self.now
+        self.now = datetime.fromisoformat('2026-11-13T09:00:00+08:00')
+        first = self.run_pipeline(schedule_run_id='42', schedule_created_at=created)
+        self.assertEqual(first['cycle_id'], 'agent_memory-20261106-0815')
+        self.assertEqual(first['status'], 'complete')
+
+    def test_true_failure_with_a_weekly_cutoff_does_not_hide_the_failure(self):
+        self.update({'automation': {'enabled': True,
+                                    'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}}})
+        self.researcher.return_value = dict(self.researcher.return_value, status='partial',
+                                            weekly_budget_cutoff=True,
+                                            items=[{'status': 'blocked', 'reason': 'unknown_request'}])
+        first = self.run_pipeline()
+        self.assertEqual(first['status'], 'research_incomplete')
+        self.assertNotIn(first['status'], automatic.SUCCESS_STATUSES)
+        self.assertTrue(first['weekly_budget_cutoff'])
+        self.assertFalse(first['terminal'])
+        self.insight.assert_not_called()
+
+    def test_exact_weekly_limit_with_all_work_completed_is_not_truncated(self):
+        self.update({'automation': {'enabled': True,
+                                    'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}}})
+        with patch.object(automatic.weekly_budget, 'snapshot', return_value={
+                'slot': '20261106-0815', 'reserved_calls': 100, 'limit': 100}):
+            result = self.run_pipeline()
+        self.assertEqual(result['status'], 'complete')
+        self.assertNotIn('weekly_budget_cutoff', result)
+        self.assertEqual(result['weekly_budget']['reserved_calls'], 100)
+
+    def test_multi_topic_weekly_cutoff_retains_genuine_failure(self):
+        secondary = 'fixture-retrieval'
+        self.update({'automation': {'enabled': True, 'topics': ['agent_memory', secondary],
+                                    'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}},
+                     'research_topics': {'topics': {secondary: {'name': 'Retrieval',
+                         'enabled': True, 'description': 'Fixture.', 'scope': ['Retrieval'],
+                         'keywords': ['retrieval']}}}})
+        self.researcher.side_effect = [{'status': 'truncated', 'items': [], 'summary_paths': []},
+                                       RuntimeError('fixture')]
+
+        result = self.run_pipeline()
+        self.assertEqual([child['status'] for child in result['runs']], ['truncated', 'failed'])
+        self.assertEqual(result['status'], 'partial')
+        self.assertTrue(result['weekly_budget_cutoff'])
+        self.assertNotIn(result['status'], automatic.SUCCESS_STATUSES)
+        self.insight.assert_not_called()
+
+    def test_insight_weekly_cutoff_saves_summary_without_admission(self):
+        self.update({'automation': {'enabled': True,
+                                    'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}}})
+        self.insight.return_value = {'status': 'truncated', 'reason': 'weekly_request_limit',
+                                     'failure_phase': 'review', 'model_request_count': 1}
+        admit = Mock(side_effect=AssertionError('No Insight proof to admit'))
+        first = self.run_pipeline(admitter=admit)
+        self.assertEqual(first['status'], 'truncated')
+        self.assertEqual(first['reason'], 'weekly_request_limit')
+        self.assertEqual(first['stages']['research']['count'], 1)
+        self.assertEqual(first['stages']['insight']['failure_phase'], 'review')
+        self.assertTrue(first['terminal'])
+        self.assertFalse(first['production_accepted'])
+        admit.assert_not_called()
+
     def test_selected_topics_freeze_independent_cycles_and_resume_without_repeating_completed_models(self):
         secondary = 'fixture-retrieval'
         direction = {'name': 'Retrieval', 'enabled': True, 'description': 'Offline fixture.',

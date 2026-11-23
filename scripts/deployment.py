@@ -2,6 +2,7 @@
 """Dispatch trusted Actions code against the registered persistent workbench."""
 
 import argparse
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -138,16 +139,34 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
             raise DeploymentError('runtime_environment_changed_run_workbench_start')
 
     trigger = environment.get('RESEARCHDESK_TRIGGER_CRON') if event == 'schedule' else None
+    occurrence = {}
+    if event == 'schedule' and (environment.get('GITHUB_RUN_ID') is not None
+                                or environment.get('RESEARCHDESK_SCHEDULE_CREATED_AT') is not None):
+        run_id = environment.get('GITHUB_RUN_ID', '')
+        started = environment.get('RESEARCHDESK_SCHEDULE_CREATED_AT', '')
+        if not re.fullmatch(r'[1-9][0-9]{0,19}', run_id) or not re.fullmatch(
+                r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', started):
+            raise DeploymentError('deployment_original_run_invalid')
+        try:
+            occurrence = {'schedule_created_at': datetime.fromisoformat(started.replace('Z', '+00:00')),
+                          'schedule_run_id': run_id}
+        except ValueError:
+            raise DeploymentError('deployment_original_run_invalid') from None
     result = (pipeline or automatic.run)(root,
         event='schedule' if event == 'schedule' else 'manual', operation=operation,
         cycle_id=cycle_id or None, publisher_context={'base_commit': base_commit}, prepare=prepare,
+        **occurrence,
         **({'trigger_cron': trigger, 'trigger_timezone': _workflow_trigger_zone(source, trigger)} if trigger else {}))
     exported = None
     identity = result.get('cycle_id')
     status = result['status']
     details = {}
-    if result.get('reason') == 'schedule_trigger_mismatch':
+    if result.get('reason') in {'schedule_trigger_mismatch', 'weekly_request_limit'}:
         details['reason'] = result['reason']
+    if result.get('weekly_budget_cutoff') is True:
+        details['weekly_budget_cutoff'] = True
+    if 'weekly_budget' in result:
+        details['weekly_budget'] = result['weekly_budget']
 
     def exportable(run):
         topic, cycle = run.get('topic'), run.get('cycle_id')
@@ -155,7 +174,8 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
 
     if 'runs' in result:
         runs = result['runs']
-        details['runs'] = [{key: run[key] for key in ('topic', 'cycle_id', 'status')} for run in runs]
+        details['runs'] = [{key: run[key] for key in ('topic', 'cycle_id', 'status', 'weekly_budget_cutoff')
+                            if key in run} for run in runs]
         cycles = [(run['topic'], run['cycle_id']) for run in runs if exportable(run)]
         if cycles:
             transfer = publisher.export_many(root, Path(artifact), cycles, base_commit, exporter=exporter)
@@ -168,7 +188,8 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
         exported = (exporter or publisher.export)(root, Path(artifact), result['topic'], identity, base_commit)
     if github_output:
         values = {'artifact_path': str(Path(artifact).absolute()) if exported else '',
-                  'cycle_id': identity or '', 'research_status': status}
+                  'cycle_id': identity or '', 'research_status': status,
+                  'weekly_budget_cutoff': 'true' if details.get('weekly_budget_cutoff') else 'false'}
         with Path(github_output).open('a', encoding='utf-8') as handle:
             for key, value in values.items():
                 if any(character in value for character in '\r\n\x00'):

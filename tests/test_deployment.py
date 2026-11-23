@@ -150,6 +150,42 @@ class ConfigurationReload(unittest.TestCase):
                 self.assertFalse(result['exported'])
         self.assertFalse((self.root / 'reports').exists())
 
+    def test_actions_scheduled_run_with_missing_original_time_fails_closed(self):
+        self.env['GITHUB_RUN_ID'] = '42'
+        pipeline = mock.Mock(side_effect=AssertionError('Do not dispatch an ambiguous occurrence'))
+        with self.assertRaisesRegex(deployment.DeploymentError, 'deployment_original_run_invalid'):
+            deployment.dispatch(self.source, self.commit, self.source / 'artifact',
+                                environment=self.env, pipeline=pipeline)
+        pipeline.assert_not_called()
+
+    def test_weekly_cutoff_exports_normal_transfer_and_safe_job_output(self):
+        self.local['automation'] = {'enabled': True, 'topics': ['agent_memory'],
+                                    'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}}
+        self.write(self.root / workbench.LOCAL_CONFIG, self.local)
+        self.env.update(GITHUB_RUN_ID='42', RESEARCHDESK_SCHEDULE_CREATED_AT='2026-11-06T01:00:00Z')
+
+        def pipeline(root, **kwargs):
+            self.assertEqual(kwargs['schedule_run_id'], '42')
+            self.assertEqual(kwargs['schedule_created_at'].isoformat(), '2026-11-06T01:00:00+00:00')
+            return automatic.run(root, collector=lambda *_: {'status': 'collected', 'records': [1]},
+                researcher=lambda *_, **__: {'status': 'truncated', 'summary_paths': [], 'items': []},
+                health_checker=lambda *_: {}, insight_runner=mock.Mock(side_effect=AssertionError('No Insight')),
+                now=datetime.fromisoformat('2026-11-13T09:00:00+08:00'), **kwargs)
+
+        artifact, outputs = self.source.parent / 'artifact', self.source.parent / 'outputs'
+        result = deployment.dispatch(self.source, self.commit, artifact,
+                                     environment=self.env, github_output=outputs, pipeline=pipeline)
+        self.assertEqual(result['status'], 'truncated')
+        self.assertEqual(result['cycle_id'], 'agent_memory-20261106-0815')
+        self.assertTrue(result['weekly_budget_cutoff'])
+        self.assertTrue(result['exported'])
+        self.assertIn('weekly_budget_cutoff=true', outputs.read_text())
+        saved = publish.apply(self.source, artifact)
+        self.assertGreater(saved['saved_files'], 0)
+        self.assertFalse(saved['production_accepted'])
+        attempt = automatic._base('agent_memory', result['cycle_id']) + '/attempts/000001.yaml'
+        self.assertEqual(yaml.safe_load((self.source / attempt).read_text())['status'], 'truncated')
+
     def test_scheduled_topic_packages_keep_successful_exports_and_saves_when_another_fails(self):
         topics = ['agent_memory', 'fixture-retrieval']
         self.local['automation'] = {'enabled': True, 'topics': topics}
