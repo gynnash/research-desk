@@ -130,6 +130,9 @@ class WritingSDKBridge(unittest.TestCase):
             handle.write('\nHuman correction retained.\n')
         with self.assertRaises(store.OfflineError):
             inputs.verify_frozen_bundle(self.root, bundle)
+        fixed = manager.list_confirmations()[0]
+        self.assertEqual(fixed['status'], 'confirmed_waiting_writer')
+        self.assertEqual(fixed['writing']['status'], 'test_accepted')
 
     def test_hosted_save_without_private_yaml_admits_create_only_formal_writing(self):
         import writing_deployment as deployed

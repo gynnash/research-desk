@@ -370,9 +370,13 @@ class ConfirmationStore:
             if (event.get('mode') != 'human_topic_revocation' or event.get('confirmation_id') != record['id']
                     or event.get('confirmation_sha256') != store.digest((self.root / (base + '/confirmed.yaml')).read_bytes())):
                 raise store.OfflineError('撤回记录与原确认不一致')
+        import writing_status
+        writing = writing_status.inspect(self.root, topic, record['id'], base + '/confirmed.yaml')
+        finished = (writing.get('status') in {'test_accepted', 'no_evidence'}
+                    or writing.get('formal', {}).get('status') == 'accepted')
         if revoked:
             status = 'revoked'
-        else:
+        elif not finished:
             try:
                 frozen_config = inputs.frozen_config(self.root, self.config, preview['payload'])
                 inputs.validate_preview(self.root, frozen_config, preview['payload'])
@@ -386,8 +390,6 @@ class ConfirmationStore:
             self.published.get(p) == store.digest((self.root / p).read_bytes()) for p in files)
         if not synced and status != 'invalidated':
             status = 'revocation_pending_sync' if revoked else 'pending_sync'
-        import writing_status
-        writing = writing_status.inspect(self.root, topic, record['id'], base + '/confirmed.yaml')
         dispatch = self.writing_dispatches.get(record['id'])
         if dispatch and self.clock() - dispatch['timestamp'] < 90 and writing['status'] == 'not_started':
             writing = dict(writing, status=dispatch['status'], dispatched_at=dispatch['at'])
