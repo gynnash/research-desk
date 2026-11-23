@@ -183,6 +183,7 @@ class CodexHarnessAcceptance(unittest.TestCase):
                 {'text': '[借用链接](https://example.test)', 'citations': [valid]},
                 {'text': '审阅否决整条', 'citations': [historic]},
                 {'text': '第二条幸存', 'citations': [valid]},
+                {'text': '漏评所以删除', 'citations': [historic]},
             ]},
             'insights': [{'body': '有证据的洞察', 'citations': [valid]},
                          {'body': '没有证据的洞察', 'source_ids': ['R1']}],
@@ -190,11 +191,17 @@ class CodexHarnessAcceptance(unittest.TestCase):
                         'title': '不应保留选题标题', 'audience': '不应保留受众'},
                        {'angle': '删除无证据选题', 'citations': [citation('X', '作者记录时间。')]}],
             'summary': '不应保留额外摘要'}
-        review = {'notes': '不应保留审阅自由文本', 'issues': [
+        review = {'notes': '不应保留审阅自由文本', 'checks': [
+            {'location': 'report.claims[0]', 'citation_index': 0, 'evidence_status': 'supported'},
+            {'location': 'report.claims[0]', 'citation_index': 1, 'evidence_status': 'supported'},
             {'location': 'report.claims[0]', 'citation_index': 1, 'evidence_status': 'unsupported',
              'reason': '不应保留审阅理由'},
+            {'location': 'report.claims[1]', 'citation_index': 0, 'evidence_status': 'supported'},
             {'location': 'report.claims[1]', 'evidence_status': 'unsupported'},
+            {'location': 'report.claims[2]', 'citation_index': 0, 'evidence_status': 'supported'},
+            {'location': 'insights[0]', 'citation_index': 0, 'evidence_status': 'supported'},
             {'location': 'insights[0]', 'citation_index': True, 'evidence_status': 'unsupported'},
+            {'location': 'topics[0]', 'citation_index': 0, 'evidence_status': 'supported'},
             {'location': 'topics[0]', 'citation_index': 99, 'evidence_status': 'unsupported'}]}
         backend = RecordingBackend(scripts={'generation': generation, 'review': review})
         interrupted = self.run_harness(backend, fail_after='generation')
@@ -208,7 +215,7 @@ class CodexHarnessAcceptance(unittest.TestCase):
         for expected in ['保留的观点', '作者 区分写入和使用。', '第二条幸存', '有证据的洞察']:
             self.assertIn(expected, report)
         for rejected in ['独立原文讨论索引。', '审阅否决整条', '已审阅总结', '根本不存在',
-                         '跨原文块不能成立', '借用链接', '绕过证据的报告', '没有证据的洞察']:
+                         '跨原文块不能成立', '借用链接', '绕过证据的报告', '没有证据的洞察', '漏评所以删除']:
             self.assertNotIn(rejected, report)
         self.assertIn('原文支撑选题', files['topic-1.md'])
         self.assertNotIn('不应保留', ''.join(files.values()))
@@ -225,8 +232,7 @@ class CodexHarnessAcceptance(unittest.TestCase):
         generation = {'report': {'body': '不能从报告正文绕过'},
                       'insights': [{'body': '潜在洞察', 'citations': [quote]}],
                       'topics': [{'angle': '潜在选题', 'citations': [quote]}]}
-        review = {'issues': [{'location': key, 'evidence_status': 'unsupported'}
-                             for key in ('insights[0]', 'topics[0]')]}
+        review = {'checks': []}  # No positive semantic verification is not approval.
         result = self.run_harness(RecordingBackend(scripts={'generation': generation, 'review': review}))
         self.assertEqual(result['status'], 'no_insight')
         self.assertFalse(any('topic-' in name for name in result['outputs']))
