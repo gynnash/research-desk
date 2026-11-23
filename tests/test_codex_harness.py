@@ -161,6 +161,78 @@ class CodexHarnessAcceptance(unittest.TestCase):
         return harness.run(self.root, self.config, self.cycle, backend=backend,
                            state_root=self.state, **kwargs)
 
+    def _enable_quote_gate(self):
+        config = yaml.safe_load(self.config.read_text(encoding='utf-8'))
+        config.setdefault('prompts', {})['version'] = harness.EVIDENCE_GATED_PROMPT_VERSION
+        self.config.write_text(yaml.safe_dump(config), encoding='utf-8')
+        self.bundle['sources'][0]['original_quote_blocks'] = [
+            '第一段：作者\n区分写入和使用。', '第二段：作者记录时间。']
+        self.bundle['sources'][1]['original_quote_blocks'] = ['独立原文讨论索引。']
+
+    def test_v4_emits_only_claims_with_surviving_original_quote_and_drops_loose_prose(self):
+        self._enable_quote_gate()
+        citation = lambda identifier, quote: {'source_id': identifier, 'quote': quote}
+        valid = citation('R1', '作者\t区分写入和使用。')
+        historic = citation('H1', '独立原文讨论索引。')
+        generation = {'report': {'title': '不应保留标题', 'body': '绕过证据的报告',
+            'claims': [
+                {'text': '保留的观点', 'citations': [valid, valid, historic,
+                    citation('R1', '已审阅总结'), citation('H1', '作者记录时间。')]},
+                {'text': '跨原文块不能成立', 'citations': [citation('R1', '使用。 第二段')]},
+                {'text': '所有引用错误', 'citations': [citation('R1', '根本不存在')]},
+                {'text': '[借用链接](https://example.test)', 'citations': [valid]},
+                {'text': '审阅否决整条', 'citations': [historic]},
+                {'text': '第二条幸存', 'citations': [valid]},
+            ]},
+            'insights': [{'body': '有证据的洞察', 'citations': [valid]},
+                         {'body': '没有证据的洞察', 'source_ids': ['R1']}],
+            'topics': [{'angle': '原文支撑选题', 'citations': [historic],
+                        'title': '不应保留选题标题', 'audience': '不应保留受众'},
+                       {'angle': '删除无证据选题', 'citations': [citation('X', '作者记录时间。')]}],
+            'summary': '不应保留额外摘要'}
+        review = {'notes': '不应保留审阅自由文本', 'issues': [
+            {'location': 'report.claims[0]', 'citation_index': 1, 'evidence_status': 'unsupported',
+             'reason': '不应保留审阅理由'},
+            {'location': 'report.claims[1]', 'evidence_status': 'unsupported'},
+            {'location': 'insights[0]', 'citation_index': True, 'evidence_status': 'unsupported'},
+            {'location': 'topics[0]', 'citation_index': 99, 'evidence_status': 'unsupported'}]}
+        backend = RecordingBackend(scripts={'generation': generation, 'review': review})
+        interrupted = self.run_harness(backend, fail_after='generation')
+        self.assertEqual(interrupted['status'], 'interrupted')
+        completed = self.run_harness(backend)
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+        self.assertEqual(completed['evidence_gate'], harness.ORIGINAL_QUOTES_GATE)
+        self.assertEqual(completed['status'], 'complete')
+        files = {Path(p).name: (self.root / p).read_text(encoding='utf-8') for p in completed['outputs']}
+        report = files['report.md']
+        for expected in ['保留的观点', '作者 区分写入和使用。', '第二条幸存', '有证据的洞察']:
+            self.assertIn(expected, report)
+        for rejected in ['独立原文讨论索引。', '审阅否决整条', '已审阅总结', '根本不存在',
+                         '跨原文块不能成立', '借用链接', '绕过证据的报告', '没有证据的洞察']:
+            self.assertNotIn(rejected, report)
+        self.assertIn('原文支撑选题', files['topic-1.md'])
+        self.assertNotIn('不应保留', ''.join(files.values()))
+        original_candidate = yaml.safe_load(files['candidate.yaml'])
+        proof = yaml.safe_load(files['review.yaml'])
+        self.assertEqual(proof['candidate_sha256'], harness._sha(original_candidate))
+        self.assertEqual(len(original_candidate['report']['claims'][0]['citations']), 2)
+        self.assertEqual(harness._candidate(original_candidate, self.bundle, evidence_gated=True),
+                         original_candidate)
+
+    def test_v4_all_unsupported_yields_no_insight_and_no_topic(self):
+        self._enable_quote_gate()
+        quote = {'source_id': 'R1', 'quote': '作者记录时间。'}
+        generation = {'report': {'body': '不能从报告正文绕过'},
+                      'insights': [{'body': '潜在洞察', 'citations': [quote]}],
+                      'topics': [{'angle': '潜在选题', 'citations': [quote]}]}
+        review = {'issues': [{'location': key, 'evidence_status': 'unsupported'}
+                             for key in ('insights[0]', 'topics[0]')]}
+        result = self.run_harness(RecordingBackend(scripts={'generation': generation, 'review': review}))
+        self.assertEqual(result['status'], 'no_insight')
+        self.assertFalse(any('topic-' in name for name in result['outputs']))
+        report = next(name for name in result['outputs'] if name.endswith('/report.md'))
+        self.assertNotIn('潜在洞察', (self.root / report).read_text(encoding='utf-8'))
+
     def test_accuracy_review_preserves_all_insights_and_only_writes_test(self):
         backend = RecordingBackend()
         result = self.run_harness(backend)
