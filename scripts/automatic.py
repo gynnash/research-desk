@@ -200,6 +200,8 @@ def _compare_frozen_insight_defaults(effective, frozen):
     supported_previous = {
         harness.CONCISE_PROMPT_VERSION: {None},
         harness.ADVISORY_PROMPT_VERSION: {None, harness.LEGACY_PROMPT_VERSION, harness.CONCISE_PROMPT_VERSION},
+        harness.EVIDENCE_GATED_PROMPT_VERSION: {None, harness.LEGACY_PROMPT_VERSION, harness.CONCISE_PROMPT_VERSION,
+                             harness.ADVISORY_PROMPT_VERSION},
     }
     version = advertised.get('version') if isinstance(advertised, dict) else None
     frozen_prompts = frozen.get('prompts', {})
@@ -331,8 +333,8 @@ def _cached_result(root, base, effective, admitter=None):
     relative = initial_path if result == initial else latest_path
     if result.get('production_accepted') is True:
         if admitter is None:
-            from insight_admission import load
-            load(root, result['topic'], result['cycle_id'])
+            from insight_admission import read_fixed
+            read_fixed(root, result['topic'], result['cycle_id'])
         return dict(result, receipt_path=relative, cached=True)
     insight_status = result.get('stages', {}).get('insight', {}).get('status')
     if (effective['admission']['enabled'] is True and result.get('simulation') is not True
@@ -405,6 +407,12 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
         return _finish(root, base, dict(initial, status='blocked', reason='configuration_changed'))
     result = dict(initial, config_fingerprint=context['config_fingerprint'], context_path=base + '/context.yaml',
                   context_sha256=store.digest((root / base / 'context.yaml').read_bytes()))
+    if (operation in {'run', 'catchup'}
+            and effective['insight'].get('prompts', {}).get('version') == harness.EVIDENCE_GATED_PROMPT_VERSION
+            and context['insight_config'].get('prompts', {}).get('version') != harness.EVIDENCE_GATED_PROMPT_VERSION):
+        # Old terminal receipts remain readable, but old unfinished attempts
+        # cannot make more ungated requests or rewrite frozen prompts.
+        return _finish(root, base, dict(result, status='blocked', reason='legacy_generation_frozen'))
     phase = 'collection'
     try:
         collected = (collector or cycle.collect_originals)(root, context['research_config_path'], identity)

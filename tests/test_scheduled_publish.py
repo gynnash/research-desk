@@ -37,6 +37,7 @@ class ScheduledPublication(unittest.TestCase):
         fixture.collect()
         self.result = fixture.run_research()
         config = yaml.safe_load((ROOT / 'config/examples/codex-insight.yaml').read_text())
+        config['prompts']['version'] = harness.ADVISORY_PROMPT_VERSION
         config['models'] = {'generation': 'fixture-generator', 'review': 'fixture-independent-reviewer'}
         self.config = config
         path = self.root / 'config/codex-insight.yaml'
@@ -150,6 +151,32 @@ class ScheduledPublication(unittest.TestCase):
         paths = git('--git-dir=' + str(remote), 'ls-tree', '-rz', '--name-only', 'refs/heads/main').split('\0')
         self.assertTrue(set(self.result['summary_paths']).issubset(paths))
         self.assertTrue(all('~' in path and not path.isascii() for path in self.result['summary_paths']))
+        self.assert_no_new_calls()
+
+    def test_replaying_sealed_transfer_does_not_restore_a_deleted_original(self):
+        relative = 'reports/test/agent_memory/automation/first/receipt.yaml'
+        store.save_yaml(self.root, relative, {'schema_version': 1, 'topic': 'agent_memory',
+            'cycle_id': 'first', 'status': 'complete', 'terminal': True, 'production_accepted': False})
+        self.export()
+        self.assertGreater(publish.apply(self.publisher, self.artifact)['saved_files'], 0)
+        original = next((self.publisher / 'collection/agent_memory/first').rglob('original.md'))
+        original.unlink()
+        before = self.snapshot(self.publisher)
+        self.assertEqual(publish.apply(self.publisher, self.artifact)['saved_files'], 0)
+        self.assertEqual(self.snapshot(self.publisher), before)
+        self.assertFalse(original.exists())
+        self.assert_no_new_calls()
+
+    def test_unrelated_historical_evidence_is_never_opened_during_export(self):
+        unrelated = self.root / 'summary/agent_memory/unrelated/old.md'
+        unrelated.parent.mkdir(parents=True)
+        unrelated.symlink_to(self.root / 'removed-old-original.md')
+        self.export()
+        result = publish.apply(self.publisher, self.artifact)
+        self.assertGreater(result['saved_files'], 0)
+        self.assertTrue(unrelated.is_symlink())
+        self.assertFalse(unrelated.exists())
+        self.assertFalse((self.publisher / unrelated.relative_to(self.root)).exists())
         self.assert_no_new_calls()
 
     def test_human_note_conflict_stops_all_writes(self):
@@ -271,6 +298,7 @@ class AutomaticPublishIntegration(unittest.TestCase):
         root = fixture.root
         system = workbench._read(workbench.REPOSITORY / workbench.SYSTEM_CONFIG)
         system['research'].pop('selection', None)
+        system['insight']['prompts']['version'] = harness.ADVISORY_PROMPT_VERSION
         (root / workbench.SYSTEM_CONFIG).write_bytes(workbench._yaml(system))
         workbench.initialize(root, adopt_existing=True)
 
@@ -342,6 +370,14 @@ class AutomaticPublishIntegration(unittest.TestCase):
             self.assertEqual(manifest['base_commit'], 'c' * 40,
                              'a same-cycle save retry may use the latest main commit')
             self.assertEqual(store.checked_yaml(root, second['context_path'])['base_commit'], 'b' * 40)
+            historical = publisher / first['context_path']
+            original_context = historical.read_bytes()
+            changed_context = original_context + b'\nchanged: true\n'
+            historical.write_bytes(changed_context)
+            # A new output cannot claim a reference to a changed input proof.
+            with self.assertRaises(store.OfflineError):
+                publish.apply(publisher, artifact_two)
+            historical.write_bytes(original_context)
             publish.apply(publisher, artifact_two)
             self.assertFalse((publisher / 'config').exists())
             self.assertEqual((len(fixture.client.calls), len(backend.calls)), calls)
@@ -349,14 +385,10 @@ class AutomaticPublishIntegration(unittest.TestCase):
                        if (notes.summary_ids(path) or ())[:2] == ('agent_memory', 'auto-second')]
             self.assertTrue(current)
             self.assertTrue(all((publisher / path).is_file() for path in history + current))
-            # A missing/corrupt historical public context cannot be replaced
-            # with the maintainer's local ignored configuration.
-            historical = publisher / first['context_path']
-            original_context = historical.read_bytes()
-            historical.write_bytes(original_context + b'\nchanged: true\n')
-            with self.assertRaises(store.OfflineError):
-                publish.apply(publisher, artifact_two)
-            self.assertEqual(historical.read_bytes(), original_context + b'\nchanged: true\n')
+            # Once sealed, retry is a no-op even if an earlier input changes.
+            historical.write_bytes(changed_context)
+            self.assertEqual(publish.apply(publisher, artifact_two)['saved_files'], 0)
+            self.assertEqual(historical.read_bytes(), changed_context)
             fixture.member.assert_not_called()
             fixture.writer.assert_not_called()
 

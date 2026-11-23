@@ -87,6 +87,9 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     receipt = _checked(root, accepted_path)
     policy = receipt.get('review_policy')
     advisory = policy == harness.ADVISORY_REVIEW
+    gate = receipt.get('evidence_gate')
+    if gate is not None and gate != harness.ORIGINAL_QUOTES_GATE:
+        raise store.OfflineError('Insight 原文证据规则未知')
     if (receipt.get('topic') != topic or receipt.get('cycle_id') != cycle_id
             or receipt.get('backend') != 'codex' or receipt.get('simulation') is not False
             or receipt.get('status') not in {'complete', 'no_insight'}
@@ -106,7 +109,10 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
         raise store.OfflineError('Insight 候选或独立审阅证明缺失')
     candidate = store.load_yaml(legacy._location(root, prefix + 'candidate.yaml'))
     review = store.load_yaml(legacy._location(root, prefix + 'review.yaml'))
-    decision = harness._review(json.dumps(review.get('review'), ensure_ascii=False), advisory)
+    if candidate.get('evidence_gate') != gate:
+        raise store.OfflineError('Insight 原文证据规则与候选不一致')
+    review_text = json.dumps(review.get('review'), ensure_ascii=False)
+    decision = harness._gated_review(review_text) if gate else harness._review(review_text, advisory)
     if (review.get('policy') != policy or (not advisory and decision.get('decision') != 'pass')
             or review.get('candidate_sha256') != harness._sha(candidate)):
         raise store.OfflineError('独立准确性审阅没有绑定此 Insight 候选')
@@ -124,7 +130,7 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     for relative in sorted(input_hashes):
         if relative.startswith('summary/' + topic + '/') and relative.endswith('.md'):
             proof = {}
-            source = inputs._codex_summary(root, relative, topic, proof)
+            source = inputs._codex_summary(root, relative, topic, proof, evidence_gated=bool(gate))
             if any(input_hashes.get(path) != value for path, value in proof.items()):
                 raise store.OfflineError('Research 证明未纳入 Insight 固定输入')
             source.pop('_identities', None)
@@ -136,7 +142,8 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
                for role, values in [('current', current), ('history', historical)]
                for number, source in enumerate(values, 1)]
     bundle = {'topic': topic, 'cycle_id': cycle_id, 'sources': sources}
-    if harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory) != candidate:
+    if harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
+                          evidence_gated=bool(gate)) != candidate:
         raise store.OfflineError('Insight 候选不符合其固定原文集合')
     state = {'backend': 'codex', 'review': decision, 'review_policy': policy, 'tasks': {'review': {'result': {
         'requested_model': review.get('requested_model'), 'observed_model': review.get('observed_model'),
@@ -161,6 +168,9 @@ def _render(value):
     policy = value.get('review_policy', 'accuracy_only')
     advisory = policy == harness.ADVISORY_REVIEW
     review = value.get('review', {})
+    gated = candidate.get('evidence_gate') == harness.ORIGINAL_QUOTES_GATE
+    if gated:
+        candidate = harness.gated_public_candidate(candidate, review)
     dates = [source.get('research_date') for source in bundle['sources'] if source.get('research_date')]
     common = {'schema_version': 2, 'topic': topic, 'topics': [topic], 'cycle_id': cycle,
               'backend': 'codex', 'review_status': 'advisory' if advisory else 'passed', 'review_policy': policy,
@@ -183,7 +193,8 @@ def _render(value):
     for number, card in enumerate(candidate['topics'], 1):
         relative = 'articles/%s/%s-topic-%s.md' % (topic, cycle, number)
         identifiers = card['source_ids'] if advisory else card.get('source_ids') or [source['id'] for source in bundle['sources']]
-        body = harness._topic_body(card, bundle, relative, number, review, advisory)
+        body = (harness.gated_topic_body(card, bundle, relative) if gated
+                else harness._topic_body(card, bundle, relative, number, review, advisory))
         files[relative] = markdown({**common, 'kind': 'topic_proposal',
             'id': 'formal-topic-%s-%s-%s' % (topic, cycle, number), 'title': card['title'],
             'status': 'proposed', 'evidence_ids': identifiers, 'approval_required': True,
@@ -198,7 +209,7 @@ def _plan(root, topic, cycle_id, configuration_snapshots=None, *, path_scheme=PA
     # Originals already have a single canonical home in collection/. Keep the
     # portable plan small instead of duplicating six months of full text here.
     verified['bundle']['sources'] = [{key: field for key, field in source.items()
-                                     if key not in {'summary_text', 'original_text'}}
+                                     if key not in {'summary_text', 'original_text', 'original_quote_blocks'}}
                                     for source in verified['bundle']['sources']]
     value = {'schema_version': 2, 'mode': MODE, 'topic': topic, 'cycle_id': cycle_id, **verified}
     if path_scheme is not None:
@@ -221,6 +232,21 @@ def _receipt(plan, plan_path, plan_sha256):
             'plan_path': plan_path, 'plan_sha256': plan_sha256,
             'input_hashes': plan['input_hashes'], 'output_hashes': plan['output_hashes'],
             'proof_hashes': plan['proof_hashes'], 'writing_started': False, 'publish_authorized': False}
+
+
+def read_fixed(root, topic, cycle_id):
+    """Read the original acceptance proof without revisiting source files."""
+    root = Path(root).resolve()
+    base = base_path(topic, cycle_id)
+    plan_path, accepted_path = base + '/plan.yaml', base + '/accepted.yaml'
+    saved = _checked(root, plan_path)
+    if (saved.get('mode') != MODE or saved.get('schema_version') != 2
+            or (saved.get('topic'), saved.get('cycle_id')) != (topic, cycle_id)):
+        raise store.OfflineError('不是对应批次的新版 Codex Insight 准入')
+    expected = _receipt(saved, plan_path, store.digest(_read(root, plan_path)))
+    if _checked(root, accepted_path) != expected:
+        raise store.OfflineError('正式准入回执未绑定本计划')
+    return {**saved, 'accepted_path': accepted_path}
 
 
 def load(root, topic, cycle_id):
@@ -256,7 +282,8 @@ def admit(root, topic, cycle_id):
     accepted_path = base + '/accepted.yaml'
     if (legacy._location(root, accepted_path).exists()
             and legacy._location(root, accepted_path + '.sha256').exists()):
-        value = load(root, topic, cycle_id)
+        value = read_fixed(root, topic, cycle_id)
+        _verify_bindings(root, value['output_hashes'])
         return {'status': 'accepted', 'accepted_path': accepted_path,
                 'receipt_path': accepted_path, 'production_accepted': True,
                 'outputs': list(value['output_hashes']), 'model_calls': 0, 'cached': True}
@@ -306,7 +333,7 @@ def main():
     args = parser.parse_args()
     try:
         result = (admit(args.root, args.topic, args.cycle_id) if args.operation == 'admit' else
-                  {'status': 'verified', 'accepted_path': load(args.root, args.topic, args.cycle_id)['accepted_path'],
+                  {'status': 'verified', 'accepted_path': read_fixed(args.root, args.topic, args.cycle_id)['accepted_path'],
                    'model_calls': 0})
     except (store.OfflineError, OSError, ValueError) as exc:
         parser.exit(1, 'Insight 准入停止：' + str(exc) + '\n')

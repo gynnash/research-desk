@@ -226,7 +226,7 @@ class ScheduledPipeline(unittest.TestCase):
         self.researcher.assert_not_called()
         self.insight.assert_not_called()
 
-    def test_default_insight_prompt_upgrade_preserves_an_existing_cycle(self):
+    def test_evidence_gate_upgrade_stops_unfinished_legacy_cycle_without_rewriting_it(self):
         system = self.root / workbench.SYSTEM_CONFIG
         current = system.read_bytes()
         previous = workbench._read(system)
@@ -244,14 +244,17 @@ class ScheduledPipeline(unittest.TestCase):
 
         workbench._write(system, current)
         resumed = self.run_pipeline(event='manual', operation='run', cycle_id=cycle_id)
-        self.assertEqual(resumed['status'], 'complete')
-        self.assertEqual(self.root / self.insight.call_args.args[1], frozen_path)
+        self.assertEqual(resumed['status'], 'blocked')
+        self.assertEqual(resumed['reason'], 'legacy_generation_frozen')
+        self.researcher.assert_not_called()
+        self.insight.assert_not_called()
         self.assertEqual(context_path.read_bytes(), saved_context)
         self.assertEqual(frozen_path.read_bytes(), saved_prompt)
 
     def test_advisory_default_preserves_an_explicit_concise_insight_cycle(self):
         system = self.root / workbench.SYSTEM_CONFIG
         current = workbench._read(system)
+        current['insight']['prompts']['version'] = 'codex-insight-v3'
         previous = workbench.merge_config(current, {'insight': {'prompts': {'version': 'codex-insight-v2'},
                                                                'review_policy': 'accuracy_only'}})
         workbench._write(system, workbench._yaml(previous))

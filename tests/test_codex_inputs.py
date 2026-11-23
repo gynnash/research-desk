@@ -155,7 +155,7 @@ class CodexInputs(unittest.TestCase):
         self.rewrite_yaml(event['response_path'], checkpoint)
         event['response_sha256'] = store.digest((self.root / event['response_path']).read_bytes())
         self.rewrite_yaml(event_path.relative_to(self.root).as_posix(), event)
-        with self.assertRaisesRegex(store.OfflineError, '研究或审阅响应与已保存的报告和总结不一致'):
+        with self.assertRaisesRegex(store.OfflineError, '原文引用核验结果未绑定冻结检查点|研究或审阅响应与已保存的报告和总结不一致'):
             self.bundle()
 
     def test_history_has_no_document_count_cap_and_identity_aliases_are_deduplicated(self):

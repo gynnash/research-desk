@@ -115,6 +115,7 @@ class CodexHarnessAcceptance(unittest.TestCase):
         self.config.parent.mkdir()
         example = Path(__file__).resolve().parents[1] / 'config/examples/codex-insight.yaml'
         config = yaml.safe_load(example.read_text(encoding='utf-8'))
+        config['prompts']['version'] = harness.ADVISORY_PROMPT_VERSION
         self.config.write_text(yaml.safe_dump(config), encoding='utf-8')
         (self.config.parent / 'research_topics.yaml').write_text(yaml.safe_dump({
             'schema_version': 1, 'topics': {'agent_memory': {

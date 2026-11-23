@@ -699,7 +699,7 @@ def _codex_checked(root, relative, hashes):
     return value
 
 
-def _codex_summary(root, relative, topic, hashes):
+def _codex_summary(root, relative, topic, hashes, *, evidence_gated=False):
     """Follow summary -> result -> independent review -> pinned original.
 
     A frontmatter `passed` flag is never an admission receipt. Old prose is
@@ -752,7 +752,7 @@ def _codex_summary(root, relative, topic, hashes):
     revision = result.get('revision_count')
     advisory = batch.advisory_result(result)
     if (type(revision) is not int or revision not in (0, 1)
-            or advisory != (manifest.get('prompt_version') == batch.ADVISORY_PROMPT)
+            or advisory != batch.advisory_prompt(manifest.get('prompt_version'))
             or (advisory and revision != 0)):
         raise store.OfflineError('研究修订记录无效')
     expected = {(role, number) for number in range(revision + 1) for role in ('research', 'review')}
@@ -810,7 +810,8 @@ def _codex_summary(root, relative, topic, hashes):
         hashes[result['report_path']] = store.digest(report.read_bytes())
     if advisory:
         from research import _render_summary
-        research, review = batch.read_item_result(candidate, result, responses['research'], responses['review'])
+        research, review = batch.read_item_result(candidate, result, responses['research'], responses['review'],
+                                                  material=material)
         expected_report = batch.render(manifest, candidate, research, review, revision, result=result).encode()
         expected_summary = _render_summary(manifest, candidate, research, review, result,
                                            archive['markdown_path'], cycle_id).encode()
@@ -825,16 +826,28 @@ def _codex_summary(root, relative, topic, hashes):
         original_text = '## 抽取正文\n\n已从模型输入中移除可识别的参考文献、致谢和附录。\n\n' + body + '\n'
     else:
         original_text = original_path.read_text(encoding='utf-8')
+    quote_blocks = None
+    if evidence_gated:
+        # Only the extracted source text can authorize a literal quote. The
+        # generated archive view also contains metadata and explanatory prose.
+        raw_document = snapshot.get('document')
+        if isinstance(raw_document, dict):
+            raw_sections = paper_body_sections(raw_document) if candidate['kind'] == 'paper' else raw_document['sections']
+            quote_blocks = [section['text'] for section in raw_sections if section['text'].strip()]
+        else:
+            body = snapshot['record']['body_text']
+            quote_blocks = [body] if body.strip() else []
     return {'title': metadata.get('title') or key, 'url': url, 'source_id': source_id,
             'summary_path': relative, 'original_path': archive['markdown_path'],
             'summary_text': payload.decode('utf-8'), 'original_text': original_text,
+            **({'original_quote_blocks': quote_blocks} if evidence_gated else {}),
             'published_at': _date(metadata.get('published_at')),
             'research_date': _date(result.get('finished_at')) or _date(manifest.get('created_at')),
             'coverage': candidate['evidence']['coverage'], '_identities': set(store.identities(metadata)) | {'source:' + source_id}}
 
 
 def prepare_codex_bundle(root, topic, cycle_id, as_of=None, lookback_days=180,
-                         topics_file='config/research_topics.yaml'):
+                         topics_file='config/research_topics.yaml', *, evidence_gated=False):
     """Prepare verified local originals/summaries, with no input or count cap.
 
     The caller freezes these exact bytes outside the vault. This function does
@@ -865,11 +878,13 @@ def prepare_codex_bundle(root, topic, cycle_id, as_of=None, lookback_days=180,
         is_current = component_identity(path.parent.name) == cycle_id
         proof = {}
         try:
-            item = _codex_summary(root, relative, topic, proof)
+            item = (_codex_summary(root, relative, topic, proof, evidence_gated=True) if evidence_gated
+                    else _codex_summary(root, relative, topic, proof))
         except (store.OfflineError, OSError, UnicodeError, KeyError, TypeError) as exc:
             if is_current:
                 raise store.OfflineError('当前批次输入未通过验证: %s: %s' % (relative, exc)) from exc
-            omitted.append(relative + '（无法核实已审阅绑定）')
+            omitted.append(relative + ('（原文或来源证明不可用，本轮不引用）' if evidence_gated
+                                       else '（无法核实已审阅绑定）'))
             continue
         if is_current or (item['research_date'] and start <= item['research_date'] <= end):
             item['_hashes'] = proof

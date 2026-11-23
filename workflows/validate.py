@@ -215,7 +215,7 @@ def check_workspace(root, topics, fail, frontmatter, paths):
                     and result.get('status') == 'test_accepted' and result.get('coverage') == 'full_text'
                     and result.get('models') == models and result.get('revision_count') in (0, 1), '总结缺少对应的结果证明')
             review = checked(prefix + 'checkpoints/review-%s.yaml' % result['revision_count'])
-            advisory = result.get('result_policy') == 'advisory_review'
+            advisory = result.get('result_policy') in {'advisory_review', 'original_quote_gate_v1'}
             require(data['review_status'] == ('advisory' if advisory else 'passed'), '总结与审阅策略不一致')
             if advisory:
                 require(review.get('result', {}).get('model') == models['review'], '缺少已执行的审阅模型记录')

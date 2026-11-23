@@ -236,7 +236,7 @@ python3 -B scripts/harness.py preflight --config config/local/codex-insight.yaml
 python3 -B scripts/harness.py insight --config config/local/codex-insight.yaml --cycle-id '<已完成逐篇研究的批次>'
 ```
 
-`preflight` 不推理，`insight` 会执行真实任务。新批次使用 `codex-insight-v3`，篇幅和结构根据材料调整。系统接受整体可读的结果，按条目标注缺失或不支持结论的证据，审阅意见供读者参考。已有批次沿用固定提示词。公开[示例](../config/examples/codex-insight.yaml)列出了可执行字段。以下为配置草案，旧 cycle loader 使用自己的后端配置。
+`preflight` 不推理，`insight` 会执行真实任务。新批次使用 `codex-insight-v4`。只保留逐字匹配已采集原文、且经独立审阅明确确认支持的引用；无有效引用的观点和拟议选题不进入输出。已产出的历史结果保持原样，不因后来缺失原文而重审；未完成的旧版批次不继续发起旧规则的生成请求。公开[示例](../config/examples/codex-insight.yaml)列出了可执行字段。以下为配置草案，旧 cycle loader 使用自己的后端配置。
 
 ```yaml
 backend: codex

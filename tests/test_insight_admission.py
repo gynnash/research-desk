@@ -27,7 +27,7 @@ class LiveFixtureBackend(codex_fixtures.RecordingBackend):
         return {'live_ready': True, 'offline_ready': True, 'backend': self.name}
 
 
-def prepare_cycle(testcase, admit=True, scripts=None):
+def prepare_cycle(testcase, admit=True, scripts=None, *, evidence_gated=False):
     """Reusable complete portable proofs without an initialized real workspace."""
     temporary = tempfile.TemporaryDirectory(prefix='researchdesk-admission-fixtures-')
     testcase.addCleanup(temporary.cleanup)
@@ -44,7 +44,24 @@ def prepare_cycle(testcase, admit=True, scripts=None):
     fixture.collect()
     fixture.run_research()
     config = yaml.safe_load((ROOT / 'config/examples/codex-insight.yaml').read_text())
+    config['prompts']['version'] = harness.ADVISORY_PROMPT_VERSION
     config['models'] = {'generation': 'fixture-generator', 'review': 'fixture-independent-reviewer'}
+    if evidence_gated:
+        config['prompts']['version'] = harness.EVIDENCE_GATED_PROMPT_VERSION
+        bundle = admission.inputs.prepare_codex_bundle(fixture.root, 'agent_memory', 'first',
+                                                        evidence_gated=True)
+        first = bundle['sources'][0]
+        quote = ' '.join(first['original_quote_blocks'][0].split())[:75]
+        valid = {'source_id': first['id'], 'quote': quote}
+        invalid = {'source_id': first['id'], 'quote': 'synthetic text not present in the original'}
+        def reviewed(location):
+            return {'location': location, 'citation_index': 0, 'evidence_status': 'supported'}
+        scripts = {'generation': {'report': {'body': '不受验证的旁路正文', 'claims': [
+                {'text': '应保留观点', 'citations': [invalid, valid]},
+                {'text': '应删除观点', 'citations': [invalid]}]},
+            'insights': [{'body': '证据保留的洞察', 'citations': [valid]}],
+            'topics': [{'angle': '无独立证据判定的选题', 'citations': [valid]}]},
+            'review': {'checks': [reviewed('report.claims[0]'), reviewed('insights[0]')]}}
     (fixture.root / 'config/codex-insight.yaml').write_text(yaml.safe_dump(config))
     backend = LiveFixtureBackend(scripts=scripts,
         observed={'generation': 'fixture-generator', 'review': 'fixture-independent-reviewer'})
@@ -54,6 +71,45 @@ def prepare_cycle(testcase, admit=True, scripts=None):
     if admit:
         admission.admit(fixture.root, 'agent_memory', 'first')
     return fixture, backend
+
+
+class OriginalQuoteAdmission(unittest.TestCase):
+    def test_verified_insight_round_trips_through_new_formal_admission(self):
+        fixture, backend = prepare_cycle(self, evidence_gated=True)
+        before = list(backend.calls)
+        receipt = admission.read_fixed(fixture.root, 'agent_memory', 'first')
+        formal = '\n'.join((fixture.root / path).read_text() for path in receipt['output_hashes'])
+        self.assertIn('应保留观点', formal)
+        self.assertNotIn('应删除观点', formal)
+        self.assertNotIn('不受验证的旁路正文', formal)
+        self.assertNotIn('无独立证据判定的选题', formal)
+        self.assertNotIn('synthetic text', formal)
+        self.assertTrue(all(path.startswith('insights/') for path in receipt['output_hashes']))
+        self.assertEqual(admission.load(fixture.root, 'agent_memory', 'first')['output_hashes'],
+                         receipt['output_hashes'])
+        topic_rel = 'config/research_topics.yaml'
+        research_rel = 'config/cycles/default.yaml'
+        topic_text = (fixture.root / topic_rel).read_text()
+        research_text = (fixture.root / research_rel).read_text()
+        insight_config = yaml.safe_load((fixture.root / 'config/codex-insight.yaml').read_text())
+        relative = 'reports/test/agent_memory/automation/first/context.yaml'
+        store.save_yaml(fixture.root, relative, {'schema_version': 1, 'topic': 'agent_memory',
+            'cycle_id': 'first', 'topics_path': topic_rel, 'topics_yaml_text': topic_text,
+            'topics_sha256': store.digest(topic_text.encode()), 'research_config_path': research_rel,
+            'research_config_yaml_text': research_text, 'research_config_sha256': store.digest(research_text.encode()),
+            'insight_config': {key: value for key, value in insight_config.items() if key != 'runtime'}})
+        import publish
+        with tempfile.TemporaryDirectory() as tmp:
+            temporary = Path(tmp).resolve()
+            published = temporary / 'published'
+            published.mkdir()
+            artifact = temporary / 'result'
+            self.assertTrue(publish.export(fixture.root, artifact, 'agent_memory', 'first', '8' * 40)[
+                'production_accepted'])
+            self.assertTrue(publish.apply(published, artifact)['production_accepted'])
+            self.assertEqual(admission.read_fixed(published, 'agent_memory', 'first')['output_hashes'],
+                             receipt['output_hashes'])
+        self.assertEqual(backend.calls, before)
 
 
 class InsightAdmission(unittest.TestCase):
@@ -204,6 +260,19 @@ class InsightAdmission(unittest.TestCase):
         with self.assertRaisesRegex(store.OfflineError, '发生变化'):
             admission.admit(self.root, 'agent_memory', 'first')
         self.assertIn('我的研究笔记', formal.read_text())
+        self.assert_no_new_calls()
+
+    def test_cached_admission_stays_fixed_after_original_removal(self):
+        result = admission.admit(self.root, 'agent_memory', 'first')
+        fixed = admission.read_fixed(self.root, 'agent_memory', 'first')
+        output = {path: (self.root / path).read_bytes() for path in result['outputs']}
+        source = self.root / fixed['bundle']['sources'][0]['original_path']
+        source.unlink()
+        cached = admission.admit(self.root, 'agent_memory', 'first')
+        self.assertTrue(cached['cached'])
+        self.assertEqual(admission.read_fixed(self.root, 'agent_memory', 'first'), fixed)
+        self.assertFalse(source.exists())
+        self.assertEqual({path: (self.root / path).read_bytes() for path in output}, output)
         self.assert_no_new_calls()
 
     def test_current_topic_config_change_does_not_rewrite_historical_input(self):

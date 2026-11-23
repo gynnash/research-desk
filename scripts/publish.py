@@ -153,27 +153,41 @@ def _write_new(path, payload):
         handle.write(payload)
 
 
-def _copy_public_topic(source, destination, topic, cycle):
-    # Only this direction is required. Never copy local account request ledgers,
-    # smoke receipts, configuration directories or native runtime state.
-    roots = [(folder, topic) for folder in ('collection', 'summary', 'insights', 'articles', 'reports')]
-    roots += [(folder, 'test', topic) for folder in ('insights', 'articles', 'reports')]
-    for parts in roots:
-        base = _safe(source, '/'.join(parts))
-        if not base.exists():
+def _copy_bound_history(source, destination, topic, cycle):
+    """Read only earlier material explicitly used to generate this new output."""
+    accepted_path = 'reports/test/%s/codex-insight/%s/accepted.yaml' % (topic, cycle)
+    if not _safe(destination, accepted_path).exists():
+        return
+    hashes = _checked(destination, accepted_path).get('input_hashes')
+    if not isinstance(hashes, dict):
+        raise PublishError('insight_binding_missing')
+    files, contexts = set(), set()
+    for relative in hashes:
+        if not isinstance(relative, str):
+            raise PublishError('insight_binding_missing')
+        summary = notes.summary_ids(relative)
+        if summary and summary[0] == topic and summary[1] != cycle:
+            files.add(relative)
+            contexts.add(summary[1])
             continue
-        if base.is_symlink():
-            raise PublishError('transfer_symlink_forbidden')
-        for path in base.rglob('*'):
-            relative = path.relative_to(source).as_posix()
-            if allowed(relative, topic, cycle):
-                continue
-            if any(p in {'codex-requests', 'codex-sdk-smoke'} or p.startswith('.') for p in path.relative_to(base).parts):
-                continue
-            if path.is_symlink():
-                raise PublishError('transfer_symlink_forbidden')
-            if path.is_file():
-                _write_new(_safe(destination, relative), path.read_bytes())
+        frozen = re.fullmatch(r'config/local/automation/([a-z0-9_-]+)/topics\.yaml', relative)
+        if frozen and frozen[1] != cycle:
+            contexts.add(frozen[1])
+            continue
+        parts = Path(relative).parts
+        previous = None
+        if len(parts) > 3 and parts[:2] == ('collection', topic):
+            previous = parts[2]
+        if len(parts) > 5 and parts[:3] == ('reports', 'test', topic):
+            previous = parts[4]
+        if previous and previous != cycle and IDENTITY.fullmatch(previous) and allowed(relative, topic, previous):
+            files.add(relative)
+    for previous in contexts:
+        context = 'reports/test/%s/automation/%s/context.yaml' % (topic, previous)
+        if _safe(source, context).is_file():
+            files.update((context, context + '.sha256'))
+    for relative in sorted(files):
+        _write_new(_safe(destination, relative), _read(source, relative))
 
 
 def _context(root, topic, cycle):
@@ -295,7 +309,8 @@ def _validate_workspace(root, topic, cycle, topics):
             source = root.joinpath(*prefix)
             if source.is_dir() and prefix[0] in {'collection', 'summary', 'reports'}:
                 shutil.copytree(source, current.joinpath(*prefix), dirs_exist_ok=True)
-        validate.check_workspace(current, topics, fail, frontmatter)
+        paths = [path.relative_to(current).as_posix() for path in current.rglob('*') if path.is_file()]
+        validate.check_workspace(current, topics, fail, frontmatter, paths)
     if errors:
         raise PublishError('collection_or_summary_proof_invalid: ' + errors[0])
     for prefix in _reading_prefixes(root, 'summary', topic, cycle):
@@ -312,6 +327,11 @@ def _verify_insight(root, context, topic, cycle):
     receipt = _checked(root, base + 'accepted.yaml')
     policy = receipt.get('review_policy')
     advisory = policy == harness.ADVISORY_REVIEW
+    gate = receipt.get('evidence_gate')
+    expected_gate = (harness.ORIGINAL_QUOTES_GATE if context.get('insight_config', {}).get(
+        'prompts', {}).get('version') == harness.EVIDENCE_GATED_PROMPT_VERSION else None)
+    if gate != expected_gate:
+        raise PublishError('insight_evidence_gate_missing_or_unknown')
     if (receipt.get('topic') != topic or receipt.get('cycle_id') != cycle
             or receipt.get('status') not in {'complete', 'no_insight'}
             or policy not in ('accuracy_only', harness.ADVISORY_REVIEW)
@@ -329,7 +349,7 @@ def _verify_insight(root, context, topic, cycle):
     current, history = [], []
     for relative in sorted(hashes):
         if relative.startswith('summary/' + topic + '/') and relative.endswith('.md'):
-            source = inputs._codex_summary(root, relative, topic, {})
+            source = inputs._codex_summary(root, relative, topic, {}, evidence_gated=bool(gate))
             source.pop('_identities', None)
             (current if notes.summary_ids(relative)[1] == cycle else history).append(source)
     if not current:
@@ -348,7 +368,10 @@ def _verify_insight(root, context, topic, cycle):
     review = _plain_yaml(root, base + 'review.yaml')
     if review.get('policy') != policy or review.get('candidate_sha256') != harness._sha(candidate):
         raise PublishError('insight_review_candidate_changed')
-    decision = harness._review(json.dumps(review.get('review'), ensure_ascii=False), advisory)
+    if candidate.get('evidence_gate') != gate:
+        raise PublishError('insight_evidence_gate_binding_changed')
+    review_text = json.dumps(review.get('review'), ensure_ascii=False)
+    decision = harness._gated_review(review_text) if gate else harness._review(review_text, advisory)
     if not advisory and decision.get('decision') != 'pass':
         raise PublishError('insight_accuracy_review_not_passed')
     config = context.get('insight_config', {})
@@ -360,7 +383,8 @@ def _verify_insight(root, context, topic, cycle):
     known = [actual_models.get(role, {}).get('observed_model') for role in ('generation', 'review')]
     if all(known) and known[0] == known[1]:
         raise PublishError('insight_independent_model_collision')
-    checked_candidate = harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory)
+    checked_candidate = harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
+                                           evidence_gated=bool(gate))
     if checked_candidate != candidate:
         raise PublishError('insight_candidate_invalid')
     state = {'backend': receipt['backend'], 'review': decision, 'review_policy': policy, 'tasks': {'review': {'result': {
@@ -379,9 +403,9 @@ def _verify_insight(root, context, topic, cycle):
 def _overlay(root, files, topic, cycle):
     with tempfile.TemporaryDirectory(prefix='researchdesk-publish-') as temporary:
         overlay = Path(temporary).resolve()
-        _copy_public_topic(root, overlay, topic, cycle)
         for relative, payload in files.items():
             _write_new(_safe(overlay, relative), payload)
+        _copy_bound_history(root, overlay, topic, cycle)
         context = _context(overlay, topic, cycle)
         topics, cycle_path = _restore_context(overlay, context, topic, cycle)
         import cycle as research_cycle
@@ -528,6 +552,30 @@ def _ancestor(root, base, head):
     return result.returncode == 0
 
 
+def already_transferred(root, topic, cycle, files, *, require_remote=False):
+    """A deposited terminal proof seals that publication, even if sources were removed later."""
+    formal = 'reports/%s/admissions/%s/accepted.yaml' % (topic, cycle)
+    terminal = 'reports/test/%s/automation/%s/receipt.yaml' % (topic, cycle)
+    proof = formal if formal in files else terminal
+    marker = proof + '.sha256'
+    if (proof not in files or marker not in files
+            or not _safe(root, proof).is_file() or not _safe(root, marker).is_file()):
+        return False
+    if _read(root, proof) != files[proof] or _read(root, marker) != files[marker]:
+        return False
+    if (root / '.git').exists():
+        ref = 'refs/remotes/origin/main' if require_remote else 'HEAD'
+        for name in (proof, marker):
+            tracked = subprocess.run(['git', 'show', ref + ':' + name], cwd=root, check=False,
+                                     capture_output=True)
+            if tracked.returncode != 0 or tracked.stdout != files[name]:
+                return False
+    saved = _checked(root, proof)
+    if (saved.get('topic'), saved.get('cycle_id')) != (topic, cycle):
+        raise PublishError('transfer_terminal_identity_invalid')
+    return (saved.get('production_accepted') is True if proof == formal else saved.get('terminal') is True)
+
+
 def _apply_one(root, artifact, manifest, push):
     if (set(manifest) != {'schema_version', 'mode', 'topic', 'cycle_id', 'base_commit', 'files'}
             or manifest['schema_version'] != 1 or manifest['mode'] != 'scheduled_research_transfer'
@@ -553,6 +601,11 @@ def _apply_one(root, artifact, manifest, push):
         payload = _read(artifact / 'payload', relative)
         if _hash(payload) != expected:
             raise PublishError('transfer_content_changed')
+        files[relative] = payload
+    if already_transferred(root, topic, cycle, files, require_remote=push):
+        formal = 'reports/%s/admissions/%s/accepted.yaml' % (topic, cycle)
+        return {'cycle_id': cycle, 'saved_files': 0, 'production_accepted': formal in files, 'pushed': False}
+    for relative, payload in files.items():
         destination = _safe(root, relative)
         for parent in destination.parents:
             if parent == root:
@@ -561,12 +614,18 @@ def _apply_one(root, artifact, manifest, push):
                 raise PublishError('existing_parent_conflict_preserve_both: ' + relative)
         if destination.exists() and (not destination.is_file() or destination.read_bytes() != payload):
             raise PublishError('existing_content_conflict_preserve_both: ' + relative)
-        files[relative] = payload
     # Validate all bindings and conflicts before creating any repository files.
     with _overlay(root, files, topic, cycle) as overlay:
         for relative, payload in files.items():
             _guard(payload, relative, overlay)
     additions = [relative for relative in files if not _safe(root, relative).exists()]
+    # A power loss before all artifacts are written must not leave a sealed
+    # marker in an unpacked destination. Write terminal proof sidecars last.
+    terminal = 'reports/test/%s/automation/%s/receipt.yaml' % (topic, cycle)
+    formal = 'reports/%s/admissions/%s/accepted.yaml' % (topic, cycle)
+    proof_paths = {terminal, formal}
+    proof_markers = {proof + '.sha256' for proof in proof_paths}
+    additions.sort(key=lambda relative: 2 if relative in proof_markers else 1 if relative in proof_paths else 0)
     for relative in additions:
         _write_new(_safe(root, relative), files[relative])
     pushed = False

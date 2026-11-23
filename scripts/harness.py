@@ -1048,6 +1048,7 @@ def offline_demo():
         (root / 'config').mkdir()
         repository = Path(__file__).resolve().parents[1]
         config = store.load_yaml(repository / 'config/examples/codex-insight.yaml')
+        config['prompts']['version'] = ADVISORY_PROMPT_VERSION  # Legacy fictional regression.
         (root / 'config/codex.yaml').write_text(yaml.safe_dump(config))
         (root / 'config/research_topics.yaml').write_text(yaml.safe_dump({'topics': {
             'agent_memory': {'name': 'Agent Memory', 'enabled': True}}}))

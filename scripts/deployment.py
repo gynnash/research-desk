@@ -170,7 +170,21 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
 
     def exportable(run):
         topic, cycle = run.get('topic'), run.get('cycle_id')
-        return bool(cycle) and (root / automatic._base(topic, cycle) / 'context.yaml').is_file()
+        if not cycle:
+            return False
+        base = automatic._base(topic, cycle)
+        if run.get('cached') is True and run.get('terminal') is True:
+            formal = run.get('production_accepted') is True
+            receipt = ('reports/%s/admissions/%s/accepted.yaml' % (topic, cycle)
+                       if formal else base + '/receipt.yaml')
+            files = {}
+            for relative in (receipt, receipt + '.sha256'):
+                path = publisher._safe(root, relative)
+                if path.is_file():
+                    files[relative] = publisher._read(root, relative)
+            if (not formal or receipt in files) and publisher.already_transferred(source, topic, cycle, files):
+                return False
+        return (root / base / 'context.yaml').is_file()
 
     if 'runs' in result:
         runs = result['runs']
