@@ -1,0 +1,98 @@
+binding: d415f2e2e83e09436797dce018921d798670ce71cde9f37785daaef1caf331a3
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"we
+    first formalize the world state as decoupled components (entities, 3D geometry,
+    and camera trajectory) instantiated as an executable scene program, and unify
+    video reasoning as state reads (querying the state without changing it) and video
+    generation as state writes (editing or simulating targeted components while keeping
+    the rest fixed).","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"It
+    is realized as a Python program P (scene.py) whose execution instantiates a live
+    Blender scene (scene.blend in Figs. 1 and 3) at any frame t , where g_{t} and
+    c_{t} jointly determine object visibility and occlusion during rendering.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"First,
+    we extract diverse perception cues (such as depth, camera poses, and object tracks)
+    with off-the-shelf perception models [Chen et al., 2026b, Lin et al., 2025, Qwen
+    Team, 2026, Carion et al., 2026], and then a codification agent iteratively writes
+    and refines a Blender program using this evidence. This produces a persistent,
+    executable world representation that is shared and reused across downstream queries
+    and edits.\n\nSecond, a reasoning agent loads this saved program and operates
+    solely on this representation without accessing raw frames or renders, which amortizes
+    one reconstruction across tasks while isolating performance to the state itself.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A20","quote":"Check:
+    Diagnostics and visual comparisons against the real frames flag invalid syntax,
+    inter-object collisions, implausible trajectories, and missing or floating entities.\n\n3.\n\nFix:
+    The agent edits P to resolve the flagged errors and repeats the cycle until all
+    checks pass or the time and iteration budget is exhausted.\n\nPassing these checks
+    does not guarantee an accurate reconstruction, so we evaluate state accuracy separately
+    in Fig. 7.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"To
+    preserve factorization, each task specifies which state components may be edited.\n\nFor
+    NVS, only the camera is changed to match the target poses \\hat{c}^{\\prime}_{1:T}
+    ; all non-camera scene components, including object geometry and trajectories,
+    remain fixed.\n\nFor GCP and FP, the camera and the observed geometry ( \\hat{g}_{1}
+    or \\hat{g}_{1:T} ) must remain fixed.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"Next,
+    we organize existing benchmarks into seven task families probing distinct state
+    components (from T1 to T7 in Fig. 2): four read tasks (object counting, metric
+    geometry, viewpoint, and appearance order) and three write tasks (novel-view synthesis,
+    goal planning, and future prediction).\n\nBecause benchmarks lack ground-truth
+    programs, every state must be inferred directly from raw video, which allows us
+    to test whether noisy reconstructions still benefit downstream tasks.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"Our
+    state mainly covers rigid objects and scene structure and puts less emphasis on
+    humans and non-rigid objects, which are hard to recover as simulatable code.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"On
+    reads (Tab. 2), viewpoint accuracy (View.) improves for all three reasoners, by
+    +21.9 and +17.5 points for GPT and Gemini.\n\nA video reasoner must infer the
+    imagined viewpoint or route implicitly, whereas the executable scene keeps objects
+    and observers in one 3D coordinate system, where a viewpoint change is a simple
+    transform.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"In
+    NVS (Tab. 3), a camera write changes only \\hat{c} and re-renders the same scene.\n\nVideoCoS
+    leads on both metrics at all camera shifts, and its object mIoU stays at 0.224–0.254
+    from 42^{\\circ} to 128^{\\circ} while diffusion baselines produce distorted views
+    (Fig. 4).","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A27","quote":"On
+    GCP (Tab. 4), VideoCoS rendered in Blender has the second-highest task score after
+    the state-of-the-art Seedance-2.0 on both short and long tasks (81.3 and 64.2,
+    Fig. 5).\n\nOn FP (Tab. 5), its rigid trajectory error is 11.1, close to Cosmos3-Super
+    and Cosmos3-Nano (10.3 and 10.5) and well below MiniMax-H3 (16.9, Fig. 6).","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A27","quote":"Re-rendering
+    the Blender plan with full MiniMax-H3 raises its GCP task score from 54.3 to 63.5
+    and its Physics-IQ score from 38.6 to 51.9.","verdict":"supported"},{"evidence_id":"A30","quote":"Diffusion
+    does not close this gap, as conditioning full H3 on the Blender plan lowers its
+    GCP physical score from 79.2 to 69.4.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"History
+    accuracy (Hist. in Tab. 2) drops for every reasoner.\n\nAn appearance-order answer
+    combines four first-appearance estimates, one per object, each computed from the
+    estimated objects and camera path.\n\nWe score the sub-orders of k objects inside
+    each Gemini answer (Fig. 7, top left).\n\nAs k grows, code accuracy falls more
+    steeply than video accuracy (20.1 vs. 13.5 points from k{=}2 to k{=}4 ).\n\nThe
+    gap to video input therefore widens from -6.6 points at k{=}2 to -13.2 at k{=}4
+    , while the code error stays 1.6 – 1.75\\times the video error.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A30","quote":"4),
+    VideoCoS has the lowest physical score (50.0), since hands are not captured in
+    the state and objects move on their own (Fig. 5).","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A30","quote":"On
+    FP (Tab. 5), its Physics-IQ score (37.5) trails Cosmos3-Super (59.3) and its non-rigid
+    trajectory error is the highest (9.9 vs. 5.3–8.0), since rigid-body simulation
+    cannot capture fluid or electromagnetism.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"As
+    shown in the bottom left of Fig. 7, the same perception as raw JSON gives Gemini
+    56.3, below video (63.1). Per-frame depth, poses, and masks are fragments. They
+    cannot be fused by simple reading, while our method uses tools to organize and
+    look up this evidence, outperforming the video input.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"Across
+    the three codified scenes of each room (Fig. 9), QA accuracy tracks the accuracy
+    of the queried attribute ( \\rho of 0.26–0.56; Fig. 7, middle) but not visual
+    similarity ( +0.07 for LS and -0.03 for DV).","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"For
+    sizes and distances, code input beats video input by 28.8 points when the scene
+    error is below 10% and by 11.3 points at 10–25% error, and loses beyond that.\n\nFor
+    relative direction, it wins until the direction is off by more than 90∘.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"For
+    counts and orders, it wins only when the scene is exactly right.\n\nOne miscounted
+    object puts it 8.1 points behind video, and one swapped pair 21.8.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"Right:
+    Code and video accuracy within groups defined by naturally occurring reconstruction
+    errors. These groups contain different questions and are not controlled perturbations
+    of the same inputs.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"Building
+    one scene costs $1.52 in API usage, after which each query costs $0.033, compared
+    with $0.180 for SpatialClaw [Cho et al., 2026].\n\nUsing these measured average
+    costs, our cumulative API cost, including the one-time build, becomes lower than
+    SpatialClaw’s from the 11th query to the same scene (Fig. 8).","verdict":"supported"},{"evidence_id":"A33","quote":"Direct
+    video inference remains cheaper at $0.011 per query.\n\nThe same state also supports
+    edits and re-rendering, although this cost comparison measures read queries only.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"We
+    hope our study motivates hybrid world models that combine the complementary strengths
+    of executable code and diffusion models, where code maintains persistent scene
+    structure and supports planning, and diffusion models handle photorealistic and
+    non-rigid rendering.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0194492b5fc9b10b016b0d50cd69c087d085611ce572e668e2
+  usage:
+    input_tokens: 16837
+    output_tokens: 2285
+    total_tokens: 19122

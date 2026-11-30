@@ -1,0 +1,88 @@
+binding: d30994b0a4c0ebbc209af0d42da64d9d9526ce8ef6e2a7cd78dc951081bffba9
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"We
+    study future RGB prediction conditioned on an initial image and the recorded end-effector
+    poses and gripper states.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"On
+    our simulated evaluation, five pretrained models from three families [37, 13,
+    29] achieve object-motion error at most 10.4% lower than a static baseline that
+    copies the first frame, and two are worse (Tab. 1).","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"In
+    simulation, we construct successful reference executions using RoboLab [54] and
+    cuRobo [45], then perturb end-effector translation, rotation, and gripper closure
+    timing. The resulting successful and failed interactions are recorded with synchronized
+    RGB video, robot motion, and physical states, linking execution conditions to
+    observed responses.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"The
+    dataset comprises 62,425 trajectories across 106 object assets. Its simulated
+    component contains 62,125 trajectories from 96 assets, including 13,577 failure-related
+    trajectories. Reforge-Real contributes 300 real-world failure trajectories across
+    10 objects, while Reforge-Eval denotes the simulated evaluation component.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"Event
+    labels record contact formation and loss, object translation, rotation, tilt,
+    and post-grasp slip. Outcome labels indicate whether a grasp is established and
+    maintained. Coexisting events are retained to distinguish transient object responses
+    from sustained holding.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"IA
+    concentrates the reconstruction signal on object appearance and position in interaction
+    regions. Object states, geometry, and camera projections define a soft mask M
+    covering objects and their contact neighborhoods.","verdict":"supported"},{"evidence_id":"A16","quote":"Normalization
+    by total mask weight gives the interaction region a dedicated learning signal
+    even when it occupies a small fraction of the image.","verdict":"supported"},{"evidence_id":"A16","quote":"From
+    the clean-future estimate \\hat{z}_{0}=z_{\\sigma}-\\sigma v_{\\theta} , IA aligns
+    predicted and target video latents within these regions:","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"SC
+    supervises motion through cross-frame correspondences of physical surface points.
+    Each point X_{i} is initially visible and fixed in the object coordinate system,
+    preserving its physical identity as the object moves.","verdict":"supported"},{"evidence_id":"A17","quote":"SC
+    operates directly on intermediate backbone features. For each initial surface
+    point, SC interpolates a query feature and matches it to future wrist-view features
+    with a softmax over cosine similarities. The predicted position \\hat{p}_{it}
+    is the probability-weighted mean of candidate locations.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"IA
+    and SC train the shared backbone without adding inference parameters or changing
+    its architecture. Reforge denotes post-training on the Reforge dataset with the
+    base flow-matching objective; WorldReforge adds IA and SC under matched data and
+    training budgets.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"We
+    post-train on 25.6k interaction segments from the Reforge dataset, nearly 50%
+    drawn from failed trajectories. Evaluation covers 1,500 interaction clips from
+    Reforge-Eval, DROID [27], and Reforge-Real. Training and Reforge-Eval share some
+    object assets but no trajectories or initial states. Real-world videos are used
+    only for evaluation.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"CoTracker
+    [26] tracks first-frame points in each generated view; we compare these tracks
+    with projected simulator ground truth over frames 1–16.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A23","quote":"Cosmos3
+    Nano WorldReforge achieves the lowest errors on all four motion metrics. It reduces
+    object ADE by 28.2% relative to Pretrained and by 4.4% relative to Reforge under
+    matched data and budget, improving both object trajectories and final positions.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A23","quote":"Base
+    post-training on the Reforge dataset reduces object ADE by 24.9% on Cosmos3 Nano
+    and 25.8% on LingBot-VA relative to Pretrained.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"On
+    Cosmos3 Nano, WorldReforge reduces object ADE by 28.2% overall and by 35.0% on
+    objects unseen during post-training, and it predicts the divergence between two
+    actions’ outcomes with 43.3% lower error.","verdict":"supported"},{"evidence_id":"A24","quote":"WorldReforge
+    outperforms Reforge in both groups; on unseen assets, object ADE falls by 35.02%
+    and PSNR rises by 4.44 dB relative to Pretrained.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A24","quote":"Cosmos3
+    Nano WorldReforge increases PSNR over Pretrained by 1.04 dB on DROID and 0.68
+    dB on Reforge-Real, with higher SSIM in both domains.","verdict":"supported"},{"evidence_id":"A24","quote":"Post-training
+    uses simulated interactions alone, yet improves reconstruction in both real-world
+    domains, supporting sim-to-real generalization in visual prediction.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"At
+    the same 50% failure-experience share, mixing contracted and open contact reduces
+    object ADE by 12.2% and 9.9% in the respective conditions relative to success-only
+    training.","verdict":"supported"},{"evidence_id":"A28","quote":"These comparisons
+    suggest that contact-state diversity matters even when the overall failure-data
+    proportion is fixed.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"Success-only
+    training gives the best object ADE, gripper ADE, and PSNR under holding.","verdict":"supported"},{"evidence_id":"A29","quote":"Successful
+    and failed experience therefore serve complementary purposes: holding supplies
+    examples of a maintained grasp, while failed contact supplies examples of contact-induced
+    change.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A30","quote":"Table
+    4: Action-dependent response prediction by Cosmos3 Nano on 100 execution pairs.
+    Each pair shares an initial observation but uses different actions.","verdict":"supported"},{"evidence_id":"A30","quote":"For
+    observed branch futures I^{A},I^{B} and their predictions \\hat{I}^{A},\\hat{I}^{B}
+    , we define Response Difference Error (RDE) as the mean squared residual between
+    predicted and observed RGB branch differences:","verdict":"supported"},{"evidence_id":"A31","quote":"Table
+    4 shows that WorldReforge reduces response difference error by 43.3% relative
+    to Pretrained and by 3.9% relative to Reforge on these pairs.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"Table
+    5: Ablation on physical supervision for Cosmos3 Nano.","verdict":"supported"},{"evidence_id":"A32","quote":"All
+    four variants are post-trained on a 6.4k-segment subset of the Reforge dataset.
+    Joint supervision lowers object ADE by 3.2% and gripper ADE by 6.3% relative to
+    the stronger individual objective for each metric.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"Future
+    work will extend this framework to longer-horizon manipulation and study how consequence
+    prediction can support closed-loop robot control.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0983055b72b29263016b0d5044661c87d08cd027f541432044
+  usage:
+    input_tokens: 16180
+    output_tokens: 1884
+    total_tokens: 18064

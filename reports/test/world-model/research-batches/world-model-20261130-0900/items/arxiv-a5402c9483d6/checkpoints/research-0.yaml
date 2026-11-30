@@ -1,0 +1,180 @@
+binding: ac00122085ad80b219289901752c6e7690756dca6521e4f7f151fbc5678ff4bf
+result:
+  text: "{\n  \"claims\": [\n    {\n      \"kind\": \"fact\",\n      \"text\": \"\
+    LongWM-Bench 包含150个复杂控制案例和150个重访案例，要求的生成时长为60–180秒；这里的时长是任务目标，而非所有模型均完成的实际时长。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A13\",\n   \
+    \       \"quote\": \"LongWM-Bench contains 150 complex-control cases and 150 revisit\\\
+    n\\ncases, with requested durations of 60–180 seconds.\"\n        }\n      ]\n\
+    \    },\n    {\n      \"kind\": \"author_claim\",\n      \"text\": \"作者将长期可靠性理解为持续可控与世界持久性的共同要求：复杂控制测试组合动作、方向反转和反复切换控制，重访记忆测试场景长期离开视野并反复返回后的视觉一致性。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A5\",\n    \
+    \      \"quote\": \"Complex control tests whether models remain responsive under\
+    \ combined actions, direction reversals, and repeated changes in control.\\n\\\
+    nRevisit memory tests whether previously observed scenes remain visually consistent\
+    \ after extended periods out of view and repeated returns. Together, the two suites\
+    \ assess sustained controllability and visual persistence during prolonged interaction.\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n     \
+    \ \"text\": \"作者强调，一致性不等于静止：动作引起的变化应持续存在，除非后续事件提供改变的理由；正在发生的过程也应连贯演化。\",\n   \
+    \   \"evidence\": [\n        {\n          \"evidence_id\": \"A6\",\n         \
+    \ \"quote\": \"Importantly, consistency does\\n\\nnot require the world to remain\
+    \ static: action-induced changes should\\n\\npersist unless later events justify\
+    \ otherwise, while ongoing processes\\n\\nshould continue to evolve coherently.\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"fact\",\n      \"text\"\
+    : \"基准的数据构建结合多模型生成、自动校验和人工审查；轨迹自动检查覆盖动作结构、时长、重访有效性和多样性，约5%的轨迹经人工修改。\",\n     \
+    \ \"evidence\": [\n        {\n          \"evidence_id\": \"A11\",\n          \"\
+    quote\": \"Figure 2 summarizes our three-stage data construction\\n\\npipeline,\
+    \ which combines multi-model generation, automated verification,\\n\\nand human\
+    \ review to construct diverse interaction trajectories and\\n\\nreliable evaluation\
+    \ checklists.\"\n        },\n        {\n          \"evidence_id\": \"A11\",\n\
+    \          \"quote\": \"Generated trajectories are automatically checked for action\
+    \ structure,\\n\\nduration, revisit validity, and diversity, followed by human\
+    \ revision\\n\\nof invalid, repetitive, or degenerate sequences; approximately\
+    \ 5%\\n\\nare modified.\"\n        }\n      ]\n    },\n    {\n      \"kind\":\
+    \ \"fact\",\n      \"text\": \"检查项经人工剔除冗余、推测性、歧义或无法视觉验证的内容，约78%的候选项被保留；每个样本的检查清单配有共同证据要求与1–5分评分规则。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A12\",\n   \
+    \       \"quote\": \"Human reviewers remove redundant, speculative, ambiguous,\
+    \ or visually\\n\\nunverifiable items, while ensuring that the retained checks\
+    \ are grounded\\n\\nin observable evidence and relevant to the target capability;\\\
+    n\\napproximately 78% of the candidates are retained. The final per-sample\\n\\\
+    nchecklists are supplemented with shared evidence requirements and\\n\\n1–5 scoring\
+    \ rules for consistent evaluation across models.\"\n        }\n      ]\n    },\n\
+    \    {\n      \"kind\": \"fact\",\n      \"text\": \"感知评测中，VQ使用MUSIQ逐帧打分并取平均；DD基于稠密光流估计运动幅度，进行时间采样和图像尺度归一化及极端值修剪。作者明确限定：DD衡量运动量，不衡量物理正确性。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A15\",\n   \
+    \       \"quote\": \"Visual Quality (VQ) uses MUSIQ\\n\\n(Ke et al., 2021) to\
+    \ score individual frames\\n\\nand averages the frame-level predictions, providing\
+    \ a reference-free\\n\\nmeasure of visual fidelity throughout the rollout.\\n\\\
+    nDynamic Degree (DD) estimates motion magnitude from dense\\n\\noptical flow,\
+    \ with normalization for temporal sampling and image scale\\n\\nand trimming to\
+    \ reduce the influence of extreme flow estimates.\"\n        },\n        {\n \
+    \         \"evidence_id\": \"A15\",\n          \"quote\": \"Reporting VQ and DD\
+    \ together distinguishes visually convincing but\\n\\nnearly static generations\
+    \ from outputs with sustained visual dynamics,\\n\\nwhile DD itself reflects motion\
+    \ magnitude rather than physical\\n\\ncorrectness.\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"kind\": \"fact\",\n      \"text\": \"时间一致性包含三种不同测量：JP用TransNetV2检测突兀的切镜式变化；SC结合相邻帧DINOv2相似度和相对初始观测的CLIP相似度；BC在背景区域比较相邻帧及初始观测。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A16\",\n   \
+    \       \"quote\": \"Jump-Based Continuity (JP) uses\\n\\nTransNetV2 (Soucek and\
+    \ Lokoc, 2024) to detect abrupt cut-like\\n\\ntransitions, with the strongest\
+    \ predicted cut probability used to\\n\\nmeasure temporal continuity.\\n\\nSubject\
+    \ Consistency (SC) measures the stability of the\\n\\nforeground subject by combining\
+    \ adjacent-frame DINOv2 similarity with\\n\\nCLIP similarity to the initial observation,\
+    \ capturing both short-term\\n\\nappearance consistency and accumulated subject\
+    \ drift.\\n\\nBackground Consistency (BC) separately measures the stability\\\
+    n\\nof the background using adjacent-frame and initial-observation\\n\\ncomparisons\
+    \ over background regions.\"\n        }\n      ]\n    },\n    {\n      \"kind\"\
+    : \"fact\",\n      \"text\": \"重访记忆区分原始场景保留与连续返回间的稳定性：GMS使用DINOv2特征比较每次重访和锚点初始观测；LMS比较连续两次重访，排除初始到首次重访的配对，因此要求至少三次观测。两者均按距初始观测的时间加权。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A17\",\n   \
+    \       \"quote\": \"Global Memory Score (GMS) uses DINOv2\\n\\nfeatures (Oquab\
+    \ et al., 2024) to compare each\\n\\nrevisit with the anchor’s initial observation,\
+    \ measuring retention of\\n\\nthe originally observed scene.\\n\\nLocal Memory\
+    \ Score (LMS) instead compares consecutive revisits,\\n\\nexcluding the initial-to-first-revisit\
+    \ pair, and therefore applies to\\n\\ntrajectories with at least three observations.\\\
+    n\\nBoth scores weight comparisons by the elapsed time since the initial\\n\\\
+    nobservation, emphasizing consistency over longer intervals.\"\n        }\n  \
+    \    ]\n    },\n    {\n      \"kind\": \"fact\",\n      \"text\": \"物理与因果评测区分物理合理性PC、场景支持的因果效果CC，以及自发过程和状态变化的演化一致性EC；三者由Gemini\
+    \ 3.1 Pro Preview依据逐案例检查清单和视觉证据按1–5分评分。\",\n      \"evidence\": [\n        {\n\
+    \          \"evidence_id\": \"A18\",\n          \"quote\": \"Physical Causality\
+    \ (PC) assesses physical plausibility through\\n\\nproperties and responses such\
+    \ as gravity, support, buoyancy, collision,\\n\\ndeformation, material behavior,\
+    \ thermodynamics, and non-penetration of solid boundaries.\\n\\nContent Causality\
+    \ (CC) evaluates whether a scene-supported\\n\\ncause produces a visually consistent\
+    \ effect on another object or region,\\n\\nsuch as illumination inducing corresponding\
+    \ shadows or reflections.\\n\\nEvolution Consistency (EC) measures whether spontaneous\\\
+    n\\nprocesses and state changes, such as drifting, flowing, or melting,\\n\\nevolve\
+    \ coherently over time rather than remaining unnaturally static.\\n\\nPC, CC,\
+    \ and EC are evaluated by Gemini 3.1 Pro Preview (Google, 2026a) using\\n\\ncase-specific\
+    \ checklists, with each item scored\\n\\non a 1–5 scale based on visual evidence.\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"fact\",\n      \"text\"\
+    : \"动作可控性基于ViPE恢复的相机轨迹：TR判断动作片段的净位移方向是否符合初始相机坐标系中的平移指令，CR判断偏航和俯仰变化是否符合旋转方向且达到足够角度。两者报告正确动作片段比例，因此其直接测量对象是方向性相机响应。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A19\",\n   \
+    \       \"quote\": \"Using camera trajectories recovered by\\n\\nViPE (Huang et\
+    \ al., 2025),\\n\\nTranslation Response (TR) measures whether the net camera\\\
+    n\\ndisplacement of each action segment agrees with the commanded\\n\\ntranslation\
+    \ direction in the action segment’s initial camera coordinate\\n\\nsystem.\\n\\\
+    nCamera Rotation Response (CR) measures whether the estimated\\n\\nyaw and pitch\
+    \ changes follow the commanded rotation directions with\\n\\nsufficient angular\
+    \ magnitude.\\n\\nBoth metrics report the proportion of correctly executed action\\\
+    n\\nsegments, with combined translation–rotation commands contributing to\\n\\\
+    nboth TR and CR.\\n\\nTR and CR measure directional camera response.\"\n     \
+    \   }\n      ]\n    },\n    {\n      \"kind\": \"fact\",\n      \"text\": \"实验对每个案例固定初始输入、任务要求和交互预算，并将控制映射到各模型原生接口；复杂控制和重访记忆均使用预先指定的动作序列。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A23\",\n   \
+    \       \"quote\": \"For each case, the initial input, task requirements, and\
+    \ interaction\\n\\nbudget are held fixed across models, with controls mapped to\
+    \ each\\n\\nmodel’s native interface.\\n\\nComplex control and revisit memory\
+    \ use prescribed action sequences.\"\n        }\n      ]\n    },\n    {\n    \
+    \  \"kind\": \"fact\",\n      \"text\": \"模型间的长时程覆盖并不完整：Genie 3通过官方托管接口评估，最长生成时长为60秒，不可用的长时程指标标为N/A。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A22\",\n   \
+    \       \"quote\": \"† Genie 3 is evaluated through its official hosted interface\
+    \ with a maximum rollout duration of 60 seconds;\\n\\nunavailable long-horizon\
+    \ metrics are denoted by “N/A”.\"\n        }\n      ]\n    },\n    {\n      \"\
+    kind\": \"author_claim\",\n      \"text\": \"作者报告，持续场景演化是被测模型的共同弱点：12个模型中有8个EC低于20，最高也只有35.70；Alaya-EVOKE的物理和内容因果得分均超过60，但EC仅29.67。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A25\",\n   \
+    \       \"quote\": \"Models generally struggle when a scene process must continue\
+    \ to evolve. Eight models score below 20 on evolution consistency (EC), and the\
+    \ highest score is 35.70.\\n\\nAlaya-EVOKE scores above 60 on both physical and\
+    \ content causality checks but reaches only 29.67 on EC.\"\n        }\n      ]\n\
+    \    },\n    {\n      \"kind\": \"author_claim\",\n      \"text\": \"作者用Lyra 2.0与Matrix-Game\
+    \ 2.0说明帧间外观一致性不能替代重访保持能力：二者SC均约79.4，但相对初始观测的GMS分别为79.81和24.78。\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"Lyra\
+    \ 2.0 and Matrix-Game 2.0 show nearly identical subject consistency across frames,\
+    \ both scoring about 79.4 on SC.\\n\\nWhen the revisited scene is compared with\
+    \ its first observation, however, their global memory scores (GMS) are 79.81 and\
+    \ 24.78, respectively (Table 2).\"\n        }\n      ]\n    },\n    {\n      \"\
+    kind\": \"author_claim\",\n      \"text\": \"作者报告，在有重访分数的11个模型中，10个模型重访场景与上一次重访的相似度高于与首次观测的相似度；因此选取哪个参考观测会影响对记忆保持的判断。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A26\",\n   \
+    \       \"quote\": \"The reference observation also matters across models. For\
+    \ 10 of the 11 models with revisit scores, the scene more closely resembles the\
+    \ preceding revisit (LMS) than the first observation (GMS).\"\n        }\n   \
+    \   ]\n    },\n    {\n      \"kind\": \"author_claim\",\n      \"text\": \"作者报告控制与世界保持能力可以明显分离：Cosmos\
+    \ 3的GMS为79.27，高于Matrix-Game 3.0的39.41，但CR分别为23.64和95.55；Matrix-Game 3.0的物理因果、内容因果和演化检查又均低于10。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A27\",\n   \
+    \       \"quote\": \"Cosmos 3 preserves the initially observed scene more closely\
+    \ on revisit, scoring 79.27 on GMS compared with 39.41 for Matrix-Game 3.0.\\\
+    n\\nTheir order reverses on camera rotation response, where they score 23.64 and\
+    \ 95.55, respectively (Table 2).\\n\\nMatrix-Game 3.0 also scores below 10 on\
+    \ each of the physical causality, content causality, and evolution checks.\"\n\
+    \        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n      \"\
+    text\": \"自动评测的人类一致性证据限于模型级聚合排名：作者分层抽取40个任务，由三名标注者评估十个开放权重模型；12项指标的模型排名Spearman相关均至少为0.900，平均0.945，映射评分尺度后的平均Pearson相关为0.933。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A28\",\n   \
+    \       \"quote\": \"To assess whether automatic evaluation reproduces human model\
+    \ rankings, we sampled 40 tasks stratified by suite and target duration. Three\
+    \ annotators independently evaluated outputs from ten open-weight models.\\n\\\
+    nFor each metric, we aggregated automatic and human scores over the same evaluated\
+    \ videos within each model and compared the rankings of the ten models.\\n\\nSpearman\
+    \ rank correlation was at least 0.900 for all twelve metrics and averaged 0.945\
+    \ (Table 3). After mapping automatic scores to the human rating scale, the mean\
+    \ Pearson correlation between automatic and human model scores was 0.933.\"\n\
+    \        }\n      ]\n    },\n    {\n      \"kind\": \"inference\",\n      \"text\"\
+    : \"我们的推断是，时长分组结果不能单独证明延长交互造成记忆退化，因为各组的场景和轨迹不同。作者观察到四个模型中的三个在150–180秒组的LMS低于60–90秒组，但这不是同场景、同轨迹的纯时长对照。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A31\",\n   \
+    \       \"quote\": \"The groups contain different scenes and trajectories. Three\
+    \ of the four models have lower LMS in the 150–180-second group than in the 60–90-second\
+    \ group.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\"\
+    ,\n      \"text\": \"作者报告各指标提供互补信息：两两Spearman相关的平均绝对值为0.22，GMS与LMS相关最强，为0.76；在被评估样本中，较大视觉运动量倾向于伴随较低的主体外观或重访相似度，这一结果是相关关系而非因果证明。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A32\",\n   \
+    \       \"quote\": \"To examine how much information the metrics share, we computed\
+    \ pairwise Spearman correlations (Appendix C.1, Figure 11).\\n\\nThe mean absolute\
+    \ correlation was 0.22. The two revisit metrics, GMS and LMS, showed the strongest\
+    \ association ( \\\\rho=0.76 ).\\n\\nMotion magnitude (DD) correlated negatively\
+    \ with subject consistency and both revisit metrics. In the evaluated samples,\
+    \ greater visual motion tended to accompany lower appearance or revisit similarity.\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"fact\",\n      \"text\"\
+    : \"错误模式分析使用Gemini 3.1 Pro Preview，对五个模型在同一100个任务上生成的500段视频标注25类预定义错误；每段视频仅以20张均匀采样、带时间戳的帧及控制指令表示，输出仅为视频级标签，不包含错误发生时间定位。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A34\",\n   \
+    \       \"quote\": \"We use Gemini 3.1 Pro Preview to annotate 500 videos generated\
+    \ by\\n\\nfive models on the same 100 tasks using 25 predefined error labels.\\\
+    n\\nEach video is represented by 20 uniformly sampled frames, each tagged\\n\\\
+    nwith its source timestamp, together with the camera-control\\n\\ninstructions.\
+    \ The judge outputs video-level failure labels only and\\n\\ndoes not produce\
+    \ temporal localizations.\"\n        }\n      ]\n    },\n    {\n      \"kind\"\
+    : \"author_claim\",\n      \"text\": \"作者报告外观漂移与几何或布局漂移经常共同出现：五个模型的500段视频中，203段同时带有这两类标签，占至少出现其中一类错误的视频的60%，Jaccard系数为0.60。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A36\",\n   \
+    \       \"quote\": \"Within individual videos, appearance drift frequently accompanied\
+    \ geometry or layout drift.\\n\\nAcross the 500 videos generated by five models,\
+    \ 203 carried both labels, accounting for 60% of the videos with at least one\
+    \ of the two errors (Jaccard coefficient of 0.60, Figure 12(e)).\"\n        }\n\
+    \      ]\n    }\n  ]\n}"
+  model: gpt-6.1-sol
+  response_id: resp_08d969244f656473016b0d4e41e63887d093427436a5855b41
+  usage:
+    input_tokens: 13827
+    output_tokens: 4049
+    total_tokens: 17876

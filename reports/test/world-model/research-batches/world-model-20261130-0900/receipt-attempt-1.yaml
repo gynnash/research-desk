@@ -1,0 +1,1843 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+batch_id: world-model-20261130-0900
+status: test_accepted
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-a5402c9483d6
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 9e9814d47c20194bdf5dbf22274add1ff9e41627a605c831e110ae610e81f60e
+    review_sha256: a03353a4dae633fe44ecc69667e1bca91cd2f8f85c488b4438c8710152f33000
+    claims:
+    - kind: fact
+      text: LongWM-Bench 包含150个复杂控制案例和150个重访案例，要求的生成时长为60–180秒；这里的时长是任务目标，而非所有模型均完成的实际时长。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: LongWM-Bench contains 150 complex-control cases and 150 revisit cases,
+          with requested durations of 60–180 seconds.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将长期可靠性理解为持续可控与世界持久性的共同要求：复杂控制测试组合动作、方向反转和反复切换控制，重访记忆测试场景长期离开视野并反复返回后的视觉一致性。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: Complex control tests whether models remain responsive under combined
+          actions, direction reversals, and repeated changes in control. Revisit memory
+          tests whether previously observed scenes remain visually consistent after
+          extended periods out of view and repeated returns. Together, the two suites
+          assess sustained controllability and visual persistence during prolonged
+          interaction.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者强调，一致性不等于静止：动作引起的变化应持续存在，除非后续事件提供改变的理由；正在发生的过程也应连贯演化。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: 'Importantly, consistency does not require the world to remain static:
+          action-induced changes should persist unless later events justify otherwise,
+          while ongoing processes should continue to evolve coherently.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 基准的数据构建结合多模型生成、自动校验和人工审查；轨迹自动检查覆盖动作结构、时长、重访有效性和多样性，约5%的轨迹经人工修改。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: Figure 2 summarizes our three-stage data construction pipeline, which
+          combines multi-model generation, automated verification, and human review
+          to construct diverse interaction trajectories and reliable evaluation checklists.
+      - evidence_id: A11
+        quote: Generated trajectories are automatically checked for action structure,
+          duration, revisit validity, and diversity, followed by human revision of
+          invalid, repetitive, or degenerate sequences; approximately 5% are modified.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 检查项经人工剔除冗余、推测性、歧义或无法视觉验证的内容，约78%的候选项被保留；每个样本的检查清单配有共同证据要求与1–5分评分规则。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: Human reviewers remove redundant, speculative, ambiguous, or visually
+          unverifiable items, while ensuring that the retained checks are grounded
+          in observable evidence and relevant to the target capability; approximately
+          78% of the candidates are retained. The final per-sample checklists are
+          supplemented with shared evidence requirements and 1–5 scoring rules for
+          consistent evaluation across models.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 感知评测中，VQ使用MUSIQ逐帧打分并取平均；DD基于稠密光流估计运动幅度，进行时间采样和图像尺度归一化及极端值修剪。作者明确限定：DD衡量运动量，不衡量物理正确性。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: Visual Quality (VQ) uses MUSIQ (Ke et al., 2021) to score individual
+          frames and averages the frame-level predictions, providing a reference-free
+          measure of visual fidelity throughout the rollout. Dynamic Degree (DD) estimates
+          motion magnitude from dense optical flow, with normalization for temporal
+          sampling and image scale and trimming to reduce the influence of extreme
+          flow estimates.
+      - evidence_id: A15
+        quote: Reporting VQ and DD together distinguishes visually convincing but
+          nearly static generations from outputs with sustained visual dynamics, while
+          DD itself reflects motion magnitude rather than physical correctness.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 时间一致性包含三种不同测量：JP用TransNetV2检测突兀的切镜式变化；SC结合相邻帧DINOv2相似度和相对初始观测的CLIP相似度；BC在背景区域比较相邻帧及初始观测。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: Jump-Based Continuity (JP) uses TransNetV2 (Soucek and Lokoc, 2024)
+          to detect abrupt cut-like transitions, with the strongest predicted cut
+          probability used to measure temporal continuity. Subject Consistency (SC)
+          measures the stability of the foreground subject by combining adjacent-frame
+          DINOv2 similarity with CLIP similarity to the initial observation, capturing
+          both short-term appearance consistency and accumulated subject drift. Background
+          Consistency (BC) separately measures the stability of the background using
+          adjacent-frame and initial-observation comparisons over background regions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 重访记忆区分原始场景保留与连续返回间的稳定性：GMS使用DINOv2特征比较每次重访和锚点初始观测；LMS比较连续两次重访，排除初始到首次重访的配对，因此要求至少三次观测。两者均按距初始观测的时间加权。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: Global Memory Score (GMS) uses DINOv2 features (Oquab et al., 2024)
+          to compare each revisit with the anchor’s initial observation, measuring
+          retention of the originally observed scene. Local Memory Score (LMS) instead
+          compares consecutive revisits, excluding the initial-to-first-revisit pair,
+          and therefore applies to trajectories with at least three observations.
+          Both scores weight comparisons by the elapsed time since the initial observation,
+          emphasizing consistency over longer intervals.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 物理与因果评测区分物理合理性PC、场景支持的因果效果CC，以及自发过程和状态变化的演化一致性EC；三者由Gemini 3.1 Pro Preview依据逐案例检查清单和视觉证据按1–5分评分。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: Physical Causality (PC) assesses physical plausibility through properties
+          and responses such as gravity, support, buoyancy, collision, deformation,
+          material behavior, thermodynamics, and non-penetration of solid boundaries.
+          Content Causality (CC) evaluates whether a scene-supported cause produces
+          a visually consistent effect on another object or region, such as illumination
+          inducing corresponding shadows or reflections. Evolution Consistency (EC)
+          measures whether spontaneous processes and state changes, such as drifting,
+          flowing, or melting, evolve coherently over time rather than remaining unnaturally
+          static. PC, CC, and EC are evaluated by Gemini 3.1 Pro Preview (Google,
+          2026a) using case-specific checklists, with each item scored on a 1–5 scale
+          based on visual evidence.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 动作可控性基于ViPE恢复的相机轨迹：TR判断动作片段的净位移方向是否符合初始相机坐标系中的平移指令，CR判断偏航和俯仰变化是否符合旋转方向且达到足够角度。两者报告正确动作片段比例，因此其直接测量对象是方向性相机响应。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: Using camera trajectories recovered by ViPE (Huang et al., 2025), Translation
+          Response (TR) measures whether the net camera displacement of each action
+          segment agrees with the commanded translation direction in the action segment’s
+          initial camera coordinate system. Camera Rotation Response (CR) measures
+          whether the estimated yaw and pitch changes follow the commanded rotation
+          directions with sufficient angular magnitude. Both metrics report the proportion
+          of correctly executed action segments, with combined translation–rotation
+          commands contributing to both TR and CR. TR and CR measure directional camera
+          response.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 实验对每个案例固定初始输入、任务要求和交互预算，并将控制映射到各模型原生接口；复杂控制和重访记忆均使用预先指定的动作序列。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: For each case, the initial input, task requirements, and interaction
+          budget are held fixed across models, with controls mapped to each model’s
+          native interface. Complex control and revisit memory use prescribed action
+          sequences.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 模型间的长时程覆盖并不完整：Genie 3通过官方托管接口评估，最长生成时长为60秒，不可用的长时程指标标为N/A。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: † Genie 3 is evaluated through its official hosted interface with a
+          maximum rollout duration of 60 seconds; unavailable long-horizon metrics
+          are denoted by “N/A”.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，持续场景演化是被测模型的共同弱点：12个模型中有8个EC低于20，最高也只有35.70；Alaya-EVOKE的物理和内容因果得分均超过60，但EC仅29.67。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: Models generally struggle when a scene process must continue to evolve.
+          Eight models score below 20 on evolution consistency (EC), and the highest
+          score is 35.70. Alaya-EVOKE scores above 60 on both physical and content
+          causality checks but reaches only 29.67 on EC.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者用Lyra 2.0与Matrix-Game 2.0说明帧间外观一致性不能替代重访保持能力：二者SC均约79.4，但相对初始观测的GMS分别为79.81和24.78。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: Lyra 2.0 and Matrix-Game 2.0 show nearly identical subject consistency
+          across frames, both scoring about 79.4 on SC. When the revisited scene is
+          compared with its first observation, however, their global memory scores
+          (GMS) are 79.81 and 24.78, respectively (Table 2).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在有重访分数的11个模型中，10个模型重访场景与上一次重访的相似度高于与首次观测的相似度；因此选取哪个参考观测会影响对记忆保持的判断。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: The reference observation also matters across models. For 10 of the
+          11 models with revisit scores, the scene more closely resembles the preceding
+          revisit (LMS) than the first observation (GMS).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告控制与世界保持能力可以明显分离：Cosmos 3的GMS为79.27，高于Matrix-Game 3.0的39.41，但CR分别为23.64和95.55；Matrix-Game
+        3.0的物理因果、内容因果和演化检查又均低于10。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: Cosmos 3 preserves the initially observed scene more closely on revisit,
+          scoring 79.27 on GMS compared with 39.41 for Matrix-Game 3.0. Their order
+          reverses on camera rotation response, where they score 23.64 and 95.55,
+          respectively (Table 2). Matrix-Game 3.0 also scores below 10 on each of
+          the physical causality, content causality, and evolution checks.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 自动评测的人类一致性证据限于模型级聚合排名：作者分层抽取40个任务，由三名标注者评估十个开放权重模型；12项指标的模型排名Spearman相关均至少为0.900，平均0.945，映射评分尺度后的平均Pearson相关为0.933。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: To assess whether automatic evaluation reproduces human model rankings,
+          we sampled 40 tasks stratified by suite and target duration. Three annotators
+          independently evaluated outputs from ten open-weight models. For each metric,
+          we aggregated automatic and human scores over the same evaluated videos
+          within each model and compared the rankings of the ten models. Spearman
+          rank correlation was at least 0.900 for all twelve metrics and averaged
+          0.945 (Table 3). After mapping automatic scores to the human rating scale,
+          the mean Pearson correlation between automatic and human model scores was
+          0.933.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      text: 我们的推断是，时长分组结果不能单独证明延长交互造成记忆退化，因为各组的场景和轨迹不同。作者观察到四个模型中的三个在150–180秒组的LMS低于60–90秒组，但这不是同场景、同轨迹的纯时长对照。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: The groups contain different scenes and trajectories. Three of the
+          four models have lower LMS in the 150–180-second group than in the 60–90-second
+          group.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告各指标提供互补信息：两两Spearman相关的平均绝对值为0.22，GMS与LMS相关最强，为0.76；在被评估样本中，较大视觉运动量倾向于伴随较低的主体外观或重访相似度，这一结果是相关关系而非因果证明。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: To examine how much information the metrics share, we computed pairwise
+          Spearman correlations (Appendix C.1, Figure 11). The mean absolute correlation
+          was 0.22. The two revisit metrics, GMS and LMS, showed the strongest association
+          ( \rho=0.76 ). Motion magnitude (DD) correlated negatively with subject
+          consistency and both revisit metrics. In the evaluated samples, greater
+          visual motion tended to accompany lower appearance or revisit similarity.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 错误模式分析使用Gemini 3.1 Pro Preview，对五个模型在同一100个任务上生成的500段视频标注25类预定义错误；每段视频仅以20张均匀采样、带时间戳的帧及控制指令表示，输出仅为视频级标签，不包含错误发生时间定位。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: We use Gemini 3.1 Pro Preview to annotate 500 videos generated by five
+          models on the same 100 tasks using 25 predefined error labels. Each video
+          is represented by 20 uniformly sampled frames, each tagged with its source
+          timestamp, together with the camera-control instructions. The judge outputs
+          video-level failure labels only and does not produce temporal localizations.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告外观漂移与几何或布局漂移经常共同出现：五个模型的500段视频中，203段同时带有这两类标签，占至少出现其中一类错误的视频的60%，Jaccard系数为0.60。
+      evidence_ids:
+      - A36
+      evidence:
+      - evidence_id: A36
+        quote: Within individual videos, appearance drift frequently accompanied geometry
+          or layout drift. Across the 500 videos generated by five models, 203 carried
+          both labels, accounting for 60% of the videos with at least one of the two
+          errors (Jaccard coefficient of 0.60, Figure 12(e)).
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-b1ce19af-a09a-4db2-944f-10fb2ba4eb20
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/report.md
+  report_sha256: dd1694b277322753a831f3325014ccf61be147da286902af4aae59b98b7b068b
+  finished_at: '2026-11-30T10:24:15.970948+00:00'
+  production_accepted: false
+- key: arxiv-08d0d4073138
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 24576197f67840207568c17b3c680eb0550f4b8dcb54fdfbf545db055e82865c
+    review_sha256: 59ef7d7255a35aae102d93ba953573aa1933d2953aad61a2fff9fa5091afd5a7
+    claims:
+    - kind: author_claim
+      text: 作者将交互式世界模型的响应性与实时吞吐区分开：达到目标帧率仍可能展示旧指令的结果，因此需要频繁的动作决策，以及较低的输入到显示延迟和尾延迟。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: A stream can reach its target frame rate while still displaying the
+          consequences of an earlier command, weakening interactive control [23].
+      - evidence_id: A4
+        quote: Responsive generation therefore requires frequent action decisions
+          and low input-to-display latency, including its tail.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: ShowNow 的核心是利用播放期间的计算，在输入到达前从共享历史准备动作条件未来，再按输入选择并提交一条时间线；它不是等待输入后才开始生成。
+      evidence_ids:
+      - A2
+      - A14
+      evidence:
+      - evidence_id: A2
+        quote: We introduce ShowNow, a fine-grained speculative streaming framework
+          that uses computation available during playback to prepare action-conditioned
+          futures before input arrives.
+      - evidence_id: A14
+        quote: ShowNow prepares action-conditioned futures from shared history, then
+          selects and commits one timeline as input arrives (Fig. 2).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 候选命中时，系统立即选择对应潜变量，再解码并排队显示。因此，输入到提交衡量模型侧就绪程度，而输入到显示还包含用户实际经历的播放调度。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: 'On a candidate hit, input selects the corresponding latent immediately.
+          The selected result is then decoded and queued for display. We measure both
+          input-to-commit and input-to-display: the former captures model-side readiness,
+          while the latter includes the playback schedule seen by the user.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 动作覆盖是可配置的：完整部署准备八个动作候选；未覆盖的动作需要从当前历史重新生成。One Future 策略只预备当前持续动作，指令变化时立即重新生成。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: An uncovered action uses a single-candidate regeneration from the current
+          history. The next candidate set is then prepared. Our full-coverage deployment
+          uses K=|\mathcal{A}|=8 . Restricted interfaces and partial coverage are
+          evaluated separately.
+      - evidence_id: A16
+        quote: ShowNow, One Future prepares the held action and regenerates immediately
+          when the command changes, following action-persistence scheduling [36].
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 时间提交粒度与候选数量是两个独立参数。B1、B3 分别表示每次更新一个、三个潜变量；在四倍时间压缩和 16 fps 下，其对应时长分别为 250
+        ms、750 ms。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: 'We denote the number of latent time steps generated per update by
+          B : B1 and B3 refer to one- and three-latent blocks, respectively. This
+          temporal block length is independent of the candidate count K . Temporal
+          compression is four: one latent represents four frames, or \Delta=250 ms
+          at 16 fps, compared with 750 ms for three latents.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 多未来数据通过恢复同一 ViZDoom 模拟器状态，为每个分支启动新的引擎实例并施加不同动作序列；作者要求第二次回放逐位复现帧与状态变量，以避免未保存引擎状态带来的渲染差异。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: Each training fork contains a common history H and futures X^{(1)},\ldots,X^{(K)}
+          obtained from one saved simulator state. The ViZDoom pipeline restores that
+          state in a fresh engine instance for each branch and applies the branch
+          action sequence. A second replay must reproduce frames and state variables
+          bit for bit. Fresh instances avoid rendering differences from unsaved engine
+          state.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 该数据集覆盖移动、左右转向、开火和跳跃八种动作，包含 MAP01–28 的 10,241 个持续动作分叉与 11,471 个切换分叉；每个样本有两秒共享历史和每个未来三秒的轨迹，并剔除受到伤害事件污染的历史与未来。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: The eight-action collection covers W/A/S/D, left/right turning, firing
+          and jumping. Training mixes 10,241 held-action forks with 11,471 switching
+          forks from MAP01–28.
+      - evidence_id: A18
+        quote: We reject damage-contaminated histories and futures. Each sample has
+          two seconds of shared history and three seconds per future (nine history
+          and twelve future latents). Evaluation uses separately generated states
+          and a fixed split.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 分支树注意力只计算一次共享历史，并隔离不同动作的未来分支。作者指出，在匹配注意力掩码和位置的条件下，它与采用同样历史限制布局的独立分支计算在数值精度范围内保持输出一致。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: 'The tree enforces two structural properties: history is computed once
+          and shared across futures, while each future remains isolated from alternative
+          actions.'
+      - evidence_id: A19
+        quote: With matched masks and positions, tree evaluation preserves the outputs
+          of independent branches using this history-restricted layout, up to numerical
+          precision, removing redundant history computation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 训练结合多未来教师适配、AnyFlow 因果蒸馏和 Self-Forcing 精炼；教师基于 SolarWM/Wan2.2，使用双向分支树注意力和逐分支
+        flow matching，匹配分支共享干净历史与噪声，但使用动作特定的相机条件。最终八动作学生采用三步去噪。
+      evidence_ids:
+      - A21
+      - A22
+      evidence:
+      - evidence_id: A21
+        quote: Training combines multi-future teacher adaptation, AnyFlow causal distillation
+          [7, 13], and Self-Forcing refinement [12]. The teacher adapts the SolarWM/Wan2.2
+          backbone with bidirectional branch-tree attention and branchwise flow matching.
+          Matched branches receive common clean history and shared noise, with action-specific
+          camera conditions.
+      - evidence_id: A22
+        quote: The final eight-action student uses three denoising steps; validation
+          action accuracy selects the checkpoint, with LPIPS breaking ties.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 运行时的 FastTree 环形缓存保存最近十五个已提交潜变量的位置变换前 K/V，并在窗口滑动时重新施加窗口相对位置变换，避免重新计算已提交历史。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: FastTree keeps raw, pre-positional keys and values for the most recent
+          fifteen committed latents in a ring. As the window slides, it reapplies
+          window-relative rotary and projective positional transformations to that
+          prefix. This avoids recomputing committed latents.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 优化提交路径将选中分支的 clean-time K/V 更新融合到下一次生成中，使选择后可以立即开始解码；部署使用小型流式 TAEHV 解码器。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: The selected branch supplies the committed history; in the optimized
+          path, its clean-time K/V update is fused into the next generation pass,
+          so decoding can begin immediately after selection. A small streaming TAEHV
+          decoder produces its frames.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，5B ShowNow 在单张 H100 上可于 480p、16 fps 条件下维持八个预备未来。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: Shared-history tree execution and fused commitment enable a 5B model
+          to sustain 480p generation at 16 fps with eight prepared futures on one
+          H100.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在匹配的 FA2 基准中，共享历史执行将八候选生成时间从独立 batch-eight 的 301.8 ms 降至 271.6 ms，峰值已分配显存从
+        32.8 GiB 降至 17.1 GiB；串行独立生成需要 478.8 ms。另一个匹配 FA3 基准中，融合提交将决策后路径从约 17.5 ms
+        缩短至 3.5 ms。
+      evidence_ids:
+      - A39
+      evidence:
+      - evidence_id: A39
+        quote: Shared-history execution reduces eight-candidate generation from 301.8
+          to 271.6 ms against batch-eight independent sequences in a matched FA2 benchmark,
+          with peak allocated memory falling from 32.8 to 17.1 GiB. Serial independent
+          generation takes 478.8 ms.
+      - evidence_id: A39
+        quote: In a separate matched FA3 benchmark, the tree fits the 250 ms GPU update
+          budget with all deployment optimizations disabled (235.1 ms) and enabled
+          (229.9 ms), including commitment and decoding. Fused commitment shortens
+          the post-decision path from approximately 17.5 to 3.5 ms.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 连续流主实验采用六个种子和每秒 0.5、1、2、4 次事件的四种输入率，每个策略评分 1,857 次按键。显示延迟包含提交、解码和软件排队，以首个显示的指令条件帧为终点；可见动作效果另行检测。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: The main continuous-stream experiments use six seeds and four refractory-Poisson
+          input rates (0.5/1/2/4 events per second), totaling 1857 scored presses
+          per policy.
+      - evidence_id: A29
+        quote: Presentation latency includes commitment, decoding and software queueing;
+          primary latency ends at latent commitment. Presentation marks the first
+          displayed command-conditioned frame; action-effect detection additionally
+          assesses visible control response.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 完整部署对比中，SolarWM-FT 自动提前量下的显示延迟 P50/P90/P99 为 620/983/1385 ms，八未来部署为 208/345/374
+        ms、15.99 fps。这是分别训练的 B3 与 B1 部署比较，不能当作仅改变候选覆盖数量的消融结果。
+      evidence_ids:
+      - A33
+      - A31
+      evidence:
+      - evidence_id: A33
+        quote: SolarWM-FT records 620/983/1385 ms presentation P50/P90/P99 with automatic
+          lead.
+      - evidence_id: A33
+        quote: The eight-future deployment achieves 208/345/374 ms at 15.99 fps.
+      - evidence_id: A31
+        quote: SolarWM-FT and ShowNow use separately trained B3 and B1 models.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在匹配六种子、16 fps 运行中，Reactive、One Future 的 GPU 忙碌比例分别为 19%、25%，八未来为 80%。八未来将重启空显示时刻比例从
+        Reactive 的 1.56% 降至 0.09%，但默认配置下显示延迟分位数基本相当，主要收益是连续性而非显著降低这些分位数。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: In matched six-seed 16 fps runs, Reactive/One Future use 19%/25% GPU
+          busy time. Eight futures use 80%, sustain 15.99 fps and reduce restart empty
+          ticks from 1.56% to 0.09%, with comparable presentation quantiles (208/345/374
+          versus 211/344/373 ms; Table 3).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 预备未来将输入到提交中位延迟从 Reactive 的 136 ms 降至单未来的 86 ms、八未来的 88 ms，但排队可能使预备结果与重新生成结果落入同一个显示时刻；因此收益更容易在临近截止时刻或浅队列时显现。
+      evidence_ids:
+      - A36
+      evidence:
+      - evidence_id: A36
+        quote: Preparation reduces median input-to-commit from 136 ms for Reactive
+          to 86/88 ms for one/eight futures. Queueing can align prepared and regenerated
+          responses to the same display slot. Preparation becomes valuable near deadlines
+          or with shallow queues, where regeneration can delay display.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 受控切换实验中，在测试的 6–40 ms 提前量下，八个预备候选在所有已测试验中赶上共同显示目标，而单未来需要重新生成并多等待约一帧；500
+        对均匀相位试验中，覆盖将目标达成率从 83.8% 提高至 96.8%，平均显示收益为 9.2 ms。此结果限于所测试输入相位与目标设置。
+      evidence_ids:
+      - A36
+      evidence:
+      - evidence_id: A36
+        quote: At tested leads from 6 to 40 ms, eight prepared alternatives meet the
+          shared target in every measured trial, whereas one-future preparation requires
+          regeneration and waits approximately one additional frame. Across all 500
+          uniform-phase pairs, coverage increases target attainment by 13.0 percentage
+          points, from 83.8% to 96.8%, with a mean presentation gain of 9.2 ms (paired
+          95% CI [7.0,12.0]).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者明确指出，候选覆盖的平均收益依赖输入相位、候选可用性和播放队列：输入足够早时，两种方法都可能赶上目标；输入过晚时，两者都可能错过。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: Earlier inputs may let both methods meet it; later inputs may make
+          both miss. Average gains depend on input phase, candidate availability and
+          the playback queue.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 32 fps 实验是对 16 fps 训练内容进行两倍速播放的压力测试，而非原生 32 fps 训练验证。零帧阈值下，Reactive 达到
+        25.26 fps、持续空显示比例为 15.88%；One Future 达到 31.34 fps，Four Futures 达到 31.96 fps，且未观察到持续空显示。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: In a 32 fps accelerated-playback stress test ( 2\times playback of
+          16 fps-trained content), preparation allows a shallow queue while sustaining
+          near-target throughput (Fig. 4). At zero-frame threshold, Reactive reaches
+          25.26 fps with 15.88% ongoing empty ticks; One Future reaches 31.34 fps,
+          and Four Futures reaches 31.96 fps with no observed ongoing empty ticks.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 细粒度提交伴随控制指标的取舍：每分钟自回归更新次数由 B3 的 80 次增至 240 次；动作切换后首 0.5 秒准确率由 SolarWM-FT
+        的 0.591 升至 0.813，但稳定阶段准确率由 0.969 降至 0.901。
+      evidence_ids:
+      - A40
+      evidence:
+      - evidence_id: A40
+        quote: Single-latent commitment performs 240 autoregressive updates per minute,
+          compared with 80 for B3, enabling more frequent action decisions. In the
+          first 0.5 s after a switch, accuracy is 0.813 versus 0.591 for SolarWM-FT;
+          settled accuracy is 0.901 versus 0.969 (Table 2).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 单分钟生成暴露了质量与长期一致性代价：在九个配对噪声种子、20 个留出场景上，部署路径的平均 FD 为 11.4、按键准确率为 0.772，关闭部署融合后分别为
+        8.3、0.785；作者同时提醒 FD 差异对种子和场景变化敏感。
+      evidence_ids:
+      - A40
+      evidence:
+      - evidence_id: A40
+        quote: Across nine paired noise seeds on 20 held-out one-minute scenes, the
+          deployed path has mean FD 11.4 and key accuracy .772; disabling deployment
+          fusions gives 8.3 and .785. The FD difference is sensitive to seed and scene
+          variation.
+      - evidence_id: A40
+        quote: These results show that both deployment execution and longer autoregressive
+          histories affect rollout quality.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在原生 16 fps、四动作、六步采样的较高生成成本配置中，每候选耗时 89 ms；One Future 和 Four Futures 均将
+        Reactive 的显示 P99 从 498 ms 降至 373–374 ms，说明预备未来对尾延迟的收益也取决于生成成本。
+      evidence_ids:
+      - A41
+      evidence:
+      - evidence_id: A41
+        quote: 'In the native 16 fps four-action sweep, six-step sampling costs 89
+          ms per candidate. Preparation reduces Reactive’s presentation P99 from 498
+          to 373–374 ms: One Future gives a paired difference of -124 ms (95% CI [-188,-100]
+          ), and Four Futures gives -125 ms ( [-189,-103] ).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 33B 扩展采用相机条件骨干、单潜变量生成和 One Future 调度，而非八动作完整覆盖；在 1344×768 下使用 B300 GPU
+        的八路序列并行。其显示延迟结果结合实测 GPU 生成时间与专用第九张 GPU 上每潜变量 47 ms 的解码建模：相对原生部署，中位延迟从 862
+        ms 降至 232 ms，P99 从 1202 ms 降至 330 ms，达到 23.94 fps、目标为 24 fps。
+      evidence_ids:
+      - A42
+      evidence:
+      - evidence_id: A42
+        quote: We extend ShowNow to a 33B camera-conditioned backbone by fine-tuning
+          SolarWM-H3-33B for single-latent generation with One Future scheduling.
+          At 1344\times 768 resolution, generation and history commitment use eight-way
+          sequence parallelism on B300 GPUs.
+      - evidence_id: A42
+        quote: With measured GPU generation and 47 ms per-latent decoding modeled
+          on a dedicated ninth GPU, ShowNow-33B reduces median input-to-display latency
+          from 862 to 232 ms (73%) and P99 from 1202 to 330 ms (73%) relative to the
+          native deployment, while achieving 23.94 fps against a 24 fps target.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-b77a5f76-2710-49a2-abb7-1ba55bfaae77
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/report.md
+  report_sha256: f10bdd4d77d6bbd79fb85570a3e1722eb277c727b14f9b120825f7e0d4ff533e
+  finished_at: '2026-11-30T10:26:42.318783+00:00'
+  production_accepted: false
+- key: arxiv-67caefdc7e28
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 12f07dd93db8532d917bbc4c239085b42cbdd589c0e9380c938b0e2dffdabd16
+    review_sha256: cf7cf23a21bbc833ecd6fc2643466bf1347cd2bb7e935997c43736543cdee5f7
+    claims:
+    - kind: fact
+      text: MemoRenderer采用世界执行与视觉生成解耦的架构：输入为引擎几何条件图、初始图像和文本提示；引擎维护场景状态与几何对应关系，视频模型负责生成外观并维持其一致性。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: MemoRenderer renders detailed RGB video from engine-provided condition
+          maps, an initial image, and a text prompt. The engine maintains scene state
+          and geometric correspondence, while the video model synthesizes appearance
+          and retains its visual consistency.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，持久化世界状态不等于持久化视觉外观：几何与实例标签只能约束部分内容，大量纹理和细节仍由视频模型生成，需要在视角变化、物体姿态变化和遮挡解除后保持一致。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: However, maintaining world state alone does not automatically ensure
+          consistent visual appearance over time. Geometry and instance labels constrain
+          what the renderer should depict, but much of the texture and fine detail
+          is generated by the video model itself [6, 44, 87]. These details should
+          remain consistent as the camera moves, objects change pose, or previously
+          occluded surfaces reappear [73, 76, 69, 72].
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 几何条件由法线图、实例图、世界坐标图（WCM）和实例级规范坐标图（CCM）组成。法线提供局部几何结构；实例图通过跨帧不变的实例ID与颜色，提供实例区域划分和时序身份引导。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: 'We condition the video model on four engine-rendered geometric maps:
+          normal maps, instance maps, world coordinate maps (WCMs), and instance-level
+          canonical coordinate maps (CCMs).'
+      - evidence_id: A13
+        quote: Normal maps N record the world-space surface normal at each visible
+          3D surface point, providing local geometric structure. Instance maps S assign
+          each scene instance a unique ID and a distinct RGB color, partitioning instance
+          regions within each frame while keeping the same color across frames to
+          provide temporal instance guidance.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: WCM记录可见表面的三维世界坐标，使静态场景中同一空间点在相机移动后仍保持相同坐标值；CCM将各实例归一化到固定、有界的规范坐标系，使运动物体的同一表面点在跨帧观察中保持固定坐标，从而提供动态对应关系。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: WCMs P^{w} record the 3D world-space coordinates of visible surface
+          points. Since static assets dominate most scenes, the same spatial point
+          retains an identical WCM pixel value across frames as the camera moves,
+          providing a direct mapping for modeling static-scene appearance consistency.
+          CCMs P^{o} normalize each instance asset into a fixed, bounded canonical
+          coordinate system.
+      - evidence_id: A13
+        quote: Because this canonical space remains invariant regardless of how the
+          asset moves, the same surface point on a dynamic object maintains a fixed
+          pixel value across frames, establishing temporal correspondences for moving
+          instances (Fig. 2).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 四类几何条件视频分别由冻结的VAE编码，得到的条件潜变量与当前视频块的带噪RGB潜变量沿通道维拼接，再通过patch embedding转换成视频DiT
+        token。
+      evidence_ids:
+      - A13
+      - A14
+      evidence:
+      - evidence_id: A13
+        quote: After rendering these four geometric condition videos with the engine,
+          we encode each one with a frozen VAE [39, 57, 65].
+      - evidence_id: A14
+        quote: The resulting condition latents \mathbf{C}_{i} are concatenated with
+          the noisy RGB latents of the current video chunk along the channel dimension,
+          and patch embedding converts the concatenated latents into video DiT [54]
+          tokens, providing positional encoding for geometry-aligned generation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 训练流程先对预训练双向视频扩散模型进行四类几何条件的监督微调，再通过teacher-forcing微调适配因果分块生成，最后用Self Gradient
+        Forcing蒸馏成少步自回归生成器。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: We first perform supervised fine-tuning (SFT) on the pretrained bidirectional
+          model with the four geometric condition maps, then adapt it to causal chunk-by-chunk
+          generation via teacher-forcing (TF) SFT, and finally distill it with Self
+          Gradient Forcing (SGF) [99] for few-step autoregressive generation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 几何检索在蒸馏和推理阶段采用相同规则：每块去噪前检索历史干净KV，生成后更新实例化记忆库。候选匹配由实例标签和CCM定位到同一物体表面，再通过WCM及投影覆盖范围检查排除错配；预算内优先选择最早匹配，并进一步考虑覆盖率、密度和视角对齐。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: To mitigate long-term appearance drift, we use the same geometry-based
+          retrieval rules during distillation and inference. We retrieve historical
+          clean KV before denoising each chunk and update an instance-organized memory
+          bank after the chunk is generated (Algorithm 1). For each visible query
+          patch, instance labels and CCM coordinates identify historical observations
+          of the same object surface, while WCM and projected-footprint checks reject
+          mismatches. Within the retrieval budget, we prioritize the earliest matches,
+          followed by coverage, density, and view alignment, using round-robin selection
+          and uniform filling.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将持久记忆锚定到有限三维场景并按实例组织，利用CCM去除已观察表面的重复记录；其设计目标是让记忆随表面覆盖范围而非视频时长增长，从而保持有界、紧凑。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: Therefore, we further introduce a persistent memory bank anchored to
+          the finite 3D scene and organized by instance. After each video chunk, we
+          update the bank with its key-value tokens, using instance maps to associate
+          tokens with instances and CCMs to deduplicate the pre-observed surface regions.
+          The bank thus grows with surface coverage rather than video duration, remaining
+          bounded and compact, allowing the model to learn clearer associations with
+          historical context.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 推理采用四步去噪、classifier-free guidance系数1及确定性采样；每个常规块含三个潜帧，活跃上下文最多为21个潜帧等价量，其中初始锚点占一帧、历史patch
+        KV最多占九帧等价量、近期历史占八帧。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: Inference uses four denoising steps, classifier-free guidance scale
+          1, deterministic sampling, and clean-history KV. Each regular chunk contains
+          three latent frames. The active context contains at most 21 latent-frame
+          equivalents, including the current chunk. Geometry-guided retrieval allocates
+          one frame to the initial anchor, up to nine frame-equivalents to historical
+          patch KV, and eight frames to recent history.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 训练数据来自开源Unreal Engine和Blender环境，包含20,000段81帧视频，按来源会话划分为19,000段训练集和1,000段验证集；每段提供RGB、四类几何图及跨帧对应所需元数据，分辨率为832×480、帧率为16
+        fps。另外提取了4,000段161至397帧的较长序列，用于覆盖超出近期上下文的历史。
+      evidence_ids:
+      - A20
+      evidence:
+      - evidence_id: A20
+        quote: We construct a paired rendering corpus from diverse open-source Unreal
+          Engine and Blender environments. It comprises 20,000 81-frame clips spanning
+          dozens of scenes, split by source session into 19,000 training and 1,000
+          validation clips. Each clip pairs RGB frames with normal maps, instance
+          maps, WCMs, and CCMs at 832\times 480 and 16 fps, alongside numerical geometry
+          and camera metadata for cross-frame surface correspondences. From the same
+          scene pool, we further extract 4,000 longer sequences (161, 241, 321, or
+          397 frames) under the same session split, excluding duplicate revisit events,
+          to expose the renderer to history beyond its recent context.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 实现以Wan2.1-1.3B为骨干；量化评估前另做长记忆适配训练，使用3,800段训练序列和200段验证序列。该阶段保留从序列起点到重访附近查询块的生成历史，但只对查询块施加监督。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: We build our renderer on the Wan2.1-1.3B [65] backbone, initializing
+          the generator from the teacher-forcing model and the real- and fake-score
+          networks from the bidirectional model.
+      - evidence_id: A22
+        quote: Prior to quantitative evaluation, MemoRenderer is further fine-tuned
+          on long-memory episodes.
+      - evidence_id: A22
+        quote: For long-memory adaptation, we conduct a separate training stage using
+          the 4,000-sequence corpus, with 3,800 sequences for training and 200 for
+          validation. We train on variable-length revisit episodes that retain the
+          generated history from the sequence start to a query chunk near the revisit
+          event. Supervision is applied only to the query chunk.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: CodeMemBench评估覆盖27个静态场景和16段代码驱动动态序列：静态部分使用81帧前缀及401帧完整生成，动态部分使用960帧生成；测试围绕静态外观保持、运动实例身份、多视角整合和程序控制的状态变化展开。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: We evaluate MemoRenderer on 27 static scenes and 16 code-driven dynamic
+          sequences. Static evaluation uses both 81-frame prefixes and full 401-frame
+          rollouts, while dynamic evaluation uses 960-frame rollouts. All sequences
+          run at 16 fps and are scored on an 832\times 480 grid. CodeMemBench organizes
+          memory evaluation around static appearance persistence, moving-instance
+          identity, multi-view integration, and program-controlled state changes (Fig.
+          4).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 记忆一致性指标M.MSE、M.PSNR和M.DINO比较的是当前输出与同一次生成历史中几何对应的patch，而不是直接与真实RGB比较；对应关系独立于检索机制固定，长序列总结果对静态和动态基准均值等权汇总。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: Visual alignment uses PSNR and SSIM against reference RGB.
+      - evidence_id: A28
+        quote: Memory consistency uses M.MSE, M.PSNR, and M.DINO [53] between geometrically
+          corresponding patches in the current output and the same rollout’s generated
+          history. These scores use common valid surface regions and correspondences
+          fixed independently of retrieval. Metrics are averaged equally across eligible
+          cases. Long-rollout comparisons weight the static and dynamic benchmark
+          means equally.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在本文短视频与长序列比较中，MemoRenderer在PSNR、SSIM、控制对齐DINO和MUSIQ上领先；长序列中还在深度对齐及三项历史记忆一致性指标上领先。DOVER仅在短视频中排名第一，长序列中被描述为具有竞争力，因此结果不应概括为所有指标全面第一。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: Across both settings, MemoRenderer achieves state-of-the-art performance
+          in visual alignment (PSNR, SSIM), control-aligned DINO similarity, and frame-level
+          quality (MUSIQ), while also ranking first in DOVER on short clips and remaining
+          competitive on long rollouts. On long rollouts, it further leads in depth
+          alignment and across all three history-based memory consistency metrics,
+          with the same trend holding separately on static and dynamic benchmarks
+          (see the supplementary material).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 几何条件消融保留相同的引擎侧数值几何检索信息，只改变视频模型接收的条件图，并匹配输入、随机种子、采样和记忆接口。作者报告，四图联合配置在九项指标中的八项最优，包含全部视觉对齐、结构对齐和记忆一致性指标。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: Table 2(B) evaluates normal and instance maps with WCMs and CCMs added
+          separately and jointly. All variants retain the same numerical geometry
+          for engine-side retrieval; the video model receives only the listed condition
+          maps. Initial inputs, seeds, sampling, and the memory interface are matched
+          within each benchmark. Our full four-map configuration achieves the best
+          results on eight of the nine reported metrics, including all visual-alignment,
+          structure-alignment, and memory-consistency metrics.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在共享骨干、四图条件和固定注意力预算的六种记忆访问策略比较中，作者报告实例化记忆库在PSNR、SSIM、深度对齐、DOVER及三项记忆一致性指标上最优；这一结论针对该受控设置，而不是对所有可学习记忆方法的普遍证明。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: Table 2(C) compares six memory access strategies under a shared backbone,
+          four-map conditioning, and a fixed attention budget. Incorporating historical
+          retrieval consistently improves visual alignment and memory consistency
+          over the no-retrieval baseline. Among all evaluated methods, our instance-organized
+          memory bank (Retrieval in memory bank) achieves the strongest overall performance,
+          ranking first in visual alignment (PSNR, SSIM), depth alignment, DOVER,
+          and all three memory consistency metrics.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 相较全历史检索，作者报告紧凑记忆库使M.MSE降低14.2%、M.PSNR提高1.38 dB；在第960帧、五个场景各50次查询的检索计时中，检索部分约加速1.96倍。该速度数字仅针对检索，不是端到端生成吞吐提升。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: Compared with full-history retrieval, M.MSE decreases by 14.2\% , while
+          M.PSNR increases by 1.38 dB. Alongside these gains, retrieval-only timing
+          at frame 960 (50 queries per scene across five scenes) shows an approximately
+          1.96\times speedup over full-history search.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 不同渲染器基线使用同一场景状态和相机轨迹，但接收的是各自支持的条件表示；初始视觉参考和文本提示也仅在其支持时保持相同。因此，跨渲染器比较并非完全相同输入接口下的纯记忆机制比较。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: Each renderer receives its supported condition representation exported
+          from the same scene state and camera trajectory, with the same initial visual
+          reference and text prompt where supported. Controlled comparisons of memory
+          mechanisms are presented in Sec. 4.4.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者明确列出的适用边界是：当前系统工作于832×480分辨率，并依赖底层引擎提供可靠的几何与跟踪信息；更高分辨率只是作者提出可通过更大训练预算扩展的方向。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: Currently, MemoRenderer operates at a moderate spatial resolution (
+          832\times 480 ), which can be scaled to higher resolutions with larger training
+          budgets. It depends on reliable geometry and tracking from the underlying
+          engine, which can be built with advanced coding agents like Astra and Fable.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-68c05352-ee32-4f64-9c83-d92fa321cb50
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/report.md
+  report_sha256: 946b1e8ac4fd9d5f1a85e06e1e8abfdca5f426424d8d21f28a874c17cfc76fbe
+  finished_at: '2026-11-30T10:29:05.120220+00:00'
+  production_accepted: false
+- key: arxiv-765e3b115f7c
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 4f83268d71335f225b64ffa2765ff05b496490b71b61d453e3c9c4dc0c4b2a76
+    review_sha256: 19396461d6bea3dd962dd3ad46e3c1903228422a32a29eccde27d2c6cb96cf54
+    claims:
+    - kind: fact
+      text: 本文研究的动作条件世界模型任务是：以初始图像、记录的末端执行器位姿和夹爪状态为条件，预测未来 RGB 视频，而不是直接学习闭环控制策略。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: We study future RGB prediction conditioned on an initial image and
+          the recorded end-effector poses and gripper states.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在其模拟评估中，三个模型家族的五个预训练模型对物体运动的预测误差，相比复制首帧的静态基线最多仅降低 10.4%，其中两个模型甚至更差；这一结果针对该模拟评估，而不是所有机器人任务。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: On our simulated evaluation, five pretrained models from three families
+          [37, 13, 29] achieve object-motion error at most 10.4% lower than a static
+          baseline that copies the first frame, and two are worse (Tab. 1).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: Reforge 的构建方式是在模拟中生成成功参考执行，再扰动末端执行器的平移、旋转和夹爪闭合时机，同时记录 RGB、机器人运动和物理状态，以关联执行条件与实际响应。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: In simulation, we construct successful reference executions using RoboLab
+          [54] and cuRobo [45], then perturb end-effector translation, rotation, and
+          gripper closure timing. The resulting successful and failed interactions
+          are recorded with synchronized RGB video, robot motion, and physical states,
+          linking execution conditions to observed responses.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 数据集共包含 62,425 条轨迹、106 个物体资产；其中模拟部分为 96 个资产的 62,125 条轨迹，含 13,577 条失败相关轨迹；Reforge-Real
+        则包含 10 个真实物体的 300 条失败轨迹。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: The dataset comprises 62,425 trajectories across 106 object assets.
+          Its simulated component contains 62,125 trajectories from 96 assets, including
+          13,577 failure-related trajectories. Reforge-Real contributes 300 real-world
+          failure trajectories across 10 objects, while Reforge-Eval denotes the simulated
+          evaluation component.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: Reforge 将接触形成与丢失、物体平移、旋转、倾斜和抓取后滑落作为事件标签，并把抓取是否建立和维持作为结果标签；共存事件会被保留，以区分瞬时响应与持续持握。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: Event labels record contact formation and loss, object translation,
+          rotation, tilt, and post-grasp slip. Outcome labels indicate whether a grasp
+          is established and maintained. Coexisting events are retained to distinguish
+          transient object responses from sustained holding.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: WorldReforge 的 Interaction Alignment（IA）利用物体状态、几何和相机投影生成覆盖物体及接触邻域的软掩码，在这些区域内对齐预测与目标视频潜变量；按掩码总权重归一化，使面积较小的交互区域也获得专门的学习信号。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: IA concentrates the reconstruction signal on object appearance and
+          position in interaction regions. Object states, geometry, and camera projections
+          define a soft mask M covering objects and their contact neighborhoods.
+      - evidence_id: A16
+        quote: Normalization by total mask weight gives the interaction region a dedicated
+          learning signal even when it occupies a small fraction of the image.
+      - evidence_id: A16
+        quote: 'From the clean-future estimate \hat{z}_{0}=z_{\sigma}-\sigma v_{\theta}
+          , IA aligns predicted and target video latents within these regions:'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: Surface Correspondence（SC）用同一物理表面点的跨帧对应关系监督运动：表面点固定在物体坐标系中，SC 直接在骨干中间特征上，将初始点的查询特征与未来腕部视角特征进行余弦相似度
+        softmax 匹配，再以候选位置的概率加权均值预测位置。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: SC supervises motion through cross-frame correspondences of physical
+          surface points. Each point X_{i} is initially visible and fixed in the object
+          coordinate system, preserving its physical identity as the object moves.
+      - evidence_id: A17
+        quote: SC operates directly on intermediate backbone features. For each initial
+          surface point, SC interpolates a query feature and matches it to future
+          wrist-view features with a softmax over cosine similarities. The predicted
+          position \hat{p}_{it} is the probability-weighted mean of candidate locations.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 论文把仅使用基础流匹配目标的后训练称为 Reforge，把相同数据和训练预算下加入 IA、SC 的版本称为 WorldReforge；两项辅助目标训练共享骨干，不改变架构，也不增加推理参数。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: IA and SC train the shared backbone without adding inference parameters
+          or changing its architecture. Reforge denotes post-training on the Reforge
+          dataset with the base flow-matching objective; WorldReforge adds IA and
+          SC under matched data and training budgets.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主实验后训练使用 25.6k 个交互片段，近一半来自失败轨迹；评估覆盖 Reforge-Eval、DROID 和 Reforge-Real
+        的 1,500 个片段。训练与模拟评估共享部分物体资产，但不共享轨迹或初始状态；真实视频仅用于评估。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: We post-train on 25.6k interaction segments from the Reforge dataset,
+          nearly 50% drawn from failed trajectories. Evaluation covers 1,500 interaction
+          clips from Reforge-Eval, DROID [27], and Reforge-Real. Training and Reforge-Eval
+          share some object assets but no trajectories or initial states. Real-world
+          videos are used only for evaluation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 运动评估使用 CoTracker 跟踪生成视图中的首帧点，并在第 1—16 帧与模拟器投影真值比较；因此，这里的运动误差证据对应有限时域的图像点轨迹评估。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: CoTracker [26] tracks first-frame points in each generated view; we
+          compare these tracks with projected simulator ground truth over frames 1–16.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，Cosmos3 Nano 上的 WorldReforge 相对预训练模型将物体 ADE 降低 28.2%；在相同数据与训练预算下，相对仅用基础目标的
+        Reforge 进一步降低 4.4%。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: Cosmos3 Nano WorldReforge achieves the lowest errors on all four motion
+          metrics. It reduces object ADE by 28.2% relative to Pretrained and by 4.4%
+          relative to Reforge under matched data and budget, improving both object
+          trajectories and final positions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 基础目标本身也能受益于失败增强数据：作者报告，Reforge 后训练相对预训练模型使 Cosmos3 Nano 和 LingBot-VA 的物体
+        ADE 分别降低 24.9% 和 25.8%。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: Base post-training on the Reforge dataset reduces object ADE by 24.9%
+          on Cosmos3 Nano and 25.8% on LingBot-VA relative to Pretrained.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，Cosmos3 Nano 上 WorldReforge 相对预训练模型，在后训练未见物体上的物体 ADE 降低约 35.0%；这里的“未见”是相对于后训练数据定义的。
+      evidence_ids:
+      - A6
+      - A24
+      evidence:
+      - evidence_id: A6
+        quote: On Cosmos3 Nano, WorldReforge reduces object ADE by 28.2% overall and
+          by 35.0% on objects unseen during post-training, and it predicts the divergence
+          between two actions’ outcomes with 43.3% lower error.
+      - evidence_id: A24
+        quote: WorldReforge outperforms Reforge in both groups; on unseen assets,
+          object ADE falls by 35.02% and PSNR rises by 4.44 dB relative to Pretrained.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 仅用模拟交互后训练后，Cosmos3 Nano WorldReforge 相对预训练模型在 DROID 和 Reforge-Real 上的
+        PSNR 分别提高 1.04 dB 和 0.68 dB，两个域的 SSIM 也提高；作者据此支持的是现实视频视觉预测的迁移，而不是直接报告真实机器人控制收益。
+      evidence_ids:
+      - A24
+      evidence:
+      - evidence_id: A24
+        quote: Cosmos3 Nano WorldReforge increases PSNR over Pretrained by 1.04 dB
+          on DROID and 0.68 dB on Reforge-Real, with higher SSIM in both domains.
+      - evidence_id: A24
+        quote: Post-training uses simulated interactions alone, yet improves reconstruction
+          in both real-world domains, supporting sim-to-real generalization in visual
+          prediction.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 失败数据组成实验表明，在失败经验占比同为 50% 时，混合收拢夹爪接触与张开夹爪接触，相对仅成功数据训练，分别使这两类条件下的物体 ADE
+        降低 12.2% 和 9.9%；作者据此认为，接触状态多样性具有独立价值。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: At the same 50% failure-experience share, mixing contracted and open
+          contact reduces object ADE by 12.2% and 9.9% in the respective conditions
+          relative to success-only training.
+      - evidence_id: A28
+        quote: These comparisons suggest that contact-state diversity matters even
+          when the overall failure-data proportion is fixed.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 失败经验并非全面替代成功经验：在持握条件下，仅成功数据训练取得最佳物体 ADE、夹爪 ADE 和 PSNR。作者将二者解释为互补信号——成功持握提供抓取状态维持示例，失败接触提供接触诱发变化示例。
+      evidence_ids:
+      - A28
+      - A29
+      evidence:
+      - evidence_id: A28
+        quote: Success-only training gives the best object ADE, gripper ADE, and PSNR
+          under holding.
+      - evidence_id: A29
+        quote: 'Successful and failed experience therefore serve complementary purposes:
+          holding supplies examples of a maintained grasp, while failed contact supplies
+          examples of contact-induced change.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 动作敏感性评估使用 Cosmos3 Nano 的 100 对执行：每对共享初始观测但采取不同动作，以 RDE 衡量预测的两条未来之差与真实
+        RGB 未来之差之间的误差。WorldReforge 的 RDE 相对预训练模型降低 43.3%，相对 Reforge 降低 3.9%。
+      evidence_ids:
+      - A30
+      - A31
+      evidence:
+      - evidence_id: A30
+        quote: 'Table 4: Action-dependent response prediction by Cosmos3 Nano on 100
+          execution pairs. Each pair shares an initial observation but uses different
+          actions.'
+      - evidence_id: A30
+        quote: 'For observed branch futures I^{A},I^{B} and their predictions \hat{I}^{A},\hat{I}^{B}
+          , we define Response Difference Error (RDE) as the mean squared residual
+          between predicted and observed RGB branch differences:'
+      - evidence_id: A31
+        quote: Table 4 shows that WorldReforge reduces response difference error by
+          43.3% relative to Pretrained and by 3.9% relative to Reforge on these pairs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在 Cosmos3 Nano 的 6.4k 片段子集消融中，IA 与 SC 联合监督相对各运动指标上更强的单项监督，将物体 ADE 和夹爪
+        ADE 分别降低 3.2% 和 6.3%；这支持两种监督在该实验设置下的互补性。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: 'Table 5: Ablation on physical supervision for Cosmos3 Nano.'
+      - evidence_id: A32
+        quote: All four variants are post-trained on a 6.4k-segment subset of the
+          Reforge dataset. Joint supervision lowers object ADE by 3.2% and gripper
+          ADE by 6.3% relative to the stronger individual objective for each metric.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 论文将更长时域操作，以及利用后果预测支持闭环机器人控制，列为未来工作；这些不应被视为本文已经验证的能力。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: Future work will extend this framework to longer-horizon manipulation
+          and study how consequence prediction can support closed-loop robot control.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-6e77f052-dc22-491e-87ca-84a2f7a4aa4c
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/report.md
+  report_sha256: 650af9c14599167214d0c79003deac1c99857154b6f42b87a67b76c4a9d12e9d
+  finished_at: '2026-11-30T10:31:08.502236+00:00'
+  production_accepted: false
+- key: arxiv-747a32e30fe3
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 53b7a095e2441e48501f7948c3a99bc7b426c6514ef7e759ec3e08350fa238a8
+    review_sha256: 77f1a8c8e9a1a4cfcf44de2a6a33d0bf695c7fe7e4c9be939fcd8666b0d5d5bb
+    claims:
+    - kind: fact
+      text: VideoCoS 将世界状态拆分为实体、三维几何和相机轨迹，并以可执行场景程序承载；视频推理被定义为不改变状态的读取，视频生成则是编辑或模拟目标状态分量、保持其他分量不变。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: we first formalize the world state as decoupled components (entities,
+          3D geometry, and camera trajectory) instantiated as an executable scene
+          program, and unify video reasoning as state reads (querying the state without
+          changing it) and video generation as state writes (editing or simulating
+          targeted components while keeping the rest fixed).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 该表示由 Python 程序实例化为 Blender 场景，可在指定帧执行；物体几何与相机状态共同决定渲染中的可见性和遮挡。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: It is realized as a Python program P (scene.py) whose execution instantiates
+          a live Blender scene (scene.blend in Figs. 1 and 3) at any frame t , where
+          g_{t} and c_{t} jointly determine object visibility and occlusion during
+          rendering.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: VideoCoS 解耦了场景构建与下游推理：先利用深度、相机姿态和物体轨迹等感知线索迭代构建可复用 Blender 程序，再由独立推理代理仅操作该程序，不读取原始帧或渲染图像，以隔离状态表示本身的作用。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: First, we extract diverse perception cues (such as depth, camera poses,
+          and object tracks) with off-the-shelf perception models [Chen et al., 2026b,
+          Lin et al., 2025, Qwen Team, 2026, Carion et al., 2026], and then a codification
+          agent iteratively writes and refines a Blender program using this evidence.
+          This produces a persistent, executable world representation that is shared
+          and reused across downstream queries and edits. Second, a reasoning agent
+          loads this saved program and operates solely on this representation without
+          accessing raw frames or renders, which amortizes one reconstruction across
+          tasks while isolating performance to the state itself.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 重建流程通过诊断和真实帧对比检查语法、物体碰撞、不合理轨迹以及缺失或悬浮实体，再迭代修复；作者明确指出，通过检查不代表重建准确，因此另行评估状态准确性。
+      evidence_ids:
+      - A20
+      evidence:
+      - evidence_id: A20
+        quote: 'Check: Diagnostics and visual comparisons against the real frames
+          flag invalid syntax, inter-object collisions, implausible trajectories,
+          and missing or floating entities. 3. Fix: The agent edits P to resolve the
+          flagged errors and repeats the cycle until all checks pass or the time and
+          iteration budget is exhausted. Passing these checks does not guarantee an
+          accurate reconstruction, so we evaluate state accuracy separately in Fig.
+          7.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 写入操作受到任务级约束：新视角合成只修改相机，保留物体几何和轨迹；目标条件规划与未来预测则固定相机及已观测几何。这是定向编辑而非任意重生成。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: To preserve factorization, each task specifies which state components
+          may be edited. For NVS, only the camera is changed to match the target poses
+          \hat{c}^{\prime}_{1:T} ; all non-camera scene components, including object
+          geometry and trajectories, remain fixed. For GCP and FP, the camera and
+          the observed geometry ( \hat{g}_{1} or \hat{g}_{1:T} ) must remain fixed.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 研究覆盖七类任务：读取包括物体计数、度量几何、视角推理和出现顺序；写入包括新视角合成、目标规划和未来预测。由于基准没有真实场景程序，实验中的状态均从原始视频推断，而非直接使用真实状态。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: 'Next, we organize existing benchmarks into seven task families probing
+          distinct state components (from T1 to T7 in Fig. 2): four read tasks (object
+          counting, metric geometry, viewpoint, and appearance order) and three write
+          tasks (novel-view synthesis, goal planning, and future prediction). Because
+          benchmarks lack ground-truth programs, every state must be inferred directly
+          from raw video, which allows us to test whether noisy reconstructions still
+          benefit downstream tasks.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 该世界状态的建模范围主要是刚体和场景结构，对人类及非刚体对象着墨较少；作者将原因归于它们难以恢复成可模拟代码。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: Our state mainly covers rigid objects and scene structure and puts
+          less emphasis on humans and non-rigid objects, which are hard to recover
+          as simulatable code.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，三种推理器的视角问答准确率均因可执行状态而提高，其中 GPT 和 Gemini 分别提高 21.9 和 17.5 个百分点；其解释是，将物体和观察者放在统一三维坐标系后，想象视角变化可转化为显式坐标变换。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: On reads (Tab. 2), viewpoint accuracy (View.) improves for all three
+          reasoners, by +21.9 and +17.5 points for GPT and Gemini. A video reasoner
+          must infer the imagined viewpoint or route implicitly, whereas the executable
+          scene keeps objects and observers in one 3D coordinate system, where a viewpoint
+          change is a simple transform.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在所测新视角合成任务中，作者报告 VideoCoS 在全部相机偏移幅度下均领先于扩散基线的两项指标；相机旋转从 42° 增至 128° 时，其物体
+        mIoU 保持在 0.224–0.254。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: In NVS (Tab. 3), a camera write changes only \hat{c} and re-renders
+          the same scene. VideoCoS leads on both metrics at all camera shifts, and
+          its object mIoU stays at 0.224–0.254 from 42^{\circ} to 128^{\circ} while
+          diffusion baselines produce distorted views (Fig. 4).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在 Ego2Act 目标条件规划中，Blender 渲染的 VideoCoS 在短任务与长任务上的任务得分分别为 81.3 和 64.2，均仅次于
+        Seedance-2.0；在未来预测中，其刚体轨迹误差为 11.1，接近 Cosmos3-Super 的 10.3 和 Cosmos3-Nano 的
+        10.5，并低于 MiniMax-H3 的 16.9。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: On GCP (Tab. 4), VideoCoS rendered in Blender has the second-highest
+          task score after the state-of-the-art Seedance-2.0 on both short and long
+          tasks (81.3 and 64.2, Fig. 5). On FP (Tab. 5), its rigid trajectory error
+          is 11.1, close to Cosmos3-Super and Cosmos3-Nano (10.3 and 10.5) and well
+          below MiniMax-H3 (16.9, Fig. 6).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 用 MiniMax-H3 重渲染 Blender 规划可改善部分任务表现：作者报告，相比单独使用 MiniMax-H3，目标条件规划任务得分从
+        54.3 提高到 63.5，Physics-IQ 得分从 38.6 提高到 51.9。这是特定混合方案的结果，并不意味着所有质量维度均改善。
+      evidence_ids:
+      - A27
+      - A30
+      evidence:
+      - evidence_id: A27
+        quote: Re-rendering the Blender plan with full MiniMax-H3 raises its GCP task
+          score from 54.3 to 63.5 and its Physics-IQ score from 38.6 to 51.9.
+      - evidence_id: A30
+        quote: Diffusion does not close this gap, as conditioning full H3 on the Blender
+          plan lowers its GCP physical score from 79.2 to 69.4.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 出现顺序查询暴露了多项状态估计组合后的误差累积：作者报告，所有推理器的历史查询准确率都下降；在 Gemini 的分析中，排序对象数从 2 增至
+        4 时，代码输入准确率下降 20.1 个百分点，视频输入下降 13.5 个百分点，代码相对视频的差距由落后 6.6 扩大至落后 13.2 个百分点。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: History accuracy (Hist. in Tab. 2) drops for every reasoner. An appearance-order
+          answer combines four first-appearance estimates, one per object, each computed
+          from the estimated objects and camera path. We score the sub-orders of k
+          objects inside each Gemini answer (Fig. 7, top left). As k grows, code accuracy
+          falls more steeply than video accuracy (20.1 vs. 13.5 points from k{=}2
+          to k{=}4 ). The gap to video input therefore widens from -6.6 points at
+          k{=}2 to -13.2 at k{=}4 , while the code error stays 1.6 – 1.75\times the
+          video error.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将目标条件规划中的低物理真实性部分归因于状态未表示手部：物体看起来自行运动，VideoCoS 的物理得分为 50.0，在比较方法中最低。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: 4), VideoCoS has the lowest physical score (50.0), since hands are
+          not captured in the state and objects move on their own (Fig. 5).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 未来预测中的刚体控制优势并未转化为整体物理表现领先：作者报告 VideoCoS 的 Physics-IQ 得分为 37.5，低于 Cosmos3-Super
+        的 59.3；非刚体轨迹误差为 9.9，高于其他比较结果的 5.3–8.0，并将此局限归因于所用刚体模拟未能捕捉流体或电磁现象。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: On FP (Tab. 5), its Physics-IQ score (37.5) trails Cosmos3-Super (59.3)
+          and its non-rigid trajectory error is the highest (9.9 vs. 5.3–8.0), since
+          rigid-body simulation cannot capture fluid or electromagnetism.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，将相同感知结果直接以原始 JSON 输入 Gemini 仅得 56.3，低于视频输入的 63.1；作者认为逐帧深度、姿态和掩码是碎片化信息，需要通过工具组织和查询，而非仅靠文本读取完成融合。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: As shown in the bottom left of Fig. 7, the same perception as raw JSON
+          gives Gemini 56.3, below video (63.1). Per-frame depth, poses, and masks
+          are fragments. They cannot be fused by simple reading, while our method
+          uses tools to organize and look up this evidence, outperforming the video
+          input.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在每个房间的三种代码化重建之间，作者观察到问答准确率与被查询属性的准确性相关，相关系数为 0.26–0.56；与视觉相似度的相关性则很弱，LS
+        为 +0.07，DV 为 −0.03。因此论文支持的是任务相关状态准确性的重要性，而非将视觉逼真度视为下游推理能力的充分代理。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: Across the three codified scenes of each room (Fig. 9), QA accuracy
+          tracks the accuracy of the queried attribute ( \rho of 0.26–0.56; Fig. 7,
+          middle) but not visual similarity ( +0.07 for LS and -0.03 for DV).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者在按重建误差分组的分析中报告，尺寸和距离问题具有一定误差容忍度：场景误差低于 10% 时，代码输入比视频高 28.8 个百分点；误差为
+        10–25% 时高 11.3 个百分点，超过该范围则落后。相对方向任务在方向误差不超过 90° 时仍占优。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: For sizes and distances, code input beats video input by 28.8 points
+          when the scene error is below 10% and by 11.3 points at 10–25% error, and
+          loses beyond that. For relative direction, it wins until the direction is
+          off by more than 90∘.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在作者的误差分组分析中，计数和出现顺序只有在对应状态完全正确时才优于视频输入；错计一个物体后落后 8.1 个百分点，交换一对物体顺序后落后
+        21.8 个百分点。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: For counts and orders, it wins only when the scene is exactly right.
+          One miscounted object puts it 8.1 points behind video, and one swapped pair
+          21.8.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 上述误差容忍度分析使用自然发生的重建误差分组，各组包含不同问题，并不是对同一输入进行受控扰动的实验；因此这些阈值应理解为该分组分析中的观察，而非已验证的普适因果边界。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: 'Right: Code and video accuracy within groups defined by naturally
+          occurring reconstruction errors. These groups contain different questions
+          and are not controlled perturbations of the same inputs.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者测得单场景构建 API 成本为 1.52 美元，后续每次查询为 0.033 美元，SpatialClaw 则为每次 0.180 美元；按这些平均成本推算，包含初次构建成本后，从同一场景的第
+        11 次查询起 VideoCoS 更便宜。直接视频推理仍更便宜，为每次 0.011 美元，且该成本比较仅涵盖读取查询，不包括编辑和重渲染。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: Building one scene costs $1.52 in API usage, after which each query
+          costs $0.033, compared with $0.180 for SpatialClaw [Cho et al., 2026]. Using
+          these measured average costs, our cumulative API cost, including the one-time
+          build, becomes lower than SpatialClaw’s from the 11th query to the same
+          scene (Fig. 8).
+      - evidence_id: A33
+        quote: Direct video inference remains cheaper at $0.011 per query. The same
+          state also supports edits and re-rendering, although this cost comparison
+          measures read queries only.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者提出的混合世界模型方向是分工协作：可执行代码维护持久三维场景结构并支持规划，扩散模型承担照片级真实感和非刚体渲染。这是论文基于实验提出的研究建议，而不是已经全面验证的统一解决方案。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: We hope our study motivates hybrid world models that combine the complementary
+          strengths of executable code and diffusion models, where code maintains
+          persistent scene structure and supports planning, and diffusion models handle
+          photorealistic and non-rigid rendering.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-cc1fd875-be76-4f11-a0e0-7f5cd236cb25
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/report.md
+  report_sha256: 8719289f5a572d7c808fc2bf845cc91ec358e7cebd59ba63ed22e15314ea6ac6
+  finished_at: '2026-11-30T10:33:34.510159+00:00'
+  production_accepted: false
+- key: huggingface-blog-57dc05709f8f
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: f689414a2ba506654a313a9f67131bfb65f48ac44c565063ba5d6ba476139a5a
+    review_sha256: 918bf13676eaf56280d68c48a8ed005366e64508f618ac8359107f6b15aca747
+    claims:
+    - kind: author_claim
+      text: 文章转述 LTX 将 LTX-2.5 称为世界模型，并将机器人视为新兴用途；这一定位是厂商表述。
+      evidence_ids:
+      - A10
+      evidence:
+      - evidence_id: A10
+        quote: LTX calls LTX-2.5 a world model, with robotics as an emerging use.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者提出的视频世界模型用途是扩充机器人、汽车和无人机的视觉训练素材，包括难以实拍的罕见或高风险事件；本文相关实验采用真实摄像视频的第一秒作为条件，生成后续内容。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: 'Robots, cars and drones learn from videos of what their cameras see,
+          and a world model can make more of them, including events too rare or too
+          risky to film. So I also tried it on real footage, with the same code: a
+          shot can start from the first second of a real camera clip and invent what
+          happens next.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，单帧条件不足以让模型判断运动速度，因此其真实视频续写实验使用了第一秒视频，而不是仅使用一张图像。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: 'So I also tried it on real footage, with the same code: a shot can
+          start from the first second of a real camera clip and invent what happens
+          next. One frame was not enough, as the model cannot tell from it how fast
+          things move.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在作者描述的 GR1-T2 机器人头部摄像机案例中，真实片段长六秒，内容是左手将盘中的橙子移入托盘；模型只看到动作发生前、双手抬起的第一秒。作者称模型自行生成了抓取，并保持桌面、双手和水果与真实画面一致。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: In the real 6-second clip, the robot's left hand picks an orange from
+          a plate and drops it in a tray. The model only sees the first second of
+          that clip (the hands raised, before anything moves) and invents the rest.
+      - evidence_id: A11
+        quote: 'Same scene, same pick: the model invents the grab on its own, and
+          keeps the table, the hands and the fruit consistent with the real footage.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者还在保持同一秒初始视频不变、只更换提示词的条件下，生成了人类协助机器人共同搬运橙子的替代事件。五次生成中，人的动作和时序不同，作者观察到机器人手臂随之调整，并将这种可由文件和种子复现的多样续写视为训练素材的吸引力。
+      evidence_ids:
+      - A11
+      - A12
+      evidence:
+      - evidence_id: A11
+        quote: 'From the same second, with only the prompt changed, a person leans
+          over and grabs the orange too, and the human hand and the robot hand carry
+          it to the tray together. Five takes, with the real footage first:'
+      - evidence_id: A12
+        quote: 'The person''s gestures and timing differ in each take, and the robot''s
+          arm adapts to them. That is the appeal for training: not one continuation
+          of a clip, but a distribution of them, each reproducible from its film file
+          and seed.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 真实视频条件也会限制提示词的控制效果：在汽车案例中，作者要求车辆加速，但模型仍保持原有速度；作者据此指出，提示词没有覆盖第一秒视频已经隐含的运动状态。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: 'Asked to make the car accelerate instead, the model kept its speed:
+          the prompt does not override what the first second of footage already implies.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 这些示例生成的是提示词条件视频，而不是机器人或汽车控制指令条件视频。作者指出，用于训练的方案需要加入动作条件，并描述了用各自机器人的视频帧与动作数据微调
+        LTX-2.5 预训练检查点的路径。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: 'These videos follow prompts, not the robot''s or car''s commands:
+          a training setup would need generation conditioned on those actions. For
+          that, a team fine-tunes the pre-trained checkpoint of LTX-2.5 on the frames
+          and actions of its own robots.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 跨镜头一致性依赖显式视频帧条件，而非仅靠提示词：作者用 from 指定从先前镜头末尾帧开始，用 to 指定结束于后续镜头开头帧。按作者经验，使用上一镜头的最后一帧可维持主体外观，使用最后
+        25 帧（一秒）还可延续运动。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: 'Shots are chained with two keys. This chaining is the point, since
+          prompts alone do not keep a subject from one shot to the next: from : the
+          shot starts from the last frames of an earlier shot. Starting from the earlier
+          shot''s last frame keeps a subject''s look across a cut; starting from its
+          last 25 frames (1 s) also continues the motion. to : the shot ends on the
+          first frames of a later shot, so that it leads into it.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 实现上，三个 diffusers 管线共享 LTX-2.5 模型：LTX2Pipeline 负责纯提示词生成，LTX2ConditionPipeline
+        负责以其他镜头帧作为起始或结束条件的生成；两者先执行八步，再由 LTX2LatentUpsamplePipeline 将潜变量放大两倍，最后执行三步。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: 'On the diffusers side, three pipelines share the models of LTX-2.5
+          . LTX2Pipeline makes the shots from their prompt alone, and LTX2ConditionPipeline
+          makes the shots that start or end on frames of another shot. These two follow
+          the two-stage distilled recipe of the model card: 8 steps, then the third
+          pipeline, LTX2LatentUpsamplePipeline , upscales the latents ×2 before 3
+          final steps.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告了主体与场景连续性的失败案例：早期狐狸影片试图在一个镜头内从森林移动到湖边，模型却生成了交叉溶解转场，并变成另一只狐狸。因此，这里的跨帧生成不能被视为已解决主体身份和场景迁移一致性。
+      evidence_ids:
+      - A9
+      evidence:
+      - evidence_id: A9
+        quote: 'A film needs more than prompts. Prompts alone do not keep a character,
+          or a mountain, from one shot to the next, so shots start or end on frames
+          of other shots. Each shot also stays in one place: when a shot in an early
+          version of the fox film took the fox from the forest to the lake, the model
+          made a cross-dissolve to another fox.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将当前影片用途限定在草稿层面：细节错误要求每个新镜头生成多个候选；各镜头独立生成声音，音量均衡并不带来跨镜头声音连续性；模型单镜头时长上限为
+        20 秒。
+      evidence_ids:
+      - A10
+      evidence:
+      - evidence_id: A10
+        quote: 'What keeps it at drafts: The model still gets details wrong, so each
+          new shot needs several takes. Each shot makes its own sound. The film evens
+          out the background level, but the sound does not carry over from one shot
+          to the next. A shot lasts at most 20 s, the model''s limit.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Trainium3 部署需要同时解决模型容量与计算图容量问题：作者称 Transformer 无法放入单个 NeuronCore，张量并行还受
+        32 个注意力头限制；序列并行将单个片段分配到整机 64 个 NeuronCore 中的 32 个，并通过缩小每个核心的计算图，使 2048×1024
+        生成能够加载运行。
+      evidence_ids:
+      - A9
+      evidence:
+      - evidence_id: A9
+        quote: Sequence parallelism is how one clip uses the machine. Tensor parallelism
+          is imposed by memory (the transformer does not fit on one core) and capped
+          by the 32 attention heads. Splitting the sequence over more cores is what
+          puts 32 of the 64 NeuronCores on a single clip, and what made 2048×1024
+          possible at all, by shrinking each core's graph until it loaded.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在模型已加载的条件下，使用半台实例生成一段带声音、2048×1024 分辨率、时长十秒的视频耗时 22 至 23 秒；这一稳态时延不包括约三分钟的模型加载，且首次生成片段需要约
+        80 秒。
+      evidence_ids:
+      - A10
+      evidence:
+      - evidence_id: A10
+        quote: On the performance side, once the models are loaded, a 10-second 2048×1024
+          clip with sound takes 22 to 23 s. That rivals LTX's paid API, on half of
+          the instance. A service would keep its processes up, as they take about
+          3 minutes to load the models, and 80 s for their first clip.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 性能比较并非同条件 CUDA 实测：作者没有采用 LTX 宣称的四张 B200 GPU 生成十秒 720p 视频耗时 6.8 秒这一数字，因为缺少测量细节；最终参照的是
+        LTX 所称在线 API 生成十秒 1080p 视频耗时 23.7 秒。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: The only one is LTX's claim of 6.8 s for a 10-second 720p clip on four
+          B200 GPUs, with no detail on how it was measured. So I set CUDA aside and
+          compared with LTX's online API instead, which LTX says makes a 10-second
+          1080p clip in 23.7 s.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-921994a0-428e-4691-8e4f-ea91c3a85c10
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/report.md
+  report_sha256: 35376445e4388a6642878d6896a70b976aa41d162433185c8935fe025f5a782d
+  finished_at: '2026-11-30T10:35:07.314313+00:00'
+  production_accepted: false
+reserved_calls: 12
+completed_calls: 12
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 13827
+  output_tokens: 4049
+  total_tokens: 17876
+- input_tokens: 17481
+  output_tokens: 2402
+  total_tokens: 19883
+- input_tokens: 13740
+  output_tokens: 4104
+  total_tokens: 17844
+- input_tokens: 17957
+  output_tokens: 2614
+  total_tokens: 20571
+- input_tokens: 12482
+  output_tokens: 4075
+  total_tokens: 16557
+- input_tokens: 16135
+  output_tokens: 2353
+  total_tokens: 18488
+- input_tokens: 13143
+  output_tokens: 3457
+  total_tokens: 16600
+- input_tokens: 16180
+  output_tokens: 1884
+  total_tokens: 18064
+- input_tokens: 13066
+  output_tokens: 4176
+  total_tokens: 17242
+- input_tokens: 16837
+  output_tokens: 2285
+  total_tokens: 19122
+- input_tokens: 5075
+  output_tokens: 2634
+  total_tokens: 7709
+- input_tokens: 7366
+  output_tokens: 1426
+  total_tokens: 8792
+monthly_reserved_calls: 100
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/world-model/research-batches/world-model-20261130-0900/receipt-attempt-1.yaml
+finished_at: '2026-11-30T10:35:07.742552+00:00'
+weekly_budget:
+  slot: 20261130-0900
+  reserved_calls: 35
+  limit: 100

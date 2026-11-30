@@ -1,0 +1,921 @@
+schema_version: 2
+mode: codex_insight_admission
+topic: world-model
+cycle_id: world-model-20261130-0900
+candidate:
+  evidence_gate: original_quotes_v1
+  insights:
+  - body: 综合这些评估，我们推断，面向长期交互的模型选型应单独验证重访记忆，不能仅凭外观一致性判断其持久性；这一推断适用于需要返回既有场景的使用情境。
+    citations:
+    - quote: 'Evaluating 12 interactive world models reveals distinct capability profiles:
+        models with similar appearance consistency differ substantially in revisit
+        retention, while accurate camera responses can coexist with weak physical
+        and causal validity.'
+      source_id: R2
+    source_ids:
+    - R2
+    title: 研究洞察 1
+  - body: 我们推断，可执行世界状态的重建目标宜按下游任务所需信息制定，而非统一追求渲染相似度；这一判断限于 VideoCoS 所研究的状态推理任务。
+    citations:
+    - quote: (3) Executable states outperform raw perception inputs, and their effectiveness
+        in reasoning depends on the accuracy of task-relevant information rather than
+        visual fidelity.
+      source_id: R6
+    source_ids:
+    - R6
+    title: 研究洞察 2
+  outcome: ready
+  report:
+    body: 'WorldReforge 作者在失败接触的模拟评估中发现，五个预训练动作条件模型的物体运动误差，相对复制首帧的静态基线最多降低10.4%，其中两个模型反而更差。
+
+
+      在 Cosmos3 Nano 上，WorldReforge 将两个动作所致结果差异的预测误差降低43.3%，这是动作响应辨别能力的特定评估结果。
+
+
+      AFFECT 作者报告，在 DROID 上，世界模型与真实机器人策略成功率的皮尔逊相关系数由0.47升至0.79。
+
+
+      LongWM-Bench 对12个交互世界模型的评估表明，外观一致性接近的模型，其重访记忆保持能力仍可能显著不同。
+
+
+      MemoRenderer 在引擎提供几何信息的条件下，通过跨视角和物体运动的表面对应关系检索历史图像块，其外观一致性优于相同条件下的可学习记忆基线。
+
+
+      ShowNow 在 ViZDoom 中的完整部署，相对原生分块 SolarWM-FT 部署，将输入到显示的中位延迟从620毫秒降至208毫秒。
+
+
+      VideoCoS 作者发现，可执行状态在需要结合多个带噪状态估计，或依赖手部交互、流体和照片级真实感的任务中仍有不足。
+
+
+      NoPeWorld 作者报告，在六个视频世界模型上，物理违规率的平均值从74%降至16%。'
+    claims:
+    - citations:
+      - quote: On our simulated evaluation, five pretrained models from three families
+          [37, 13, 29] achieve object-motion error at most 10.4% lower than a static
+          baseline that copies the first frame, and two are worse (Tab. 1).
+        source_id: R1
+      source_ids:
+      - R1
+      text: WorldReforge 作者在失败接触的模拟评估中发现，五个预训练动作条件模型的物体运动误差，相对复制首帧的静态基线最多降低10.4%，其中两个模型反而更差。
+    - citations:
+      - quote: On Cosmos3 Nano, WorldReforge reduces object ADE by 28.2% overall and
+          by 35.0% on objects unseen during post-training, and it predicts the divergence
+          between two actions’ outcomes with 43.3% lower error.
+        source_id: R1
+      source_ids:
+      - R1
+      text: 在 Cosmos3 Nano 上，WorldReforge 将两个动作所致结果差异的预测误差降低43.3%，这是动作响应辨别能力的特定评估结果。
+    - citations:
+      - quote: On DROID, the Pearson correlation between policy success rates in the
+          world model and on the real robot rises from 0.47 to 0.79, alongside up
+          to 23% lower FVD.
+        source_id: H1
+      source_ids:
+      - H1
+      text: AFFECT 作者报告，在 DROID 上，世界模型与真实机器人策略成功率的皮尔逊相关系数由0.47升至0.79。
+    - citations:
+      - quote: 'Evaluating 12 interactive world models reveals distinct capability
+          profiles: models with similar appearance consistency differ substantially
+          in revisit retention, while accurate camera responses can coexist with weak
+          physical and causal validity.'
+        source_id: R2
+      source_ids:
+      - R2
+      text: LongWM-Bench 对12个交互世界模型的评估表明，外观一致性接近的模型，其重访记忆保持能力仍可能显著不同。
+    - citations:
+      - quote: Code-driven retrieval uses these correspondences to select historical
+          patches as memory context, achieving better appearance consistency than
+          learnable memory baselines under the same conditioning.
+        source_id: R3
+      source_ids:
+      - R3
+      text: MemoRenderer 在引擎提供几何信息的条件下，通过跨视角和物体运动的表面对应关系检索历史图像块，其外观一致性优于相同条件下的可学习记忆基线。
+    - citations:
+      - quote: In ViZDoom, the complete ShowNow deployment reduces median input-to-display
+          latency from 620 to 208 ms relative to the native-block SolarWM-FT deployment.
+        source_id: R4
+      source_ids:
+      - R4
+      text: ShowNow 在 ViZDoom 中的完整部署，相对原生分块 SolarWM-FT 部署，将输入到显示的中位延迟从620毫秒降至208毫秒。
+    - citations:
+      - quote: (2) They fall short when answers combine several noisy state estimates
+          (e.g., object order) or depend on physical realism, such as hand interaction,
+          fluids, and photorealism.
+        source_id: R6
+      source_ids:
+      - R6
+      text: VideoCoS 作者发现，可执行状态在需要结合多个带噪状态估计，或依赖手部交互、流体和照片级真实感的任务中仍有不足。
+    - citations:
+      - quote: Despite its simplicity, NoPeWorld substantially reduces the physical
+          violation rate, averaged over six video world models, from 74% to 16%.
+        source_id: H5
+      source_ids:
+      - H5
+      text: NoPeWorld 作者报告，在六个视频世界模型上，物理违规率的平均值从74%降至16%。
+    source_ids:
+    - R1
+    - H1
+    - R2
+    - R3
+    - R4
+    - R6
+    - H5
+    title: 综合研究报告
+  topics:
+  - angle: 待确认选题：失败接触与成功持握的数据配比，如何影响机器人世界模型对接触响应的学习？
+    audience: 读者待确认
+    citations:
+    - quote: 'Controlled data studies show that failed contact and successful holding
+        teach complementary physics: failed contact teaches how objects respond, and
+        holding teaches how a grasped state persists.'
+      source_id: R1
+    source_ids:
+    - R1
+    title: 待确认选题 1
+  - angle: 待确认选题：细粒度自回归交互在降低响应延迟时，会付出怎样的长期一致性代价？
+    audience: 读者待确认
+    citations:
+    - quote: Fine-grained autoregression also brings fidelity and long-horizon consistency
+        trade-offs.
+      source_id: R4
+    source_ids:
+    - R4
+    title: 待确认选题 2
+bundle:
+  topic: world-model
+  cycle_id: world-model-20261130-0900
+  sources:
+  - title: 'Beyond the Happy Path: Generalizing Robot World Models from Simulated
+      Failures'
+    url: https://arxiv.org/abs/2611.33925v1
+    source_id: paper-6e77f052-dc22-491e-87ca-84a2f7a4aa4c
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/Beyond-the-Happy-Path~arxiv-765e3b115f7c.md
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.md
+    published_at: '2026-11-25'
+    research_date: '2026-11-30'
+    coverage: full_text
+    id: R1
+    role: current
+  - title: 'LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon
+      Interaction'
+    url: https://arxiv.org/abs/2611.36088v1
+    source_id: paper-b1ce19af-a09a-4db2-944f-10fb2ba4eb20
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/LongWM-Bench~arxiv-a5402c9483d6.md
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-a5402c9483d6/original.md
+    published_at: '2026-11-26'
+    research_date: '2026-11-30'
+    coverage: full_text
+    id: R2
+    role: current
+  - title: 'MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned
+      Memory'
+    url: https://arxiv.org/abs/2611.37359v1
+    source_id: paper-68c05352-ee32-4f64-9c83-d92fa321cb50
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/MemoRenderer~arxiv-67caefdc7e28.md
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-67caefdc7e28/original.md
+    published_at: '2026-11-27'
+    research_date: '2026-11-30'
+    coverage: full_text
+    id: R3
+    role: current
+  - title: 'ShowNow: Fine-Grained Speculative Streaming for Responsive World Models'
+    url: https://arxiv.org/abs/2611.34693v1
+    source_id: paper-b77a5f76-2710-49a2-abb7-1ba55bfaae77
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/ShowNow-Fine-Grained-S~arxiv-08d0d4073138.md
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.md
+    published_at: '2026-11-25'
+    research_date: '2026-11-30'
+    coverage: full_text
+    id: R4
+    role: current
+  - title: 'Taking Trainium3 to the Track: Generating Videos with LTX-2.5'
+    url: https://huggingface.co/blog/video-trainium3
+    source_id: blog-921994a0-428e-4691-8e4f-ea91c3a85c10
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/Taking-Trainium3-to-th~huggingface-blog-57dc05709f8f.md
+    original_path: collection/world-model/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/original.md
+    published_at: '2026-11-27'
+    research_date: '2026-11-30'
+    coverage: full_text
+    id: R5
+    role: current
+  - title: 'VideoCoS: When Do Executable World States Help Video Reasoning and Generation?'
+    url: https://arxiv.org/abs/2611.35375v1
+    source_id: paper-cc1fd875-be76-4f11-a0e0-7f5cd236cb25
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/VideoCoS~arxiv-747a32e30fe3.md
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-747a32e30fe3/original.md
+    published_at: '2026-11-26'
+    research_date: '2026-11-30'
+    coverage: full_text
+    id: R6
+    role: current
+  - title: 'Learning What Actions Change: Action Effect Matching for Dynamics-Faithful
+      World Models'
+    url: https://arxiv.org/abs/2611.25980v1
+    source_id: paper-39555935-3eea-49dc-ab0e-8d4d06768734
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/本文研究机器人视频世界模型的动作忠实度~arxiv-6c1cde3e03e1.md
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.md
+    published_at: '2026-11-19'
+    research_date: '2026-11-23'
+    coverage: full_text
+    id: H1
+    role: history
+  - title: 'WorldRuler: Interactive World Modeling under Configurable Rules'
+    url: https://arxiv.org/abs/2611.24869v2
+    source_id: paper-3f95b6a1-50f1-4f8a-9045-f8ba0b0976ed
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/WorldRuler-研究的是可配置规则下的~arxiv-5533775e747c.md
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-5533775e747c/original.md
+    published_at: '2026-11-18'
+    research_date: '2026-11-23'
+    coverage: full_text
+    id: H2
+    role: history
+  - title: 'WM^MLLM: Turning MLLMs into World Models'
+    url: https://arxiv.org/abs/2611.24193v1
+    source_id: paper-3a125aef-1091-4f34-b96b-4cb19e2d449e
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/WM-MLLM-将交互式世界建模组织为显式视~arxiv-ed0b5029faa9.md
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-ed0b5029faa9/original.md
+    published_at: '2026-11-18'
+    research_date: '2026-11-23'
+    coverage: full_text
+    id: H3
+    role: history
+  - title: 'StrideWorld: Benchmarking Scene Rigidity and Action Consistency in Interactive
+      Video World Model'
+    url: https://arxiv.org/abs/2611.24408v1
+    source_id: paper-e6783de9-ae8a-444e-9227-2f108cf574d9
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/StrideWorld-是面向交互式视频世界~arxiv-145446ba5ea7.md
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-145446ba5ea7/original.md
+    published_at: '2026-11-18'
+    research_date: '2026-11-23'
+    coverage: full_text
+    id: H4
+    role: history
+  - title: Non-penetrating World Models
+    url: https://arxiv.org/abs/2611.27963v1
+    source_id: paper-6ecbd927-28f8-44ad-a5f6-da61a77b72e2
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/Non-penetrating-World~arxiv-7fe4262b0bd2.md
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/original.md
+    published_at: '2026-11-20'
+    research_date: '2026-11-23'
+    coverage: full_text
+    id: H5
+    role: history
+models:
+  generation: gpt-6.1-sol
+  review: gpt-6-astra
+review_policy: advisory_review
+review:
+  checks:
+  - location: report.claims[0]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[1]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[2]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[3]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[6]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 0
+  - location: insights[0]
+    evidence_status: supported
+    citation_index: 0
+  - location: insights[1]
+    evidence_status: supported
+    citation_index: 0
+  - location: topics[0]
+    evidence_status: supported
+    citation_index: 0
+  - location: topics[1]
+    evidence_status: supported
+    citation_index: 0
+input_hashes:
+  collection/world-model/world-model-20261123-0900/items/arxiv-145446ba5ea7/original.md: 674cd1a7262ac1493536a2c1a145014d34a69c4aa338e36a3e1100f6bec26ede
+  collection/world-model/world-model-20261123-0900/items/arxiv-145446ba5ea7/original.yaml: 1801760a3c8fc28941363070413dff5eefdaa79af58df313de398a8ef7067f30
+  collection/world-model/world-model-20261123-0900/items/arxiv-145446ba5ea7/original.yaml.sha256: d300516f2c70a07401446b2dcee5b452f1c85dbb44ca09a308b8e20808124568
+  collection/world-model/world-model-20261123-0900/items/arxiv-5533775e747c/original.md: c9841d011c64d8816e3d825aadfa297a74439f013ebfd36f13d8325227fcea61
+  collection/world-model/world-model-20261123-0900/items/arxiv-5533775e747c/original.yaml: 5cdd50d5e2f01b5231ce1651b5d7eb4da1d7d3344aa3714170eaf2486c733dd2
+  collection/world-model/world-model-20261123-0900/items/arxiv-5533775e747c/original.yaml.sha256: 99892a856bf1fab0d0603a88f5e0516ea9f078d2bfb864118c7eede2ca8c71cf
+  collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.md: 3f3c8da05f785128f7763824266e51982028ded63ac302c4b18630d130242448
+  collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.yaml: cac816eb04d90ba1e4d032e7f029e67cf781be08158e0e3714c0740cd5bd8622
+  collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.yaml.sha256: e8eeafffabc423b8ce1c33b9c2edba6fe4e3ae31eb2f57006f6431a01d905263
+  collection/world-model/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/original.md: e4a63ae8bf38d929cbef975b20f1ecc4ce53a74486218a8e96c9cdc175aa3a13
+  collection/world-model/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/original.yaml: 64dc42b00757643f82343fdfd889e5098d6d3585886e6bf0abdbc0b3147f5b7e
+  collection/world-model/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/original.yaml.sha256: 2c75db0376807c5d96c1fef57b6ead36671e0b6a7776261b0d1ddcdf074c9c3f
+  collection/world-model/world-model-20261123-0900/items/arxiv-ed0b5029faa9/original.md: 4b09f45d7d416fb228ac8528e7c30c5ab010dc3c3027aed0bfe04f4c8646b067
+  collection/world-model/world-model-20261123-0900/items/arxiv-ed0b5029faa9/original.yaml: bc8f179881df6ae2d06ac805df96ae111b23c948fe15e9392d7fb36ac61cc431
+  collection/world-model/world-model-20261123-0900/items/arxiv-ed0b5029faa9/original.yaml.sha256: f8ce85e72546573ba43928c09b247cbc2e0198224bba888f555f244fc72bb126
+  collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.md: b9ecd4b535576008f0400cfe948f7b8d22823dd6562ab74c989d5ee6f867dfe1
+  collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.yaml: 3967586bfa20692fcc2e01b9fe2d2bae147a6f3ae792497ffc07c89eb42bb96e
+  collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.yaml.sha256: 509d26683fd6ce0d33f641476b599cbfd06f2f323c3ae26f4ce2d697b3d1e327
+  collection/world-model/world-model-20261130-0900/items/arxiv-67caefdc7e28/original.md: 6a0764c9c3bec1605f6430606682d1b4527add29dd3feb5b28b217abf070c6d9
+  collection/world-model/world-model-20261130-0900/items/arxiv-67caefdc7e28/original.yaml: a22b69695e6e9b4c50d8f75fe0c0c2f1c61182d7ef87a3de130e23cccc5cc023
+  collection/world-model/world-model-20261130-0900/items/arxiv-67caefdc7e28/original.yaml.sha256: dcefc3a3d9514732bda4559b548227da644c4d7b6935dc744d4452608bf7d23c
+  collection/world-model/world-model-20261130-0900/items/arxiv-747a32e30fe3/original.md: 8f72f4cefbd7f8ec864422de866408f91b313dcacc16d5c274d13129386b877f
+  collection/world-model/world-model-20261130-0900/items/arxiv-747a32e30fe3/original.yaml: cc13f21b683fc215fce454affa4d3ddb5a0f7cc621cbcafd0546110bffbf4855
+  collection/world-model/world-model-20261130-0900/items/arxiv-747a32e30fe3/original.yaml.sha256: b8778e8c209aa0b0fffd4665b343a24c58b4639384b0a3fa3f117486e6b4cad0
+  collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.md: f3f02a9c6a3f89cf733759962f345ecea8b86dfecddba0b780b9a5aaf086430b
+  collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.yaml: b339c7a12ebdf08729c36d48456ad548b7d5d0807b590c2cc6f3230729173983
+  collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.yaml.sha256: 233a6c454c4b9175110d1041dbf3a75252d9801ac9a4dd5514aeca08665eba12
+  collection/world-model/world-model-20261130-0900/items/arxiv-a5402c9483d6/original.md: d02ab3975b2ca9ed3ee6a60d176bad1db3832828c00561eda1723c0e1f1a5fb7
+  collection/world-model/world-model-20261130-0900/items/arxiv-a5402c9483d6/original.yaml: d1fadc6364a44928be818fef025f08499410b0bf748020f8438b759ee7faca81
+  collection/world-model/world-model-20261130-0900/items/arxiv-a5402c9483d6/original.yaml.sha256: 1cfec1cf4b9b3c94255311c0e6a746004e0747c5482fad7343ee76a3d4b93f40
+  collection/world-model/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/original.md: 83de40825b657f7d46854ed392ba2d0f2f0aa907c982ee44358cc6ec362a2841
+  collection/world-model/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/original.yaml: ac771f173a4dfb5e853ab7c6e5a89c392a59c3d567fdeb1542a56133b555a6d8
+  collection/world-model/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/original.yaml.sha256: 0289767542b1d8a2009a02cab525765678560de0046dec214b605ecaf8c3fc57
+  config/local/automation/world-model-20261130-0900/topics.yaml: c941fb03f88265dc7c3f6fe4aaab2ab4b26f7c83deb804e9f061d4f52a3cef19
+  reports/test/world-model/cycles/world-model-20261123-0900/configs/research.yaml: 3e086655eefc8121256d4d7d31e4522c815f256bbff4946ac586ee7b5aa92623
+  reports/test/world-model/cycles/world-model-20261123-0900/configs/research.yaml.sha256: 168dc43b3a9206a976f52e9e0c2372b021a62cf7eb6389c2228f9fbb258d2d59
+  reports/test/world-model/cycles/world-model-20261130-0900/configs/research.yaml: 67bab109ba5b5f91afaa9b6c45ed32a390dbef914f366065e174d8d03a49adb6
+  reports/test/world-model/cycles/world-model-20261130-0900/configs/research.yaml.sha256: 14a117a0ab0f06ec8f9685f5758cd589c8f6cbb39222f64372dde377b391f378
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000001.yaml: fffff65e8f61f8b6976ade9ded44f05d7172e34e15a8ed8901f2b5cbd54c96e5
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000001.yaml.sha256: 8ecbfa76e4aed14f4403e41950b21fc35f2da508f95fe1300d67a09c66001250
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000002.yaml: 0d82e5c9cacd2448e201ad137b2a12069ef6c59bfeb6c57ddc14705a5958394e
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000002.yaml.sha256: 3634f5ae6114dbacfa4df727b9b3b89b25b522ceb4c97e4e26b3cf0e9b95354f
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000003.yaml: 01a01c952572c533b4e4c7d6798dbc03107ea5c94de6d22759e9de33a6aae5c4
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000003.yaml.sha256: aa89c5d1f00f9f63d6311c13007c8bd994d401b28147e3a137f7ee45ee89df60
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000004.yaml: 67c72e6b25248bb93390645a6a77b26da6384fc4c80d7a53a7fa619a0f4410ac
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000004.yaml.sha256: f82356265f102fe042bb715951b09dd9415c122894246e0c75e9fed8b0786c96
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000005.yaml: 293e616f17197784d49ea3fc44e4e0ec19961a7e5d93437387e08f5e54f24369
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000005.yaml.sha256: 7c2b5333611bee8ba45fcf5d2bd6d3bc7be564ce0f95bec71a4af01e2f293915
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000006.yaml: b41bd12c7fd429f2763e479e055c8a577b9353f516f95eb3ecdecc6149ccdd6b
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000006.yaml.sha256: 7ac45d9799ceda13b34b14c03eb23745af1d38a6643f30e1ac7bc5d45677713a
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000007.yaml: d9bdd55b74ef2104efed8e341945f1dcdef70cec77b9ee4c5eea6f50dd14da2a
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000007.yaml.sha256: 825c1e4b2ef1536c50f4f6751ed61f2f517af92241f35031f9c8aa863caec02e
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000008.yaml: 03ccf05f8a4c94fc748719656a2750fbc05042e64ac7bbda392bac6f4780e7be
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000008.yaml.sha256: d3155057703cff3e08faf9c8cb013b6eb49dfa0b23e76b0a643f3259bac983b6
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000009.yaml: cb7690869cdb759bba797d1d8f791b6309307fe5fe6d0bbc9c1c049452db9500
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000009.yaml.sha256: c34c792f862235386648f81b61a7da3eec476359a6f081ff4658481c707f764c
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000010.yaml: dfa994fae36d831a16e814d9d642798d1688ecda0c994f0380e3dfb22f5cb41b
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000010.yaml.sha256: 4f4ad3a60c42222b49740b01d215dac35457b435a0012ed0c1798225328ac272
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000011.yaml: ed4de833d5ee091766f88aca1405eb5e3e99ba049b236788aa3641db2cbf0673
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000011.yaml.sha256: 350ff9071c043f3d8771529eddd65b76c6715af9de98778e7208aa46c1dc632b
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000012.yaml: 48b66145f81c18ad508f73007670efcc62bfcd2e4048974235f050911e744148
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000012.yaml.sha256: cdf33f00b6fbf446fae14cb19de8062442542d6215955eb7ee02a80debfc97df
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000013.yaml: b0ce40fc26a84d81f8d42e080f73ad70e54997c0055bbb0f85cb134607f91d34
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000013.yaml.sha256: 14945b96f1b0862fdbc25ea603a61ed5b7c11bd841f0e7937ad07744e41ff55a
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000014.yaml: c783bcb48e545ac2e170207cad24a36ae4a3e90d397224a13bfdae3e63fda96e
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000014.yaml.sha256: 9072d848eba2d5f382abe1d9d00c23af56419a30bf5a43e9cca99c561238b935
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000015.yaml: c6fabfdb8f1b4f9bc9fc8d2e127df3f7bf1ebf24c98d2f1b78a2a9d60f14b79e
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000015.yaml.sha256: dc75144ca12ac6fd406c2bd0eb82c3c04fbe1323a0794885658d4ce71cf5ba75
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000016.yaml: e3c8b9bae5769c3802feb323e59f341478de04d44028fa69c2f7b3d6fffe2a8a
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000016.yaml.sha256: 5af660701ff52b755239c1820c6ff17b8fde54d7374ef855382b5b0ddc3f4518
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000017.yaml: f36f2bfbaa48f709559755df5f4d44f41448c2824b809e42ec3b9b05b083fd58
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000017.yaml.sha256: 5d609d90427c338a1814997ed3498384bdb9f95ccbb92bef0329b34a28a1d00a
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000018.yaml: a00f3d962f5e5ce6e1d2236415fd00b35eabd68c9e608dca1710a1eddd41705c
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000018.yaml.sha256: d76177e59a97febf05584cf891e27c20f0f115e385a4cf7d8ac83fdbae7e547b
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000019.yaml: bbceee1be5e1a5bdc9e46c69af01455a23620a39907a726dd2a8e80081e11098
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000019.yaml.sha256: b94b931f1dee8d67fccde517de2a160f9ed06ce8ae6a71a22fac22469dcdce22
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000020.yaml: 2d23d1925f924447666fdc4c0b62974e40d2b3d647d7cd4ac54293e509c5855a
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000020.yaml.sha256: e5c3fbdead844dba07fa9f7c0d16cd7aab6330c1a66b2765bd479381fd1e96a1
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000021.yaml: a3151af231f65f720176a3449d1eecd706da1b945c5eb4bca9570385f747e163
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000021.yaml.sha256: df15053ee368c94916e61ce58a51cc98ba0b78c3fbca705d1539fe230334b3ad
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000022.yaml: 4dbdccb354195332349402becd0d9a4356a052d4534022ec855d6fc13566dc5e
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000022.yaml.sha256: 1feb5accf2bb3a368260d898a9dca80ed3987ab13358b3758b31582697a2c013
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000023.yaml: 445f71c310c7197c68e36f0ebd012904eda091652749f205e0bcc0662affabc6
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000023.yaml.sha256: ba453e14110dad8ed344c400bd598f42b4d08f22e7d242cbd6e1cea7b5ea9320
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000024.yaml: a2a104dd8ed73b003f295eee0685fd8f6b0a032e57719885cbf04e4e6ee4afbe
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000024.yaml.sha256: cb11edf1a1ad43a14041cb9981ca18dfaa189129a97094a32317e70969b5bc03
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000025.yaml: 6e604b906d3207911ee1d53bd6b4a22b6f779b22509fc679902694c23c9e52d7
+  reports/test/world-model/research-batches/world-model-20261123-0900/events/000025.yaml.sha256: 7fae7c3a02ccd6829118901a83fa2a3fd03843eb720341cf385bff789fff8be4
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/candidate.yaml: a32ebcb97c798bb0871a005f9e16ec956bf45100a6f76e08cc8e1f8f819600b0
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/candidate.yaml.sha256: fd9d2fb29208e0744bef4a6a9dd45acc5231d1ca6c69d00c87bda275dada1a6c
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/checkpoints/research-0.yaml: 904f3caf6f5857008d47478f52cb1b7a9ab768d9a62dea7124b97fac9239d124
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/checkpoints/research-0.yaml.sha256
+  : d96475338c1d7b258a5935752f3ef25b99fdf4018c0cabb7075f59dfb61a4e9d
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/checkpoints/review-0.yaml: d910ed3202e87842bb4d34422a3890b3a2015bdd9191b96e99f17831047da48c
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/checkpoints/review-0.yaml.sha256
+  : a2015281d6b5696704242b8b34c734339cee1cd585dd7fef3bbecab075563580
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/report.md: 687d8046a392e34f779dbbcc96d5bd1a3bf57883e06e7eb67576e6075fdf29d1
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/result.yaml: 34586ebf842114c05dd36a82eca61e0f3a90b74674bad8776a1a2230aa94a17d
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/result.yaml.sha256: c2e8735cbc70def1c9b0111dfaf45bfd7edc28f7402a92b024930465d4797c69
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/summary.yaml: c1edbf2d92d2c085ad29faa853fc450a2b142e7a074ae3dbd6cea171b626d706
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-145446ba5ea7/summary.yaml.sha256: 467eff080f43e3fa17c37fa19e91e8fe8cb32740bddfe72a7040cf141145cb6c
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/candidate.yaml: 804e25b5ffcbd2cd30e3cfa4a8b20227c46b714efdd4ae0d1b7fcb149b12bc90
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/candidate.yaml.sha256: 35267840226fe3ba961f0a75abfc507c49247f8f98f23fbb1b9d6cf7dd8f46b0
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/checkpoints/research-0.yaml: db1215c046dbe110fe94a2fe2e323e3f994d698e6daa7fdaba470505b5f0fe1b
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/checkpoints/research-0.yaml.sha256
+  : 17196a5f08105f5ad1e51e7a4c3abdc21aa57cd8cb07ccef19541cc0c8530b3e
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/checkpoints/review-0.yaml: 9e8427cd9056c93ea85020d0018b798b019e02ce25583f4f5c2ed1a05208c3fa
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/checkpoints/review-0.yaml.sha256
+  : 1c99de4035549e52c4f52f995437084b94050ba3a75546e769213058f9c1dd17
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/report.md: 9c203adda4211e641a8af1564fb504ed7905bb91c85b46a76661e637c8e54036
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/result.yaml: 8effd4673c6726857affb8513e87a12ce564b6832ed6020e31b1981b773fce09
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/result.yaml.sha256: f62d9d651f911caead292129d29e23402e30fff31a3364652953068863b0ea24
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/summary.yaml: f4045acf34635adf6064be3c53031e814ca1c0ec5ec23af6519f63c0138d01a4
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-5533775e747c/summary.yaml.sha256: 7e249c9ac059ea6a1c0f72126e54c206de815940dcb8b865a0fbe435d5955254
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/candidate.yaml: 1a8da65fd44e90d1dca90621010250ee58713e2b75d3c7dfc2b56ff57bf2e53b
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/candidate.yaml.sha256: d907b4ef12df9a01ee6f3af349a025991962e0a1a1c1c8e50096c159f5699148
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/checkpoints/research-0.yaml: f86bb5cddba9612647b4dce24f29f9fe842fbea380fabddf34a25b9a9ebf9d28
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/checkpoints/research-0.yaml.sha256
+  : 992b4a598721cf46639f856fa0738928d3c1e3a4dfe348968756b8016a53cf04
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/checkpoints/review-0.yaml: e36655614215ca9b3f3d093ed23ccc2bd23dcf15115619610a75c63635cfe293
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/checkpoints/review-0.yaml.sha256
+  : d34e1dbccd3633005ef84ecb1fce62484c79ab8fe583c462ee3ec1f8a91a7512
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/report.md: 816813f5143e63d8abf70fd81a5f9b31e8f792f21de93f053afaf2aebe1014c2
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/result.yaml: d7a2946de510f7ed3026326af3174ddd36c0b9596a636d4c1ca357d884111dee
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/result.yaml.sha256: bc8338bc5918940e1430c0da41028213aff4cf87546ac1e22f35fb55c683e271
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/summary.yaml: 585ca1b41b65b4baa9adf36522555e66ef46db7d28ba2f4829c59604210b26ba
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/summary.yaml.sha256: d9f9d9c6691309d56fd0dead4a65b04d7c7c04b2c17748e7d867e283654b54bb
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/candidate.yaml: 86da503f4cdca8372c537bb2e9b024d9de73653e0a4239ad7fe8f02cec117c66
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/candidate.yaml.sha256: 4076a78e467b942225b636ff6029d4a5b728ec37878fcaeb39ee818978ecd6d7
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/checkpoints/research-0.yaml: ccd0f8bff7ba2c969da39af55f442f7ba6011ac645cd054749ea12e7d1dde133
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/checkpoints/research-0.yaml.sha256
+  : 26dcc127fe15baa5b77205c18a32b2fa99323d363e1961e5e1442665e4936b3d
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/checkpoints/review-0.yaml: 290b1055b7ca12f22118a3f4294a3214952470929d22ebfba806945c262bdd5b
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/checkpoints/review-0.yaml.sha256
+  : 61ce59cdbaa746a90eacc621ed683d4ead7b0ee34625e22ad74d85b660429c3c
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/report.md: 1f276da35d521b444e44ed837510070b3b131ba529f7e798eb989abd73ffce4a
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/result.yaml: afa1d85d761b33ecd15833e0a3ea4d5d4f9940466ab06005fc22ff20cdc51932
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/result.yaml.sha256: 6a6e14f622e5baf5409c038d9c129ec8226d2ccca36d0e389c85443f79c881e8
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/summary.yaml: f73b068f4d45e3ccfbfec6cc3e2dfbb7f3586c6db65c0831b1e7e44d7399c502
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/summary.yaml.sha256: d0900750650dd5a725a8f7a73a06e207ebea7e9a360c6b63b43fc9a25272aff3
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/candidate.yaml: a3c3296b9f61dbfbde66f2689b9e082636e345655a36a0575d5d55aa7386ec90
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/candidate.yaml.sha256: 0fa8b2f8bf46a6f8e57be8e2f8a1f9168f00d83de2e7d118124d892569ca1a7f
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/checkpoints/research-0.yaml: df6b88cb79a3e74d3ce1181efcf26a04a2d2e52cb778f0c6edd1a6229ca5cfd8
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/checkpoints/research-0.yaml.sha256
+  : d95ac63e6aa8bbccb75698da88c0db48b0c736632b2bc60c8116bc2902d14309
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/checkpoints/review-0.yaml: e89f0f18dd0924c4dd7c16c3308d950e999723c39ac3295b0d7f124b440c27eb
+  ? reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/checkpoints/review-0.yaml.sha256
+  : 0a8ecb651c2848c1bf987de4873192ab13ca23c4403f721a7a65b605776b9289
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/report.md: fa46e7a98ae975db1e475929d632012f409212175f850360940aea1f0fc5d55b
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/result.yaml: c5ccf085d335b76af2bc0e3698fd24aed021c59f94e4e4c8a428a195811474cf
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/result.yaml.sha256: 27cceb1599bd69841b0f5a7fed8ed4f40382c6ec08322a3bc5064d2eb080da6f
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/summary.yaml: bd0cf5e5ab7914bc58b649a0be63eada458196ba8f7188b400edbf9280f2a706
+  reports/test/world-model/research-batches/world-model-20261123-0900/items/arxiv-ed0b5029faa9/summary.yaml.sha256: 2834063c17e1bd135eff37b13c24c03127e1a42c0f5525dee4de6926e8b11310
+  reports/test/world-model/research-batches/world-model-20261123-0900/manifest.yaml: e788e2686cbea7366a1d8d38bc37217408ae45ba3ead16c8b0de57347b016043
+  reports/test/world-model/research-batches/world-model-20261123-0900/manifest.yaml.sha256: 49ebcf2ca14d039768859fa90b5d6879b314f7fac818330a4d271f787b3889a3
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000001.yaml: 48ae6a8155246acc3b6a82b6a66df2b7bf5c4b422d168ec27d6b20e98b316e22
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000001.yaml.sha256: f80ea05d84b7096f786c0a76f1a54a3072abef312248758d9fc31dff6d7510a9
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000002.yaml: 37f40250dd9a140a71d319e618c3f455a491223bc021e720c209482086b7c1d3
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000002.yaml.sha256: 25d0008ad92f38209d40f8f1ef8ef8113cc81374ba2ba02e38ddcd6d59ebcf45
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000003.yaml: ad803dd05379fc88b5b3d8817b5e8cc6b1f9dbec6f050ca2ff1a0151804b0a32
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000003.yaml.sha256: 177605bdd09f3fa531cdc5d726a54ee5f7945ae14a870bcc1a83c5626195bada
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000004.yaml: 987cdeb64770da8a63b810cc5c9d9a349de35dd793900896136a5633e51e9fda
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000004.yaml.sha256: ff005b1d4622a850c4b7d0d75aa0422e7bb4b249c2a73aa4ffabe900040d133c
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000005.yaml: 064aca01bd48f1db6581d6f576027c3d30452943af8c325d51f353a6710167be
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000005.yaml.sha256: 3418c35b8a0f3197cc0f82dea9f2d1955cb34c262afc002f5231739fb38287ad
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000006.yaml: fa687299259de8a3b1a7b3dbc71010ed20cad47811d2c5a419df8797f999b4fa
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000006.yaml.sha256: 720f8618011c220950c3467c1a7844357aa158842c43d85ffe8b4c2b673e0c4c
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000007.yaml: 2a503b6e39f8e19f269d07e6c3e548bb89c0e36d99302ebdd095af89e985a42a
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000007.yaml.sha256: 62726f03232910b807e359a62e9331202772349b4ff541968282d4ed98eb9228
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000008.yaml: 815a39610bf1837f1ea656b6294a187f6b6dba58782a1f726721630ca7959e1f
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000008.yaml.sha256: 42c9f333c93b8462d519bd9f19460339e59c139b88e47590c4d85909058764fd
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000009.yaml: 098ec801201d35fa3bbad691988c3dbda410f51d1e4764f5313b2f23976c68ad
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000009.yaml.sha256: 0c3ed47de201639a4a477eee87c728f0db5b689296738de34863facb69d1ff3e
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000010.yaml: 1d42e683645d309fb74bea3faeb2f667b0bb8ce97c6fab68554342d1f895a7bd
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000010.yaml.sha256: db12be1a47ec5ffb653bd71f9a8203f434631c9e4d3edbe5543d4911086cd653
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000011.yaml: 9abbf310a0693d20ffe52e84bbfda0e0db3e0e905acf9ec5b1be6a8851812cc7
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000011.yaml.sha256: d19de8bb26639453ef4138f449233b7792eac57f8e29734b941ef79c9e153cb3
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000012.yaml: 1a5e99b34bbe02b34730aeb4ce5ada283ebefd6344925f1accfbe7ed6e083503
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000012.yaml.sha256: c9a63bf83d9ae105300cbf336dfb18a6ac85b5fa06bda17f464a3f3d3c689d37
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000013.yaml: dc64c549a5a633712e15d1aba72a7586679131982a0663e34e0c336bf6adcb17
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000013.yaml.sha256: f01ac774295e1f30e5f679a3a53a0e5806aa9317a18796e645df4af099b2890e
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000014.yaml: ab11ae3792c5689e1c3163e4bcb8695b305f4862474bc3a3040fe2a62117626e
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000014.yaml.sha256: 266241ce6bbc8d6bd436c674d3f4cab3b805857145cbe411dedd340fab3a589e
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000015.yaml: 14b481597c88efe6c22d265cd113b712180589b95f5225cddbe73e53b3a747ab
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000015.yaml.sha256: 88519834e7cfa5b6b7f92aadd8fe4d2b3f878d9416a092f3513b68954e6f58a2
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000016.yaml: 758d3eafeb6fa40fb91e9706784e2d446ba621285138891bed6abe25f1c26853
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000016.yaml.sha256: e9d2adc8295d68de19a641e89d1f0b379d09040c0480ecfae6795c87b67072af
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000017.yaml: 379e6ec7f82537348e7d11559844b10719047c8e2b2abf7d97dac98094a40fcd
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000017.yaml.sha256: 00e9b1e0d182839a5b51ae1c8a036bb1fea93b8f6927e646f678b52eb2066648
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000018.yaml: 30d4e31813d968f2f8df5a2cbc4e8b2181da38c72d188369a02d608748003da1
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000018.yaml.sha256: 0c03580c570744f152612dfe19263353f4fbeb9aa3ef75093ed4f9465e3fd81f
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000019.yaml: 6dd04a1e2eff1b411c5ca31a84031794a217f4f9ea185f122775ce40687a46ff
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000019.yaml.sha256: fab4a3d3d0d9c41962238a698870c2c6bcef51b09d9b412653b13cb8488ee270
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000020.yaml: 26d8070feb5afec51a0bfd243d9c6422426b1be81423f1a0902ffccfe67a6224
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000020.yaml.sha256: 8192fbbeee3eb90c7126fc50baa01afeeee04be7b592ed86951c7abdfc6fa666
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000021.yaml: 7391fffaa56f9ca8d32e21ab484ee40a4ef81c6a776da0a8329793b7b6bba042
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000021.yaml.sha256: c16e9ef5df7bf44ef341d0bab3fe001a7f12998ea358fa8c551f3226db2dcefa
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000022.yaml: 870c9b84126a540abecbc5f1d0869730a22c96644d0510ae1b35745ed260c303
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000022.yaml.sha256: fc4591f8a2a99c0b6ebf9f0da7e47b4ed1f064e57f2d6d4e7e91c3dbd465c37a
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000023.yaml: d3ca296c12758c9a07b6f95adc9636b47461fc9ce355bdafd0c8af44df0b7159
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000023.yaml.sha256: 0ee84e3e822b959629a13ed704b817776147164b27c4ae878614f8283acbfc20
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000024.yaml: c24dc610317161e6413d36fe0fb084c333fc227dbd3ee8ecc55d7b469e5292e1
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000024.yaml.sha256: ea381e1d086f19bc12c4a7bc4f3de08ae182eca33235eed1fc212f8f42e127e3
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000025.yaml: d36f94b6d482cbafe1bd861d941f149b4e1400408941073af057fcd50a57149e
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000025.yaml.sha256: 15074d8d8088e4a4a6d0126b8993e3b0448f668361cd34e8535e0b2386ab50ee
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000026.yaml: c63b55128220a1953494d60c002aa534fdb0129f174010979139d3ab7d8c97b0
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000026.yaml.sha256: c5624ca83744874d457a071fd35686d116478fbfe864bd7ae1a0ba00059a8e11
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000027.yaml: 8c68713c1122bf05d73d732b23a1cf7d99e26ab6d53d1cdd914efb656e84d9bd
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000027.yaml.sha256: 4436b5cadebd2fd52205aea062af84696c894bfc3ca2ea294b02262aca79c8e1
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000028.yaml: f1871f9aeb83143c2a5216055e5e4f391e388faccd06b9bfd6a952562a9c7ba2
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000028.yaml.sha256: cd8d03f456384be9fe39b2b10f2a21429d604983c8c64cc0ca1e6a0ad06469ef
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000029.yaml: b81ad78ee329a84519d1b79baf1183914f8605720f76af15bc5bc879b68a49dc
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000029.yaml.sha256: 1b1fa70d71219ab67058e2db03e4f5474e1f54f5bdc31a3f2c559e921d24f2fc
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000030.yaml: 267855ed023fb4532457517cc31de5e6724ba2e5930214bd824df4e71cc880e4
+  reports/test/world-model/research-batches/world-model-20261130-0900/events/000030.yaml.sha256: 03f3095459d4d7015bd7dff6e45e16aa4668597cf2ce15bede02ca7e732d3592
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/candidate.yaml: 5794b1240d1442661632c248ad16ec0b7b95b76c7bb7ae1537cbb8c063fcddc6
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/candidate.yaml.sha256: 04f288629babf5329b57c31da5dd993d7e18bb58b86d99eea5b504ed448018d6
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/checkpoints/research-0.yaml: eb31e29b452b2690d01afb43171f6a78180e63e37341a959204a8531f75483b0
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/checkpoints/research-0.yaml.sha256
+  : 472672cd18553dedc017cced16930c548f143b817e080da95d345d506250f75e
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/checkpoints/review-0.yaml: 72e2ec889e5affb4857e848fbd29e5b503d0c90dd725bbae0c1c5a5ddc8200dc
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/checkpoints/review-0.yaml.sha256
+  : 2756555cb2fee577e7a2c0a0e4a7aa4c79136df1a116100fd0e58cdde7eb473b
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/report.md: f10bdd4d77d6bbd79fb85570a3e1722eb277c727b14f9b120825f7e0d4ff533e
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/result.yaml: 31eb6e93774166546c64bbb878df2397e2872f8e6457adf72791ce779ba5e3ca
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/result.yaml.sha256: 859415b177dfe387266d3890c1163f9dc7bfd32aab9aa36bc675aa02f586d83f
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/summary.yaml: fb278fe1b1c5d46cbfd74b67d7a721e0ac9acea967ccc868f956b93806baed91
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-08d0d4073138/summary.yaml.sha256: b3bec4e3a81e075e6aa52f78612f88aca6ee24ed5d5b418ee0dce98401dc0ff9
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/candidate.yaml: 4c3eef8c7045314bd337c4b6506e70ddcb7765d7e90b271d61ebc0ad5b68e0e6
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/candidate.yaml.sha256: ade4c871101ed34fa19b47eea17e076414030934e0b5eaec5376b86c91077eef
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/checkpoints/research-0.yaml: 7b7e44fe31845207e2666800a6d40e60805cdbbc6229f9a0951466f11eaecfee
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/checkpoints/research-0.yaml.sha256
+  : afb6b13c45b654fd09825f5feca1e06b9560441a53bc2c306e6c520a0e3968c0
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/checkpoints/review-0.yaml: f89722eb066f66325efca292cf3b868c78c8af5797865c81a6a919bfdd75cb20
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/checkpoints/review-0.yaml.sha256
+  : 18b2244fd50b6274009766546f6d3804e58f03691b540733495c348d32a4ba64
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/report.md: 946b1e8ac4fd9d5f1a85e06e1e8abfdca5f426424d8d21f28a874c17cfc76fbe
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/result.yaml: 99c360afc0250e4de5f4ea1c0407a82e7636ffa40edf5bdc596ebb49cf7e58b6
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/result.yaml.sha256: becadca6dcc53cb3d1e2bfe6d9eea605b3076bfb9118e726880124ee8a05ca37
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/summary.yaml: 384e1621eb85c8e580f36cee9ac972a1a15bfd53b518862b68da6f44169f9401
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-67caefdc7e28/summary.yaml.sha256: 35fb9441408019c246dfab13959fa2cc264982cebcf2543d67c1cf7e9e1b6289
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/candidate.yaml: 8c2580c5b9598933cc5b36d304300b543fb09cb94a1b915ea75ee6ca3dc58470
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/candidate.yaml.sha256: 1588dbb6b7e06a15f57b57880ec39352310756f862c96fa2d3e5a7b7b1eb95cb
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/checkpoints/research-0.yaml: b7f9d9f7be9b67754dc29b9086672d2026970d37571ec278480ba09c5840f26f
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/checkpoints/research-0.yaml.sha256
+  : 55d2ad9f50e133524d08a85ca677babfd1231284e0e83ee7518bfe8e6ea19e4a
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/checkpoints/review-0.yaml: c18484f0f3a68d1eba7b2aeb9c2f7d37014bbe95429a1620d4903dc93742ec72
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/checkpoints/review-0.yaml.sha256
+  : e75a122ab2717dfdc8cdd01b72ecd835080c7ee431f3675669c43c4e910fbc78
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/report.md: 8719289f5a572d7c808fc2bf845cc91ec358e7cebd59ba63ed22e15314ea6ac6
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/result.yaml: e60fbfa0a4d5436adeca46afe92f6f74e2d0b23d3a4ace6fbbb17bc45e6164c8
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/result.yaml.sha256: c027e88b97601abfe84b3a9f5e11e13ce43de172c8ae864124db721b144c11da
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/summary.yaml: 5ff919c50012c527ed7ea0ccc969f870056c75a7c2beb3d62426a6441260296b
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-747a32e30fe3/summary.yaml.sha256: fc2891bbe27b4e656af33eeac0563310a150177df636454648bb1dcb8e85f11e
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/candidate.yaml: 55291518b8c6d9e9af10d3dba9cdb70cb60486dffce081309121406443f3e42c
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/candidate.yaml.sha256: 8a7f0d4fdc78513f5495289adc628e34073a80c6e014fb1589e234c945a7aff7
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/checkpoints/research-0.yaml: 2c4c3a8bda6cb2a7015b20872b1fd092f6462732957574bb4f5dfdd3d0ed566d
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/checkpoints/research-0.yaml.sha256
+  : e6a78841ccb14fe7043fdb4518c4be9263ddb52c7d5547af0908dd91c651e640
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/checkpoints/review-0.yaml: 8fc07585e9101585d243c35561118319e4416ae1c1daf5ff42a267c95d885aa8
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/checkpoints/review-0.yaml.sha256
+  : caeeabe82811b167d5bdabc94f42a322d7829823926a22b2b77de6e653bcef4b
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/report.md: 650af9c14599167214d0c79003deac1c99857154b6f42b87a67b76c4a9d12e9d
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/result.yaml: ba0b5e33f18dbb9e5d72aebc8076d488f30f4eb8d74abdca6abaa19a79579a3a
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/result.yaml.sha256: b48a93bd04a977ff2efc7fe443fc3758df7f2424be200945ca6d4ea5afa2244b
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/summary.yaml: 25c1b01425822c9f8649f396962a8dd44b73e92c77093b4d2e2589ce5a3da69a
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-765e3b115f7c/summary.yaml.sha256: 9171680979896682029a888fbc073ff6898ae8c2661415b17baa4ac67e2d6207
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/candidate.yaml: 41537acf04c1fbc69ca144972b70df86071ea354a604d67b4f7bd3f9a70113a8
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/candidate.yaml.sha256: 49fd1a072061f0323ef9913037e48d3fbdaeeacefede893b0a1b4fa18c3be749
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/checkpoints/research-0.yaml: 986118c69c5db16303f42c8fc51ad77232d63307a9e368f1ea13901a2746afff
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/checkpoints/research-0.yaml.sha256
+  : 7ec708c7dc729335c742b1b5d855648e811d7d1f0110318f1c7c5a18846543d9
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/checkpoints/review-0.yaml: 204bfb5db3d6020355b0d0a8997a68924d073fa3ff8135383f801cef04a4d6ef
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/checkpoints/review-0.yaml.sha256
+  : 8c022d2b11d61928adb1dc55ae0d6f9a5ad4d3329d44d4b02161dba27b9d21b1
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/report.md: dd1694b277322753a831f3325014ccf61be147da286902af4aae59b98b7b068b
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/result.yaml: 0b962608142fc0e56d72fb00590d298a2c0b1b23604e113dda44824f837a49bd
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/result.yaml.sha256: a5a544ce49711f34b5390a22e09a1a22da091d1549066f9d70b40805356fbf6e
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/summary.yaml: bad1e43a40438e70b17104f333d37013fa894f7de029169b1e87c917806f4808
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/arxiv-a5402c9483d6/summary.yaml.sha256: 5ed491e2ffadcadec9741cce03f5b9691752647dfeef2222a2b2672537afcef1
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/candidate.yaml: 83f5f7cfa3604f5631163679f3ba77037ee0b021be61843a37b42fc23138fd8f
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/candidate.yaml.sha256
+  : bd9aa5f397bca8cd8d85b13e5c2ce9df8e5ceea91e168d1a4a3a47ead157ee0c
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/checkpoints/research-0.yaml
+  : 115c6c08f5b098e35913a48260279ad6103691f69eb4f3026cc58f29b39c27e5
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/checkpoints/research-0.yaml.sha256
+  : f23e5e07314b2323f7f0321339f90101f340b44399f3edb88b69b0c56519c763
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/checkpoints/review-0.yaml
+  : e407cabb02f7e885df19a31e1db260014f9007fb3022809dbf4fd43d9c889ee4
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/checkpoints/review-0.yaml.sha256
+  : 7ffc7cba76a1e2791cf63a95ed93e101166d587b293dcd61882c7ac9e9e04a8a
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/report.md: 35376445e4388a6642878d6896a70b976aa41d162433185c8935fe025f5a782d
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/result.yaml: 8db336d63d0ff017479a2981d622e803854ebe632f7c00742eba529a1dacd16e
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/result.yaml.sha256: 9389268444c2704dd7f6c3a11aa041977534334f4358c7f2ce7e7ce1ae12697a
+  reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/summary.yaml: e9ca3563333556e3d7d7da8cfb5d60be286beddb272993b326bace09e193cef3
+  ? reports/test/world-model/research-batches/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/summary.yaml.sha256
+  : 16ce616177d8a669a004a9ab03ccd88f15ee6700ec87f2595e9fd45489e5cf2b
+  reports/test/world-model/research-batches/world-model-20261130-0900/manifest.yaml: 1cbb67e74ee09969e93204574bdc584eb5ffae9c4c5951062133ccae0b5de1b4
+  reports/test/world-model/research-batches/world-model-20261130-0900/manifest.yaml.sha256: c177e889eeee4faa5fa28e8937b92bf540ff2f7c512db05e6101be882d48198a
+  summary/world-model/LongWM-Bench~world-model-20261130-0900/Beyond-the-Happy-Path~arxiv-765e3b115f7c.md: 323714ac4c56c6f7c8531a24d1f076cefd759483113303af4959150bd9570517
+  summary/world-model/LongWM-Bench~world-model-20261130-0900/LongWM-Bench~arxiv-a5402c9483d6.md: ede3d59ee262fe9e4955f00fa4b9455c26d57492a02c95718fb56cede8ed68dd
+  summary/world-model/LongWM-Bench~world-model-20261130-0900/MemoRenderer~arxiv-67caefdc7e28.md: b8db54c2a9546f577f4d168904dfe294f933c563c12cd67c4fa2db1ca447c20e
+  summary/world-model/LongWM-Bench~world-model-20261130-0900/ShowNow-Fine-Grained-S~arxiv-08d0d4073138.md: 82f631e5ff817f45035a93047b01223aca1f8420b51007b5e8a29f50a2cb8c8d
+  summary/world-model/LongWM-Bench~world-model-20261130-0900/Taking-Trainium3-to-th~huggingface-blog-57dc05709f8f.md: 3943c62af9701eaa59c18cd504f0e6e2f4aced3b8565753dd69b8b2102b7692e
+  summary/world-model/LongWM-Bench~world-model-20261130-0900/VideoCoS~arxiv-747a32e30fe3.md: 4a71e9251ab1d487dad66c790869bb907a7a22b2a67e78ac7407c7153ff205be
+  summary/world-model/Non-penetrating-World~world-model-20261123-0900/Non-penetrating-World~arxiv-7fe4262b0bd2.md: 56af9aca8f551d8205ae4f3848627b64f9e9e566cb0d4b888feb448d087b3680
+  summary/world-model/Non-penetrating-World~world-model-20261123-0900/StrideWorld-是面向交互式视频世界~arxiv-145446ba5ea7.md: 446377f75b836837ec6b00c98b0436a4acd0e6e074afe17ff251fd163d14aae8
+  summary/world-model/Non-penetrating-World~world-model-20261123-0900/WM-MLLM-将交互式世界建模组织为显式视~arxiv-ed0b5029faa9.md: 71c04cf50d6726368e3f56fbd9033ae77f88fcf6ab5dfe64fd6a182955d38c6c
+  summary/world-model/Non-penetrating-World~world-model-20261123-0900/WorldRuler-研究的是可配置规则下的~arxiv-5533775e747c.md: 7f6cf1c9873b066e56dc2e9864af57896069ee14d896ee793baf30c87954a3ac
+  summary/world-model/Non-penetrating-World~world-model-20261123-0900/本文研究机器人视频世界模型的动作忠实度~arxiv-6c1cde3e03e1.md: cb0a78177cdb0a8e2013727532a061c4df4659df057b183ca7b9f6bb1a2ff185
+sdk_output_hashes:
+  articles/test/world-model/world-model-20261130-0900/topic-1.md: 6eac2dd790b6b6642b43c845ce599110dd0efc2ba6d1afbec99824a220c9916b
+  articles/test/world-model/world-model-20261130-0900/topic-2.md: 13c907891013c00684bced905f11b9eb102a5ba79edfe9df3a06a1ad44ee94db
+  insights/test/world-model/world-model-20261130-0900/report.md: 3e15bc4a92023dda4cd683a7d26c80d70a00e5170a4503479064aa962969f5e7
+  reports/test/world-model/codex-insight/world-model-20261130-0900/candidate.yaml: 9cb1d9deebd518accd2e41d6554b420fb0358bbfefdfa1f06c3ef0a1632d76db
+  reports/test/world-model/codex-insight/world-model-20261130-0900/review.yaml: f9ea008b9c4694931a7fe42e86c297221f6c72f3e7118a2dc4cd211c76f7f0d2
+configuration_snapshots:
+  config/local/automation/world-model-20261130-0900/topics.yaml: "schema_version:\
+    \ 1\ntopics:\n  world-model:\n    name: world model\n    enabled: true\n    description:\
+    \ 研究与world model直接相关的公开论文和技术文章。\n    scope:\n    - 梳理world model相关的方法、证据、实现与适用边界。\n\
+    \    keywords:\n    - world model\n"
+sdk_accepted_path: reports/test/world-model/codex-insight/world-model-20261130-0900/accepted.yaml
+sdk_proof_paths:
+- reports/test/world-model/codex-insight/world-model-20261130-0900/accepted.yaml
+- reports/test/world-model/codex-insight/world-model-20261130-0900/accepted.yaml.sha256
+- reports/test/world-model/codex-insight/world-model-20261130-0900/candidate.yaml
+- reports/test/world-model/codex-insight/world-model-20261130-0900/review.yaml
+path_scheme: descriptive-v1
+files:
+  insights/world-model/研究洞察-1~world-model-20261130-0900/综合研究报告.md: '---
+
+    schema_version: 2
+
+    topic: world-model
+
+    topics:
+
+    - world-model
+
+    cycle_id: world-model-20261130-0900
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-11-30''
+
+    kind: insight_report
+
+    title: 综合研究报告
+
+    outcome: ready
+
+    ---
+
+
+    # 综合研究报告
+
+
+    WorldReforge 作者在失败接触的模拟评估中发现，五个预训练动作条件模型的物体运动误差，相对复制首帧的静态基线最多降低10.4%，其中两个模型反而更差。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.md)：On
+    our simulated evaluation, five pretrained models from three families \[37, 13,
+    29\] achieve object\-motion error at most 10\.4% lower than a static baseline
+    that copies the first frame, and two are worse \(Tab\. 1\)\.
+
+
+    在 Cosmos3 Nano 上，WorldReforge 将两个动作所致结果差异的预测误差降低43.3%，这是动作响应辨别能力的特定评估结果。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.md)：On
+    Cosmos3 Nano, WorldReforge reduces object ADE by 28\.2% overall and by 35\.0%
+    on objects unseen during post\-training, and it predicts the divergence between
+    two actions’ outcomes with 43\.3% lower error\.
+
+
+    AFFECT 作者报告，在 DROID 上，世界模型与真实机器人策略成功率的皮尔逊相关系数由0.47升至0.79。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.md)：On
+    DROID, the Pearson correlation between policy success rates in the world model
+    and on the real robot rises from 0\.47 to 0\.79, alongside up to 23% lower FVD\.
+
+
+    LongWM-Bench 对12个交互世界模型的评估表明，外观一致性接近的模型，其重访记忆保持能力仍可能显著不同。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-a5402c9483d6/original.md)：Evaluating
+    12 interactive world models reveals distinct capability profiles: models with
+    similar appearance consistency differ substantially in revisit retention, while
+    accurate camera responses can coexist with weak physical and causal validity\.
+
+
+    MemoRenderer 在引擎提供几何信息的条件下，通过跨视角和物体运动的表面对应关系检索历史图像块，其外观一致性优于相同条件下的可学习记忆基线。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-67caefdc7e28/original.md)：Code\-driven
+    retrieval uses these correspondences to select historical patches as memory context,
+    achieving better appearance consistency than learnable memory baselines under
+    the same conditioning\.
+
+
+    ShowNow 在 ViZDoom 中的完整部署，相对原生分块 SolarWM-FT 部署，将输入到显示的中位延迟从620毫秒降至208毫秒。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.md)：In
+    ViZDoom, the complete ShowNow deployment reduces median input\-to\-display latency
+    from 620 to 208 ms relative to the native\-block SolarWM\-FT deployment\.
+
+
+    VideoCoS 作者发现，可执行状态在需要结合多个带噪状态估计，或依赖手部交互、流体和照片级真实感的任务中仍有不足。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-747a32e30fe3/original.md)：\(2\)
+    They fall short when answers combine several noisy state estimates \(e\.g\., object
+    order\) or depend on physical realism, such as hand interaction, fluids, and photorealism\.
+
+
+    NoPeWorld 作者报告，在六个视频世界模型上，物理违规率的平均值从74%降至16%。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/original.md)：Despite
+    its simplicity, NoPeWorld substantially reduces the physical violation rate, averaged
+    over six video world models, from 74% to 16%\.
+
+
+    ## 研究洞察 1
+
+
+    综合这些评估，我们推断，面向长期交互的模型选型应单独验证重访记忆，不能仅凭外观一致性判断其持久性；这一推断适用于需要返回既有场景的使用情境。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-a5402c9483d6/original.md)：Evaluating
+    12 interactive world models reveals distinct capability profiles: models with
+    similar appearance consistency differ substantially in revisit retention, while
+    accurate camera responses can coexist with weak physical and causal validity\.
+
+
+    ## 研究洞察 2
+
+
+    我们推断，可执行世界状态的重建目标宜按下游任务所需信息制定，而非统一追求渲染相似度；这一判断限于 VideoCoS 所研究的状态推理任务。
+
+
+    - [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-747a32e30fe3/original.md)：\(3\)
+    Executable states outperform raw perception inputs, and their effectiveness in
+    reasoning depends on the accuracy of task\-relevant information rather than visual
+    fidelity\.
+
+
+    ## 参考资料
+
+
+    - [Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures](https://arxiv.org/abs/2611.33925v1)
+    · [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.md)
+
+    - [LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon
+    Interaction](https://arxiv.org/abs/2611.36088v1) · [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-a5402c9483d6/original.md)
+
+    - [MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned
+    Memory](https://arxiv.org/abs/2611.37359v1) · [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-67caefdc7e28/original.md)
+
+    - [ShowNow: Fine-Grained Speculative Streaming for Responsive World Models](https://arxiv.org/abs/2611.34693v1)
+    · [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.md)
+
+    - [VideoCoS: When Do Executable World States Help Video Reasoning and Generation?](https://arxiv.org/abs/2611.35375v1)
+    · [已采集原文](../../../collection/world-model/world-model-20261130-0900/items/arxiv-747a32e30fe3/original.md)
+
+    - [Learning What Actions Change: Action Effect Matching for Dynamics-Faithful
+    World Models](https://arxiv.org/abs/2611.25980v1) · [已采集原文](../../../collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.md)
+
+    - [Non-penetrating World Models](https://arxiv.org/abs/2611.27963v1) · [已采集原文](../../../collection/world-model/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/original.md)
+
+    '
+  articles/world-model/world-model-20261130-0900-topic-1.md: '---
+
+    schema_version: 2
+
+    topic: world-model
+
+    topics:
+
+    - world-model
+
+    cycle_id: world-model-20261130-0900
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-11-30''
+
+    kind: topic_proposal
+
+    id: formal-topic-world-model-world-model-20261130-0900-1
+
+    title: 待确认选题 1
+
+    status: proposed
+
+    evidence_ids:
+
+    - R1
+
+    approval_required: true
+
+    writing_started: false
+
+    publish_authorized: false
+
+    ---
+
+
+    # 待确认选题 1
+
+
+    待确认选题：失败接触与成功持握的数据配比，如何影响机器人世界模型对接触响应的学习？
+
+
+    - [已采集原文](../../collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.md)：Controlled
+    data studies show that failed contact and successful holding teach complementary
+    physics: failed contact teaches how objects respond, and holding teaches how a
+    grasped state persists\.
+
+
+    目标读者：读者待确认
+
+
+    ## 参考资料
+
+
+    - [Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures](https://arxiv.org/abs/2611.33925v1)
+    · [已采集原文](../../collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.md)
+
+    '
+  articles/world-model/world-model-20261130-0900-topic-2.md: '---
+
+    schema_version: 2
+
+    topic: world-model
+
+    topics:
+
+    - world-model
+
+    cycle_id: world-model-20261130-0900
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-11-30''
+
+    kind: topic_proposal
+
+    id: formal-topic-world-model-world-model-20261130-0900-2
+
+    title: 待确认选题 2
+
+    status: proposed
+
+    evidence_ids:
+
+    - R4
+
+    approval_required: true
+
+    writing_started: false
+
+    publish_authorized: false
+
+    ---
+
+
+    # 待确认选题 2
+
+
+    待确认选题：细粒度自回归交互在降低响应延迟时，会付出怎样的长期一致性代价？
+
+
+    - [已采集原文](../../collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.md)：Fine\-grained
+    autoregression also brings fidelity and long\-horizon consistency trade\-offs\.
+
+
+    目标读者：读者待确认
+
+
+    ## 参考资料
+
+
+    - [ShowNow: Fine-Grained Speculative Streaming for Responsive World Models](https://arxiv.org/abs/2611.34693v1)
+    · [已采集原文](../../collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.md)
+
+    '
+output_hashes:
+  insights/world-model/研究洞察-1~world-model-20261130-0900/综合研究报告.md: 4328892cc6bda328708a70a5089b16e78474e8ab5af452c8ce982b8332fd00c6
+  articles/world-model/world-model-20261130-0900-topic-1.md: e5c6fee30faa0ac3d738507ca4f176e0b1383722b1b3cd592c1fbae65e4909c1
+  articles/world-model/world-model-20261130-0900-topic-2.md: 82524928d41f6c0728914f99d23c767616841790534c80f8cfee68c81ed85d5a
+proof_hashes:
+  reports/test/world-model/codex-insight/world-model-20261130-0900/accepted.yaml: e149181120b897a9d2ad3dea4d7735ef5c1415e8f276cc0243ee6a7b2554d50f
+  reports/test/world-model/codex-insight/world-model-20261130-0900/accepted.yaml.sha256: fab74b5bc0542532be34fef8dc9debd8215ca1aec220d67cf236211723fd9a4a
+  reports/test/world-model/codex-insight/world-model-20261130-0900/candidate.yaml: 9cb1d9deebd518accd2e41d6554b420fb0358bbfefdfa1f06c3ef0a1632d76db
+  reports/test/world-model/codex-insight/world-model-20261130-0900/review.yaml: f9ea008b9c4694931a7fe42e86c297221f6c72f3e7118a2dc4cd211c76f7f0d2

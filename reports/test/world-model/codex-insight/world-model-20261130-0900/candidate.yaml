@@ -1,0 +1,137 @@
+evidence_gate: original_quotes_v1
+insights:
+- body: 综合这些评估，我们推断，面向长期交互的模型选型应单独验证重访记忆，不能仅凭外观一致性判断其持久性；这一推断适用于需要返回既有场景的使用情境。
+  citations:
+  - quote: 'Evaluating 12 interactive world models reveals distinct capability profiles:
+      models with similar appearance consistency differ substantially in revisit retention,
+      while accurate camera responses can coexist with weak physical and causal validity.'
+    source_id: R2
+  source_ids:
+  - R2
+  title: 研究洞察 1
+- body: 我们推断，可执行世界状态的重建目标宜按下游任务所需信息制定，而非统一追求渲染相似度；这一判断限于 VideoCoS 所研究的状态推理任务。
+  citations:
+  - quote: (3) Executable states outperform raw perception inputs, and their effectiveness
+      in reasoning depends on the accuracy of task-relevant information rather than
+      visual fidelity.
+    source_id: R6
+  source_ids:
+  - R6
+  title: 研究洞察 2
+outcome: ready
+report:
+  body: 'WorldReforge 作者在失败接触的模拟评估中发现，五个预训练动作条件模型的物体运动误差，相对复制首帧的静态基线最多降低10.4%，其中两个模型反而更差。
+
+
+    在 Cosmos3 Nano 上，WorldReforge 将两个动作所致结果差异的预测误差降低43.3%，这是动作响应辨别能力的特定评估结果。
+
+
+    AFFECT 作者报告，在 DROID 上，世界模型与真实机器人策略成功率的皮尔逊相关系数由0.47升至0.79。
+
+
+    LongWM-Bench 对12个交互世界模型的评估表明，外观一致性接近的模型，其重访记忆保持能力仍可能显著不同。
+
+
+    MemoRenderer 在引擎提供几何信息的条件下，通过跨视角和物体运动的表面对应关系检索历史图像块，其外观一致性优于相同条件下的可学习记忆基线。
+
+
+    ShowNow 在 ViZDoom 中的完整部署，相对原生分块 SolarWM-FT 部署，将输入到显示的中位延迟从620毫秒降至208毫秒。
+
+
+    VideoCoS 作者发现，可执行状态在需要结合多个带噪状态估计，或依赖手部交互、流体和照片级真实感的任务中仍有不足。
+
+
+    NoPeWorld 作者报告，在六个视频世界模型上，物理违规率的平均值从74%降至16%。'
+  claims:
+  - citations:
+    - quote: On our simulated evaluation, five pretrained models from three families
+        [37, 13, 29] achieve object-motion error at most 10.4% lower than a static
+        baseline that copies the first frame, and two are worse (Tab. 1).
+      source_id: R1
+    source_ids:
+    - R1
+    text: WorldReforge 作者在失败接触的模拟评估中发现，五个预训练动作条件模型的物体运动误差，相对复制首帧的静态基线最多降低10.4%，其中两个模型反而更差。
+  - citations:
+    - quote: On Cosmos3 Nano, WorldReforge reduces object ADE by 28.2% overall and
+        by 35.0% on objects unseen during post-training, and it predicts the divergence
+        between two actions’ outcomes with 43.3% lower error.
+      source_id: R1
+    source_ids:
+    - R1
+    text: 在 Cosmos3 Nano 上，WorldReforge 将两个动作所致结果差异的预测误差降低43.3%，这是动作响应辨别能力的特定评估结果。
+  - citations:
+    - quote: On DROID, the Pearson correlation between policy success rates in the
+        world model and on the real robot rises from 0.47 to 0.79, alongside up to
+        23% lower FVD.
+      source_id: H1
+    source_ids:
+    - H1
+    text: AFFECT 作者报告，在 DROID 上，世界模型与真实机器人策略成功率的皮尔逊相关系数由0.47升至0.79。
+  - citations:
+    - quote: 'Evaluating 12 interactive world models reveals distinct capability profiles:
+        models with similar appearance consistency differ substantially in revisit
+        retention, while accurate camera responses can coexist with weak physical
+        and causal validity.'
+      source_id: R2
+    source_ids:
+    - R2
+    text: LongWM-Bench 对12个交互世界模型的评估表明，外观一致性接近的模型，其重访记忆保持能力仍可能显著不同。
+  - citations:
+    - quote: Code-driven retrieval uses these correspondences to select historical
+        patches as memory context, achieving better appearance consistency than learnable
+        memory baselines under the same conditioning.
+      source_id: R3
+    source_ids:
+    - R3
+    text: MemoRenderer 在引擎提供几何信息的条件下，通过跨视角和物体运动的表面对应关系检索历史图像块，其外观一致性优于相同条件下的可学习记忆基线。
+  - citations:
+    - quote: In ViZDoom, the complete ShowNow deployment reduces median input-to-display
+        latency from 620 to 208 ms relative to the native-block SolarWM-FT deployment.
+      source_id: R4
+    source_ids:
+    - R4
+    text: ShowNow 在 ViZDoom 中的完整部署，相对原生分块 SolarWM-FT 部署，将输入到显示的中位延迟从620毫秒降至208毫秒。
+  - citations:
+    - quote: (2) They fall short when answers combine several noisy state estimates
+        (e.g., object order) or depend on physical realism, such as hand interaction,
+        fluids, and photorealism.
+      source_id: R6
+    source_ids:
+    - R6
+    text: VideoCoS 作者发现，可执行状态在需要结合多个带噪状态估计，或依赖手部交互、流体和照片级真实感的任务中仍有不足。
+  - citations:
+    - quote: Despite its simplicity, NoPeWorld substantially reduces the physical
+        violation rate, averaged over six video world models, from 74% to 16%.
+      source_id: H5
+    source_ids:
+    - H5
+    text: NoPeWorld 作者报告，在六个视频世界模型上，物理违规率的平均值从74%降至16%。
+  source_ids:
+  - R1
+  - H1
+  - R2
+  - R3
+  - R4
+  - R6
+  - H5
+  title: 综合研究报告
+topics:
+- angle: 待确认选题：失败接触与成功持握的数据配比，如何影响机器人世界模型对接触响应的学习？
+  audience: 读者待确认
+  citations:
+  - quote: 'Controlled data studies show that failed contact and successful holding
+      teach complementary physics: failed contact teaches how objects respond, and
+      holding teaches how a grasped state persists.'
+    source_id: R1
+  source_ids:
+  - R1
+  title: 待确认选题 1
+- angle: 待确认选题：细粒度自回归交互在降低响应延迟时，会付出怎样的长期一致性代价？
+  audience: 读者待确认
+  citations:
+  - quote: Fine-grained autoregression also brings fidelity and long-horizon consistency
+      trade-offs.
+    source_id: R4
+  source_ids:
+  - R4
+  title: 待确认选题 2

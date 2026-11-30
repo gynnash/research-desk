@@ -1,0 +1,75 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+topics_file: config/local/automation/world-model-20261130-0900/topics.yaml
+models:
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+budget:
+  max_documents: 6
+  max_calls_per_item: 100
+  max_calls_per_batch: 100
+  month_max_calls: 100
+  max_input_chars: 600000
+  max_output_chars: 24000
+  timeout_seconds: 240
+  max_revisions: 1
+prompts:
+  version: research-batch-v8
+sources:
+- id: arxiv-a5402c9483d6
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.36088v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-08d0d4073138
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.34693v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-67caefdc7e28
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.37359v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-765e3b115f7c
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.33925v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-747a32e30fe3
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.35375v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: huggingface-blog-57dc05709f8f
+  adapter: rss
+  kind: blog
+  url: https://huggingface.co/blog/video-trainium3
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  feed_metadata:
+    published_at: '2026-11-27'
+    feed_url: https://huggingface.co/blog/feed.xml
+    response_sha256: 8d837335f2e8f75b51636dc4b5a1e7cd74cf47eb0947e4aca72fc256b3413038
+  archive: true
