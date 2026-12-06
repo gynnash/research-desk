@@ -1,0 +1,472 @@
+candidate:
+  key: arxiv-4833d8616c65
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: Adaptive Memory Index Evolution for Agents
+    source: arXiv
+    source_url: https://arxiv.org/abs/2610.34977
+    authors:
+    - Hu, Yuntong
+    - Su, Tongli
+    - Sun, Yuanfu
+    - Ma, Shuo
+    - Tan, Qiaoyu
+    - Zhao, Liang
+    published_at: '2026-10-26'
+    arxiv_id: '2610.34977'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2610.34977
+    source_version: v1
+    content_hash: 245c868101bd987f3e1545700f99e609a484fcb364060b12c56d95e6825d53ca
+    evidence_sha256: d74c35f4170a54c7502f6693892af75f8a927b8a9bb81bbd2fbbf903ff14048f
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2610.34977v1; chars 1-307
+      text_sha256: 3e33beccd309d2adbce674e58263dc65dc067a27125a3fbda07185b8ac275ccd
+      quote: 'Yuntong Hu Affiliation: Emory University Email: yuntong.hu@emory.edu
+        Tongli Su Affiliation: Emory University Email: liang.zhao@emory.edu Yuanfu
+        Sun Affiliation: New York University Shuo Ma Affiliation: Meituan Qiaoyu'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2610.34977v1#abstract1; chars 1-1297
+      text_sha256: f3072726b1eeb00811247ed0f3f0463885111ffdef5078c61e2b1952b6771a4d
+      quote: ''
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/html/2610.34977v1#abstract1; chars 1298-2440
+      text_sha256: 2f86998f1d6b7c9574f10286930e60d37936eddb580c663ea2259c4c64ee2710
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2610.34977v1#S1; chars 1-1390
+      text_sha256: 7a73f3857814b1ca8afec773e3b0b6fec59485576aa4cdc93c99cd9c4185fe83
+      quote: ''
+    - id: A5
+      section_id: S3
+      location: https://arxiv.org/html/2610.34977v1#S1; chars 1391-2769
+      text_sha256: 66ea7dcb9ef65a0af2af94af037d4894873ec8374a5480c6d06b3caf62d92759
+      quote: ''
+    - id: A6
+      section_id: S3
+      location: https://arxiv.org/html/2610.34977v1#S1; chars 2770-3721
+      text_sha256: 94f9efe4ae4bf2a9d5fbe4538b4e0a52f8ac67c50f3e0003e51dcb472bfacdb5
+      quote: ''
+    - id: A7
+      section_id: S4
+      location: https://arxiv.org/html/2610.34977v1#S2.SS0.SSS0.Px1; chars 1-701
+      text_sha256: ee728e31f0bb81f7d2185ba07de155bc45bd01ae5a2f9761e0d48a3f26d58d0f
+      quote: ''
+    - id: A8
+      section_id: S5
+      location: https://arxiv.org/html/2610.34977v1#S2.SS0.SSS0.Px2; chars 1-1091
+      text_sha256: 70a194463163b29cdc7b4da699bee8dc330c30a6629fc28eacf8aeb3d1723615
+      quote: ''
+    - id: A9
+      section_id: S6
+      location: https://arxiv.org/html/2610.34977v1#S2.SS0.SSS0.Px3; chars 1-1067
+      text_sha256: 4afe49cd9bc4c916cd3221950f9a763758cedf04fe06268835e7b83bef3a57d0
+      quote: ''
+    - id: A10
+      section_id: S7
+      location: https://arxiv.org/html/2610.34977v1#S3; chars 1-1349
+      text_sha256: a8fc709c6d93e4788152de1642f628671ab4c1573b1fb9c7add97f38c2de8198
+      quote: ''
+    - id: A11
+      section_id: S7
+      location: https://arxiv.org/html/2610.34977v1#S3; chars 1350-1578
+      text_sha256: cd65bbb5f9bf2492b9ef5d6f8fad7fea34c5938589f2a040c18e2df0d105e8d0
+      quote: ''
+    - id: A12
+      section_id: S8
+      location: https://arxiv.org/html/2610.34977v1#S3.SS1.SSS0.Px1; chars 1-834
+      text_sha256: 9cff09810d10d4e603f03c698f5f867b1796931b20211f6cc8ae6c7d866f8664
+      quote: ''
+    - id: A13
+      section_id: S9
+      location: https://arxiv.org/html/2610.34977v1#S3.SS1.SSS0.Px2; chars 1-447
+      text_sha256: 2ec70dc0bc1facf6fd6d4385151b08dd3f1d2cd552d52ba5f76a726659706323
+      quote: ''
+    - id: A14
+      section_id: S10
+      location: https://arxiv.org/html/2610.34977v1#S3.SS1.SSS0.Px3; chars 1-786
+      text_sha256: 7efdf053a5c46ecbf53176059f13c0cfcad11ead51628021d28f27d57a648aa6
+      quote: ''
+    - id: A15
+      section_id: S11
+      location: https://arxiv.org/html/2610.34977v1#S3.SS1.SSS0.Px4; chars 1-384
+      text_sha256: e1aa231e37709dd3ba331089e5d0200e56fa244efa855460fbf5dbb47eab1119
+      quote: ''
+    - id: A16
+      section_id: S12
+      location: https://arxiv.org/html/2610.34977v1#S3.SS2.SSS0.Px1; chars 1-1000
+      text_sha256: 641e20d8e3a1dbea77f9e755994a790e6c16f63a81833e45c8d3a08fa54dec5a
+      quote: ''
+    - id: A17
+      section_id: S13
+      location: https://arxiv.org/html/2610.34977v1#S3.SS2.SSS0.Px2; chars 1-577
+      text_sha256: a92b530c2e8d9f7619a08e6b0c41e29f6d4650026c01fae947e936e365392884
+      quote: ''
+    - id: A18
+      section_id: S14
+      location: https://arxiv.org/html/2610.34977v1#S3.SS3.SSS0.Px1; chars 1-1044
+      text_sha256: 74a73e163967ceaba39a8b303e302d89a971ee86e6ced03067dcdbfd10b237f7
+      quote: ''
+    - id: A19
+      section_id: S15
+      location: https://arxiv.org/html/2610.34977v1#S3.SS3.SSS0.Px2; chars 1-747
+      text_sha256: 7918d0424972743b7b07e66bc124e76f23a0fd1c5ddbb9c000b90d0be49bab6c
+      quote: ''
+    - id: A20
+      section_id: S16
+      location: https://arxiv.org/html/2610.34977v1#S4.SS1.SSS0.Px1; chars 1-343
+      text_sha256: 07c4815f32fdc9da37dce507f61ce86f182bf5500285787f3a83d11bfef207e1
+      quote: ''
+    - id: A21
+      section_id: S17
+      location: https://arxiv.org/html/2610.34977v1#S4.SS1.SSS0.Px2; chars 1-265
+      text_sha256: 0cad26f46da338d822216ac75a9231f141af8cf2dd4cfd0e36dc37addf1e5307
+      quote: ''
+    - id: A22
+      section_id: S18
+      location: https://arxiv.org/html/2610.34977v1#S4.SS1.SSS0.Px3; chars 1-389
+      text_sha256: 13eeeaefd07b70d37469540d9357f24fe458b702ab6a20b2b1e35b6c5b01919b
+      quote: ''
+    - id: A23
+      section_id: S19
+      location: https://arxiv.org/html/2610.34977v1#S4.SS1.SSS0.Px4; chars 1-462
+      text_sha256: b4d17cdea87f504f0de912644a0218a978331eed9e5b3da9d1cb337e1f3bf4b7
+      quote: ''
+    - id: A24
+      section_id: S20
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2; chars 1-1338
+      text_sha256: dda6edea1bdf9fef77c292ca3a30af32944994cf031aabcb85ed973bb6174bf3
+      quote: ''
+    - id: A25
+      section_id: S20
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2; chars 1339-2729
+      text_sha256: 6160f0ba34286af17f94679b0b59433a618ab0ac10960036d3f26464637f2364
+      quote: ''
+    - id: A26
+      section_id: S20
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2; chars 2730-2984
+      text_sha256: fce908599179f5cbb6922efc7c0a70d23275e6f30e46bd839473a58ca6f6cd49
+      quote: ''
+    - id: A27
+      section_id: S21
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2.SSS0.Px1; chars 1-294
+      text_sha256: 458717995d29b2fa152c2e8552c1854b41b63e730cda983db4b159b3668f6fc8
+      quote: ''
+    - id: A28
+      section_id: S22
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2.SSS0.Px2; chars 1-202
+      text_sha256: a3e5499723142682826715ab2dfabe4cfbd888523f574bac83785a033b1dc1b0
+      quote: ''
+    - id: A29
+      section_id: S23
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2.SSS0.Px3; chars 1-378
+      text_sha256: 0a5ffc60de9984e86a07d5df6911474289f5c1c0f8a2ec215bbb91cf640b33e7
+      quote: ''
+    - id: A30
+      section_id: S24
+      location: https://arxiv.org/html/2610.34977v1#S4.SS3.SSS0.Px1; chars 1-427
+      text_sha256: 24eb1a1cf2ac502b6cb8977f7e945af8602fa7e0938f3c687bc4b78383c4f372
+      quote: ''
+    - id: A31
+      section_id: S25
+      location: https://arxiv.org/html/2610.34977v1#S4.SS3.SSS0.Px2; chars 1-486
+      text_sha256: 55fb488ae2684f654bacee42c73de5ed20a8c66784dd076d938ab1fc00fd51ba
+      quote: ''
+    - id: A32
+      section_id: S26
+      location: https://arxiv.org/html/2610.34977v1#S4.SS3.SSS0.Px3; chars 1-776
+      text_sha256: e79b899c9a27a42766aa4401df722152b84d72821d395b325fbebabfa2f4400e
+      quote: ''
+    - id: A33
+      section_id: S27
+      location: https://arxiv.org/html/2610.34977v1#S4.SS4.SSS0.Px1; chars 1-468
+      text_sha256: 3af2c381ca918ea0c22b7688e9406cc7dc331228934eadc4b9ad3256bbc16f2e
+      quote: ''
+    - id: A34
+      section_id: S28
+      location: https://arxiv.org/html/2610.34977v1#S4.SS4.SSS0.Px2; chars 1-482
+      text_sha256: 55033d26890692e97f663a53a783a3b83b57543c83563f2e7b5e67898770f3ef
+      quote: ''
+    - id: A35
+      section_id: S29
+      location: https://arxiv.org/html/2610.34977v1#S4.SS4.SSS0.Px3; chars 1-285
+      text_sha256: 218740290b49f5cd556f90e990b00b3bc6611c7139dfd49fabb2a007ac008537
+      quote: ''
+    - id: A36
+      section_id: S30
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px1; chars 1-328
+      text_sha256: 3cf2e051e414ecf9a7b674ea8530b7b4d4e761e7674d6ff477da53fb24790786
+      quote: ''
+    - id: A37
+      section_id: S31
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px2; chars 1-427
+      text_sha256: 37e4d8c1ec635f820316f87e38a3ae043803c3815684af2f0decebca1934aadc
+      quote: ''
+    - id: A38
+      section_id: S32
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px3; chars 1-310
+      text_sha256: 0a5173437a7e82a7eeb8fb538831d96028553aa1afabba933e4e9ff5bba57a5d
+      quote: ''
+    - id: A39
+      section_id: S33
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px4; chars 1-368
+      text_sha256: 936ec85567f525f30b95fc0d7059432fa0639660523c4b58cf96d922998c503a
+      quote: ''
+    - id: A40
+      section_id: S34
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px5; chars 1-337
+      text_sha256: 3b502ce719dcbec9e60e7015ed8417b26db37619d103397dcdb4ff6a1fdb2a2d
+      quote: ''
+    - id: A41
+      section_id: S35
+      location: https://arxiv.org/html/2610.34977v1#S5.SS1; chars 1-1217
+      text_sha256: df192d50117b0ee7cacf9a4e58c917b69fac16b03b7ed2c09a7c2704280b7b77
+      quote: ''
+    - id: A42
+      section_id: S36
+      location: https://arxiv.org/html/2610.34977v1#S5.SS2; chars 1-948
+      text_sha256: b933ea44f935da81ced14edd70014486ac9678c56c35109fab211f723ce54583
+      quote: ''
+    - id: A43
+      section_id: S37
+      location: https://arxiv.org/html/2610.34977v1#S5.SS3; chars 1-884
+      text_sha256: 8a1d5c307a8ccd3f126bb383ad0140512fb3c18ae2e9b7b36afdc26a59eeff64
+      quote: ''
+    - id: A44
+      section_id: S38
+      location: https://arxiv.org/html/2610.34977v1#S6; chars 1-767
+      text_sha256: d82bd5f321b07d22ccaee2e05e457add208bf9481cfa46093b2c87d6ba8d372a
+      quote: ''
+    abstract_content_hash: 320f589343c858379e1950adf15227367e43cce5579949e621dde70052ec4b36
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2610.34977v1
+    sections:
+    - id: S1
+      title: Adaptive Memory Index Evolution for Agents
+      location: https://arxiv.org/html/2610.34977v1
+      total_chars: 307
+      selected_chars: 307
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2610.34977v1#abstract1
+      total_chars: 2440
+      selected_chars: 2440
+    - id: S3
+      title: 1 Introduction
+      location: https://arxiv.org/html/2610.34977v1#S1
+      total_chars: 3721
+      selected_chars: 3721
+    - id: S4
+      title: Retrieval-based Agent Memory.
+      location: https://arxiv.org/html/2610.34977v1#S2.SS0.SSS0.Px1
+      total_chars: 701
+      selected_chars: 701
+    - id: S5
+      title: Content and Index Evolution.
+      location: https://arxiv.org/html/2610.34977v1#S2.SS0.SSS0.Px2
+      total_chars: 1091
+      selected_chars: 1091
+    - id: S6
+      title: Memory Index Evolution.
+      location: https://arxiv.org/html/2610.34977v1#S2.SS0.SSS0.Px3
+      total_chars: 1067
+      selected_chars: 1067
+    - id: S7
+      title: 3 Adaptive Memory Index Evolution
+      location: https://arxiv.org/html/2610.34977v1#S3
+      total_chars: 1578
+      selected_chars: 1578
+    - id: S8
+      title: Predict selective updates from native retrieval feedback.
+      location: https://arxiv.org/html/2610.34977v1#S3.SS1.SSS0.Px1
+      total_chars: 834
+      selected_chars: 834
+    - id: S9
+      title: A language model predicts the action mask in one forward pass.
+      location: https://arxiv.org/html/2610.34977v1#S3.SS1.SSS0.Px2
+      total_chars: 447
+      selected_chars: 447
+    - id: S10
+      title: Teacher masks supply a surrogate for selective state updates.
+      location: https://arxiv.org/html/2610.34977v1#S3.SS1.SSS0.Px3
+      total_chars: 786
+      selected_chars: 786
+    - id: S11
+      title: The action interface separates selectivity from persistence.
+      location: https://arxiv.org/html/2610.34977v1#S3.SS1.SSS0.Px4
+      total_chars: 384
+      selected_chars: 384
+    - id: S12
+      title: Accumulate selected actions into bounded access state.
+      location: https://arxiv.org/html/2610.34977v1#S3.SS2.SSS0.Px1
+      total_chars: 1000
+      selected_chars: 1000
+    - id: S13
+      title: Relative access can improve without observing the target.
+      location: https://arxiv.org/html/2610.34977v1#S3.SS2.SSS0.Px2
+      total_chars: 577
+      selected_chars: 577
+    - id: S14
+      title: A shared wrapper makes access state independently controllable.
+      location: https://arxiv.org/html/2610.34977v1#S3.SS3.SSS0.Px1
+      total_chars: 1044
+      selected_chars: 1044
+    - id: S15
+      title: Post-sealing updates enforce the prospective adaptation target.
+      location: https://arxiv.org/html/2610.34977v1#S3.SS3.SSS0.Px2
+      total_chars: 747
+      selected_chars: 747
+    - id: S16
+      title: Benchmarks.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS1.SSS0.Px1
+      total_chars: 343
+      selected_chars: 343
+    - id: S17
+      title: Memory Hosts.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS1.SSS0.Px2
+      total_chars: 265
+      selected_chars: 265
+    - id: S18
+      title: Index-Evolution Policies.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS1.SSS0.Px3
+      total_chars: 389
+      selected_chars: 389
+    - id: S19
+      title: Implementation and Evaluation Protocol.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS1.SSS0.Px4
+      total_chars: 462
+      selected_chars: 462
+    - id: S20
+      title: 4.2 Does Index Evolution Improve Memory Access and Downstream Utility?
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2
+      total_chars: 2984
+      selected_chars: 2984
+    - id: S21
+      title: Index evolution improves downstream utility across heterogeneous hosts.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2.SSS0.Px1
+      total_chars: 294
+      selected_chars: 294
+    - id: S22
+      title: Access gains extend to the tasks that memory serves.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2.SSS0.Px2
+      total_chars: 202
+      selected_chars: 202
+    - id: S23
+      title: The depth diagnostic locates larger access gains near the list head.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS2.SSS0.Px3
+      total_chars: 378
+      selected_chars: 378
+    - id: S24
+      title: Observed competitors can expose evidence the policy has never seen.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS3.SSS0.Px1
+      total_chars: 427
+      selected_chars: 427
+    - id: S25
+      title: The gain resides in persistent, item-specific access state.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS3.SSS0.Px2
+      total_chars: 486
+      selected_chars: 486
+    - id: S26
+      title: Suppression reallocates access within the host’s candidate pool.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS3.SSS0.Px3
+      total_chars: 776
+      selected_chars: 776
+    - id: S27
+      title: Retrieval traffic alone supplies a strong adaptation signal.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS4.SSS0.Px1
+      total_chars: 468
+      selected_chars: 468
+    - id: S28
+      title: Selectivity helps preserve repeatedly useful memories.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS4.SSS0.Px2
+      total_chars: 482
+      selected_chars: 482
+    - id: S29
+      title: Learned selection has lower recorded latency than prompted selection.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS4.SSS0.Px3
+      total_chars: 285
+      selected_chars: 285
+    - id: S30
+      title: Interference, rather than store volume alone, creates room for adaptation.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px1
+      total_chars: 328
+      selected_chars: 328
+    - id: S31
+      title: Repeated competition and reachable headroom concentrate access gains.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px2
+      total_chars: 427
+      selected_chars: 427
+    - id: S32
+      title: Coarse retrieval units can couple suppression to useful evidence.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px3
+      total_chars: 310
+      selected_chars: 310
+    - id: S33
+      title: Retaining history and discounting stale actions are complementary.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px4
+      total_chars: 368
+      selected_chars: 368
+    - id: S34
+      title: Deployment diagnostics distinguish structural reach from empirical risk.
+      location: https://arxiv.org/html/2610.34977v1#S4.SS5.SSS0.Px5
+      total_chars: 337
+      selected_chars: 337
+    - id: S35
+      title: 5.1 Adaptive Agent Memory Systems
+      location: https://arxiv.org/html/2610.34977v1#S5.SS1
+      total_chars: 1217
+      selected_chars: 1217
+    - id: S36
+      title: 5.2 Adaptive Retrieval and Index Learning
+      location: https://arxiv.org/html/2610.34977v1#S5.SS2
+      total_chars: 948
+      selected_chars: 948
+    - id: S37
+      title: 5.3 Learning from Retrieval Feedback
+      location: https://arxiv.org/html/2610.34977v1#S5.SS3
+      total_chars: 884
+      selected_chars: 884
+    - id: S38
+      title: 6 Conclusion
+      location: https://arxiv.org/html/2610.34977v1#S6
+      total_chars: 767
+      selected_chars: 767
+    total_chars: 30551
+    selected_chars: 30551
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2610.34977
+  - url:https://arxiv.org/abs/2610.34977
+  source_id: paper-af802955-526f-4cff-82e9-742916d0111d
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 245c868101bd987f3e1545700f99e609a484fcb364060b12c56d95e6825d53ca
+  metadata_hash: a54ed74e1592529f9b6914abc4b7c70c6089420f90462b9567c74760baff1a38
+  upstream_updated_at: '2026-10-26'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2610.34977v1
+    status: success
+    reason: extracted
+  archive:
+    path: collection/agent_memory/agent_memory-20261130-0900/items/arxiv-4833d8616c65/original.yaml
+    sha256: b35dc9fb12c31b714d4da1c464f6c49310a9adc0ba725c7358dbc252a2d3c9d6
+    markdown_path: collection/agent_memory/agent_memory-20261130-0900/items/arxiv-4833d8616c65/original.md
+    markdown_sha256: ba0cd578e3f18e0d994f507a741f4e3654291db6fa4c57d294bdfc0322b2f704
+material_sha256: d74c35f4170a54c7502f6693892af75f8a927b8a9bb81bbd2fbbf903ff14048f
+action: research
+reason: no_completed_real_research

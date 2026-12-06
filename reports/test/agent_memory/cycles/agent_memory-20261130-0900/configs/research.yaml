@@ -1,0 +1,60 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: agent_memory
+topics_file: config/local/automation/agent_memory-20261130-0900/topics.yaml
+models:
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+budget:
+  max_documents: 5
+  max_calls_per_item: 100
+  max_calls_per_batch: 100
+  month_max_calls: 100
+  max_input_chars: 600000
+  max_output_chars: 24000
+  timeout_seconds: 240
+  max_revisions: 1
+prompts:
+  version: research-batch-v8
+sources:
+- id: arxiv-0b77705f52de
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.33174v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-14125afdd07c
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2610.34767v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-4833d8616c65
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2610.34977v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-1c7fb07f76b5
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2610.36918v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- id: arxiv-068b635c0b31
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.33184v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true

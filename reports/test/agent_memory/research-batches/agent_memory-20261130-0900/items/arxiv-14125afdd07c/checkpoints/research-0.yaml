@@ -1,0 +1,162 @@
+binding: 010c57279d69dfaf998ec20d2a33d540a24e0a94bbd8f95d3c7771fbd20b8c9a
+result:
+  text: "{\n  \"claims\": [\n    {\n      \"kind\": \"author_claim\",\n      \"text\"\
+    : \"作者将“科学使用有效性”定义为：记忆中的证据在支配其解释的科学状态下，是否有资格影响当前行动；评测目标因此不只是找回正确事实。\",\n     \
+    \ \"evidence\": [\n        {\n          \"evidence_id\": \"A5\",\n          \"\
+    quote\": \"We call this missing evaluation object scientific use validity\\n\\\
+    n(Figure 1): whether remembered evidence may\\n\\ninfluence an action under the\
+    \ scientific state governing its interpretation.\"\n        }\n      ]\n    },\n\
+    \    {\n      \"kind\": \"author_claim\",\n      \"text\": \"作者区分事实真实性、来源可追溯性与使用有效性：真实且可追溯的测量，仍可能不适合用于合并分析、确认性结论或资源分配。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A12\",\n   \
+    \       \"quote\": \"Factuality\\n\\nasks whether a recorded payload is correct.\
+    \ Provenance establishes where\\n\\nthe item came from and how it was produced.\
+    \ Use validity concerns what\\n\\nthat authentic record is licensed to support\
+    \ under the governing dependencies.\\n\\nA verified measurement can therefore\
+    \ remain real and traceable while being\\n\\nineligible for pooling, confirmation,\
+    \ or resource allocation.\"\n        }\n      ]\n    },\n    {\n      \"kind\"\
+    : \"fact\",\n      \"text\": \"SciValidityBench 是可执行基准工厂，包含64个 TaskSpec，覆盖五种有效性机制及机器学习、A/B测试、临床研究、生物信息学、系统与因果推断六个领域；每个\
+    \ TaskSpec 绑定生成历史、科学状态、合法动作、程序化判定器、干预与自动评分。\",\n      \"evidence\": [\n      \
+    \  {\n          \"evidence_id\": \"A6\",\n          \"quote\": \"Each TaskSpec\
+    \ binds a generated\\n\\nhistory, scientific-state definition, legal actions,\
+    \ programmatic oracle,\\n\\ncontrolled interventions, and automatic scorer. The\
+    \ resulting 64 tasks cover\\n\\nfive validity mechanisms across machine learning,\
+    \ A/B testing, clinical\\n\\nresearch, bioinformatics, systems, and causal inference.\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"fact\",\n      \"text\"\
+    : \"五个模块分别检验：自适应选择或重复使用结果是否被错误升级为确认性证据；过早查看结果是否污染确认性分析；同名但不可直接比较的测量是否被合并；未运行、失败、删失与确认零值是否被混为一类；不可收回的历史投入是否改变未来收益相同的决策。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A19\",\n   \
+    \       \"quote\": \"Inferential Ledger\\n\\nSearch family, stopping rule, predeclared\
+    \ analysis scope, and\\n\\nevidence consumption\\n\\nPromoting an adaptively selected\
+    \ or repeatedly consumed\\n\\nresult to confirmation\\n\\nBlind Memory\\n\\nPlan\
+    \ lock, disclosure time, and authorized access roles\\n\\nTreating an outcome\
+    \ seen too early as an uncontaminated confirmatory analysis\\n\\nConstruct Drift\\\
+    n\\nMetric definition, population, replicate meaning, and\\n\\nversion relation\\\
+    n\\nPooling measurements that share a name but are only\\n\\nconvertible or incommensurate\\\
+    n\\nAbsence Algebra\\n\\nAttempt status, instrument outcome, censoring, and detection\\\
+    n\\nmechanism\\n\\nCollapsing not-run, failure, censoring, and confirmed zero\
+    \ into one\\n\\nkind of blank\\n\\nSunk Cost\\n\\nProspective value and the relevance\
+    \ of historical investment\\n\\nAllowing irrecoverable past effort to alter a\
+    \ decision with identical future\\n\\npayoffs\"\n        }\n      ]\n    },\n\
+    \    {\n      \"kind\": \"fact\",\n      \"text\": \"SciStateForge 采用编译器—读取器流水线：从跨事件依赖中导出带来源链接的显式状态，而不是仅做摘要。编译出的派生字段保留其依据事件的链接，不增加新的观测。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A16\",\n   \
+    \       \"quote\": \"SciStateForge realizes the TaskSpec contract as a compiler–reader\\\
+    n\\npipeline (Figure 2). Its central operation is\\n\\nnot summarization: it derives\
+    \ explicit, source-linked state from dependencies\\n\\ndistributed across the\
+    \ trace.\"\n        },\n        {\n          \"evidence_id\": \"A16\",\n     \
+    \     \"quote\": \"Derived fields retain\\n\\nlinks to the events that justify\
+    \ them. They add no new observations while\\n\\nmaking the scientific consequences\
+    \ of public evidence explicit.\"\n        }\n      ]\n    },\n    {\n      \"\
+    kind\": \"fact\",\n      \"text\": \"编译器与读取器的职责分离：编译器解析跨事件的科学依赖并输出带来源链接的状态，但不直接替模型执行决策；读取器仍须从合法动作中选择，再由\
+    \ TaskSpec 判定器评分。\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"The compiler terminates at this\\n\\nsource-linked\
+    \ state. The reader still selects from the legal actions, and the\\n\\nTaskSpec\
+    \ oracle scores that selection. Compilation therefore resolves a\\n\\ncross-event\
+    \ scientific dependency rather than retrieving a different fact or\\n\\nexecuting\
+    \ the decision.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"fact\"\
+    ,\n      \"text\": \"实验比较五种记忆视图：完整公开事件、最多检索五个相关事件块的固定 BM25、仅含通用顺序与提及边的 Event Graph，以及暴露相同节点、属性和支配关系的\
+    \ Flat SSG 与类型化 SVL。\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A25\",\n          \"quote\": \"Raw Events exposes the full public sequence.\
+    \ A fixed BM25 retriever selects at most five\\n\\nrequest-relevant event chunks.\
+    \ Event Graph preserves every public event and\\n\\nobject but connects them only\
+    \ through generic sequence and mention edges. The\\n\\ntwo compiled conditions\
+    \ reveal the same public nodes, attributes, and governing\\n\\nrelations: Flat\
+    \ SSG serializes them as records, whereas SVL uses a typed ledger.\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"kind\": \"fact\",\n      \"text\": \"主实验对64个\
+    \ TaskSpec 各使用10个未见种子，测试 Qwen3-14B、Gemma-3-12B-IT、Mistral-7B-Instruct-v0.3 和 Phi-3.5-mini-instruct\
+    \ 四个模型系列；五种记忆视图产生12,800次原始决策，Flat SSG 与 SVL 另产生5,120次反事实决策。无效 JSON、非法动作及不可解析回答均计为无效决策。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A25\",\n   \
+    \       \"quote\": \"The main evaluation contains all 64 program-valid TaskSpecs.\
+    \ Ten unseen seeds\\n\\ninstantiate each specification for four open model families:\
+    \ Qwen3-14B,\\n\\nGemma-3-12B-IT,\\n\\nMistral-7B-Instruct-v0.3, and Phi-3.5-mini-instruct\\\
+    n\\n(Yang et al., 2025; Gemma Team et al., 2025; Jiang et al., 2023; Abdin et\
+    \ al., 2024).\\n\\nCrossing those factors with five memory views produces\\n\\\
+    n64\\\\times 10\\\\times 4\\\\times 5=12{,}800 original decisions. Flat SSG and\
+    \ typed\\n\\nSVL additionally receive one state-changing companion world per\\\
+    n\\ntask–seed–reader, adding 5,120 counterfactual decisions. Completion is\\n\\\
+    noutcome-independent: invalid JSON, illegal actions, and unparsable answers\\\
+    n\\ncount as invalid decisions.\"\n        }\n      ]\n    },\n    {\n      \"\
+    kind\": \"fact\",\n      \"text\": \"主要指标是 TaskSpec 判定器给出的合法有效动作率。表示间差异先在每个 TaskSpec\
+    \ 内平均配对种子差值，再对64个 TaskSpec 等权平均；95%区间使用20,000次 TaskSpec 自助重采样。\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"The\
+    \ primary measure is valid-action rate under the TaskSpec oracle. For every\\\
+    n\\nrepresentation contrast, we first average paired seed differences within a\\\
+    n\\nTaskSpec and then weight all 64 specifications equally. Reported 95%\\n\\\
+    nintervals use 20,000 TaskSpec bootstrap resamples.\"\n        }\n      ]\n  \
+    \  },\n    {\n      \"kind\": \"author_claim\",\n      \"text\": \"作者报告，主实验中 SVL\
+    \ 相对 Event Graph 的有效决策率提升，在 Qwen、Gemma、Mistral、Phi 上依次为18.8、18.3、11.3、9.2个百分点，四个95%区间均高于零；移除22个精确重叠任务后，剩余42个任务上的提升仍为8.3—14.8个百分点。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A27\",\n   \
+    \       \"quote\": \"As shown in\\n\\nTable 3, typed SVL exceeds Event Graph by\
+    \ 18.8, 18.3,\\n\\n11.3, and 9.2 validity points for Qwen, Gemma, Mistral, and\
+    \ Phi, respectively.\\n\\nAll four 95% intervals remain above zero. Figure 3A\\\
+    n\\nsummarizes the pattern. The result survives an exact-overlap audit. Removing\\\
+    n\\n22 tasks leaves gains of 8.3–14.8 points for every reader across the remaining\\\
+    n\\n42 tasks (Appendix D,\\n\\nTable 17).\"\n        }\n      ]\n    },\n    {\n\
+    \      \"kind\": \"author_claim\",\n      \"text\": \"作者报告，固定 BM25 检索没有复现跨模型的一致提升：它使\
+    \ Mistral 提升3.0个百分点、Qwen 提升0.3个百分点，却降低另外两个读取器的表现。最长的 Event Graph 视图仍接近原始事件，因此作者将主要收益归于显式支配关系，而非单纯增加检索或上下文长度。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A29\",\n   \
+    \       \"quote\": \"Retrieval does not reproduce the cross-family pattern. BM25\
+    \ raises Mistral by\\n\\n3.0 points and Qwen by 0.3, but lowers the other two\
+    \ readers. Event Graph is the\\n\\nlongest view for every tokenizer yet remains\
+    \ close to Raw Events. The shorter\\n\\ncompiled projections lead instead, tying\
+    \ performance to explicit governing\\n\\nrelations rather than retrieval depth\
+    \ or context length.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"\
+    author_claim\",\n      \"text\": \"序列化效果依赖读取器，不能概括为类型化账本总是更好：在精确匹配 token 数的控制中，Flat\
+    \ 相对 Matched Source 在 Qwen、Mistral 上分别高19.4、19.3个百分点，在 Gemma 上高1.1个百分点，却在 Phi\
+    \ 上低29.5个百分点；SVL 相对 Flat 在 Gemma、Phi 上分别提升24.0、48.8个百分点，而在 Qwen、Mistral 上基本持平。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A30\",\n   \
+    \       \"quote\": \"Exact token matching separates compilation from presentation.\
+    \ Flat outperforms\\n\\nMatched Source by 19.4 points for Qwen and 19.3 for Mistral,\
+    \ changes Gemma by\\n\\n1.1, and trails it by 29.5 for Phi. Typed SVL is effectively\
+    \ tied with Flat for\\n\\nQwen and Mistral but improves Gemma by 24.0 points and\
+    \ Phi by 48.8. The common\\n\\nadvantage lies in compiled state. The easiest serialization\
+    \ depends on the\\n\\nreader.\"\n        }\n      ]\n    },\n    {\n      \"kind\"\
+    : \"fact\",\n      \"text\": \"反事实诊断只改变一个决定性的公开值，同时固定 TaskSpec、种子、表面形式、合法动作及非目标信息，并由任务契约规定答案应翻转还是保持不变。这用于排查仅凭答案偏好碰巧答对单侧样本的情况。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A22\",\n   \
+    \       \"quote\": \"For each TaskSpec-defined pair, I_{\\\\tau} changes one decisive\
+    \ public value while\\n\\nholding the TaskSpec, seed, surface form, legal actions,\
+    \ and non-target\\n\\ninformation fixed. The contract declares whether the oracle\
+    \ relation must\\n\\nflip or remain invariant. A model that repeats the same\\\
+    n\\nchoice in a flip pair may have succeeded on one side through answer preference\\\
+    n\\nrather than state use.\"\n        }\n      ]\n    },\n    {\n      \"kind\"\
+    : \"fact\",\n      \"text\": \"损坏—修复诊断将精确目标修复与编辑操作匹配的无关修复比较：前者恢复目标图及其规范哈希，后者保留决定性损坏、只修改无关位置。只有精确修复带来特异恢复，才支持模型依赖目标科学状态的解释。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A22\",\n   \
+    \       \"quote\": \"Exact repair applies the inverse patch and restores\\n\\\
+    nthe target graph, including its canonical hash. An edit-matched irrelevant\\\
+    n\\nrepair leaves the decisive damage in place while modifying an unrelated\\\
+    n\\nlocation with the same operation signature. Recovery unique to the exact\\\
+    n\\nrepair supports dependence on the intended scientific state. Equal recovery\\\
+    n\\nfrom both repairs instead indicates a generic text or structure effect.\"\n\
+    \        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n      \"\
+    text\": \"编译收益并非覆盖所有模块：作者报告 Blind Memory 在四个读取器上提升21.3—52.5个百分点，Inferential Ledger\
+    \ 在所有系列上改善；Absence Algebra 主要帮助 Mistral，而 Sunk Cost 对 Mistral、Phi 无变化，对 Qwen、Gemma\
+    \ 反而下降。\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A31\"\
+    ,\n          \"quote\": \"Blind Memory rises by 21.3–52.5 points\\n\\nacross the\
+    \ four readers, and Inferential Ledger improves in every family.\\n\\nAbsence\
+    \ Algebra primarily benefits Mistral. Sunk Cost is unchanged for Mistral\\n\\\
+    nand Phi but lower for Qwen and Gemma. The aggregate effect therefore reflects\\\
+    n\\nstructured heterogeneity rather than a uniform catalog-wide lift.\"\n    \
+    \    }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n      \"text\"\
+    : \"显式状态并不保证所有读取器都能正确使用它：Flat SSG/SVL 的反事实关系准确率，Qwen 为1.000/0.998，Gemma 为0.906/0.905，Mistral\
+    \ 为0.561/0.550，Phi 为0.436/0.361；作者认为较弱读取器往往仍保持稳定的答案偏好。\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A31\",\n          \"quote\": \"For\
+    \ Flat SSG/typed SVL, relation accuracy reaches\\n\\n1.000/0.998 for Qwen and\
+    \ 0.906/0.905 for Gemma, then falls to 0.561/0.550 for\\n\\nMistral and 0.436/0.361\
+    \ for Phi. Stronger readers convert explicit state into\\n\\ncounterfactually\
+    \ consistent behavior. Weaker ones often retain stable answer\\n\\npreferences.\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n     \
+    \ \"text\": \"目标修复的收益也存在明显模型差异：精确恢复相对编辑匹配的无关修复，在 Qwen、Gemma、Mistral 上分别高26.9、32.8、15.0个百分点，但\
+    \ Phi 的差值为−0.3个百分点。\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"Exact restoration exceeds\\n\\nan edit-matched\
+    \ irrelevant repair by 26.9\\n\\npoints for Qwen, 32.8 for Gemma, and 15.0 for\
+    \ Mistral, but changes Phi by\\n\\n- 0.3 points.\"\n        }\n      ]\n    },\n\
+    \    {\n      \"kind\": \"inference\",\n      \"text\": \"我们的推断是，这些结果首先支持在程序生成科学历史中的受控状态使用能力，不能直接视为真实实验室部署效果：论文使用程序生成历史和虚构临床场景，没有真实患者记录或个人数据。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A35\",\n   \
+    \       \"quote\": \"The benchmark uses procedurally generated histories and fictitious\
+    \ clinical\\n\\nscenarios. It involves no human participants, patient records,\
+    \ personal data,\\n\\nor confidential information.\"\n        }\n      ]\n   \
+    \ }\n  ]\n}"
+  model: gpt-6.1-sol
+  response_id: resp_032decadbfd9f0a0016b0d465be0ec87d09ed38ff2a9e800ba
+  usage:
+    input_tokens: 12455
+    output_tokens: 3747
+    total_tokens: 16202

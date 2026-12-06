@@ -1,0 +1,47 @@
+schema_version: 1
+topic: agent_memory
+cycle_id: agent_memory-20261130-0900
+status: complete
+terminal: true
+receipt_path: null
+writing_started: false
+publish_authorized: false
+production_accepted: true
+config_fingerprint: 3b90f0dacf22f8287912dc4f3d9025e45b97f08a720d3bce5050386db6257254
+stages:
+  collection:
+    status: collected
+    count: 5
+    skipped_papers: 1
+    source_failures: 4
+  research:
+    status: complete
+    count: 5
+  insight:
+    status: complete
+    receipt_path: reports/test/agent_memory/codex-insight/agent_memory-20261130-0900/accepted.yaml
+  admission:
+    status: accepted
+    receipt_path: reports/agent_memory/admissions/agent_memory-20261130-0900/accepted.yaml
+collection_count: 5
+summary_count: 5
+context_path: reports/test/agent_memory/automation/agent_memory-20261130-0900/context.yaml
+context_sha256: d79916bbf363ff225f1290744b1a8ece160f815eea24b0bc8c20b9680113f579
+health:
+  membership_authorized: true
+  configured_models_available: true
+  sdk_live_ready: true
+  model_calls: 0
+research_reserved_calls: 10
+research_completed_calls: 10
+simulation: false
+insight_model_request_count: 13
+reserved_model_requests: 23
+admission_status: accepted
+admission_receipt_path: reports/agent_memory/admissions/agent_memory-20261130-0900/accepted.yaml
+research_reserved_requests: 10
+weekly_budget:
+  slot: 20261130-0900
+  reserved_calls: 23
+  limit: 100
+attempt: 1

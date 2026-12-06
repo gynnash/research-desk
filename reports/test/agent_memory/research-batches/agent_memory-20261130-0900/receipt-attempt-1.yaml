@@ -1,0 +1,1838 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: agent_memory
+batch_id: agent_memory-20261130-0900
+status: test_accepted
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-0b77705f52de
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 8b9b844d7bf33dc2cc5c1d7cfe5fb3cce198c098783be5828e9884b9d0539889
+    review_sha256: c06fbbdcba8b22f70d9a2ca9c7ef510f13feeaf5df2acfff342ef5dc61e0b0b2
+    claims:
+    - kind: author_claim
+      text: 作者将 MGMem 定位为面向用户跨会话交互流的记忆索引：按用户特定提及的确定性复现组织原始对话片段，而不是按一般语义相似度组织外部文档，或通过生成式模型压缩对话；读取器接收原始片段。
+      evidence_ids:
+      - A9
+      evidence:
+      - evidence_id: A9
+        quote: Rather than organizing external documents by general semantic similarity
+          or compressing dialogue through a generative LLM, MGMem indexes raw dialogue
+          episodes by deterministic recurrence of user-specific mentions—a friend,
+          a recurring activity, a project name—and returns the original episodes to
+          the reader, so that the resulting memory is personalized by construction,
+          reproducible, and directly traceable to the dialogue turns that support
+          each answer.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: MGMem 的“零 LLM 索引调用”特指零生成式 LLM 推理，并不意味着不使用神经模型：提及抽取使用 spaCy 的 transformer
+        判别式解析管线 en_core_web_trf，输出词性、依存和命名实体标注。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: Following the memory literature, “LLM call” denotes generative LLM
+          inference; MGMem issues none during indexing. We extract mentions with spaCy
+          (Honnibal et al., 2020) using the transformer-based pipeline en_core_web_trf,
+          a discriminative parser that returns deterministic token-level annotations
+          (POS, dependency, named entity).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 索引归一化采用词面规则：先处理已知说话人别名，否则执行大小写折叠、去除前置冠词和标点、逐词词形还原。只有归一化键相同的表面形式才合并；husband
+        与 spouse 在索引时保持分离，语义接近性留到查询时处理。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: 'A normalizer \nu(\cdot) maps each surface to a canonical key via speaker
+          alias resolution if the surface matches a known speaker; otherwise by casefolding,
+          stripping leading articles and punctuation, and per-token lemmatization.
+          Two surfaces collapse iff \nu(s_{1})=\nu(s_{2}) . The merge is deliberately
+          lexical: husband and spouse stay apart at indexing time, since committing
+          to a paraphrase before the query is known would no longer be reversible;
+          semantic proximity is recovered at query time (Section 3.4).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 对话会话按嵌入凝聚度下降峰值切分为主题片段；随后用词边界正则表达式补入字面上存在但抽取遗漏的提及关联。作者说明这两步均为确定性处理。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: Sessions are segmented at embedding change points (cohesion-drop peaks);
+          a closed-world pass adds any literal-but-missed mention to \mathcal{R} via
+          word-boundary regex. Both passes are deterministic.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 图中的关联关系记录节点出现在哪些源片段中；稠密嵌入仅用于查询时的桥接。该图不是蕴涵或因果知识图谱，其边只表示共现。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: 'and the incidence relation \mathcal{R}=\{(v,e):v\in T_{e}\} records
+          every node’s source episodes, giving G its provenance: any node, edge, or
+          downstream score can be traced back to specific dialogue turns. Finally,
+          \phi(\cdot):\mathcal{V}\to\mathbb{R}^{d} is a dense embedding map over mention
+          keys, used only for query-time bridging. The graph is intentionally weaker
+          than a knowledge graph: an edge records co-occurrence, not entailment or
+          causation, and \phi never rewrites dialogue content—this is what makes MGMem
+          auditable.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 查询端与索引端使用同一个抽取器；查询提及若带 nsubj/nsubjpass 依存标签，或匹配已知说话人别名，就被视为主体。三阶段解析先做精确匹配，再做主体局部桥接，最后做全图桥接，每个提及最多接受
+        5 个证据节点，其中主体局部阶段最多提供 3 个。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: 'The question q is mapped to content mentions M_{q} and subjects A_{q}\subseteq
+          M_{q} by running the same extractor as indexing over the question text.
+          A mention enters A_{q} iff its dependency tag is nsubj/nsubjpass or it matches
+          a known speaker alias. Source-aligned parsing is critical: with one extractor
+          on both sides, modifier and verb tokens (e.g. specific themes, explored)
+          become valid lookup keys rather than being silently dropped by a question-only
+          LLM parser. Each m\in M_{q} is then localized by a three-stage resolver,
+          with at most k{=}5 accepted evidence nodes per mention (Stage 1 first; up
+          to k_{\mathrm{ego}}{=}3 from Stage 2; remaining slots from Stage 3).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 对未被精确匹配解决的查询提及，主体局部桥接接受主体邻域中相似度超过 0.45 的前 3 个节点，以余弦相似度作为置信度；全图桥接从该主体邻域之外按同一阈值补足每个提及最多
+        5 个节点的配额。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: For each m unresolved by Stage 1, the top k_{\mathrm{ego}}=3 neighbors
+          in N(A_{q}^{\star}) above similarity floor \theta=0.45 are accepted with
+          \omega=\cos(\phi(m),\phi(v)) . Stage 3 (full-graph bridge). The remaining
+          quota up to k=5 per mention is filled from \mathcal{V}\setminus N(A_{q}^{\star})
+          above the same floor.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者认为主体局部桥接是主要个性化机制：例如把“family”这样的抽象线索落到被查询主体的共现提及上，而不是落到全局同义词集合上；全图桥接的来源更嘈杂，因此在排序时使用较低置信度。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: Stage 2 is the principal personalization mechanism (an abstract cue
+          such as “family” is grounded in the queried subject’s co-occurring mentions,
+          not a global synonym pool); Stage 3’s noisier provenance is propagated as
+          lower confidence into the ranker.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 证据评分采用平方根 IDF，并将桥接置信度平方：平方根压缩罕见提及的权重范围，避免单个罕见专名主导；所有片段都出现的枢纽节点权重为零。作者用置信度指数
+        2，使精确命中相对置信度约 0.5 的桥接命中具有四倍权重差。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: The IDF is a square-root variant, \mathrm{idf}(v)=\sqrt{\log(N/\mathrm{df}_{v})}
+          for 0<\mathrm{df}_{v}<N (and zero for hub nodes with \mathrm{df}_{v}=N ,
+          such as the two speaker identifiers that appear in every episode), with
+          N=|\mathcal{E}| . The \sqrt{\cdot} compresses dynamic range so a single
+          rare proper noun does not dominate scoring; the exponent \alpha=2 amplifies
+          the gap between an exact hit ( \omega=1 ) and a low-confidence bridge (
+          \omega\approx 0.5 ) by a factor of four, encoding the prior that one literal
+          match outweighs several weak paraphrastic ones.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 检索评测使用前 10 个片段，实际回答只向读取器提供前 5 个原始对话片段，保留说话人、说明文字与时间戳，不展示图产物。整段稠密相似度仅在相邻片段图评分处于数值容差内时用于打破平局，其他情况下不参与排序。
+      evidence_ids:
+      - A20
+      evidence:
+      - evidence_id: A20
+        quote: We rank the top- 10 episodes for retrieval evaluation and pass the
+          top- 5 to the reader as raw dialogue (utterances with speaker labels, captions,
+          and timestamps; no graph artifacts are surfaced). When two adjacent episodes’
+          graph scores agree within numerical tolerance, a conservative dense tie-break
+          consults whole-episode similarity to decide order; outside ties dense similarity
+          is ignored.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: LoCoMo 主实验采用 10 段会话的四类问题子集，共 1,540 题，包含单跳、多跳、时间与开放域问题；446 道对抗问题另行评测，不包含在这一主结果中。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: Following matched-protocol memory work (Shen et al., 2026; Fang et
+          al., 2026), we use the four-category subset (single-hop, multi-hop, temporal,
+          open-domain), 1{,}540 questions from ten conversations; the 446 adversarial
+          questions are evaluated separately (Appendix F).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主要受控比较只涵盖 MGMem、EMem、AnchorMem、LightMem 和 Hybrid：它们在相同原始会话、题集、读取器、裁判、问答提示与评测代码下，以种子
+        42–44 本地重跑。文献结果只是背景参照，不能与这些本地受控比较等同。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: MGMem, EMem, AnchorMem, LightMem, and Hybrid are locally rerun with
+          seeds 42–44 under the same raw conversations, question set, reader, judge,
+          QA prompt, and evaluation code. Other generated-memory rows are retained
+          as reference values from Shen et al. (2026); Fang et al. (2026); Xu et al.
+          (2026); other local rows retain the original single-run results. Primary
+          comparisons use the locally matched reruns; literature values are contextual
+          references rather than controlled local comparisons.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主实验固定 GPT-4o-mini 为读取器、Qwen2.5-32B-Instruct 为裁判；主要端到端指标是模型裁判准确率，F1/BLEU-1
+        为辅助信号。片段级 hit@k 与 MRR 只在具有金标准片段标注的 1,531 道问题上计算。
+      evidence_ids:
+      - A22
+      - A23
+      evidence:
+      - evidence_id: A22
+        quote: The reader is GPT-4o-mini (gpt-4o-mini-2024-07-18) and the judge is
+          Qwen2.5-32B-Instruct, both held fixed across methods; the separate graph-guidance
+          ablation uses GPT-4o-mini as judge, while a Qwen2.5-32B-Instruct reader-substitution
+          check is reported in Appendix G (Table 7).
+      - evidence_id: A23
+        quote: End-to-end QA accuracy is measured by an LLM-as-a-judge (primary) with
+          token-level F1/BLEU-1 as secondary signals, on all 1{,}540 four-category
+          LoCoMo questions. Episode-level hit@ k /MRR is reported on the 1{,}531 questions
+          with gold-episode annotations (the remaining 9 unanchored queries are predominantly
+          open-domain, with one each in multi-hop and temporal).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，LoCoMo 上 MGMem 的模型裁判准确率为 75.89±0.10%，相对本地重跑的 EMem、AnchorMem、LightMem
+        分别提高 2.60、4.20、13.47 个百分点；MGMem 对 EMem 的按会话配对 bootstrap 95% 差值区间为 [0.22, 5.15]
+        个百分点。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: MGMem reaches \mathbf{75.89\pm 0.10\%} overall judge accuracy, surpassing
+          locally rerun EMem ( 73.29\pm 0.10\% , +2.60 pp), AnchorMem ( 71.69\pm 0.36\%
+          , +4.20 pp), and LightMem ( 62.42\pm 0.10\% , +13.47 pp). The paired MGMem–EMem
+          conversation-bootstrap 95% interval is [+0.22,+5.15] pp; removing the development
+          conversation preserves the ranking (Appendix F).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，MGMem 在 LoCoMo 上比本地重跑的 Hybrid 高 9.27 个百分点，但开放域准确率为 49.65%，低于 Dense
+        和 HippoRAG 2 的 50.00% 单次运行参照值；因此不能表述为在所有类别、所有基线上均领先。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: MGMem improves over the locally rerun Hybrid ( 66.62\pm 0.34\% ) by
+          9.27 pp and has the largest mean accuracy in all four categories among the
+          three-run comparisons. On open-domain, however, its mean accuracy of 49.65\%
+          is below the 50.00\% reference results of Dense and HippoRAG 2. Original
+          single-run retrieval rows remain reference results; Section 5.1 analyzes
+          the surface-recurrence prior separately.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告 MGMem 的片段检索 hit@1、hit@5、hit@10、MRR 分别为 0.591、0.837、0.893、0.701，均高于
+        BM25、Dense 和 Hybrid。该评测仅比较原始片段检索器，因为生成式记忆系统的合成产物与金标准片段单位不对齐。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: MGMem reaches hit@1 =0.591 , hit@5 =0.837 , hit@10 =0.893 , MRR =0.701
+          (Table 2), exceeding BM25, Dense, and Hybrid on every metric. Generated-memory
+          systems retrieve synthesized artifacts whose units do not align with LoCoMo
+          gold episodes, so episode-level metrics are restricted to raw-episode retrievers.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者在同一 Apple M5 Pro 上进行三次全新索引构建，排除安装和模型下载时间：MGMem 用时 199.02±43.37 秒，快于
+        AnchorMem、EMem 和 LightMem，但慢于 BM25、Dense 和 Hybrid。“零生成式调用”不等于零计算成本。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: Table 3 reports complete indexing costs over three fresh-index runs
+          on the same Apple M5 Pro, from raw input to persisted retrieval-ready indices;
+          installation and model downloads are excluded. MGMem takes 199.02\pm 43.37
+          s, versus 984.26\pm 41.76 s for AnchorMem, 2{,}816.44\pm 273.39 s for EMem,
+          and 2{,}552.47\pm 100.63 s for LightMem, with zero generative indexing calls/tokens.
+          BM25, Dense, and Hybrid build faster than MGMem; zero generative calls do
+          not imply zero computation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 来源可追溯并不保证答案忠实：作者明确指出，即使读取器看到原始片段，生成答案仍可能缺乏支持；分层抽样的 200 个答案人工审计得到 94.00%
+        的证据支持率和 94.50% 的人工—模型裁判一致率。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: Because the reader sees raw dialogue episodes, retrieved evidence is
+          traceable to specific turns through \mathcal{R} ; generated answers can
+          still be unsupported. A stratified 200-answer human audit finds 94.00\%
+          evidence support and 94.50\% human–judge agreement (Appendix F).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在完整 LongMemEval-S 的 500 道、六类问题上，作者报告 MGMem 总体准确率为 72.60%，低于 BM25 的 74.60%
+        和 Hybrid 的 73.80%；其领先或并列领先仅限本地检索比较中的单会话类型，不能将 LoCoMo 的总体优势直接推广到该基准。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: On the full LongMemEval-S benchmark ( 500 questions, six types), MGMem
+          reaches 72.60\% overall, versus BM25 at 74.60\% and Hybrid at 73.80\% ,and
+          leads or ties on single-session types among local retrieval comparisons
+          (Table 8; quoted generated-memory rows are not strictly matched-protocol).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 独立于三次主实验的原始单次分层分析显示，在没有任何内容提及精确匹配图节点的 84 道问题上，MGMem 相对 Hybrid 的准确率差最大，为
+        +13.10 个百分点。作者将其解释为桥接恢复证据，但明确说明这只检验英语查询侧词面不匹配，不是专门的释义鲁棒性基准。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: 'This is the original single-run stratification, separate from the
+          three-run main table. Figure 4 (a) reports the judge accuracy of MGMem and
+          the Hybrid retriever in each bucket. The gap is largest in the No exact
+          match bucket ( +13.10 pp, n{=}84 ): when no query mention exact-matches
+          a graph node, Stage 2/3 bridges recover evidence. This tests English query-side
+          lexical mismatch, rather than a dedicated paraphrase benchmark.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 原始单次消融中，移除主体局部桥接使问答准确率下降 6.1 个百分点、hit@1 下降 5.7 个百分点；仅保留精确匹配使准确率下降 6.0
+        个百分点，而只移除全图桥接使 hit@1 下降 0.26 个百分点。作者据此认为主体局部桥接贡献最大，全图桥接主要在缺乏主体锚点时补充召回。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: The following original single-run component analysis remains separate
+          from the main reruns.
+      - evidence_id: A34
+        quote: Subject-conditioned bridging is the largest lever. Removing the subject-local
+          bridge stage costs -6.1 pp ( -5.7 pp hit@1, the largest single drop); removing
+          all bridging (exact match only) costs a near-identical -6.0 pp, while disabling
+          only Stage 3 (full-graph bridge) costs -0.26 pp hit@1. Subject-local bridging
+          carries the largest gain; Stage 3 provides residual recall when subject
+          anchors are unavailable (Appendix H).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 同一单次组件分析显示，将查询端 spaCy 解析器换成独立 LLM 解析器使准确率下降 2.6 个百分点；去除 IDF 却使开放域准确率提高
+        3.1 个百分点。作者解释，平方根 IDF 将说话人姓名等枢纽节点置零，而这些节点对开放域偏好问题可能有用。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: The following original single-run component analysis remains separate
+          from the main reruns.
+      - evidence_id: A34
+        quote: Replacing the spaCy question parser with a separate LLM parser drops
+          accuracy by -2.6 pp; conservative dense tie-breaking ( -4.3 pp) and IDF
+          weighting ( -4.1 pp) contribute secondary lifts.
+      - evidence_id: A34
+        quote: Per-category. Subject-local bridge removal has the deepest single-category
+          drop ( -9.4 pp on open-domain) and hurts every category; removing IDF improves
+          open-domain by +3.1 pp because square-root IDF zeroes hub nodes (speaker
+          names) that open-domain preference questions actually benefit from.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 六项检索设置在 conv-26 上确定；该会话的 152 道可回答问题仍在主评测中，但作者另做了排除它们的 1,388 题分析。因此主结果并非完全排除调参会话的测试结果。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: The six retrieval settings were fixed on conv-26; its 152 answerable
+          questions are also excluded in a separate 1,388-question analysis (Appendix
+          F); full model identifiers, hyperparameter neighborhoods, prompts, and trial
+          pointers are in Appendices A, I, and L.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 固定最多返回五个片段只限制条目数量，不限制 token 总量；token 数仍取决于片段切分，检索计算仍取决于图规模。
+      evidence_ids:
+      - A30
+      - A31
+      evidence:
+      - evidence_id: A30
+        quote: The reader sees at most five raw episodes.
+      - evidence_id: A31
+        quote: This bounds the returned item count, while token count depends on segmentation
+          and retrieval still depends on graph size.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者承认 MGMem 优先保证确定性和来源可追溯，而非丰富的语义、时间或关系结构；目前只评测了使用 en_core_web_trf 的英语对话问答，非英语、语码混用及其他交互流仍待验证。固定检索预算还可能遗漏跨会话和时间推理所需证据。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: MGMem prioritizes deterministic, source-traceable access over richer
+          semantic, temporal, or relational structure. Evaluation is on English conversational
+          QA with en_core_web_trf; non-English and code-switched settings need dedicated
+          evaluation. Fixed retrieval budgets can omit evidence for multi-session
+          and temporal reasoning, and graph operations depend on history size. Transfer
+          to other interaction streams is left for future work.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-1b22c1cc-ce91-43f0-9203-db06ace67b7b
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261130-0900/items/arxiv-0b77705f52de/report.md
+  report_sha256: 2e74935168e9a474cbe13b0c59020c36fd5c287d2e97d4ac40c34c4cb3f039c5
+  finished_at: '2026-11-30T09:48:06.188670+00:00'
+  production_accepted: false
+- key: arxiv-14125afdd07c
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 9fa61d27bcd6ea528fd3c3555a06da1b6ae57a3c7cc184880bb96643a12dfeb4
+    review_sha256: 941b6ef0149bfc9ca62f4833d5e7d5f5573201a047bd66ef4b719da32560c1c3
+    claims:
+    - kind: author_claim
+      text: 作者将“科学使用有效性”定义为：记忆中的证据在支配其解释的科学状态下，是否有资格影响当前行动；评测目标因此不只是找回正确事实。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: 'We call this missing evaluation object scientific use validity (Figure
+          1): whether remembered evidence may influence an action under the scientific
+          state governing its interpretation.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者区分事实真实性、来源可追溯性与使用有效性：真实且可追溯的测量，仍可能不适合用于合并分析、确认性结论或资源分配。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: Factuality asks whether a recorded payload is correct. Provenance establishes
+          where the item came from and how it was produced. Use validity concerns
+          what that authentic record is licensed to support under the governing dependencies.
+          A verified measurement can therefore remain real and traceable while being
+          ineligible for pooling, confirmation, or resource allocation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: SciValidityBench 是可执行基准工厂，包含64个 TaskSpec，覆盖五种有效性机制及机器学习、A/B测试、临床研究、生物信息学、系统与因果推断六个领域；每个
+        TaskSpec 绑定生成历史、科学状态、合法动作、程序化判定器、干预与自动评分。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: Each TaskSpec binds a generated history, scientific-state definition,
+          legal actions, programmatic oracle, controlled interventions, and automatic
+          scorer. The resulting 64 tasks cover five validity mechanisms across machine
+          learning, A/B testing, clinical research, bioinformatics, systems, and causal
+          inference.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 五个模块分别检验：自适应选择或重复使用结果是否被错误升级为确认性证据；过早查看结果是否污染确认性分析；同名但不可直接比较的测量是否被合并；未运行、失败、删失与确认零值是否被混为一类；不可收回的历史投入是否改变未来收益相同的决策。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: Inferential Ledger Search family, stopping rule, predeclared analysis
+          scope, and evidence consumption Promoting an adaptively selected or repeatedly
+          consumed result to confirmation Blind Memory Plan lock, disclosure time,
+          and authorized access roles Treating an outcome seen too early as an uncontaminated
+          confirmatory analysis Construct Drift Metric definition, population, replicate
+          meaning, and version relation Pooling measurements that share a name but
+          are only convertible or incommensurate Absence Algebra Attempt status, instrument
+          outcome, censoring, and detection mechanism Collapsing not-run, failure,
+          censoring, and confirmed zero into one kind of blank Sunk Cost Prospective
+          value and the relevance of historical investment Allowing irrecoverable
+          past effort to alter a decision with identical future payoffs
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: SciStateForge 采用编译器—读取器流水线：从跨事件依赖中导出带来源链接的显式状态，而不是仅做摘要。编译出的派生字段保留其依据事件的链接，不增加新的观测。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: 'SciStateForge realizes the TaskSpec contract as a compiler–reader
+          pipeline (Figure 2). Its central operation is not summarization: it derives
+          explicit, source-linked state from dependencies distributed across the trace.'
+      - evidence_id: A16
+        quote: Derived fields retain links to the events that justify them. They add
+          no new observations while making the scientific consequences of public evidence
+          explicit.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 编译器与读取器的职责分离：编译器解析跨事件的科学依赖并输出带来源链接的状态，但不直接替模型执行决策；读取器仍须从合法动作中选择，再由 TaskSpec
+        判定器评分。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: The compiler terminates at this source-linked state. The reader still
+          selects from the legal actions, and the TaskSpec oracle scores that selection.
+          Compilation therefore resolves a cross-event scientific dependency rather
+          than retrieving a different fact or executing the decision.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 实验比较五种记忆视图：完整公开事件、最多检索五个相关事件块的固定 BM25、仅含通用顺序与提及边的 Event Graph，以及暴露相同节点、属性和支配关系的
+        Flat SSG 与类型化 SVL。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: 'Raw Events exposes the full public sequence. A fixed BM25 retriever
+          selects at most five request-relevant event chunks. Event Graph preserves
+          every public event and object but connects them only through generic sequence
+          and mention edges. The two compiled conditions reveal the same public nodes,
+          attributes, and governing relations: Flat SSG serializes them as records,
+          whereas SVL uses a typed ledger.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主实验对64个 TaskSpec 各使用10个未见种子，测试 Qwen3-14B、Gemma-3-12B-IT、Mistral-7B-Instruct-v0.3
+        和 Phi-3.5-mini-instruct 四个模型系列；五种记忆视图产生12,800次原始决策，Flat SSG 与 SVL 另产生5,120次反事实决策。无效
+        JSON、非法动作及不可解析回答均计为无效决策。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: 'The main evaluation contains all 64 program-valid TaskSpecs. Ten unseen
+          seeds instantiate each specification for four open model families: Qwen3-14B,
+          Gemma-3-12B-IT, Mistral-7B-Instruct-v0.3, and Phi-3.5-mini-instruct (Yang
+          et al., 2025; Gemma Team et al., 2025; Jiang et al., 2023; Abdin et al.,
+          2024). Crossing those factors with five memory views produces 64\times 10\times
+          4\times 5=12{,}800 original decisions. Flat SSG and typed SVL additionally
+          receive one state-changing companion world per task–seed–reader, adding
+          5,120 counterfactual decisions. Completion is outcome-independent: invalid
+          JSON, illegal actions, and unparsable answers count as invalid decisions.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主要指标是 TaskSpec 判定器给出的合法有效动作率。表示间差异先在每个 TaskSpec 内平均配对种子差值，再对64个 TaskSpec
+        等权平均；95%区间使用20,000次 TaskSpec 自助重采样。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: The primary measure is valid-action rate under the TaskSpec oracle.
+          For every representation contrast, we first average paired seed differences
+          within a TaskSpec and then weight all 64 specifications equally. Reported
+          95% intervals use 20,000 TaskSpec bootstrap resamples.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，主实验中 SVL 相对 Event Graph 的有效决策率提升，在 Qwen、Gemma、Mistral、Phi 上依次为18.8、18.3、11.3、9.2个百分点，四个95%区间均高于零；移除22个精确重叠任务后，剩余42个任务上的提升仍为8.3—14.8个百分点。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: As shown in Table 3, typed SVL exceeds Event Graph by 18.8, 18.3, 11.3,
+          and 9.2 validity points for Qwen, Gemma, Mistral, and Phi, respectively.
+          All four 95% intervals remain above zero. Figure 3A summarizes the pattern.
+          The result survives an exact-overlap audit. Removing 22 tasks leaves gains
+          of 8.3–14.8 points for every reader across the remaining 42 tasks (Appendix
+          D, Table 17).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，固定 BM25 检索没有复现跨模型的一致提升：它使 Mistral 提升3.0个百分点、Qwen 提升0.3个百分点，却降低另外两个读取器的表现。最长的
+        Event Graph 视图仍接近原始事件，因此作者将主要收益归于显式支配关系，而非单纯增加检索或上下文长度。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: Retrieval does not reproduce the cross-family pattern. BM25 raises
+          Mistral by 3.0 points and Qwen by 0.3, but lowers the other two readers.
+          Event Graph is the longest view for every tokenizer yet remains close to
+          Raw Events. The shorter compiled projections lead instead, tying performance
+          to explicit governing relations rather than retrieval depth or context length.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 序列化效果依赖读取器，不能概括为类型化账本总是更好：在精确匹配 token 数的控制中，Flat 相对 Matched Source 在 Qwen、Mistral
+        上分别高19.4、19.3个百分点，在 Gemma 上高1.1个百分点，却在 Phi 上低29.5个百分点；SVL 相对 Flat 在 Gemma、Phi
+        上分别提升24.0、48.8个百分点，而在 Qwen、Mistral 上基本持平。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: Exact token matching separates compilation from presentation. Flat
+          outperforms Matched Source by 19.4 points for Qwen and 19.3 for Mistral,
+          changes Gemma by 1.1, and trails it by 29.5 for Phi. Typed SVL is effectively
+          tied with Flat for Qwen and Mistral but improves Gemma by 24.0 points and
+          Phi by 48.8. The common advantage lies in compiled state. The easiest serialization
+          depends on the reader.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 反事实诊断只改变一个决定性的公开值，同时固定 TaskSpec、种子、表面形式、合法动作及非目标信息，并由任务契约规定答案应翻转还是保持不变。这用于排查仅凭答案偏好碰巧答对单侧样本的情况。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: For each TaskSpec-defined pair, I_{\tau} changes one decisive public
+          value while holding the TaskSpec, seed, surface form, legal actions, and
+          non-target information fixed. The contract declares whether the oracle relation
+          must flip or remain invariant. A model that repeats the same choice in a
+          flip pair may have succeeded on one side through answer preference rather
+          than state use.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 损坏—修复诊断将精确目标修复与编辑操作匹配的无关修复比较：前者恢复目标图及其规范哈希，后者保留决定性损坏、只修改无关位置。只有精确修复带来特异恢复，才支持模型依赖目标科学状态的解释。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: Exact repair applies the inverse patch and restores the target graph,
+          including its canonical hash. An edit-matched irrelevant repair leaves the
+          decisive damage in place while modifying an unrelated location with the
+          same operation signature. Recovery unique to the exact repair supports dependence
+          on the intended scientific state. Equal recovery from both repairs instead
+          indicates a generic text or structure effect.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 编译收益并非覆盖所有模块：作者报告 Blind Memory 在四个读取器上提升21.3—52.5个百分点，Inferential Ledger
+        在所有系列上改善；Absence Algebra 主要帮助 Mistral，而 Sunk Cost 对 Mistral、Phi 无变化，对 Qwen、Gemma
+        反而下降。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: Blind Memory rises by 21.3–52.5 points across the four readers, and
+          Inferential Ledger improves in every family. Absence Algebra primarily benefits
+          Mistral. Sunk Cost is unchanged for Mistral and Phi but lower for Qwen and
+          Gemma. The aggregate effect therefore reflects structured heterogeneity
+          rather than a uniform catalog-wide lift.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 显式状态并不保证所有读取器都能正确使用它：Flat SSG/SVL 的反事实关系准确率，Qwen 为1.000/0.998，Gemma 为0.906/0.905，Mistral
+        为0.561/0.550，Phi 为0.436/0.361；作者认为较弱读取器往往仍保持稳定的答案偏好。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: For Flat SSG/typed SVL, relation accuracy reaches 1.000/0.998 for Qwen
+          and 0.906/0.905 for Gemma, then falls to 0.561/0.550 for Mistral and 0.436/0.361
+          for Phi. Stronger readers convert explicit state into counterfactually consistent
+          behavior. Weaker ones often retain stable answer preferences.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 目标修复的收益也存在明显模型差异：精确恢复相对编辑匹配的无关修复，在 Qwen、Gemma、Mistral 上分别高26.9、32.8、15.0个百分点，但
+        Phi 的差值为−0.3个百分点。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: Exact restoration exceeds an edit-matched irrelevant repair by 26.9
+          points for Qwen, 32.8 for Gemma, and 15.0 for Mistral, but changes Phi by
+          - 0.3 points.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      text: 我们的推断是，这些结果首先支持在程序生成科学历史中的受控状态使用能力，不能直接视为真实实验室部署效果：论文使用程序生成历史和虚构临床场景，没有真实患者记录或个人数据。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: The benchmark uses procedurally generated histories and fictitious
+          clinical scenarios. It involves no human participants, patient records,
+          personal data, or confidential information.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-0ab0c502-6cac-4dfd-86fc-7fcd2242c444
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261130-0900/items/arxiv-14125afdd07c/report.md
+  report_sha256: 927dda72108c6ad949639a25f51dc40196b73c4450b0d6280722c4446dcba79f
+  finished_at: '2026-11-30T09:50:20.622313+00:00'
+  production_accepted: false
+- key: arxiv-4833d8616c65
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 7c510546f47980ed69e9fe580f88b4ceec34e23f3b3d311757579fcba5f54ed9
+    review_sha256: 7365f9afea9274958857eecbf7ca9a13eee4cc51952d03e418bffc9ccfab389d
+    claims:
+    - kind: author_claim
+      text: 作者将 Memory Index Evolution 定义为独立于存储内容的持久访问状态适应：固定内容是本文用于隔离效应的实验干预，并不排斥将索引演化与内容演化结合。
+      evidence_ids:
+      - A8
+      evidence:
+      - evidence_id: A8
+        quote: G learns what to retain; F learns how retained experience should remain
+          reachable. We isolate the latter as a separate update process learned from
+          retrieval observations. Holding content fixed defines the controlled intervention
+          here; it does not preclude combining index and content evolution.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者强调，该方法的适应目标是查询之间持续携带的状态，而不是扩大上下文预算或替换单次查询的排序器；即使存储内容相同，不同查询流也可能需要不同访问状态。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: Two agents with identical stores can encounter different query streams
+          and benefit from different access states. A finite retrieval context makes
+          selection consequential (Liu et al., 2024), but the adaptation target is
+          the state carried between queries, rather than a new context budget or a
+          replacement query-time ranker.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: AMIE 的策略观察当前查询及宿主原生有序反馈列表中的记忆文本，而非仅观察 AMIE 重排后的回答上下文；策略输入排除未来查询和参考答案。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: The policy therefore observes q_{t} and the host’s ordered native feedback
+          list \mathcal{B}_{t} . This list is distinct from the answer context \mathcal{S}_{t}
+          , which AMIE re-ranks using existing state. The observation \mathcal{O}_{t}
+          contains the query and feedback memories’ text; future queries and reference
+          answers are excluded.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 策略联合编码查询和有序反馈记忆，为每条已呈现记忆预测抑制概率；二元决策映射到稳定记忆 ID，整组动作掩码通过一次前向计算输出，不逐条生成文字判断。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: The policy jointly encodes the query and ordered feedback memories
+          to predict a suppression probability p_{\theta,i}(\mathcal{O}_{t}) for each
+          surfaced entry. Its binary decisions map back to stable memory IDs, so a
+          query-conditioned judgment becomes an update to a persistent object. The
+          complete mask is emitted in one pass, without per-entry textual judgments;
+          the backbone, prediction head, and fitting configuration are in Appendix
+          A.5.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: AMIE 使用教师生成的 keep/suppress 掩码训练学生策略，教师对未来用途不确定时偏向 keep，训练目标为类别平衡的二元交叉熵；部署时策略参数固定，在线适应发生在持久索引状态中。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: 'A teacher labels feedback memories as keep or suppress, favouring
+          keep when uncertain about future usefulness (Figure A.2). On an offline
+          collection \mathcal{D} of observations and teacher masks, we fit the student
+          with class-balanced binary cross-entropy:'
+      - evidence_id: A14
+        quote: 'At deployment, \theta is fixed: adaptation occurs in the persistent
+          index state.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 动作 1 增加该记忆的抑制状态，动作 0 仅保持现状。因此 keep 不会撤销既有惩罚，也不保证该记忆的相对排名不变。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: An action of one increments a memory’s suppression state; zero preserves
+          its current state. A keep action avoids additional suppression; it does
+          not remove an accumulated penalty or prevent changes in relative rank.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: AMIE 按记忆身份累积被选中的抑制动作，将计数 n 转为有界状态 u=n/(n+κ)，κ>0；κ 决定达到半饱和所需的被选事件数，重复动作增强惩罚，但饱和限制其幅度。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: Counts are converted to bounded suppression state, u_{i,t}=g(n_{i,t})=\frac{n_{i,t}}{n_{i,t}+\kappa},\qquad\kappa>0,
+          (10) where \kappa sets the number of selected events needed for half-saturation.
+          Repeated decisions strengthen the penalty, while saturation bounds it.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 抑制状态表示累计动作，而非记忆无关性的概率；即使记忆暂时离开反馈列表，状态仍然保留，使过去的竞争影响其下一次检索。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: The state summarises accumulated actions, not a probability of irrelevance.
+          It persists when a memory leaves the feedback list, allowing past competition
+          to influence its next retrieval without re-observing the original query.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: AMIE 将宿主分数单调映射并按查询正向缩放至 [0,1] 后，以 s=σ̂(1−λₚu) 进行乘法降权，λₚ∈[0,1] 控制最大降分幅度。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: After a host-specific monotone affinity mapping and positive query-wise
+          scaling to \hat{\sigma}(q,i)\in[0,1] , AMIE uses s_{t}(q,i)=\hat{\sigma}(q,i)\big(1-\lambda_{p}u_{i,t}\big),\qquad\lambda_{p}\in[0,1].
+          (11) The strength \lambda_{p} bounds the score reduction.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 每次查询先读取旧状态并封定回答上下文，再提交从原生反馈得到的动作；新状态只影响后续查询，不能把本次动作的效果计入产生该动作的当前回答。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: For query t , the wrapper reads \mathbf{u}_{t} and seals the answer
+          context \mathcal{S}_{t} before committing the mask derived from native feedback
+          \mathcal{B}_{t} . Only later queries use \mathbf{u}_{t+1} , so an action’s
+          effect is carried forward rather than credited to the answer that elicited
+          it.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: AMIE 的可达范围受宿主候选池限制：候选池深度、反馈深度和回答深度分别控制可达范围、观察信号和上下文；池外记忆不能进入回答上下文，扩大候选池可能增加检索工作量。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: Candidate-pool depth, feedback depth, and answer depth therefore control
+          reach, observation, and context respectively; only in-pool memories can
+          enter the answer context, and acquiring an expanded pool can incur additional
+          retrieval work.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 对照策略中，frozen 使用同一骨干模型按掩码指令直接预测，不做任务专用拟合；count 对每条原生反馈记忆都执行抑制更新，无需模型调用。两者与训练策略共享状态转移和宿主包装层，用于隔离学习式选择的增益。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: The frozen selector prompts the same backbone with the mask instruction,
+          without task-specific fitting. The count selector sets a_{i,t}=1 for every
+          native feedback entry, using repeated exposure as a proxy for interference
+          with no model calls. These alternatives share the trained policy’s state
+          transition and host wrapper, isolating what learned selectivity adds (Section
+          4.4).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 实验覆盖 LoCoMo 长期对话记忆、GroupMem 跨频道群组记忆和 MemBench 个人记忆；LoCoMo 使用 F1，其余使用准确率。
+      evidence_ids:
+      - A20
+      evidence:
+      - evidence_id: A20
+        quote: LoCoMo tests long-horizon conversational memory, GroupMem tests group
+          memory across channels, and MemBench tests personal memory (Maharana et
+          al., 2024; Yang et al., 2026b; Tan et al., 2025). We report F1 on LoCoMo
+          and accuracy otherwise; retrieval units and evidence mappings are defined
+          in Appendix A.2, and dataset scopes in Table A.1.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 宿主包括 BM25、已发布的 Mem0、MemoryOS、A-MEM 和 Memory-R2，覆盖词法、稠密、分层和链接式检索接口；所有宿主共用
+        Qwen3-32B 作为生成器。策略在 LoCoMo 上拟合或选择，并在 GroupMem、MemBench 评测前固定。
+      evidence_ids:
+      - A21
+      - A22
+      evidence:
+      - evidence_id: A21
+        quote: 'We evaluate BM25 and released Mem0, MemoryOS, A-MEM, and Memory-R2
+          systems, covering lexical, dense, tiered, and linked retrieval interfaces.
+          Table A.2 specifies native interfaces and AMIE attachment points. All hosts
+          share the same generator backbone: Qwen3-32B.'
+      - evidence_id: A22
+        quote: Policies were fitted or selected on LoCoMo and fixed before GroupMem
+          and MemBench evaluation (Appendix A.5).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: AMIE 开关对比被配置为共享存储内容、候选池、查询顺序、上下文策略、冻结的回答模型及评分方法，并且每次状态更新均发生在上下文封定后。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: On/off comparisons are configured to share content, candidate pools,
+          query order, context policy, the frozen answerer, and grading; each AMIE
+          update follows context sealing.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，训练版 AMIE 在五种宿主、三个基准构成的全部 15 个下游比较中提高 F1 或准确率，绝对提升为 0.70–3.37 个百分点，相对提升最高为
+        25%；在全部 10 个有检索测量的比较中也提高了检索指标。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: Across five retrieval-based hosts and three benchmarks, trained AMIE
+          improves downstream F1 or accuracy in all 15 comparisons, by 0.70–3.37 percentage
+          points (up to 25% relative), and improves retrieval in all 10 comparisons.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 结果的统计证据并不覆盖所有宿主：作者仅报告对齐的 LoCoMo Mem0 和 MemoryOS 逐题记录具有正向配对区间，其余宿主比较为点估计；检索与下游收益同时改善的结论也只针对聚合指标，不是逐题中介效应证据。
+      evidence_ids:
+      - A27
+      - A28
+      evidence:
+      - evidence_id: A27
+        quote: Aligned LoCoMo Mem0 and MemoryOS records also yield positive paired
+          intervals; the other host comparisons are point estimates (Appendix B).
+      - evidence_id: A28
+        quote: The agreement concerns aggregate metrics, not question-level mediation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在 LoCoMo BM25 回放中，count 提高了策略从未观察到的标准证据的召回率。作者据此解释，相对访问改善可以来自压低既往观察到的竞争项，而不必直接观察或提升目标；但目标本身被暴露后也可能遭受抑制。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: 'Counting improves recall for unexposed gold evidence in the LoCoMo
+          BM25 replay, while label-informed competitor injection independently demonstrates
+          the relative-access mechanism in Proposition 1 (Figure C.2, Figure D.1a).
+          The target need not be observed or promoted: previously observed competitors
+          can be demoted around it, whereas exposure of the target itself introduces
+          suppression risk (Appendix D.1, Appendix D.3).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在平均分数变化幅度匹配时，打乱记忆惩罚的对应关系或反转惩罚方向，会消除 BM25 count 的优势；这支持收益依赖具体记忆与状态的匹配，而非仅依赖总体分数扰动。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: Permuting penalties or reversing their direction removes the BM25 count
+          advantage at matched mean score movement (Figure 3c).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，count 在 LoCoMo BM25 和 MemoryOS 上无需模型调用即可接近 frozen 的 F1；BM25 观察消融中，抑制率与检索增益的相关系数为
+        0.79，但观察方案之间的差异小于方案内部的随机种子差异。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: Count approaches frozen-policy F1 on LoCoMo BM25 and MemoryOS without
+          model calls (Table 2). In the BM25 observation ablation, suppression rate
+          tracks substantial variation in retrieval gain ( r=0.79 ), while differences
+          between observation regimes are smaller than within-regime seed variation
+          (Table E.1, Appendix E).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 选择性抑制并非在所有设置中都可省略：GroupMem 的 MemoryOS 上，训练策略比 count 高 3.61 个百分点，而 count
+        降低了下游效用。不过作者没有测量 GroupMem 的证据复现情况，因此不能将这一宿主差异归因于反复有用记忆受到抑制。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: At host level, trained selection exceeds count by 3.61 points on GroupMem
+          MemoryOS, where count loses utility (Table 2). This demonstrates the practical
+          value of selection; GroupMem recurrence was not measured, so the replay
+          does not identify the cause of that host’s difference.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，BM25 count 的最大收益出现在反复竞争项与候选池内尚未返回的证据并存时；这些使用标签辅助划分的回放诊断，不是可直接在线部署的无标签选择规则。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: The largest BM25 count gain occurs when recurring competitors coexist
+          with missing evidence still inside the candidate pool (Figure 3b). The label-assisted
+          strata in Appendix D.4 distinguish this opportunity from already-satisfied
+          retrieval or out-of-pool evidence; occupancy alone correlates differently
+          with gain on BM25 and MemoryOS (Appendix C). These are replay diagnostics,
+          not an unlabelled online selection rule.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 候选池覆盖率限制了 AMIE 的收益，而且被重新纳入上下文的记忆也可能挤出有用证据，因此压低竞争项并不保证净收益。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: 'The gains arise by moving existing candidates into the returned context:
+          the largest count gains occur where missing evidence remains reachable inside
+          the pool (Figure 3b). Candidate coverage therefore bounds this mechanism,
+          and an admitted memory can displace useful evidence; label-assisted headroom
+          and oracle interventions quantify these opportunities and trade-offs (Appendix
+          D.4, Appendix D.5).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 将同一批对话重建为更粗的检索单元后，作者观察到证据纯度下降，count 优势趋近于零；会话级结果区间跨越零，因此这表明有用与无用内容难以分离是一项风险，而不是证明所有系统都必须细粒度存储。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: Re-indexing the same conversations into progressively coarser units
+          lowers evidence purity and reduces the count advantage toward zero (Table
+          D.7). The session-level interval spans zero, identifying separability as
+          a risk factor rather than a universal requirement for fine-grained storage
+          (Appendix D.7).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在两种宿主的 count 回放中，适当半衰期的渐进衰减比无限累积获得更高召回率，而反复重置会丢失有用状态；但衰减只是诊断变体，并未用于主表策略。
+      evidence_ids:
+      - A39
+      evidence:
+      - evidence_id: A39
+        quote: In the count replays, gradual decay improves recall over unlimited
+          accumulation at suitable half-lives on both hosts, while repeated resets
+          discard useful state (Figure C.1b,c). These controls suggest preserving
+          a useful history while limiting its long-term suppression cost; decay is
+          a diagnostic variant, not a component of the main-table policies (Appendix
+          C).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: Mem0 运行日志中，学生策略每个观察输出一个掩码，记录到的策略耗时中位数约为 87 毫秒；frozen API 策略在这些日志中更慢，但服务配置不同，且计时不含答案生成，不能将其视为严格同条件的端到端延迟比较。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: The student emits one mask per observation, with a median recorded
+          policy time of about 87 ms in the Mem0 runs (Table G.1). The frozen API
+          policy takes longer in those logs, while count makes no model calls; serving
+          setups differ and timings exclude answer generation (Appendix G).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者并不声称首次提出持久访问适应：文中明确列出 MemoryBank 的召回依赖强度、Generative Agents 的访问近期性及 ExpGraph
+        的持久节点效用作为先例；AMIE 的定位是把索引更新隔离为可独立控制评测的插件层。
+      evidence_ids:
+      - A41
+      evidence:
+      - evidence_id: A41
+        quote: 'Persistent access adaptation also predates AMIE: MemoryBank updates
+          recall-dependent strength, Generative Agents maintains access recency, and
+          ExpGraph learns persistent node utilities within an evolving graph (Zhong
+          et al., 2024; Park et al., 2023; Feng et al., 2026).'
+      - evidence_id: A41
+        quote: AMIE isolates index updates for separately controlled plug-in evaluation.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-af802955-526f-4cff-82e9-742916d0111d
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261130-0900/items/arxiv-4833d8616c65/report.md
+  report_sha256: 161dd7d0ec057d0495b3e565beeb065e6eb9e68c7fb96fb6ef6e001a293dc7f9
+  finished_at: '2026-11-30T09:53:10.129967+00:00'
+  production_accepted: false
+- key: arxiv-1c7fb07f76b5
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 22b7f6f67e70989e143caeabe4c9b678cdfd22616df8b78058f9e22f0becae57
+    review_sha256: c3386771887a6d547807ba3ea152d9fa19864f5b5194169dc2c3d941ed110d0a
+    claims:
+    - kind: author_claim
+      text: 作者认为，记忆的价值不能仅由查询相关性刻画：同一记忆在不同任务中可以直接支持答案，也可以充当桥梁，连接语义相关性较弱但包含必要信息的其他记忆。
+      evidence_ids:
+      - A1
+      evidence:
+      - evidence_id: A1
+        quote: 'However, relevance alone does not characterize how a memory contributes
+          to task solving: the same memory may serve different roles across tasks,
+          such as directly supporting the answer or linking to complementary memories
+          with weaker semantic relevance but necessary information.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: TrawMem 将持久线程记忆与查询时工作区分开：原始交互历史及线程记忆跨查询保留，工作区则由当前查询选出的记忆单元及其所属线程组装，再供回答模型使用。
+      evidence_ids:
+      - A46
+      evidence:
+      - evidence_id: A46
+        quote: The first two views show the raw interaction history D and the thread
+          memory M retained across queries, respectively. The latter two views show
+          the workspace W_{q} assembled from selected memory units and their associated
+          threads, and the final answer generated by the answering model based on
+          the query and this workspace.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 记忆构建以原始记录为基本单元，将属于同一事件的连续记录组织为局部线程，并由 LLM 为该片段生成简短摘要。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: 'We first treat each record in the raw interaction history as a basic
+          memory unit and organize records associated with the same event into a local
+          thread. Specifically, given the interaction history \mathcal{D}=\langle
+          u_{1},\ldots,u_{T}\rangle , where u_{i} denotes a memory unit, the j -th
+          thread consists of the contiguous records \langle u_{s_{j}},\ldots,u_{e_{j}}\rangle
+          . We use a large language model (LLM) to generate a concise summary a_{j}
+          of this segment, yielding the local thread T_{j} :'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 局部线程同时保留详细记录序列和摘要入口：记录序列保存内容、上下文顺序、来源及时间信息；摘要与单元分别编码，用于线程定位和单条记忆匹配。线程图同时连接源顺序相邻及语义接近的线程。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: where the sequence \mathbf{L}_{j} preserves the detailed content, contextual
+          order, provenance, and temporal information, while a_{j} serves as the thread
+          head and retrieval entry point. We encode a_{j} as the thread vector \mathbf{h}_{j}
+          and each memory unit as a unit vector \mathbf{e}_{v} , used to locate threads
+          and match individual memories, respectively.
+      - evidence_id: A13
+        quote: Furthermore, because information distributed across different threads
+          may need to be used jointly, we connect threads that are adjacent in source
+          order as well as those that are semantically close. This yields the thread
+          graph \mathbf{G}_{H} .
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 查询阶段先在螺纹图中定位相关线程并沿已有连接扩展有界邻域，再仅对邻域内候选记忆分配任务角色、选择工作区内容。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: Given a task q , the system first identifies relevant threads in the
+          thread graph and expands a bounded neighborhood along existing connections.
+          It then assigns task-oriented roles to candidate memories within this neighborhood
+          and selects them to form a task-oriented workspace.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 角色分配采用任务条件化的软权重，而非给每条记忆固定一个角色：任务需求向量与记忆的软角色权重内积构成角色适应度；任务特征反映可观察需求，单元特征描述其在线程邻域中的关系。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: For a task query q , let \bm{\delta}_{q} denote the demand of current
+          task for different roles, and let \bm{\rho}_{q}(v) denote soft weights assigned
+          to different roles for v under task q .
+      - evidence_id: A17
+        quote: \bm{\delta}_{q}={A\mathbf{x}_{q}}\ /\ {\mathbf{1}^{\top}A\mathbf{x}_{q}},\qquad\bm{\rho}_{q}(v)=\operatorname{softmax}\left({M(\bm{\delta}_{q})\mathbf{f}_{q}(v)}\
+          /\ {T_{R}}\right),\qquad\phi_{q}(v)=\bm{\delta}_{q}^{\top}\bm{\rho}_{q}(v),
+      - evidence_id: A17
+        quote: where \mathbf{x}_{q}=(1,z_{\mathrm{temp}},z_{\mathrm{rel}},z_{\mathrm{len}})^{\top}
+          captures observable task demands, and \mathbf{f}_{q}(v) describes relational
+          features of v within thread neighborhoods.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 工作区组装首先建立局部图：记忆单元连接所属线程头，线程内相邻单元相连，并保留线程间边。候选成本结合线程头到单元的最短路径成本、查询亲和度和角色适应度。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: We connect each candidate unit to its thread head, connect adjacent
+          units within each thread, and retain existing inter-thread edges to form
+          a local graph G_{q} . Let d_{q}(T_{j},v) be the shortest path cost from
+          thread head T_{j} to unit v . Combining the distance, query affinity \alpha_{q}(v)
+          , and role adaptability \phi_{q}(v) gives as follows,
+      - evidence_id: A18
+        quote: C_{q}(T_{j},v)=d_{q}(T_{j},v)+\lambda_{m}\bigl[1-\alpha_{q}(v)\bigr]+\lambda_{r}\bigl[1-\phi_{q}(v)\bigr],
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将集合选择目标描述为单调次模函数，并以最大边际增益贪心加入记忆，而不是逐条取最高权重；达到覆盖阈值或单元预算即停止。作者给出的 1−1/e
+        近似保证仅适用于完成全部预算步数的情形。
+      evidence_ids:
+      - A20
+      evidence:
+      - evidence_id: A20
+        quote: All four components of this objective exhibit diminishing marginal
+          returns. Therefore, J_{q} is a monotone submodular function.
+      - evidence_id: A20
+        quote: The process stops when the coverage threshold is reached or |S_{t}|=B_{q}
+          . If all B_{q} steps are completed, the selected set satisfies the 1-1/e
+          approximation guarantee. Accordingly, at each step, we add the memory unit
+          that most effectively complements the current set, rather than simply selecting
+          the individual unit with the highest weight.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 实验按时间顺序处理各段对话，在回答查询前完成对应记忆构建；统一使用 Qwen3-Embedding-0.6B 编码，回答骨干为 Qwen3.5-9B、Qwen3.8-27B、DeepSeek-V4-Flash
+        和 GPT-5.6-Luna，LLM-Judge 与回答生成使用相同骨干。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: 'We process each conversation in chronological order and complete the
+          corresponding memory construction before answering a query. For memory units
+          and queries that require vector representations, we consistently use Qwen3-Embedding-0.6B
+          (Zhang et al., 2025c) for encoding. We conduct experiments with four answer
+          model backbones: Qwen3.5-9B, Qwen3.8-27B, DeepSeek-V4-Flash (Xu et al.,
+          2026b), and GPT-5.6-Luna. For evaluation, LLM-Judge uses the same backbone
+          as answer generation.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 评测任务是长时程对话记忆问答，数据集为 LoCoMo 和 MemGallery，指标为 F1、BLEU-1、LLM-Judge。LoCoMo
+        对话通常为 200–400 轮，包含多跳、时间、开放域和单跳四类问题；MemGallery 包含九类问题。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: 'We evaluate system performance on long-horizon dialogue memory using
+          LoCoMo (Maharana et al., 2024) and MemGallery (Bei et al., 2026), and report
+          three metrics: F1, BLEU-1, and LLM-Judge. LoCoMo assesses a model’s ability
+          to handle dependencies in long-horizon dialogues. Its dialogues typically
+          contain 200–400 turns and involve complex temporal dynamics and interleaved
+          topics. The evaluation set is divided into 4 categories: Multi-hop, Temporal,
+          Open-domain, and Single-hop. MemGallery covers 9 question categories: AR,
+          CD, FR, KR, MR, TR, TTL, VR, and VS.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，LoCoMo 上四个回答骨干的平均 F1、BLEU-1 和 Judge 分数均为最佳。其中 Qwen3.5-9B 的三项分数为 39.14、36.75、63.26，分别领先次优基线
+        2.23、3.71、3.30 分；GPT-5.6-Luna 分别领先 3.06、2.32、6.34 分。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: Across all four backbones, TrawMem achieves the highest Average F1,
+          B-1, and J scores. On Qwen3.5-9B, TrawMem achieves 39.14/36.75/63.26 , improving
+          over the second-best baseline by 2.23 , 3.71 , and 3.30 points, respectively.
+          On GPT-5.6-Luna, the corresponding scores are 48.66/41.89/74.52 , with gains
+          of 3.06 , 2.32 , and 6.34 points.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在 MemGallery 上，TrawMem 在四个骨干下均取得最佳平均 F1、BLEU-1 和 Judge 分数；相对各骨干对应的次优基线，三项提升范围分别为
+        0.30–5.45、1.36–2.96、0.52–4.82 个百分点。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: TrawMem achieves the highest Average F1, B-1, and J scores across all
+          four backbone models. Relative to the second-best baseline for each backbone,
+          its F1, B-1, and J scores are higher by 0.30 – 5.45 , 1.36 – 2.96 , and
+          0.52 – 4.82 percentage points, respectively.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 消融中，删除跨线程联合支持与线程覆盖的 No Multi-thread 变体造成最大退化：LoCoMo 的 Judge 降幅为 1.86–2.62
+        分，MemGallery 为 1.91–3.13 分。它与删除线程间连接的 No Cross-Edge 不同：后者直接限制候选扩展，前者保留连接。
+      evidence_ids:
+      - A27
+      - A28
+      evidence:
+      - evidence_id: A27
+        quote: Note that No Cross-Edge removes cross-thread connections and thus limits
+          candidate expansion, whereas No Multi-thread retains these connections but
+          removes cross-thread support and thread coverage.
+      - evidence_id: A28
+        quote: No Multi-thread produces the largest performance drop, with \lvert\Delta
+          J\rvert of 1.86 – 2.62 on LoCoMo and 1.91 – 3.13 on MemGallery.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，移除任务角色条件化会持续降低性能，且通常比移除结构化覆盖的 Identity K 变体退化更大；作者据此认为，角色建模与结构化覆盖共同帮助选择互补信息而非冗余信息。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: Removing task-oriented roles (No Role Cond.) consistently degrades
+          performance and generally causes a larger drop than Identity K. This indicates
+          that role modeling and structured coverage jointly help select complementary
+          rather than redundant information.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 角色变化实验使用 GPT-5.6-Luna 构造 356 组配对查询：一问由同一记忆直接支持，另一问需要该记忆连接其他记录。作者观察到后一问的
+        anchor 权重总体下降、bridge 权重总体上升，context 权重没有一致变化；这是对该构造样本中软角色变化的检验。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: For each memory unit v , we used gpt-5.6-luna to construct 356 sample
+          groups, each containing a pair of queries (q_{A},q_{B}) , where q_{A} can
+          be answered with direct support from v , whereas answering q_{B} requires
+          using v to connect other records.
+      - evidence_id: A31
+        quote: We observe an overall downward trend in anchor weight and an overall
+          upward trend in bridge weight. By contrast, context weight shows no consistent
+          overall increase or decrease, although individual pairs still fluctuate.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: LoCoMo 的预算敏感性实验中，四个骨干均在最大单元预算 16 时取得最高 Judge 分数；预算过小或过大都会退化。作者将其分别归因于遗漏必要信息，以及引入较不相关或冗余的记忆。
+      evidence_ids:
+      - A29
+      - A30
+      evidence:
+      - evidence_id: A29
+        quote: To examine the sensitivity to the cost weights and maximum memory unit
+          budget, we vary \lambda_{m} , \lambda_{r} , and B_{q} separately while fixing
+          other settings, using the LLM-Judge score J on LoCoMo.
+      - evidence_id: A30
+        quote: The maximum budget B_{q} shows a consistent optimum across all backbones,
+          with B_{q}=16 achieving the highest J for the four backbones.
+      - evidence_id: A30
+        quote: Meanwhile, performance degrades when the budget is either too small
+          or too large. This is because insufficient capacity may omit necessary information,
+          while excessive capacity may introduce less relevant or redundant memories
+          and weaken the final context.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 在使用 GPT-5.6-Luna 生成记录、LoCoMo、单元上限 B=16 的工作区压缩实验中，平均候选数为 144.8，最终选择数为 15.4，逐查询单元数缩减率的均值为
+        89.2%；该数字衡量候选集合到工作区的单元筛选，不是 token 压缩率。
+      evidence_ids:
+      - A33
+      - A34
+      evidence:
+      - evidence_id: A33
+        quote: The experiment uses records generated by gpt-5.6-luna on LoCoMo with
+          a unit count cap of B=16 .
+      - evidence_id: A34
+        quote: Across all queries, the mean numbers of candidate and selected units
+          are 144.8 and 15.4, respectively, and the mean per-query reduction in unit
+          count is 89.2%.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 预算约束下的信息互补性评测使用 gold source 标注，统计不同相关事实数及事实首次出现后的重复提及数。作者报告，多数预算范围内，TrawMem
+        比按查询匹配得分选取的 Top-B Relevance 保留更多不同相关事实，冗余提及的积累速度也更低。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: 'The evaluation is based on golden source annotations and quantifies
+          two key metrics: (1) the number of distinct relevant facts, which reflects
+          the breadth of useful information coverage; and (2) repeated fact mentions,
+          namely, the frequency with which a known fact reappears in other selected
+          units after being captured for the first time.'
+      - evidence_id: A35
+        quote: 'As shown in Figure 9, the empirical curves reveal a clear information
+          frontier: across most budget ranges, TrawMem retains significantly more
+          distinct relevant facts than Top- B Relevance while maintaining a lower
+          accumulation rate of redundant mentions.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 跨线程组成分析覆盖 1,540 个查询：每个工作区平均有 15.36 个单元，来自 10.54 个线程，涉及线程数范围为 5–16。这表明该实验中的紧凑工作区通常从多个线程抽取部分记录，而非保留少数完整线程。
+      evidence_ids:
+      - A39
+      evidence:
+      - evidence_id: A39
+        quote: For the same batch of 1,540 queries, we count the number of threads
+          involved in the finally selected units and present its distribution by question
+          category.
+      - evidence_id: A39
+        quote: As shown in Fig. 12, each workspace contains, on average, 15.36 units
+          from 10.54 threads, with the number of involved threads ranging from 5 to
+          16. On a per-question basis, each used thread contributes an average of
+          1.53 units. This indicates that the current workspace typically selects
+          partial records from multiple threads to form a cross-thread memory combination
+          of limited size.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: LoCoMo、Qwen3.5-9B、H=3 下，TrawMem 相对 SimpleMem 将每问回答上下文从约 2,351 tokens 降至约
+        2,050 tokens，减少 12.8%，Judge 从 59.19 升至 63.26；但每个完整 root 的总时间从 605.3 秒增至 699.9
+        秒，增加 15.6%，不能将其概括为整体加速。
+      evidence_ids:
+      - A41
+      evidence:
+      - evidence_id: A41
+        quote: Table 3 summarizes the construction time, retrieval time, total time,
+          Answer-context tokens, and answer quality of different memory systems on
+          LoCoMo.
+      - evidence_id: A41
+        quote: With Qwen3.5-9B as the backbone model, TrawMem( H=3 ) uses \sim 2050
+          tok/q in Answer-context tokens, a 12.8% reduction from SimpleMem’s \sim
+          2351 tok/q, while increasing J from 59.19 to 63.26, a gain of 4.07 percentage
+          points.
+      - evidence_id: A41
+        quote: 'However, its total time is 699.9s/root, 15.6% higher than SimpleMem’s
+          605.3s/root. This additional overhead mainly comes from retrieval: TrawMem(
+          H=3 ) requires 603.8s/root for retrieval, compared with 501.4s/root for
+          SimpleMem.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: DeepSeek-V4-Flash、H=3 下，TrawMem 相对 SimpleMem 的回答上下文减少约 5.1%，Judge 提高 4.31
+        个百分点，但总时间增加 16.4%。
+      evidence_ids:
+      - A43
+      - A44
+      evidence:
+      - evidence_id: A43
+        quote: With DeepSeek-V4-Flash as the backbone model, TrawMem( H=3 ) uses \sim
+          2406 tok/q in Answer-context tokens, approximately 5.1% fewer than SimpleMem’s
+          \sim 2534 tok/q. Its J reaches 68.56, 4.31 percentage points higher than
+          SimpleMem’s 64.25.
+      - evidence_id: A44
+        quote: Its total time is 513.6s/root, 16.4% higher than SimpleMem’s 441.3s/root,
+          but essentially the same as LightMem’s 515.2s/root.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将最大邻域扩展深度 H 作为检索成本与质量的调节参数：Qwen3.5-9B 下，H 从 3 降至 2、1 时，总时间分别降至 628.5、571.7
+        秒/root，Judge 则从 63.26 降至 61.58、59.11；在当前测量精度下，最终上下文始终约为 2,050 tokens/问。
+      evidence_ids:
+      - A43
+      - A42
+      - A41
+      evidence:
+      - evidence_id: A43
+        quote: Here, H denotes the maximum expansion depth of the thread neighborhood.
+      - evidence_id: A42
+        quote: Reducing H from 3 to 2 and 1 lowers total time to 628.5 and 571.7s/root,
+          representing reductions of 10.2% and 18.3%, respectively, relative to H=3
+          . At the current measurement precision, the Answer-context token count is
+          \sim 2050 tok/q for all three configurations, while the corresponding J
+          values are 63.26, 61.58, and 59.11.
+      - evidence_id: A41
+        quote: With Qwen3.5-9B as the backbone model, TrawMem( H=3 ) uses \sim 2050
+          tok/q in Answer-context tokens, a 12.8% reduction from SimpleMem’s \sim
+          2351 tok/q, while increasing J from 59.19 to 63.26, a gain of 4.07 percentage
+          points.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 一次实际运行的单查询检索时间中位数为 3.57 秒，95 分位数为 7.12 秒，且存在长尾。作者明确提醒，记忆单元数量的缩减不能直接解释为同比例的
+        token 或延迟节省。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: Fig. 10(b) shows the distribution of per-query retrieval time. The
+          overall median is 3.57 seconds, and the 95th percentile is 7.12 seconds.
+          A small number of queries form a long tail of retrieval times. These statistics
+          characterize the actual cost of constructing the query workspace in this
+          run and should not be directly interpreted as implying equivalent savings
+          in token usage or latency from the corresponding reduction in the number
+          of memory units.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 日期失败案例中，系统找到了相关活动及两条支持对话，但原文只写“last August”，参考答案却要求“August 2023”。作者认为，这属于来源时间粒度与标注不匹配造成的歧义，而非未检索到相关证据；仅凭所引来源无法核实具体年份。
+      evidence_ids:
+      - A48
+      evidence:
+      - evidence_id: A48
+        quote: The retrieved evidence identifies the relevant Harry Potter trivia
+          event and links the two supporting conversation turns. However, the temporal
+          information in the dialogue is only expressed as “last August”, without
+          an explicit calendar year. The reference answer requires the more specific
+          date “August 2023”, which cannot be verified from the cited source turns
+          alone. This mismatch between the temporal granularity of the dialogue and
+          the reference annotation makes the case inherently ambiguous. Thus, the
+          error is better understood as a limitation of the dataset annotation than
+          as a failure to retrieve the relevant evidence.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，持久保存和复用交互历史会带来敏感个人信息泄露风险，也可能保留或放大用户内容中的偏见、错误及虚假信息；部署应采用匿名化、知情同意和错误或偏见记忆检测缓解机制。
+      evidence_ids:
+      - A50
+      evidence:
+      - evidence_id: A50
+        quote: While this design can improve long-horizon task solving, storing and
+          reusing interaction histories raises important privacy concerns, as they
+          may contain sensitive personal information. The memory may also preserve
+          or amplify biases, errors, or misinformation present in user-provided content,
+          potentially leading to undesirable agent behavior. Any deployment of TrawMem
+          should therefore adopt robust safeguards, including data anonymization,
+          informed user consent, and mechanisms to detect and mitigate biased or false
+          memories.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-5c3e42e3-158e-4dcb-8efc-773aa14b025e
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261130-0900/items/arxiv-1c7fb07f76b5/report.md
+  report_sha256: 4120b53b60eca490678842e8e5c0e9933ec2d1dea67ac5ef224aa6d3bbc8a2f3
+  finished_at: '2026-11-30T09:56:46.462672+00:00'
+  production_accepted: false
+- key: arxiv-068b635c0b31
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 2e14d1ea3c13036c09ddfc5b687cf873f717a5193fb93be51a60139c8b0a12ee
+    review_sha256: 666a504b7ac7a1a3fc1d1cd93f9f23e62b18385d5327e1b62ea96e763fc09150
+    claims:
+    - kind: fact
+      text: 研究分析了154条记忆构建序列的805个快照，覆盖五个基准家族中的六种实验设置；但只有82条序列同时具备合格的结构统计轨迹和匹配的准确率轨迹，可进入提前量分析。ARC-AGI设置仅用于描述性分析，不参与配对时序检验。
+      evidence_ids:
+      - A9
+      evidence:
+      - evidence_id: A9
+        quote: 'We analyze 805 released snapshots from 154 memory-building series,
+          covering six experimental settings across five benchmark families: ALFWorld,
+          AppWorld, ScienceWorld, WebShop, and two ARC-AGI settings (Zhang et al.,
+          2026a).'
+      - evidence_id: A9
+        quote: Only 82 series contain both an eligible structural trace and a matched
+          accuracy trace, and therefore enter the lead analysis. AppWorld and WebShop
+          provide most of these pairings; the ARC-AGI settings contribute to the descriptive
+          corpus but not to the paired timing tests.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 研究覆盖13种记忆方法，存储内容包括轨迹、提炼规则、工作流、策略、经验和带链接的文本记录，因此其比较对象并不限于单一形式的对话记忆。
+      evidence_ids:
+      - A9
+      evidence:
+      - evidence_id: A9
+        quote: The 13 methods are ACE, A-MEM, AWM, Dynamic Cheatsheet, ExpeL, LangMem,
+          Letta, mem0, MEMP, ProPlay, raw memory, ReasoningBank, and a strategy buffer.
+          They store trajectories, distilled rules, workflows, strategies, experiences,
+          or linked textual records.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主要分析分别用PELT定位准确率首次下降和记忆统计量沿指定退化方向的首次变化，以“准确率转折时的任务数减去统计量转折时的任务数”定义提前量；只有两个转折都能定位时才计算配对提前量。
+      evidence_ids:
+      - A8
+      evidence:
+      - evidence_id: A8
+        quote: In the primary analysis, we locate the first downward change in each
+          accuracy series with the Pruned Exact Linear Time (PELT) algorithm and,
+          independently, the first change in each memory statistic in its specified
+          degradation direction (Killick et al., 2012; Truong et al., 2020). For statistic
+          s , its lead is \Delta_{s}=N_{\mathrm{acc}}-N_{s} , so \Delta_{s}>0 means
+          that the store changed before accuracy declined. A paired lead is available
+          only when both turns can be located.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 作者预注册了平均两两余弦相似度ρ及另外13项统计量，并用条目数和总token数作为规模对照。检索统计对整库放入提示的方法没有定义；图统计也不全来自原生记忆链接，仅85个快照含方法自身创建的链接，其余采用派生的余弦10近邻图。
+      evidence_ids:
+      - A3
+      - A10
+      evidence:
+      - evidence_id: A3
+        quote: We registered mean pairwise cosine similarity ( \rho ) and 13 additional
+          geometry, retrieval, and graph statistics on 805 snapshots from 13 memory
+          methods across ALFWorld, AppWorld, ScienceWorld, WebShop, and two ARC-AGI
+          settings.
+      - evidence_id: A10
+        quote: Only 85 snapshots contain links created by the memory method itself;
+          elsewhere we construct a cosine 10 -nearest-neighbour graph and mark the
+          result as derived. Retrieval statistics are undefined for methods that place
+          the complete store in the prompt. We compare all structural statistics with
+          two directly observable size controls, stored-item count and total token
+          count.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 预注册假设的成立条件不仅要求至少一个统计量具有经BH校正后q<0.05的正提前量，还要求ρ相对于条目数和token数保留信息，以检验语义相似度是否提供超出存储规模的预警。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: The hypothesis requires at least one positive lead at q<0.05 and requires
+          \rho to remain informative relative to stored-item and token counts. This
+          second condition tests whether semantic similarity provides warning beyond
+          store size.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，主要PELT分析不支持预注册的结构预警假设：没有结构统计量在q<0.05下显著先于准确率下降；最强候选平均最近邻距离在18条配对序列上的提前量中位数为50个任务，但BH校正后q=0.105；ρ在七条配对序列上的提前量中位数为零。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: 'Under the primary PELT analysis, none of the registered structural
+          statistics precedes accuracy decline at the threshold of q<0.05 . The strongest
+          candidate is mean nearest-neighbour distance: among the 18 series in which
+          PELT detects both a structural and an accuracy turn, its median lead is
+          +50 tasks. Its uncorrected value is p=0.0053 , but this becomes q=0.105
+          after BH correction. The primary statistic \rho has a median lead of zero
+          across seven paired series ( p=0.500 , q=0.588 ).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 主要分析的阴性结果不能解释为所有结构效应都不存在：每项统计量最多只有18条序列同时检测到两个转折，部分检验没有配对样本，作者明确指出这限制了统计功效。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: A lead can be calculated only when both turns are detected, leaving
+          at most 18 paired series for any statistic and none for some tests. Thus
+          the registered hypothesis is not supported. However, the small number of
+          paired detections limits statistical power and does not establish that all
+          structural effects are absent.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 次要分析将参照点改为首次观察到的准确率峰值之后一个检查点。该定义能为短序列提供更多比较，但衡量的是是否早于峰后检查点，而不是是否早于统计检出的准确率下降。
+      evidence_ids:
+      - A8
+      evidence:
+      - evidence_id: A8
+        quote: Our secondary analysis retains the structural PELT turn but uses the
+          checkpoint immediately after the first observed accuracy maximum as its
+          reference point; a maximum at the final checkpoint yields no reference point.
+          This definition yields more comparisons for short series, but measures whether
+          memory changed before a post-peak checkpoint, not before a statistically
+          detected accuracy decline.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在次要分析中，局部拥挤指标比全局均值更早变化：平均最近邻距离和两两相似度第99百分位分别比峰后参照点提前50次和75次写入，ρ的提前量中位数仍为零；不过，条目数和token数也都提前50次写入变化。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: The secondary analysis, which uses the checkpoint after the first observed
+          accuracy maximum as its reference, produces a different pattern (Table 1).
+          Mean nearest-neighbour distance turns a median of 50 writes before this
+          reference point, indicating that individual memories are moving closer to
+          their nearest neighbours. The 99th percentile of pairwise similarity turns
+          75 writes earlier, showing increasing similarity among the most similar
+          pairs. In contrast, the store-wide mean similarity \rho has zero median
+          lead.
+      - evidence_id: A14
+        quote: Item count and token count also turn a median of 50 writes before the
+          post-peak reference.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 次要分析中的局部拥挤证据存在不确定性和环境集中问题：19个统计量—表示组合通过BH校正，但其中五个组合的分布无关置信区间包含零；最近邻距离的51条配对序列中，45条来自AppWorld和WebShop。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: Nineteen statistic–representation combinations, corresponding to nine
+          distinct statistics, pass BH correction; 11 pass the more conservative Benjamini–Yekutieli
+          correction. Five of the 19 have distribution-free confidence intervals that
+          include zero, indicating that some results are sensitive to how uncertainty
+          is estimated. The evidence is also concentrated in AppWorld and WebShop,
+          which provide 45 of the 51 paired series for nearest-neighbour distance.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在ρ与条目数均能定位转折的11条序列中，ρ的变化中位数比条目数晚50次写入，配对双侧p=0.016。作者据此认为，全局相似度没有比存储规模提供更早的信号，但这不否定几何统计对当前记忆状态的描述价值。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: 'In the 11 series where both \rho and item-count turns are available,
+          \rho turns a median of 50 writes later than item count (paired two-sided
+          p=0.016 ). Global similarity therefore does not provide an earlier signal
+          than store size. This result concerns advance warning, not contemporaneous
+          description: geometry may characterize the current store without forecasting
+          when its accuracy will decline.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 预测任务是判断未来1、2或5个检查点内，准确率是否会低于相同骨干和环境下的无记忆基线；输入包括当前记忆统计、相邻检查点间的统计变化，以及条目数和token数的对数，不使用当前或历史准确率。主要模型为逻辑回归，次要模型为直方图梯度提升，按完整环境、实验分支或记忆方法留出并报告AUROC。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: At checkpoint t , a classifier predicts whether accuracy will fall
+          below the matched no-memory baseline, defined using the same backbone and
+          environment without memory, within the next h\in\{1,2,5\} checkpoints. Its
+          inputs are the current memory statistics, their changes since the previous
+          checkpoint, and log item and token counts; current and past accuracy are
+          excluded. Logistic regression is the primary model and histogram gradient
+          boosting is secondary. We evaluate them by holding out complete environments,
+          experimental arms, or memory methods, and report AUROC.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 几何特征未稳定优于条目数基线：在预测两个检查点后的设置中，按环境、实验分支、完整记忆方法留出时，几何特征与对数条目数的AUROC分别为0.613对0.642、0.678对0.662、0.650对0.663。严格按方法留出时，使用全部特征的次要梯度提升模型AUROC仅0.531，置换检验p=0.545。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: At the two-checkpoint horizon, the pooled out-of-fold AUROC for geometry
+          versus log item count is 0.613 versus 0.642 when holding out environments,
+          0.678 versus 0.662 when holding out experimental arms, and 0.650 versus
+          0.663 when holding out complete memory methods. Geometry performs better
+          only in the arm-held-out split, and the difference is small. Under strict
+          method holdout, the secondary gradient-boosting classifier using all features
+          obtains AUROC 0.531 , which is indistinguishable from chance under a permutation
+          test ( p=0.545 ).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 前瞻测试将既有语料训练好的分类器直接迁移至PropWorld，不再调整；这些单种子流最长包含5,000个制作任务，每250个任务在同一组50个留出任务上评估。测试策略包括40条目滑动窗口、按家族限制的轨迹提示库、预算受限的Dynamic
+        Cheatsheet，以及使用ReasoningBank写入格式的累积适配器。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: For the prospective test, we train each classifier once on the released
+          corpus and apply it unchanged to new PropWorld streams. These single-seed
+          runs contain up to 5,000 crafting tasks, with accuracy measured on the same
+          50 held-out tasks every 250 tasks. We test a 40-entry sliding window, a
+          family-capped trajectory-hint store, a budget-limited Dynamic Cheatsheet,
+          and an accumulating adapter that uses ReasoningBank’s writing format (Ouyang
+          et al., 2026).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: PropWorld迁移测试同时出现误报和漏报：两个分类器乘以三个预测跨度，每个检查点产生六次判定；在规模受限、未观察到灾难性下降的80个状态中，480次判定有273次误报，即56.9%；在上下文超限导致记录成功率为零的12个检查点中，72次判定仅13次检出失败，即18%。这些百分比以判定次数而非独立检查点数为分母。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: Two classifiers evaluated at three forecast horizons produce six prediction
+          decisions per checkpoint state. Across 80 states from size-limited stores
+          with no observed catastrophic decline, 273 of 480 decisions are false alarms
+          ( 56.9\% ). Across the 12 checkpoints at which context-limit rejections
+          make recorded task success zero, only 13 of 72 decisions detect failure
+          ( 18\% ).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 长程实验中，五个PropWorld分支均在Qwen3-32B和gpt-5.4-mini上完成5,000个任务；在观测检查点上，无记忆对照和三种规模受限策略没有灾难性下降，只有累积整库提示策略出现持续零成功率。但每次运行仅使用一种任务顺序，不能排除渐进式退化。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: All five PropWorld arms completed 5,000 tasks on both Qwen3-32B and
+          gpt-5.4-mini. On either backbone, the no-memory control and three size-limited
+          policies showed no catastrophic decline at the observed checkpoints; only
+          the accumulating whole-store policy reached persistent zero success. Because
+          each run used one task ordering, these experiments cannot exclude gradual
+          degradation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将gpt-5.4-mini整库分支的失败归因为输入容量溢出：成功率在任务2,000之前维持于0.04—0.08，任务2,250起归零；最后非零检查点与首个零成功检查点的记忆块分别为258,952和291,064
+        token，跨过经验证的272,000-token输入限制，并记录了2,400次被评估计为任务失败的上下文溢出拒绝。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: The gpt-5.4-mini experiment identifies prompt overflow as the failure
+          mechanism. Task success remains between 0.04 and 0.08 through task 2,000
+          and is zero from task 2,250 onward. The injected memory block contains 258,952
+          tokens at the last nonzero checkpoint and 291,064 at the first zero checkpoint,
+          bracketing the model’s verified 272,000-token input limit. The experiment
+          records 2,400 context-overflow rejections, which the evaluation counts as
+          task failures.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 累积适配器绕过了ReasoningBank的top-k检索，将完整记忆库注入提示，因此这项实验是整库提示的容量诊断，不能作为已发表ReasoningBank检索方法的评测。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: The accumulating adapter bypasses ReasoningBank’s top- k retrieval
+          and inserts the complete store into each evaluation prompt. We therefore
+          treat it as a whole-store capacity diagnostic, not as an evaluation of the
+          published ReasoningBank retrieval method.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者明确限定结论：token统计能预示该GPT整库运行的输入容量失败，但实验没有证明无界记忆通常会引发语义退化；控制提示容量后，局部拥挤能否预测失败仍未解决。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: In the GPT run, token accounting anticipates the input-capacity failure.
+          This does not show that unbounded memory generally causes semantic degradation.
+          Whether local crowding can forecast failures after prompt capacity is controlled
+          remains open.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-686bdf2c-fc3b-4077-8fc0-e43b0ed1fa8a
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261130-0900/items/arxiv-068b635c0b31/report.md
+  report_sha256: 016b2e9638d5065547185903b43ac9baec48568721c899b45e81e6f9a2d9198e
+  finished_at: '2026-11-30T09:59:16.971889+00:00'
+  production_accepted: false
+reserved_calls: 10
+completed_calls: 10
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 13415
+  output_tokens: 5615
+  total_tokens: 19030
+- input_tokens: 18547
+  output_tokens: 3324
+  total_tokens: 21871
+- input_tokens: 12455
+  output_tokens: 3747
+  total_tokens: 16202
+- input_tokens: 15833
+  output_tokens: 2160
+  total_tokens: 17993
+- input_tokens: 15559
+  output_tokens: 4356
+  total_tokens: 19915
+- input_tokens: 19997
+  output_tokens: 2872
+  total_tokens: 22869
+- input_tokens: 20245
+  output_tokens: 6009
+  total_tokens: 26254
+- input_tokens: 25721
+  output_tokens: 3799
+  total_tokens: 29520
+- input_tokens: 6897
+  output_tokens: 4171
+  total_tokens: 11068
+- input_tokens: 10690
+  output_tokens: 2371
+  total_tokens: 13061
+monthly_reserved_calls: 100
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/agent_memory/research-batches/agent_memory-20261130-0900/receipt-attempt-1.yaml
+finished_at: '2026-11-30T09:59:17.304217+00:00'
+weekly_budget:
+  slot: 20261130-0900
+  reserved_calls: 10
+  limit: 100

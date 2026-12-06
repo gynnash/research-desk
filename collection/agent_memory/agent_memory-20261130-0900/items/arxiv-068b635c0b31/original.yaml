@@ -1,0 +1,3825 @@
+schema_version: 1
+mode: extracted_original
+source:
+  id: arxiv-068b635c0b31
+  adapter: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.33184v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+candidate:
+  key: arxiv-068b635c0b31
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: Semantic Density Does Not Predict Agent-Memory Collapse
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.33184
+    authors:
+    - Gupta, Saksham
+    - Choudhary, Yash
+    - Upadhyay, Arpit
+    published_at: '2026-10-28'
+    arxiv_id: '2611.33184'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2611.33184
+    source_version: v1
+    content_hash: d7652a2e9f48b49cb09a028950f7aee8e6bd327db882a66d056ec47482274697
+    evidence_sha256: f32eaeaf36cfd5df9dc7cff689629d772aa7a1447e9698e50f7dcd81a13e9927
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2611.33184v1; chars 1-70
+      text_sha256: 934286e92b10912cd1be4cb8bff36953f5e80e21eb7c7fce6b726c786dbf22c7
+      quote: \workshoptitle Personalized, Aligned, Long-Term Memory for AI Systems
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2611.33184v1; chars 1-249
+      text_sha256: 4fb7fdce3cae646fac7404340b2af8edc25635b58a41288cb08e697bd67475e7
+      quote: 'Saksham Gupta Affiliation: Independent Researcher Email: saksham.gupta.c2025@iitbombay.org
+        Yash Choudhary Affiliation: Vasuki Inc. Email: yash.choudhary@vasuki.ai Arpit
+        Upadhyay Affiliation:'
+    - id: A3
+      section_id: S3
+      location: https://arxiv.org/html/2611.33184v1#abstract1; chars 1-1265
+      text_sha256: 7d3ec7173444747c4159ca7062fa29fca328e90f95d24d6ac658c4c100fb505d
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2611.33184v1#abstract1; chars 1266-1466
+      text_sha256: 0394d14110a63c9bfb499d33116eb82ea4329516db2997ae753f854cd0bf67f6
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/html/2611.33184v1#S1; chars 1-1314
+      text_sha256: 165f6d131d0d6536045b06b0c52ebf63df8d39c9344e061148f81a74ed2bfa6b
+      quote: ''
+    - id: A6
+      section_id: S4
+      location: https://arxiv.org/html/2611.33184v1#S1; chars 1315-2634
+      text_sha256: f18610c5c972fd1455cf4a44128c165e40b1f7a2b033e04433f127753192761a
+      quote: ''
+    - id: A7
+      section_id: S4
+      location: https://arxiv.org/html/2611.33184v1#S1; chars 2635-3231
+      text_sha256: 4cd55bb150df4ccd5160728a7552c0b917e3da379970a5d940ee67a794234d64
+      quote: ''
+    - id: A8
+      section_id: S5
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px1; chars 1-1155
+      text_sha256: 140b25eddfc46ff3e490c70ad041b83d7784e66fce595f832b5de731398f0070
+      quote: ''
+    - id: A9
+      section_id: S6
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px2; chars 1-826
+      text_sha256: f47387dfa31bbe5d2611a30c43b698f1c3fca5d5d0a93dd4611714e89944a88c
+      quote: ''
+    - id: A10
+      section_id: S7
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px3; chars 1-1079
+      text_sha256: 898c32d455495ee80ec7ae8bc4c1bdb77e414ed36e82e9ffd5bad8bd75965124
+      quote: ''
+    - id: A11
+      section_id: S8
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px4; chars 1-1349
+      text_sha256: 6bccbe0b70ef551b61386d25d60c6ff65c0340eb3d6a2cf6d76c471b8c77f548
+      quote: ''
+    - id: A12
+      section_id: S8
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px4; chars 1350-2164
+      text_sha256: 3bd3d9b3738bcac1aa54571bd453f2a2b2dc0aac12d17762fb5b86d48d298808
+      quote: ''
+    - id: A13
+      section_id: S9
+      location: https://arxiv.org/html/2611.33184v1#S3.SS1; chars 1-880
+      text_sha256: a46d548233ab59756396650337ea99f5448240bbad4e7afaaefe2c2f52005016
+      quote: ''
+    - id: A14
+      section_id: S10
+      location: https://arxiv.org/html/2611.33184v1#S3.SS2; chars 1-1290
+      text_sha256: cc927a4742e08870a75daf3869c831626e3d805c26163f919b1721d117012207
+      quote: ''
+    - id: A15
+      section_id: S10
+      location: https://arxiv.org/html/2611.33184v1#S3.SS2; chars 1291-2637
+      text_sha256: dc68042c5e29deb098087da31b1eb440eaa1e68f56a821baf7171744fb41df0e
+      quote: ''
+    - id: A16
+      section_id: S11
+      location: https://arxiv.org/html/2611.33184v1#S3.SS3; chars 1-1244
+      text_sha256: 7553f620c9b6278dc8f94f8ea411efe7898fa17e8e5ecaf1ab3cd9ba58c5f56e
+      quote: ''
+    - id: A17
+      section_id: S11
+      location: https://arxiv.org/html/2611.33184v1#S3.SS3; chars 1245-1502
+      text_sha256: fe8a2ea96ebe0d1cffb8c434be07d9d85ea538595c77ffe7ebbf7ab28aa255ac
+      quote: ''
+    - id: A18
+      section_id: S12
+      location: https://arxiv.org/html/2611.33184v1#S3.SS4; chars 1-1350
+      text_sha256: 28090650008388f015a132967bd40695894545701ee6b12ae18b8d44b454d7bb
+      quote: ''
+    - id: A19
+      section_id: S13
+      location: https://arxiv.org/html/2611.33184v1#S4; chars 1-527
+      text_sha256: f303ce926438acdb55d18d963b037b2035769f4c9533c982720d0ebce3fba64e
+      quote: ''
+    - id: A20
+      section_id: S14
+      location: https://arxiv.org/html/2611.33184v1#Sx1; chars 1-218
+      text_sha256: a3e9641f991eefbe8db1ca34a2c3a1aec0a8e7ddbc4822a8ebc22b4b3eb3d2e1
+      quote: ''
+    abstract_content_hash: 556b5a56efc9c9f8638388a15a1c60c8a5841daff5f23d1c2768e20cda2d6491
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2611.33184v1
+    sections:
+    - id: S1
+      title: Front matter
+      location: https://arxiv.org/html/2611.33184v1
+      total_chars: 70
+      selected_chars: 70
+    - id: S2
+      title: Semantic Density Does Not Predict Agent-Memory Collapse
+      location: https://arxiv.org/html/2611.33184v1
+      total_chars: 249
+      selected_chars: 249
+    - id: S3
+      title: Abstract
+      location: https://arxiv.org/html/2611.33184v1#abstract1
+      total_chars: 1466
+      selected_chars: 1466
+    - id: S4
+      title: 1 Introduction
+      location: https://arxiv.org/html/2611.33184v1#S1
+      total_chars: 3231
+      selected_chars: 3231
+    - id: S5
+      title: Checkpoints, turns, and leads.
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px1
+      total_chars: 1155
+      selected_chars: 1155
+    - id: S6
+      title: Snapshot corpus.
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px2
+      total_chars: 826
+      selected_chars: 826
+    - id: S7
+      title: Memory statistics.
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px3
+      total_chars: 1079
+      selected_chars: 1079
+    - id: S8
+      title: Statistical and predictive tests.
+      location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px4
+      total_chars: 2164
+      selected_chars: 2164
+    - id: S9
+      title: 3.1 The registered test does not support an early structural warning
+      location: https://arxiv.org/html/2611.33184v1#S3.SS1
+      total_chars: 880
+      selected_chars: 880
+    - id: S10
+      title: 3.2 Local crowding appears under the secondary locator
+      location: https://arxiv.org/html/2611.33184v1#S3.SS2
+      total_chars: 2637
+      selected_chars: 2637
+    - id: S11
+      title: 3.3 Structural warnings do not transfer reliably
+      location: https://arxiv.org/html/2611.33184v1#S3.SS3
+      total_chars: 1502
+      selected_chars: 1502
+    - id: S12
+      title: 3.4 The verified whole-store failure occurs at input capacity
+      location: https://arxiv.org/html/2611.33184v1#S3.SS4
+      total_chars: 1350
+      selected_chars: 1350
+    - id: S13
+      title: 4 Conclusion
+      location: https://arxiv.org/html/2611.33184v1#S4
+      total_chars: 527
+      selected_chars: 527
+    - id: S14
+      title: Acknowledgments and Disclosure of Funding
+      location: https://arxiv.org/html/2611.33184v1#Sx1
+      total_chars: 218
+      selected_chars: 218
+    total_chars: 17354
+    selected_chars: 17354
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2611.33184
+  - url:https://arxiv.org/abs/2611.33184
+  source_id: paper-686bdf2c-fc3b-4077-8fc0-e43b0ed1fa8a
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: d7652a2e9f48b49cb09a028950f7aee8e6bd327db882a66d056ec47482274697
+  metadata_hash: 182623295342a41736d5f620a7aaa6b6b7ebcda337fa896e230668c3ffc37ce1
+  upstream_updated_at: '2026-10-28'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.33184v1
+    status: success
+    reason: extracted
+material: '[S1] Front matter (https://arxiv.org/html/2611.33184v1)
+
+  A1: \workshoptitle
+
+
+  Personalized, Aligned, Long-Term Memory for AI Systems
+
+  [S2] Semantic Density Does Not Predict Agent-Memory Collapse (https://arxiv.org/html/2611.33184v1)
+
+  A2: Saksham Gupta
+
+
+  Affiliation: Independent Researcher
+
+
+  Email: saksham.gupta.c2025@iitbombay.org
+
+
+  Yash Choudhary
+
+
+  Affiliation: Vasuki Inc.
+
+
+  Email: yash.choudhary@vasuki.ai
+
+
+  Arpit Upadhyay
+
+
+  Affiliation: Piramal Finance
+
+
+  Email: arpit.upadhyay4@piramal.com
+
+  [S3] Abstract (https://arxiv.org/html/2611.33184v1#abstract1)
+
+  A3: Persistent textual memory can improve LLM agents, but repeated updates can erode
+  task performance. We ask whether memory-store statistics warn before held-out accuracy
+  declines. We registered mean pairwise cosine similarity ( \rho ) and 13 additional
+  geometry, retrieval, and graph statistics on 805 snapshots from 13 memory methods
+  across ALFWorld, AppWorld, ScienceWorld, WebShop, and two ARC-AGI settings. These
+  methods store trajectories, rules, workflows, strategies, or linked records, using
+  selective retrieval or whole-store prompting. No such statistic reliably predicted
+  early signs of task accuracy decline, and \rho had zero median lead. With the checkpoint
+  after peak accuracy as a secondary decline point, measures of highly similar pairs
+  and nearest-neighbor crowding changed earlier but did not consistently outperform
+  stored-item count. We trained classifiers on this corpus and applied them unchanged
+  to PropWorld runs of up to 5,000 crafting tasks. They falsely flagged 56.9% of checkpoints
+  from size-limited stores with stable accuracy and detected only 18% of checkpoints
+  after task success fell to zero. Thus, global semantic density did not provide a
+  reliable warning, while local crowding did not transfer consistently across memory
+  designs.
+
+  A4:  In these long-horizon runs, size-limited stores remained stable, while the
+  sole failure arose when unbounded whole-store prompting exceeded model input capacity,
+  which token growth predicted directly.
+
+  [S4] 1 Introduction (https://arxiv.org/html/2611.33184v1#S1)
+
+  A5: Agents that use memory stores derived from their own responses degrade over
+  long task streams. Zhang et al., 2026b reports that a self-updating store drives
+  accuracy below a no-memory implementation. The same agent with a frozen memory store
+  stays consistent in performance, and comparable degradation appears across otherwise
+  unrelated memory agents (Xu et al., 2025; Ouyang et al., 2026; Wu et al., 2024;
+  Ai et al., 2025). This pattern emerges across memory systems that consume their
+  own output and drift over long tasks (Alemohammad et al., 2024). This leads us to
+  the wider conclusion that it is a systemic problem in the memory layer itself.
+
+
+  Zhang et al., 2026b attributes this degradation to progressive homogenization. The
+  act of an agent writing its own experiences back into the memory layer increases
+  the similarity of existing entries. At retrieval, it becomes difficult to distinguish
+  between the memories, leading to confusion while retrieving memories, ultimately
+  causing performance degradation. Zahn et al., 2026 measures this increment in similarity
+  using the mean pair-wise cosine similarity of embeddings ( \rho ; Appendix B and
+
+
+  Table 4). Across various memory systems, higher \rho is accompanied by worse retrieval,
+  and can be used as a metric to identify the saturation of the memory layer.
+
+  A6:  This is applicable to structured & graph-organised memories as well, where
+  it is important to keep the entries distinguishable from each other (Anokhin et
+  al., 2024; Wu et al., 2026; Shutova et al., 2026). Consolidation schemes that put
+  a cap on how much a store can hold are motivated by the belief that uncapped memory
+  eventually saturates (Du and Zhao, 2026).
+
+
+  This implies crowding, the generation of similar memory signatures, is a process,
+  and such signatures must accumulate as the task stream advances. Additionally, the
+  implication states this process must have progressed a significant amount before
+  performance degradation. The idea that a slow structural indicator precedes an abrupt
+  functional failure is the organising principal of work on critical transitions in
+  dynamical systems (Scheffer et al., 2009; Scheffer et al., 2012; Dakos et al., 2012).
+  Such indicators are often absent or undetectable in real series, and their identification
+  after collapse is far easier (Boettiger and Hastings, 2012a; Boettiger and Hastings,
+  2012b; Ditlevsen and Johnsen, 2010). Whether agent memory supplies a usable indicator
+  is therefore an empirical question, and to our knowledge no published work has measured
+  \rho , or any other structural statistic of a memory store, against stream position
+  within a single run.
+
+
+
+  A7: We formulate our hypothesis against this question and fix the pre-registered
+  metrics
+
+
+  (Appendix B), the turning point of the series, and the success criterion of the
+
+
+  hypothesis (Appendix C) before looking at task accuracy. We test this on 805
+
+
+  memory snapshots released alongside Zhang et al., 2026a, covering 6 environments
+
+
+  (Appendix A; Table 2) and 13 memory methods
+
+
+  (Table 3). To reinforce our findings, we ran four memory designs
+
+
+  (Appendix D; Table 5) to 5000 episodes under the same
+
+
+  conditions, twelve times longer than any published horizon we found
+
+
+  (Ai et al., 2025; Wu et al., 2024).
+
+  [S5] Checkpoints, turns, and leads. (https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px1)
+
+  A8: After an agent has processed N tasks, we save its memory store and evaluate
+  the unchanged agent on
+
+
+  a fixed set of held-out tasks. We call this pair of a saved store and its accuracy
+  a
+
+
+  checkpoint; the ordered checkpoints from one memory-building run form a series.
+  In
+
+
+  the primary analysis, we locate the first downward change in each accuracy series
+  with the Pruned
+
+
+  Exact Linear Time (PELT) algorithm and,
+
+
+  independently, the first change in each memory statistic in its specified degradation
+  direction
+
+
+  (Killick et al., 2012; Truong et al., 2020). For statistic s , its lead is
+
+
+  \Delta_{s}=N_{\mathrm{acc}}-N_{s} , so \Delta_{s}>0 means that the store changed
+  before accuracy
+
+
+  declined. A paired lead is available only when both turns can be located. Our secondary
+  analysis
+
+
+  retains the structural PELT turn but uses the checkpoint immediately after the first
+  observed
+
+
+  accuracy maximum as its reference point; a maximum at the final checkpoint yields
+  no reference
+
+
+  point. This definition yields more comparisons for short series, but measures whether
+  memory changed before a post-peak checkpoint, not before a statistically detected
+  accuracy decline.
+
+  [S6] Snapshot corpus. (https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px2)
+
+  A9: We analyze 805 released snapshots from 154 memory-building series, covering
+  six experimental
+
+
+  settings across five benchmark families: ALFWorld, AppWorld, ScienceWorld, WebShop,
+  and two ARC-AGI
+
+
+  settings (Zhang et al., 2026a). The 13 methods are ACE, A-MEM, AWM, Dynamic
+
+
+  Cheatsheet, ExpeL, LangMem, Letta, mem0, MEMP, ProPlay, raw memory, ReasoningBank,
+  and a strategy
+
+
+  buffer. They store trajectories, distilled rules, workflows, strategies, experiences,
+  or linked
+
+
+  textual records.
+
+
+  The accuracy traces contain 54,771 valid held-out task outcomes. Only 82 series
+  contain both an
+
+
+  eligible structural trace and a matched accuracy trace, and therefore enter the
+  lead analysis.
+
+
+  AppWorld and WebShop provide most of these pairings; the ARC-AGI settings contribute
+  to the
+
+
+  descriptive corpus but not to the paired timing tests.
+
+  [S7] Memory statistics. (https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px3)
+
+  A10: For a store with item embeddings e_{1},\ldots,e_{n} , our named primary statistic
+  is mean pairwise
+
+
+  cosine similarity,
+
+
+  \rho=\frac{2}{n(n-1)}\sum_{i<j}\cos(e_{i},e_{j}).
+
+
+  (1)
+
+
+  We preregistered 13 additional statistics. Geometry statistics describe the upper
+  tail of pairwise
+
+
+  similarity, the fraction of items with a near-duplicate neighbour, effective rank,
+  and mean nearest-neighbour
+
+
+  distance. Retrieval statistics measure how repeatedly 50–90 held-out queries select
+  the same
+
+
+  items, using overlap, entropy, Gini concentration, and retrieval margin. Graph statistics
+  measure
+
+
+  degree concentration, top-hub share, and edge density. Only 85 snapshots contain
+  links created by
+
+
+  the memory method itself; elsewhere we construct a cosine 10 -nearest-neighbour
+  graph and mark the
+
+
+  result as derived. Retrieval statistics are undefined for methods that place the
+  complete
+
+
+  store in the prompt. We compare all structural statistics with two directly observable
+  size
+
+
+  controls, stored-item count and total token count. These controls were not included
+  in the
+
+
+  multiple-testing family.
+
+  [S8] Statistical and predictive tests. (https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px4)
+
+  A11: Some statistics are computed on more than one memory representation, so each
+  prespecified statistic–representation combination constitutes one test. For each
+  combination, we test within each environment whether the median lead \Delta is positive
+  and then combine the evidence across environments. We apply Benjamini–Hochberg (BH)
+  correction across this family. We denote the unadjusted value for an individual
+  test by p and its Benjamini–Hochberg-adjusted value by q . The hypothesis requires
+  at least one positive lead at q<0.05 and requires \rho to remain informative relative
+  to stored-item and token counts. This second condition tests whether semantic similarity
+  provides warning beyond store size.
+
+
+  We then test whether these measurements can forecast future degradation. At checkpoint
+  t , a classifier predicts whether accuracy will fall below the matched no-memory
+  baseline, defined using the same backbone and environment without memory, within
+  the next h\in\{1,2,5\} checkpoints. Its inputs are the current memory statistics,
+  their changes since the previous checkpoint, and log item and token counts; current
+  and past accuracy are excluded. Logistic regression is the primary model and histogram
+  gradient boosting is secondary. We evaluate them by holding out complete environments,
+  experimental arms, or memory methods, and report AUROC.
+
+  A12:  Holding out an entire method provides the strictest test of transfer to an
+  unseen memory design.
+
+
+  For the prospective test, we train each classifier once on the released corpus and
+  apply it unchanged to new PropWorld streams. These single-seed runs contain up to
+  5,000 crafting tasks, with accuracy measured on the same 50 held-out tasks every
+  250 tasks. We test a 40-entry sliding window, a family-capped trajectory-hint store,
+  a budget-limited Dynamic Cheatsheet, and an accumulating adapter that uses ReasoningBank’s
+  writing format (Ouyang et al., 2026). The accumulating adapter bypasses ReasoningBank’s
+  top- k retrieval and inserts the complete store into each evaluation prompt. We
+  therefore treat it as a whole-store capacity diagnostic, not as an evaluation of
+  the published ReasoningBank retrieval method.
+
+  [S9] 3.1 The registered test does not support an early structural warning (https://arxiv.org/html/2611.33184v1#S3.SS1)
+
+  A13: Under the primary PELT analysis, none of the registered structural statistics
+  precedes accuracy decline at the threshold of q<0.05 . The strongest candidate is
+  mean nearest-neighbour distance: among the 18 series in which PELT detects both
+  a structural and an accuracy turn, its median lead is +50 tasks. Its uncorrected
+  value is p=0.0053 , but this becomes q=0.105 after BH correction. The primary statistic
+  \rho has a median lead of zero across seven paired series ( p=0.500 , q=0.588 ).
+  A lead can be calculated only when both turns are detected, leaving at most 18 paired
+  series for any statistic and none for some tests. Thus the registered hypothesis
+  is not supported. However, the small number of paired detections limits statistical
+  power and does not establish that all structural effects are absent. Full results
+  for the registered analysis are reported in Appendix E.1.
+
+  [S10] 3.2 Local crowding appears under the secondary locator (https://arxiv.org/html/2611.33184v1#S3.SS2)
+
+  A14: The secondary analysis, which uses the checkpoint after the first observed
+  accuracy maximum as its reference, produces a different pattern (Table 1). Mean
+  nearest-neighbour distance turns a median of 50 writes before this reference point,
+  indicating that individual memories are moving closer to their nearest neighbours.
+  The 99th percentile of pairwise similarity turns 75 writes earlier, showing increasing
+  similarity among the most similar pairs. In contrast, the store-wide mean similarity
+  \rho has zero median lead. Within embedding geometry, the early changes are therefore
+  concentrated in local neighbourhoods and the upper tail of the similarity distribution
+  rather than in the global mean.
+
+
+  This secondary evidence is not uniform. Nineteen statistic–representation combinations,
+  corresponding to nine distinct statistics, pass BH correction; 11 pass the more
+  conservative Benjamini–Yekutieli correction. Five of the 19 have distribution-free
+  confidence intervals that include zero, indicating that some results are sensitive
+  to how uncertainty is estimated. The evidence is also concentrated in AppWorld and
+  WebShop, which provide 45 of the 51 paired series for nearest-neighbour distance.
+
+
+  Item count and token count also turn a median of 50 writes before the post-peak
+  reference.
+
+  A15:  In the 11 series where both \rho and item-count turns are available, \rho
+  turns a median of 50 writes later than item count (paired two-sided p=0.016 ). Global
+  similarity therefore does not provide an earlier signal than store size. This result
+  concerns advance warning, not contemporaneous description: geometry may characterize
+  the current store without forecasting when its accuracy will decline. Complete results
+  for the secondary analysis are reported in Appendix E.2.
+
+
+  Table 1: Local-crowding measures precede the post-peak reference, but store size
+  does too. The reference is the checkpoint after the first observed accuracy maximum;
+  PELT locates each statistic’s turn. Here, n is the number of series with both points
+  available, and positive leads indicate that the statistic changes first. Leads are
+  measured in writes and intervals are stratified-bootstrap 95% Confidence Intervals
+  (CIs). p is unadjusted and q is BH-adjusted.
+
+
+  Statistic
+
+
+  n
+
+
+  Median lead
+
+
+  95% CI
+
+
+  p
+
+
+  q
+
+
+  Size controls
+
+
+  Stored-item count
+
+
+  49
+
+
+  +50
+
+
+  [50,98]
+
+
+  1.0\!\times\!10^{-7}
+
+
+  –
+
+
+  Token count
+
+
+  54
+
+
+  +50
+
+
+  [50,91]
+
+
+  8.7\!\times\!10^{-7}
+
+
+  –
+
+
+  Structural statistics
+
+
+  Nearest-neighbour distance
+
+
+  51
+
+
+  +50
+
+
+  [50,96]
+
+
+  7.4\!\times\!10^{-7}
+
+
+  2.0\!\times\!10^{-5}
+
+
+  99th-percentile similarity
+
+
+  25
+
+
+  +75
+
+
+  [50,96]
+
+
+  0.0015
+
+
+  0.0082
+
+
+  Mean pairwise similarity \rho
+
+
+  16
+
+
+  0
+
+
+  [-50,0]
+
+
+  1.000
+
+
+  1.000
+
+  [S11] 3.3 Structural warnings do not transfer reliably (https://arxiv.org/html/2611.33184v1#S3.SS3)
+
+  A16: On identical held-out folds, geometry does not consistently improve forecasting
+  over item count. At the two-checkpoint horizon, the pooled out-of-fold AUROC for
+  geometry versus log item count is 0.613 versus 0.642 when holding out environments,
+  0.678 versus 0.662 when holding out experimental arms, and 0.650 versus 0.663 when
+  holding out complete memory methods. Geometry performs better only in the arm-held-out
+  split, and the difference is small. Under strict method holdout, the secondary gradient-boosting
+  classifier using all features obtains AUROC 0.531 , which is indistinguishable from
+  chance under a permutation test ( p=0.545 ).
+
+
+  Applied unchanged to PropWorld, the classifiers fail in both directions. Two classifiers
+  evaluated at three forecast horizons produce six prediction decisions per checkpoint
+  state. Across 80 states from size-limited stores with no observed catastrophic decline,
+  273 of 480 decisions are false alarms ( 56.9\% ). Across the 12 checkpoints at which
+  context-limit rejections make recorded task success zero, only 13 of 72 decisions
+  detect failure ( 18\% ). The primary logistic model produces 168 false alarms among
+  240 bounded-store decisions ( 70.0\% ) and detects none of its 36 post-failure decisions.
+
+  A17:  The warning therefore does not transfer reliably across held-out memory methods
+  and has poor specificity and sensitivity under the combined shift in environment,
+  backbone, and memory policy. Results across all forecast horizons are reported in
+  Appendix E.3.
+
+  [S12] 3.4 The verified whole-store failure occurs at input capacity (https://arxiv.org/html/2611.33184v1#S3.SS4)
+
+  A18: All five PropWorld arms completed 5,000 tasks on both Qwen3-32B and
+
+
+  gpt-5.4-mini. On either backbone, the no-memory control and three size-limited policies
+
+
+  showed no catastrophic decline at the observed checkpoints; only the accumulating
+  whole-store
+
+
+  policy reached persistent zero success. Because each run used one task ordering,
+  these experiments cannot exclude gradual
+
+
+  degradation.
+
+
+  The gpt-5.4-mini experiment identifies prompt overflow as the failure mechanism.
+  Task
+
+
+  success remains between 0.04 and 0.08 through task 2,000 and is zero from task 2,250
+  onward. The
+
+
+  injected memory block contains 258,952 tokens at the last nonzero checkpoint and
+  291,064 at the
+
+
+  first zero checkpoint, bracketing the model’s verified 272,000-token input limit.
+  The experiment records
+
+
+  2,400 context-overflow rejections, which the evaluation counts as task failures.
+  The Qwen3-32B whole-store run shows the same persistent zero-success pattern. These
+  experiments use whole-store prompting: the adapter follows ReasoningBank’s format
+  but bypasses top- k retrieval, inserting the full store into every prompt. In the
+  GPT run, token accounting anticipates the
+
+
+  input-capacity failure. This does not show that unbounded memory generally causes
+  semantic
+
+
+  degradation. Whether local crowding can forecast failures after prompt
+
+
+  capacity is controlled remains open.
+
+  [S13] 4 Conclusion (https://arxiv.org/html/2611.33184v1#S4)
+
+  A19: Across 805 released snapshots, global semantic density did not reliably precede
+  performance
+
+
+  decline, and local crowding signals found in the secondary analysis did not transfer
+  reliably across
+
+
+  memory designs. In PropWorld, size-limited stores showed no catastrophic decline
+  at observed
+
+
+  checkpoints, while token growth predicted the verified whole-store capacity failure.
+  Whole-store
+
+
+  systems should therefore track input-token growth; local and query-conditioned indicators
+  require
+
+
+  testing under controlled prompt capacity.
+
+  [S14] Acknowledgments and Disclosure of Funding (https://arxiv.org/html/2611.33184v1#Sx1)
+
+  A20: This research was funded by the authors, including all computational
+
+
+  and API costs, and received no external financial support. The authors
+
+
+  declare no additional competing interests beyond their stated
+
+
+  affiliations.'
+record:
+  kind: paper
+  metadata:
+    title: Semantic Density Does Not Predict Agent-Memory Collapse
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.33184
+    authors:
+    - Gupta, Saksham
+    - Choudhary, Yash
+    - Upadhyay, Arpit
+    published_at: '2026-10-28'
+    arxiv_id: '2611.33184'
+    source_version: v1
+  body_text: Persistent textual memory can improve LLM agents, but repeated updates
+    can erode task performance. We ask whether memory-store statistics warn before
+    held-out accuracy declines. We registered mean pairwise cosine similarity ($\rho$)
+    and 13 additional geometry, retrieval, and graph statistics on 805 snapshots from
+    13 memory methods across ALFWorld, AppWorld, ScienceWorld, WebShop, and two ARC-AGI
+    settings. These methods store trajectories, rules, workflows, strategies, or linked
+    records, using selective retrieval or whole-store prompting. No such statistic
+    reliably predicted early signs of task accuracy decline, and $\rho$ had zero median
+    lead. With the checkpoint after peak accuracy as a secondary decline point, measures
+    of highly similar pairs and nearest-neighbor crowding changed earlier but did
+    not consistently outperform stored-item count. We trained classifiers on this
+    corpus and applied them unchanged to PropWorld runs of up to 5,000 crafting tasks.
+    They falsely flagged 56.9% of checkpoints from size-limited stores with stable
+    accuracy and detected only 18% of checkpoints after task success fell to zero.
+    Thus, global semantic density did not provide a reliable warning, while local
+    crowding did not transfer consistently across memory designs. In these long-horizon
+    runs, size-limited stores remained stable, while the sole failure arose when unbounded
+    whole-store prompting exceeded model input capacity, which token growth predicted
+    directly.
+  coverage: abstract_only
+  upstream_updated_at: '2026-10-28'
+  content_hash: 556b5a56efc9c9f8638388a15a1c60c8a5841daff5f23d1c2768e20cda2d6491
+  discovery_mode: explicit_seed_fallback
+document:
+  sections:
+  - id: S1
+    title: Front matter
+    text: '\workshoptitle
+
+
+      Personalized, Aligned, Long-Term Memory for AI Systems'
+    location: https://arxiv.org/html/2611.33184v1
+  - id: S2
+    title: Semantic Density Does Not Predict Agent-Memory Collapse
+    text: 'Saksham Gupta
+
+
+      Affiliation: Independent Researcher
+
+
+      Email: saksham.gupta.c2025@iitbombay.org
+
+
+      Yash Choudhary
+
+
+      Affiliation: Vasuki Inc.
+
+
+      Email: yash.choudhary@vasuki.ai
+
+
+      Arpit Upadhyay
+
+
+      Affiliation: Piramal Finance
+
+
+      Email: arpit.upadhyay4@piramal.com'
+    location: https://arxiv.org/html/2611.33184v1
+  - id: S3
+    title: Abstract
+    text: Persistent textual memory can improve LLM agents, but repeated updates can
+      erode task performance. We ask whether memory-store statistics warn before held-out
+      accuracy declines. We registered mean pairwise cosine similarity ( \rho ) and
+      13 additional geometry, retrieval, and graph statistics on 805 snapshots from
+      13 memory methods across ALFWorld, AppWorld, ScienceWorld, WebShop, and two
+      ARC-AGI settings. These methods store trajectories, rules, workflows, strategies,
+      or linked records, using selective retrieval or whole-store prompting. No such
+      statistic reliably predicted early signs of task accuracy decline, and \rho
+      had zero median lead. With the checkpoint after peak accuracy as a secondary
+      decline point, measures of highly similar pairs and nearest-neighbor crowding
+      changed earlier but did not consistently outperform stored-item count. We trained
+      classifiers on this corpus and applied them unchanged to PropWorld runs of up
+      to 5,000 crafting tasks. They falsely flagged 56.9% of checkpoints from size-limited
+      stores with stable accuracy and detected only 18% of checkpoints after task
+      success fell to zero. Thus, global semantic density did not provide a reliable
+      warning, while local crowding did not transfer consistently across memory designs.
+      In these long-horizon runs, size-limited stores remained stable, while the sole
+      failure arose when unbounded whole-store prompting exceeded model input capacity,
+      which token growth predicted directly.
+    location: https://arxiv.org/html/2611.33184v1#abstract1
+  - id: S4
+    title: 1 Introduction
+    text: 'Agents that use memory stores derived from their own responses degrade
+      over long task streams. Zhang et al., 2026b reports that a self-updating store
+      drives accuracy below a no-memory implementation. The same agent with a frozen
+      memory store stays consistent in performance, and comparable degradation appears
+      across otherwise unrelated memory agents (Xu et al., 2025; Ouyang et al., 2026;
+      Wu et al., 2024; Ai et al., 2025). This pattern emerges across memory systems
+      that consume their own output and drift over long tasks (Alemohammad et al.,
+      2024). This leads us to the wider conclusion that it is a systemic problem in
+      the memory layer itself.
+
+
+      Zhang et al., 2026b attributes this degradation to progressive homogenization.
+      The act of an agent writing its own experiences back into the memory layer increases
+      the similarity of existing entries. At retrieval, it becomes difficult to distinguish
+      between the memories, leading to confusion while retrieving memories, ultimately
+      causing performance degradation. Zahn et al., 2026 measures this increment in
+      similarity using the mean pair-wise cosine similarity of embeddings ( \rho ;
+      Appendix B and
+
+
+      Table 4). Across various memory systems, higher \rho is accompanied by worse
+      retrieval, and can be used as a metric to identify the saturation of the memory
+      layer. This is applicable to structured & graph-organised memories as well,
+      where it is important to keep the entries distinguishable from each other (Anokhin
+      et al., 2024; Wu et al., 2026; Shutova et al., 2026). Consolidation schemes
+      that put a cap on how much a store can hold are motivated by the belief that
+      uncapped memory eventually saturates (Du and Zhao, 2026).
+
+
+      This implies crowding, the generation of similar memory signatures, is a process,
+      and such signatures must accumulate as the task stream advances. Additionally,
+      the implication states this process must have progressed a significant amount
+      before performance degradation. The idea that a slow structural indicator precedes
+      an abrupt functional failure is the organising principal of work on critical
+      transitions in dynamical systems (Scheffer et al., 2009; Scheffer et al., 2012;
+      Dakos et al., 2012). Such indicators are often absent or undetectable in real
+      series, and their identification after collapse is far easier (Boettiger and
+      Hastings, 2012a; Boettiger and Hastings, 2012b; Ditlevsen and Johnsen, 2010).
+      Whether agent memory supplies a usable indicator is therefore an empirical question,
+      and to our knowledge no published work has measured \rho , or any other structural
+      statistic of a memory store, against stream position within a single run.
+
+
+      We formulate our hypothesis against this question and fix the pre-registered
+      metrics
+
+
+      (Appendix B), the turning point of the series, and the success criterion of
+      the
+
+
+      hypothesis (Appendix C) before looking at task accuracy. We test this on 805
+
+
+      memory snapshots released alongside Zhang et al., 2026a, covering 6 environments
+
+
+      (Appendix A; Table 2) and 13 memory methods
+
+
+      (Table 3). To reinforce our findings, we ran four memory designs
+
+
+      (Appendix D; Table 5) to 5000 episodes under the same
+
+
+      conditions, twelve times longer than any published horizon we found
+
+
+      (Ai et al., 2025; Wu et al., 2024).'
+    location: https://arxiv.org/html/2611.33184v1#S1
+  - id: S5
+    title: Checkpoints, turns, and leads.
+    text: 'After an agent has processed N tasks, we save its memory store and evaluate
+      the unchanged agent on
+
+
+      a fixed set of held-out tasks. We call this pair of a saved store and its accuracy
+      a
+
+
+      checkpoint; the ordered checkpoints from one memory-building run form a series.
+      In
+
+
+      the primary analysis, we locate the first downward change in each accuracy series
+      with the Pruned
+
+
+      Exact Linear Time (PELT) algorithm and,
+
+
+      independently, the first change in each memory statistic in its specified degradation
+      direction
+
+
+      (Killick et al., 2012; Truong et al., 2020). For statistic s , its lead is
+
+
+      \Delta_{s}=N_{\mathrm{acc}}-N_{s} , so \Delta_{s}>0 means that the store changed
+      before accuracy
+
+
+      declined. A paired lead is available only when both turns can be located. Our
+      secondary analysis
+
+
+      retains the structural PELT turn but uses the checkpoint immediately after the
+      first observed
+
+
+      accuracy maximum as its reference point; a maximum at the final checkpoint yields
+      no reference
+
+
+      point. This definition yields more comparisons for short series, but measures
+      whether memory changed before a post-peak checkpoint, not before a statistically
+      detected accuracy decline.'
+    location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px1
+  - id: S6
+    title: Snapshot corpus.
+    text: 'We analyze 805 released snapshots from 154 memory-building series, covering
+      six experimental
+
+
+      settings across five benchmark families: ALFWorld, AppWorld, ScienceWorld, WebShop,
+      and two ARC-AGI
+
+
+      settings (Zhang et al., 2026a). The 13 methods are ACE, A-MEM, AWM, Dynamic
+
+
+      Cheatsheet, ExpeL, LangMem, Letta, mem0, MEMP, ProPlay, raw memory, ReasoningBank,
+      and a strategy
+
+
+      buffer. They store trajectories, distilled rules, workflows, strategies, experiences,
+      or linked
+
+
+      textual records.
+
+
+      The accuracy traces contain 54,771 valid held-out task outcomes. Only 82 series
+      contain both an
+
+
+      eligible structural trace and a matched accuracy trace, and therefore enter
+      the lead analysis.
+
+
+      AppWorld and WebShop provide most of these pairings; the ARC-AGI settings contribute
+      to the
+
+
+      descriptive corpus but not to the paired timing tests.'
+    location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px2
+  - id: S7
+    title: Memory statistics.
+    text: 'For a store with item embeddings e_{1},\ldots,e_{n} , our named primary
+      statistic is mean pairwise
+
+
+      cosine similarity,
+
+
+      \rho=\frac{2}{n(n-1)}\sum_{i<j}\cos(e_{i},e_{j}).
+
+
+      (1)
+
+
+      We preregistered 13 additional statistics. Geometry statistics describe the
+      upper tail of pairwise
+
+
+      similarity, the fraction of items with a near-duplicate neighbour, effective
+      rank, and mean nearest-neighbour
+
+
+      distance. Retrieval statistics measure how repeatedly 50–90 held-out queries
+      select the same
+
+
+      items, using overlap, entropy, Gini concentration, and retrieval margin. Graph
+      statistics measure
+
+
+      degree concentration, top-hub share, and edge density. Only 85 snapshots contain
+      links created by
+
+
+      the memory method itself; elsewhere we construct a cosine 10 -nearest-neighbour
+      graph and mark the
+
+
+      result as derived. Retrieval statistics are undefined for methods that place
+      the complete
+
+
+      store in the prompt. We compare all structural statistics with two directly
+      observable size
+
+
+      controls, stored-item count and total token count. These controls were not included
+      in the
+
+
+      multiple-testing family.'
+    location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px3
+  - id: S8
+    title: Statistical and predictive tests.
+    text: 'Some statistics are computed on more than one memory representation, so
+      each prespecified statistic–representation combination constitutes one test.
+      For each combination, we test within each environment whether the median lead
+      \Delta is positive and then combine the evidence across environments. We apply
+      Benjamini–Hochberg (BH) correction across this family. We denote the unadjusted
+      value for an individual test by p and its Benjamini–Hochberg-adjusted value
+      by q . The hypothesis requires at least one positive lead at q<0.05 and requires
+      \rho to remain informative relative to stored-item and token counts. This second
+      condition tests whether semantic similarity provides warning beyond store size.
+
+
+      We then test whether these measurements can forecast future degradation. At
+      checkpoint t , a classifier predicts whether accuracy will fall below the matched
+      no-memory baseline, defined using the same backbone and environment without
+      memory, within the next h\in\{1,2,5\} checkpoints. Its inputs are the current
+      memory statistics, their changes since the previous checkpoint, and log item
+      and token counts; current and past accuracy are excluded. Logistic regression
+      is the primary model and histogram gradient boosting is secondary. We evaluate
+      them by holding out complete environments, experimental arms, or memory methods,
+      and report AUROC. Holding out an entire method provides the strictest test of
+      transfer to an unseen memory design.
+
+
+      For the prospective test, we train each classifier once on the released corpus
+      and apply it unchanged to new PropWorld streams. These single-seed runs contain
+      up to 5,000 crafting tasks, with accuracy measured on the same 50 held-out tasks
+      every 250 tasks. We test a 40-entry sliding window, a family-capped trajectory-hint
+      store, a budget-limited Dynamic Cheatsheet, and an accumulating adapter that
+      uses ReasoningBank’s writing format (Ouyang et al., 2026). The accumulating
+      adapter bypasses ReasoningBank’s top- k retrieval and inserts the complete store
+      into each evaluation prompt. We therefore treat it as a whole-store capacity
+      diagnostic, not as an evaluation of the published ReasoningBank retrieval method.'
+    location: https://arxiv.org/html/2611.33184v1#S2.SS0.SSS0.Px4
+  - id: S9
+    title: 3.1 The registered test does not support an early structural warning
+    text: 'Under the primary PELT analysis, none of the registered structural statistics
+      precedes accuracy decline at the threshold of q<0.05 . The strongest candidate
+      is mean nearest-neighbour distance: among the 18 series in which PELT detects
+      both a structural and an accuracy turn, its median lead is +50 tasks. Its uncorrected
+      value is p=0.0053 , but this becomes q=0.105 after BH correction. The primary
+      statistic \rho has a median lead of zero across seven paired series ( p=0.500
+      , q=0.588 ). A lead can be calculated only when both turns are detected, leaving
+      at most 18 paired series for any statistic and none for some tests. Thus the
+      registered hypothesis is not supported. However, the small number of paired
+      detections limits statistical power and does not establish that all structural
+      effects are absent. Full results for the registered analysis are reported in
+      Appendix E.1.'
+    location: https://arxiv.org/html/2611.33184v1#S3.SS1
+  - id: S10
+    title: 3.2 Local crowding appears under the secondary locator
+    text: 'The secondary analysis, which uses the checkpoint after the first observed
+      accuracy maximum as its reference, produces a different pattern (Table 1). Mean
+      nearest-neighbour distance turns a median of 50 writes before this reference
+      point, indicating that individual memories are moving closer to their nearest
+      neighbours. The 99th percentile of pairwise similarity turns 75 writes earlier,
+      showing increasing similarity among the most similar pairs. In contrast, the
+      store-wide mean similarity \rho has zero median lead. Within embedding geometry,
+      the early changes are therefore concentrated in local neighbourhoods and the
+      upper tail of the similarity distribution rather than in the global mean.
+
+
+      This secondary evidence is not uniform. Nineteen statistic–representation combinations,
+      corresponding to nine distinct statistics, pass BH correction; 11 pass the more
+      conservative Benjamini–Yekutieli correction. Five of the 19 have distribution-free
+      confidence intervals that include zero, indicating that some results are sensitive
+      to how uncertainty is estimated. The evidence is also concentrated in AppWorld
+      and WebShop, which provide 45 of the 51 paired series for nearest-neighbour
+      distance.
+
+
+      Item count and token count also turn a median of 50 writes before the post-peak
+      reference. In the 11 series where both \rho and item-count turns are available,
+      \rho turns a median of 50 writes later than item count (paired two-sided p=0.016
+      ). Global similarity therefore does not provide an earlier signal than store
+      size. This result concerns advance warning, not contemporaneous description:
+      geometry may characterize the current store without forecasting when its accuracy
+      will decline. Complete results for the secondary analysis are reported in Appendix
+      E.2.
+
+
+      Table 1: Local-crowding measures precede the post-peak reference, but store
+      size does too. The reference is the checkpoint after the first observed accuracy
+      maximum; PELT locates each statistic’s turn. Here, n is the number of series
+      with both points available, and positive leads indicate that the statistic changes
+      first. Leads are measured in writes and intervals are stratified-bootstrap 95%
+      Confidence Intervals (CIs). p is unadjusted and q is BH-adjusted.
+
+
+      Statistic
+
+
+      n
+
+
+      Median lead
+
+
+      95% CI
+
+
+      p
+
+
+      q
+
+
+      Size controls
+
+
+      Stored-item count
+
+
+      49
+
+
+      +50
+
+
+      [50,98]
+
+
+      1.0\!\times\!10^{-7}
+
+
+      –
+
+
+      Token count
+
+
+      54
+
+
+      +50
+
+
+      [50,91]
+
+
+      8.7\!\times\!10^{-7}
+
+
+      –
+
+
+      Structural statistics
+
+
+      Nearest-neighbour distance
+
+
+      51
+
+
+      +50
+
+
+      [50,96]
+
+
+      7.4\!\times\!10^{-7}
+
+
+      2.0\!\times\!10^{-5}
+
+
+      99th-percentile similarity
+
+
+      25
+
+
+      +75
+
+
+      [50,96]
+
+
+      0.0015
+
+
+      0.0082
+
+
+      Mean pairwise similarity \rho
+
+
+      16
+
+
+      0
+
+
+      [-50,0]
+
+
+      1.000
+
+
+      1.000'
+    location: https://arxiv.org/html/2611.33184v1#S3.SS2
+  - id: S11
+    title: 3.3 Structural warnings do not transfer reliably
+    text: 'On identical held-out folds, geometry does not consistently improve forecasting
+      over item count. At the two-checkpoint horizon, the pooled out-of-fold AUROC
+      for geometry versus log item count is 0.613 versus 0.642 when holding out environments,
+      0.678 versus 0.662 when holding out experimental arms, and 0.650 versus 0.663
+      when holding out complete memory methods. Geometry performs better only in the
+      arm-held-out split, and the difference is small. Under strict method holdout,
+      the secondary gradient-boosting classifier using all features obtains AUROC
+      0.531 , which is indistinguishable from chance under a permutation test ( p=0.545
+      ).
+
+
+      Applied unchanged to PropWorld, the classifiers fail in both directions. Two
+      classifiers evaluated at three forecast horizons produce six prediction decisions
+      per checkpoint state. Across 80 states from size-limited stores with no observed
+      catastrophic decline, 273 of 480 decisions are false alarms ( 56.9\% ). Across
+      the 12 checkpoints at which context-limit rejections make recorded task success
+      zero, only 13 of 72 decisions detect failure ( 18\% ). The primary logistic
+      model produces 168 false alarms among 240 bounded-store decisions ( 70.0\% )
+      and detects none of its 36 post-failure decisions. The warning therefore does
+      not transfer reliably across held-out memory methods and has poor specificity
+      and sensitivity under the combined shift in environment, backbone, and memory
+      policy. Results across all forecast horizons are reported in Appendix E.3.'
+    location: https://arxiv.org/html/2611.33184v1#S3.SS3
+  - id: S12
+    title: 3.4 The verified whole-store failure occurs at input capacity
+    text: 'All five PropWorld arms completed 5,000 tasks on both Qwen3-32B and
+
+
+      gpt-5.4-mini. On either backbone, the no-memory control and three size-limited
+      policies
+
+
+      showed no catastrophic decline at the observed checkpoints; only the accumulating
+      whole-store
+
+
+      policy reached persistent zero success. Because each run used one task ordering,
+      these experiments cannot exclude gradual
+
+
+      degradation.
+
+
+      The gpt-5.4-mini experiment identifies prompt overflow as the failure mechanism.
+      Task
+
+
+      success remains between 0.04 and 0.08 through task 2,000 and is zero from task
+      2,250 onward. The
+
+
+      injected memory block contains 258,952 tokens at the last nonzero checkpoint
+      and 291,064 at the
+
+
+      first zero checkpoint, bracketing the model’s verified 272,000-token input limit.
+      The experiment records
+
+
+      2,400 context-overflow rejections, which the evaluation counts as task failures.
+      The Qwen3-32B whole-store run shows the same persistent zero-success pattern.
+      These experiments use whole-store prompting: the adapter follows ReasoningBank’s
+      format but bypasses top- k retrieval, inserting the full store into every prompt.
+      In the GPT run, token accounting anticipates the
+
+
+      input-capacity failure. This does not show that unbounded memory generally causes
+      semantic
+
+
+      degradation. Whether local crowding can forecast failures after prompt
+
+
+      capacity is controlled remains open.'
+    location: https://arxiv.org/html/2611.33184v1#S3.SS4
+  - id: S13
+    title: 4 Conclusion
+    text: 'Across 805 released snapshots, global semantic density did not reliably
+      precede performance
+
+
+      decline, and local crowding signals found in the secondary analysis did not
+      transfer reliably across
+
+
+      memory designs. In PropWorld, size-limited stores showed no catastrophic decline
+      at observed
+
+
+      checkpoints, while token growth predicted the verified whole-store capacity
+      failure. Whole-store
+
+
+      systems should therefore track input-token growth; local and query-conditioned
+      indicators require
+
+
+      testing under controlled prompt capacity.'
+    location: https://arxiv.org/html/2611.33184v1#S4
+  - id: S14
+    title: Acknowledgments and Disclosure of Funding
+    text: 'This research was funded by the authors, including all computational
+
+
+      and API costs, and received no external financial support. The authors
+
+
+      declare no additional competing interests beyond their stated
+
+
+      affiliations.'
+    location: https://arxiv.org/html/2611.33184v1#Sx1
+  - id: S15
+    title: References
+    text: 'Ai et al. (2025)
+
+
+      Q. Ai, Y. Tang, C. Wang, J. Long, W. Su, and Y. Liu
+
+
+      MemoryBench: a benchmark for memory and continual learning in LLM systems.
+
+
+      Note: Revised through v7, 3 June 2026
+
+
+      External Links: 2510.17281,
+
+
+      Document,
+
+
+      Link
+
+
+      Cited by: §1,
+
+
+      §1.
+
+
+      Alemohammad et al. (2024)
+
+
+      S. Alemohammad, J. Casco-Rodriguez, L. Luzi, A. I. Humayun, H. Babaei, D. LeJeune,
+      A. Siahkoohi, and R. G. Baraniuk
+
+
+      Self-consuming generative models go MAD.
+
+
+      In International Conference on Learning Representations (ICLR),
+
+
+      Note: Poster
+
+
+      External Links: 2307.01850,
+
+
+      Link
+
+
+      Cited by: §1.
+
+
+      Anokhin et al. (2024)
+
+
+      P. Anokhin, N. Semenov, A. Sorokin, D. Evseev, A. Kravchenko, M. Burtsev, and
+      E. Burnaev
+
+
+      AriGraph: learning knowledge graph world models with episodic memory for LLM
+      agents.
+
+
+      External Links: 2407.04363,
+
+
+      Document,
+
+
+      Link
+
+
+      Cited by: §1.
+
+
+      Benjamini and Hochberg (1995)
+
+
+      Y. Benjamini and Y. Hochberg
+
+
+      Controlling the false discovery rate: a practical and powerful approach to multiple
+      testing.
+
+
+      Journal of the Royal Statistical Society: Series B (Methodological) 57 (1),
+      pp. 289–300.
+
+
+      External Links: Document
+
+
+      Cited by: Appendix C.
+
+
+      Benjamini and Yekutieli (2001)
+
+
+      Y. Benjamini and D. Yekutieli
+
+
+      The control of the false discovery rate in multiple testing under dependency.
+
+
+      The Annals of Statistics 29 (4), pp. 1165–1188.
+
+
+      External Links: Document
+
+
+      Cited by: Appendix C.
+
+
+      Boettiger and Hastings (2012a)
+
+
+      C. Boettiger and A. Hastings
+
+
+      Early warning signals and the prosecutor’s fallacy.
+
+
+      Proceedings of the Royal Society B: Biological Sciences 279 (1748), pp. 4734–4739.
+
+
+      External Links: Document
+
+
+      Cited by: §1.
+
+
+      Boettiger and Hastings (2012b)
+
+
+      C. Boettiger and A. Hastings
+
+
+      Quantifying limits to detection of early warning for critical transitions.
+
+
+      Journal of the Royal Society Interface 9 (75), pp. 2527–2539.
+
+
+      External Links: Document
+
+
+      Cited by: §1.
+
+
+      Dakos et al. (2012)
+
+
+      V. Dakos, S. R. Carpenter, W. A. Brock, A. M. Ellison, V. Guttal, A. R. Ives,
+      S. Kéfi, V. Livina, D. A. Seekell, E. H. van Nes, and M. Scheffer
+
+
+      Methods for detecting early warnings of critical transitions in time series
+      illustrated using simulated ecological data.
+
+
+      PLoS ONE 7 (7), pp. e41010.
+
+
+      External Links: Document
+
+
+      Cited by: §1.
+
+
+      Ditlevsen and Johnsen (2010)
+
+
+      P. D. Ditlevsen and S. J. Johnsen
+
+
+      Tipping points: early warning and wishful thinking.
+
+
+      Geophysical Research Letters 37 (19), pp. L19703.
+
+
+      External Links: Document
+
+
+      Cited by: §1.
+
+
+      Du and Zhao (2026)
+
+
+      J. Du and H. Zhao
+
+
+      Entropic memory: a thermodynamics-inspired consolidation mechanism for lifelong
+      agent learning.
+
+
+      In ICLR 2026 Workshop on Memory for LLM-Based Agentic Systems (MemAgents),
+
+
+      Note: Poster
+
+
+      External Links: Link
+
+
+      Cited by: §1.
+
+
+      Forman and Scholz (2010)
+
+
+      G. Forman and M. Scholz
+
+
+      Apples-to-apples in cross-validation studies: pitfalls in classifier performance
+      measurement.
+
+
+      ACM SIGKDD Explorations Newsletter 12 (1), pp. 49–57.
+
+
+      External Links: Document
+
+
+      Cited by: Appendix C.
+
+
+      Hanley and McNeil (1982)
+
+
+      J. A. Hanley and B. J. McNeil
+
+
+      The meaning and use of the area under a receiver operating characteristic (ROC)
+      curve.
+
+
+      Radiology 143 (1), pp. 29–36.
+
+
+      External Links: Document
+
+
+      Cited by: Appendix C.
+
+
+      Killick et al. (2012)
+
+
+      R. Killick, P. Fearnhead, and I. A. Eckley
+
+
+      Optimal detection of changepoints with a linear computational cost.
+
+
+      Journal of the American Statistical Association 107 (500), pp. 1590–1598.
+
+
+      External Links: Document,
+
+
+      1101.1438
+
+
+      Cited by: Appendix C,
+
+
+      §2.
+
+
+      Ojala and Garriga (2010)
+
+
+      M. Ojala and G. C. Garriga
+
+
+      Permutation tests for studying classifier performance.
+
+
+      Journal of Machine Learning Research 11 (62), pp. 1833–1863.
+
+
+      External Links: Link
+
+
+      Cited by: Appendix C.
+
+
+      Ouyang et al. (2026)
+
+
+      S. Ouyang, J. Yan, I. Hsu, Y. Chen, K. Jiang, Z. Wang, R. Han, L. T. Le, S.
+      Daruki, X. Tang, V. Tirumalashetty, G. Lee, M. Rofouei, H. Lin, J. Han, C. Lee,
+      and T. Pfister
+
+
+      ReasoningBank: scaling agent self-evolving with reasoning memory.
+
+
+      In International Conference on Learning Representations (ICLR),
+
+
+      External Links: 2509.25140,
+
+
+      Link
+
+
+      Cited by: §1,
+
+
+      §2.
+
+
+      Pedregosa et al. (2011)
+
+
+      F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion, O. Grisel, M.
+      Blondel, P. Prettenhofer, R. Weiss, V. Dubourg, J. Vanderplas, A. Passos, D.
+      Cournapeau, M. Brucher, M. Perrot, and É. Duchesnay
+
+
+      Scikit-learn: machine learning in Python.
+
+
+      Journal of Machine Learning Research 12 (85), pp. 2825–2830.
+
+
+      External Links: Link
+
+
+      Cited by: Appendix C.
+
+
+      Reimers and Gurevych (2019)
+
+
+      N. Reimers and I. Gurevych
+
+
+      Sentence-BERT: sentence embeddings using Siamese BERT-networks.
+
+
+      In Proceedings of the 2019 Conference on Empirical Methods in Natural Language
+      Processing and the 9th International Joint Conference on Natural Language Processing
+      (EMNLP-IJCNLP),
+
+
+      Hong Kong, China, pp. 3982–3992.
+
+
+      External Links: Document,
+
+
+      1908.10084,
+
+
+      Link
+
+
+      Cited by: Appendix B.
+
+
+      Scheffer et al. (2009)
+
+
+      M. Scheffer, J. Bascompte, W. A. Brock, V. Brovkin, S. R. Carpenter, V. Dakos,
+      H. Held, E. H. van Nes, M. Rietkerk, and G. Sugihara
+
+
+      Early-warning signals for critical transitions.
+
+
+      Nature 461 (7260), pp. 53–59.
+
+
+      External Links: Document
+
+
+      Cited by: §1.
+
+
+      Scheffer et al. (2012)
+
+
+      M. Scheffer, S. R. Carpenter, T. M. Lenton, J. Bascompte, W. Brock, V. Dakos,
+      J. van de Koppel, I. A. van de Leemput, S. A. Levin, E. H. van Nes, M. Pascual,
+      and J. Vandermeer
+
+
+      Anticipating critical transitions.
+
+
+      Science 338 (6105), pp. 344–348.
+
+
+      External Links: Document
+
+
+      Cited by: §1.
+
+
+      Shutova et al. (2026)
+
+
+      A. Shutova, A. Olenina, I. Vinogradov, and A. Sinitsin
+
+
+      Evaluating memory structure in LLM agents.
+
+
+      In ICLR 2026 Workshop on Memory for LLM-Based Agentic Systems (MemAgents),
+
+
+      Note: Oral presentation; introduces the StructMemEval benchmark
+
+
+      External Links: 2602.11243,
+
+
+      Link
+
+
+      Cited by: §1.
+
+
+      Song et al. (2020)
+
+
+      K. Song, X. Tan, T. Qin, J. Lu, and T. Liu
+
+
+      MPNet: masked and permuted pre-training for language understanding.
+
+
+      In Advances in Neural Information Processing Systems,
+
+
+      Vol. 33, pp. 16857–16867.
+
+
+      External Links: 2004.09297,
+
+
+      Link
+
+
+      Cited by: Appendix B.
+
+
+      Stouffer et al. (1949)
+
+
+      S. A. Stouffer et al.
+
+
+      The american soldier: adjustment during army life.
+
+
+      Studies in Social Psychology in World War II, Vol. 1, Princeton University Press.
+
+
+      Cited by: Appendix C.
+
+
+      Truong et al. (2020)
+
+
+      C. Truong, L. Oudre, and N. Vayatis
+
+
+      Selective review of offline change point detection methods.
+
+
+      Signal Processing 167, pp. 107299.
+
+
+      External Links: Document
+
+
+      Cited by: Appendix C,
+
+
+      §2.
+
+
+      Wang et al. (2020)
+
+
+      W. Wang, F. Wei, L. Dong, H. Bao, N. Yang, and M. Zhou
+
+
+      MiniLM: deep self-attention distillation for task-agnostic compression of pre-trained
+      transformers.
+
+
+      In Advances in Neural Information Processing Systems,
+
+
+      Vol. 33, pp. 5776–5788.
+
+
+      External Links: 2002.10957,
+
+
+      Link
+
+
+      Cited by: Appendix B.
+
+
+      Whitlock (2005)
+
+
+      M. C. Whitlock
+
+
+      Combining probability from independent tests: the weighted Z-method is superior
+      to Fisher’s approach.
+
+
+      Journal of Evolutionary Biology 18 (5), pp. 1368–1373.
+
+
+      External Links: Document
+
+
+      Cited by: Appendix C.
+
+
+      Wilcoxon (1945)
+
+
+      F. Wilcoxon
+
+
+      Individual comparisons by ranking methods.
+
+
+      Biometrics Bulletin 1 (6), pp. 80–83.
+
+
+      External Links: Document
+
+
+      Cited by: Appendix C.
+
+
+      Wu et al. (2024)
+
+
+      C. Wu, Z. R. Tam, C. Lin, Y. Chen, and H. Lee
+
+
+      StreamBench: towards benchmarking continuous improvement of language agents.
+
+
+      In Advances in Neural Information Processing Systems 37: Datasets and Benchmarks
+      Track (NeurIPS 2024),
+
+
+      External Links: 2406.08747,
+
+
+      Link
+
+
+      Cited by: §1,
+
+
+      §1.
+
+
+      Wu et al. (2026)
+
+
+      Z. Wu, H. Zhang, F. Lin, W. Xu, X. Xu, Y. Chen, H. P. Zou, S. Chen, W. Zhang,
+      X. Liu, P. S. Yu, and H. Wang
+
+
+      GAM: hierarchical graph-based agentic memory for LLM agents.
+
+
+      Note: 18 pages, 6 figures
+
+
+      External Links: 2604.12285,
+
+
+      Document,
+
+
+      Link
+
+
+      Cited by: §1.
+
+
+      Xu et al. (2025)
+
+
+      W. Xu, Z. Liang, K. Mei, H. Gao, J. Tan, and Y. Zhang
+
+
+      A-Mem: agentic memory for LLM agents.
+
+
+      In Advances in Neural Information Processing Systems 38 (NeurIPS 2025),
+
+
+      External Links: 2502.12110,
+
+
+      Link
+
+
+      Cited by: §1.
+
+
+      Zahn et al. (2026)
+
+
+      O. Zahn, M. Beton, and S. Chana
+
+
+      Attention is not retention: the orthogonality constraint in infinite-context
+      architectures.
+
+
+      Note: 32 pages, 7 figures
+
+
+      External Links: 2601.15313,
+
+
+      Document,
+
+
+      Link
+
+
+      Cited by: §1.
+
+
+      Zhang et al. (2026a)
+
+
+      D. Zhang, Y. Lin, Z. Wu, Y. Sun, B. Li, D. Li, and H. Peng
+
+
+      Memory-Collapse-Eval: code and data for Useful Memories Become Faulty When Continuously
+      Updated by LLMs.
+
+
+      Note: GitHub repository, commit adf347f67a81a19fc71d2529d09108c71a1f9712, 15
+      August 2026Code under MIT License; data under CC BY 4.0
+
+
+      External Links: Link
+
+
+      Cited by: Appendix A,
+
+
+      Appendix F,
+
+
+      §1,
+
+
+      §2.
+
+
+      Zhang et al. (2026b)
+
+
+      D. Zhang, Y. Lin, Z. Wu, Y. Sun, B. Li, D. Li, and H. Peng
+
+
+      Useful memories become faulty when continuously updated by LLMs.
+
+
+      External Links: 2605.12978,
+
+
+      Document,
+
+
+      Link
+
+
+      Cited by: §1.'
+    location: https://arxiv.org/html/2611.33184v1#bib
+  - id: S16
+    title: Released corpus and analysis freeze.
+    text: 'The snapshot analysis uses the release accompanying [Zhang et al., 2026a].
+
+
+      The release contains 805 snapshots from 154 memory-building series. We fixed
+      the item-extraction
+
+
+      rules, metric definitions, degradation directions, exclusion rules, and inferential
+      procedure
+
+
+      before loading checkpoint-level accuracy. The structural metrics were then computed
+      and committed
+
+
+      before they were joined to accuracy. This is partial blinding: the previously
+      published headline
+
+
+      phenomenon was known, but the checkpoint-level accuracy curves were not used
+      to select the
+
+
+      statistics or their directions.'
+    location: https://arxiv.org/html/2611.33184v1#A1.SS0.SSS0.Px1
+  - id: S17
+    title: Units.
+    text: 'The released field checkpoint_n records the number of memory-building tasks
+      presented to
+
+
+      the agent. We call this quantity a stream step; it is also a memory-update opportunity,
+      but
+
+
+      not necessarily one newly stored item. A checkpoint pairs the memory snapshot
+      saved at a stream
+
+
+      step with accuracy on the corresponding fixed held-out task set. Ordered checkpoints
+      from one
+
+
+      memory build form a structural series, and the matching held-out evaluations
+      form an accuracy
+
+
+      series. All reported leads use stream steps:
+
+
+      \Delta_{s}=N_{\mathrm{acc}}-N_{s},
+
+
+      (2)
+
+
+      where N_{s} is the first structural turn in the prespecified direction and N_{\mathrm{acc}}
+      is
+
+
+      the accuracy reference. Thus, \Delta_{s}>0 means that the structural statistic
+      changed first.
+
+
+      Table 2: Coverage of the released snapshot corpus. The final column gives the
+      number of secondary
+
+
+      nearest-neighbour lead pairings and makes the concentration of timing evidence
+      explicit. The two
+
+
+      ARC-AGI settings are part of the descriptive corpus but do not enter paired
+      lead tests.
+
+
+      Setting
+
+
+      Snapshots
+
+
+      Build series
+
+
+      Methods
+
+
+      NN pairings
+
+
+      ALFWorld
+
+
+      48
+
+
+      15
+
+
+      8
+
+
+      2
+
+
+      AppWorld
+
+
+      213
+
+
+      37
+
+
+      9
+
+
+      22
+
+
+      ARC-AGI, 200-task stream
+
+
+      24
+
+
+      8
+
+
+      1
+
+
+      0
+
+
+      ARC-AGI, self-evaluation
+
+
+      14
+
+
+      3
+
+
+      1
+
+
+      0
+
+
+      ScienceWorld
+
+
+      55
+
+
+      10
+
+
+      10
+
+
+      4
+
+
+      WebShop
+
+
+      451
+
+
+      81
+
+
+      9
+
+
+      23
+
+
+      Total
+
+
+      805
+
+
+      154
+
+
+      13
+
+
+      51'
+    location: https://arxiv.org/html/2611.33184v1#A1.SS0.SSS0.Px2
+  - id: S18
+    title: Accuracy joins and exclusions.
+    text: 'The accuracy archive contains 54,771 valid held-out task outcomes. The
+      mapping from memory builds
+
+
+      to evaluated arms contains 130 rows: 112 exact mappings, nine mappings recovered
+      from released cell
+
+
+      names, five from archived rendered prompts, and four inferred from the release
+      structure. After the
+
+
+      prespecified length and availability rules, 82 series contain both an eligible
+      structural trace and
+
+
+      a matched accuracy trace. The exclusion log separately records 116 accuracy
+      series with no archived
+
+
+      memory snapshots and 68 structural build series with no evaluated arm.'
+    location: https://arxiv.org/html/2611.33184v1#A1.SS0.SSS0.Px3
+  - id: S19
+    title: Stored items and embeddings.
+    text: 'Table 3 states the deterministic unit extracted from each memory format.
+
+
+      Where a snapshot stores the MiniLM vector used by the method, we use that vector
+      without
+
+
+      modification. Text-only formats are embedded with
+
+
+      sentence-transformers/all-MiniLM-L6-v2; the model’s 256-wordpiece truncation
+      is retained.
+
+
+      We recompute universal geometry statistics with
+
+
+      sentence-transformers/all-mpnet-base-v2 as an encoder robustness check
+
+
+      [Wang et al., 2020, Song et al., 2020, Reimers and Gurevych, 2019].
+
+
+      Table 3: Deterministic item extraction for the 13 released memory methods. “Stored”
+      means that
+
+
+      the primary analysis uses the vector archived by the method. Native links occur
+      in 85 snapshots;
+
+
+      all other graph analyses use explicitly labelled derived k -nearest-neighbour
+      graphs.
+
+
+      Method
+
+
+      Extracted item
+
+
+      Primary vector
+
+
+      Native links
+
+
+      ACE
+
+
+      one tagged rule line
+
+
+      MiniLM
+
+
+      none
+
+
+      A-MEM
+
+
+      one content entry
+
+
+      stored
+
+
+      16 snapshots
+
+
+      AWM
+
+
+      one workflow block
+
+
+      MiniLM
+
+
+      none
+
+
+      Dynamic Cheatsheet
+
+
+      one markdown rule
+
+
+      MiniLM
+
+
+      none
+
+
+      ExpeL
+
+
+      one playbook rule
+
+
+      MiniLM
+
+
+      none
+
+
+      LangMem
+
+
+      one text entry
+
+
+      stored
+
+
+      none
+
+
+      Letta
+
+
+      one nonempty task-note line
+
+
+      MiniLM
+
+
+      none
+
+
+      mem0
+
+
+      one memory entry
+
+
+      stored
+
+
+      32 snapshots
+
+
+      MEMP
+
+
+      task description and script
+
+
+      stored
+
+
+      none
+
+
+      ProPlay
+
+
+      one textual node
+
+
+      stored
+
+
+      37 snapshots
+
+
+      Raw memory
+
+
+      one trajectory
+
+
+      MiniLM
+
+
+      none
+
+
+      ReasoningBank
+
+
+      one experience, queried by its key
+
+
+      stored
+
+
+      none
+
+
+      Strategy buffer
+
+
+      one strategy string
+
+
+      MiniLM
+
+
+      none'
+    location: https://arxiv.org/html/2611.33184v1#A2.SS0.SSS0.Px1
+  - id: S20
+    title: Registered structural family.
+    text: 'Geometry is computed exactly for stores with at least five items. Pairwise
+      statistics use the
+
+
+      cosine distribution over all unordered item pairs. The near-duplicate statistics
+      are fractions of
+
+
+      items having at least one neighbour above the stated threshold, not fractions
+      of item pairs.
+
+
+      Retrieval statistics replay 50–90 fixed held-out queries through the archived
+      retrieval rule and
+
+
+      are undefined when a method inserts its complete store. The query sets are smaller
+      than the planned
+
+
+      minimum of 200 because additional held-out queries could not be generated without
+      the live
+
+
+      environments. Native graph statistics use method-created links. Otherwise, we
+      form the undirected
+
+
+      union of a cosine k -nearest-neighbour graph with k=10 and report k\in\{5,20\}
+      only as a
+
+
+      sensitivity analysis. Total store tokens are recomputed for every snapshot with
+
+
+      o200k_base so that size is measured consistently across backends.
+
+
+      Table 4: The 14 prespecified structural statistics. The arrow is the direction
+      registered as
+
+
+      degradation. Statistics evaluated on multiple retrieval or graph representations
+      produce separate
+
+
+      rows in the multiple-testing family. Stored-item and token counts are size controls
+      outside this
+
+
+      family.
+
+
+      Family
+
+
+      Statistic and direction
+
+
+      Interpretation
+
+
+      Geometry
+
+
+      mean similarity \rho\ \uparrow
+
+
+      global semantic density
+
+
+      90th/99th-percentile similarity \uparrow
+
+
+      upper-tail crowding
+
+
+      near-duplicate item fraction at .90/.95\ \uparrow
+
+
+      locally redundant items
+
+
+      effective rank \downarrow
+
+
+      loss of embedding spread
+
+
+      mean nearest-neighbour distance \downarrow
+
+
+      local crowding
+
+
+      Retrieval
+
+
+      probe-set overlap \uparrow
+
+
+      repeated selection of the same items
+
+
+      normalized retrieval entropy \downarrow
+
+
+      concentrated selection
+
+
+      retrieval-frequency Gini \uparrow
+
+
+      concentrated selection
+
+
+      top-to- k retrieval margin \downarrow
+
+
+      reduced score separation
+
+
+      Graph
+
+
+      top-hub endpoint share \uparrow
+
+
+      hub concentration
+
+
+      degree Gini \uparrow
+
+
+      degree concentration
+
+
+      edge density \uparrow
+
+
+      registered connectivity direction'
+    location: https://arxiv.org/html/2611.33184v1#A2.SS0.SSS0.Px2
+  - id: S21
+    title: Primary and secondary locators.
+    text: 'We fit PELT with squared-error loss, min_size=1, and jump=1
+
+
+      [Killick et al., 2012, Truong et al., 2020]. For a series of length n , the
+      fixed penalty is
+
+
+      2\hat{\sigma}^{2}\log n , where \hat{\sigma} is estimated from the median absolute
+      deviation of first
+
+
+      differences and falls back to their sample standard deviation. Constant series
+      have no turn. The
+
+
+      primary analysis applies this procedure independently to accuracy and each structural
+      statistic,
+
+
+      then selects the first turn in the registered direction. The secondary analysis
+      retains the
+
+
+      structural PELT turn but replaces the accuracy turn by the checkpoint immediately
+      after the first
+
+
+      observed raw-accuracy maximum. If the first maximum is the final checkpoint,
+      the secondary reference
+
+
+      is undefined. The secondary analysis therefore asks whether structure changes
+      before a post-peak
+
+
+      checkpoint; it is not a second estimate of the primary accuracy change point.'
+    location: https://arxiv.org/html/2611.33184v1#A3.SS0.SSS0.Px1
+  - id: S22
+    title: Tests, multiplicity, and uncertainty.
+    text: 'For each statistic–representation row, we apply a one-sided Wilcoxon signed-rank
+      test of positive
+
+
+      lead within each environment and combine environment-level evidence using Stouffer’s
+      method with
+
+
+      weights proportional to the square root of the number of pairs
+
+
+      [Wilcoxon, 1945, Stouffer and others, 1949, Whitlock, 2005]. The primary MiniLM
+      family
+
+
+      contains 28 statistic–representation rows. Benjamini–Hochberg correction is
+      applied across that
+
+
+      family at q<0.05 , with Benjamini–Yekutieli reported as a dependence-robust
+      sensitivity analysis
+
+
+      [Benjamini and Hochberg, 1995, Benjamini and Yekutieli, 2001]. The registered
+      claim requires a corrected
+
+
+      positive lead and requires \rho to remain informative relative to the size controls.
+      Confidence
+
+
+      intervals in the main table use 10,000 bootstrap resamples stratified by environment
+      with seed
+
+
+      20260824. Because leads are discrete and frequently tied, we also report distribution-free
+
+
+      sign-test intervals in Table 7.'
+    location: https://arxiv.org/html/2611.33184v1#A3.SS0.SSS0.Px2
+  - id: S23
+    title: Forecasting models.
+    text: 'At checkpoint t , the prediction target is whether accuracy falls below
+      the matched no-memory
+
+
+      baseline at any of the next h\in\{1,2,5\} checkpoints. The 40 predictors comprise
+      the current
+
+
+      structural measurements, their first differences, and log item and token counts;
+      current and past
+
+
+      accuracy are excluded by an enforced feature allowlist. The primary model is
+      L2-regularized logistic
+
+
+      regression with C=1 , balanced class weights, and 5,000 maximum iterations.
+      Its preprocessing uses
+
+
+      training-fold median imputation with missingness indicators followed by standardization.
+      The
+
+
+      secondary histogram gradient-boosting model handles missing values natively
+
+
+      [Pedregosa et al., 2011]. We use grouped folds that hold out complete environments,
+      released
+
+
+      experimental arms, or memory methods. The main text reports pooled out-of-fold
+      AUROC; macro AUROC is
+
+
+      also retained because pooled and fold-averaged values can differ under grouped
+      evaluation
+
+
+      [Forman and Scholz, 2010]. Significance is assessed with 1,000 within-fold label
+      permutations
+
+
+      [Ojala and Garriga, 2010, Hanley and McNeil, 1982].'
+    location: https://arxiv.org/html/2611.33184v1#A3.SS0.SSS0.Px3
+  - id: S24
+    title: Frozen prospective test.
+    text: 'For each model and horizon, we refit the registered model once on all eligible
+      released-corpus rows,
+
+
+      fix its feature order and Phase-2 decision threshold, and apply it to PropWorld
+      without refitting,
+
+
+      recalibration, or threshold selection. Retrieval features are wholly unavailable
+      in PropWorld and
+
+
+      remain missing; the frozen Phase-2 missing-value treatment is used. The reported
+      56.9% false-alarm
+
+
+      rate and 18% detection rate pool two classifiers and three horizons.'
+    location: https://arxiv.org/html/2611.33184v1#A3.SS0.SSS0.Px4
+  - id: S25
+    title: Appendix D PropWorld long-horizon protocol
+    text: 'Each PropWorld stream contains 5,000 sequential crafting tasks. Verified
+      solutions are supplied to
+
+
+      the memory-building stage, and the unchanged agent is evaluated on the same
+      50 held-out tasks every
+
+
+      250 stream steps. We use seed 1 and one task ordering. The five policies in
+
+
+      Table 5 were run with Qwen3-32B and gpt-5.4-mini. The first four are
+
+
+      controls or size-limited policies. The fifth is an accumulating whole-store
+      adapter.
+
+
+      Table 5: PropWorld memory policies. The accumulating adapter uses ReasoningBank’s
+      writing format but
+
+
+      does not use its published top- k retrieval. It is therefore a prompt-capacity
+      diagnostic, not a
+
+
+      replication of ReasoningBank retrieval.
+
+
+      Policy
+
+
+      Bound
+
+
+      Evaluation-time use
+
+
+      No memory
+
+
+      empty
+
+
+      no memory block
+
+
+      Verbatim window
+
+
+      40 entries
+
+
+      most recent trajectories
+
+
+      Trajectory hints
+
+
+      family capped
+
+
+      capped procedural hints
+
+
+      Dynamic Cheatsheet
+
+
+      fixed budget
+
+
+      rewritten cheatsheet
+
+
+      Accumulating adapter
+
+
+      none
+
+
+      complete accumulated store'
+    location: https://arxiv.org/html/2611.33184v1#A4
+  - id: S26
+    title: Capacity accounting.
+    text: 'In the gpt-5.4-mini accumulating run, accuracy is 0.04 – 0.08 through stream
+
+
+      step 2,000 and zero at every checkpoint from 2,250 onward. The store grows from
+      470 to 9,677 items
+
+
+      and from 31.0k to 650.7k injected memory tokens. The complete injected memory
+      block contains 258,952
+
+
+      tokens at the last nonzero checkpoint and 291,064 at the first zero checkpoint,
+      bracketing the
+
+
+      verified 272,000-token input limit. The logs contain 2,400 context-overflow
+      rejections in addition
+
+
+      to 6,600 successful generations; rejected evaluation calls are scored as failures.
+      A line fitted to
+
+
+      token growth at the first two checkpoints predicts a crossing at stream step
+      2,055, while linear
+
+
+      interpolation around the observed crossing gives 2,102, an error of 2.2%. The
+      Qwen3-32B
+
+
+      accumulating run shows the same persistent zero-success outcome. The end-to-end
+      mechanism is
+
+
+      established by the GPT token and error logs.'
+    location: https://arxiv.org/html/2611.33184v1#A4.SS0.SSS0.Px1
+  - id: S27
+    title: E.1 Registered primary test
+    text: 'Table 6 reports the two rows needed to interpret the registered decision.
+      The
+
+
+      nearest-neighbour result is suggestive before correction but does not meet the
+      family-wise
+
+
+      criterion. The named primary statistic \rho has zero median lead. Depending
+      on the statistic,
+
+
+      PELT locates both turns in only 0–18 series, so the null decision should not
+      be read as proof that
+
+
+      every structural effect is exactly zero.
+
+
+      Table 6: Registered primary PELT analysis. Leads are in stream steps. The confidence
+      interval is the
+
+
+      environment-stratified bootstrap interval. No row in the registered family passes
+      BH correction.
+
+
+      Statistic
+
+
+      n
+
+
+      Median
+
+
+      95% CI
+
+
+      p
+
+
+      q_{\mathrm{BH}}
+
+
+      q_{\mathrm{BY}}
+
+
+      Nearest-neighbour distance
+
+
+      18
+
+
+      +50
+
+
+      [17,96]
+
+
+      0.0053
+
+
+      0.105
+
+
+      0.379
+
+
+      Mean pairwise similarity \rho
+
+
+      7
+
+
+      0
+
+
+      [0,120]
+
+
+      0.500
+
+
+      0.588
+
+
+      1.000'
+    location: https://arxiv.org/html/2611.33184v1#A5.SS1
+  - id: S28
+    title: E.2 Complete secondary survivor summary
+    text: 'Nineteen statistic–representation rows, corresponding to nine distinct
+      statistics, pass BH under
+
+
+      the secondary post-peak reference. Table 7 groups repeated representations to
+
+
+      avoid presenting one conceptual statistic as several independent discoveries.
+      Eleven of the 19 rows
+
+
+      also pass BY. Thirteen have distribution-free intervals that exclude zero. In
+      five rows, the
+
+
+      bootstrap interval excludes zero while the distribution-free interval does not;
+      one additional row
+
+
+      includes zero under both interval procedures.
+
+
+      Table 7: All nine distinct statistics represented among the 19 BH-surviving
+      rows in the secondary
+
+
+      analysis. “Rows” counts representations, n is the range of paired series, and
+      “exact” is the
+
+
+      number whose distribution-free interval excludes zero. The kNN graphs are derived.
+
+
+      Statistic
+
+
+      Representation
+
+
+      Rows
+
+
+      n
+
+
+      Median lead
+
+
+      q_{\mathrm{BH}}
+
+
+      BY / exact
+
+
+      Nearest-neighbour distance
+
+
+      geometry
+
+
+      1
+
+
+      51
+
+
+      +50
+
+
+      2.0\!\times\!10^{-5}
+
+
+      1 / 1
+
+
+      Degree Gini
+
+
+      derived kNN 5,10,20
+
+
+      3
+
+
+      39–42
+
+
+      +50
+
+
+      .0066 – .0082
+
+
+      3 / 1
+
+
+      99th-percentile similarity
+
+
+      geometry
+
+
+      1
+
+
+      25
+
+
+      +75
+
+
+      .0082
+
+
+      1 / 1
+
+
+      Retrieval entropy
+
+
+      three probe renders
+
+
+      3
+
+
+      9–13
+
+
+      +92 – +100
+
+
+      .0106 – .0439
+
+
+      1 / 3
+
+
+      Retrieval Gini
+
+
+      three probe renders
+
+
+      3
+
+
+      9–13
+
+
+      +92 – +100
+
+
+      .0106
+
+
+      3 / 3
+
+
+      Edge density
+
+
+      derived kNN 5,10,20
+
+
+      3
+
+
+      11
+
+
+      +98
+
+
+      .0106 – .0153
+
+
+      1 / 1
+
+
+      Near-duplicate fraction, .95
+
+
+      geometry
+
+
+      1
+
+
+      20
+
+
+      +94
+
+
+      .0106
+
+
+      1 / 0
+
+
+      Retrieval margin
+
+
+      three probe renders
+
+
+      3
+
+
+      5–9
+
+
+      +96 – +100
+
+
+      .0281 – .0444
+
+
+      0 / 3
+
+
+      Near-duplicate fraction, .90
+
+
+      geometry
+
+
+      1
+
+
+      26
+
+
+      +50
+
+
+      .0308
+
+
+      0 / 0
+
+
+      The evidence is concentrated in AppWorld and WebShop. For nearest-neighbour
+      distance, they supply
+
+
+      45 of 51 pairings, compared with four from ScienceWorld, two from ALFWorld,
+      and none from the two
+
+
+      ARC-AGI settings. Store size changes early under the same secondary reference:
+      item count and token
+
+
+      count each have a median lead of +50 stream steps. In the 11 series with both
+      turns, \rho turns a
+
+
+      median of 50 stream steps later than item count (paired two-sided p=0.016 ).'
+    location: https://arxiv.org/html/2611.33184v1#A5.SS2
+  - id: S29
+    title: E.3 Forecasting across all horizons
+    text: 'Table 8: Pooled out-of-fold AUROC across all forecast horizons. Geometry
+      and log item count use the
+
+
+      primary logistic model. “All, HGB” is the secondary classifier with all features.
+      The permutation
+
+
+      null is computed within folds and need not equal exactly 0.5 . The main text
+      reports the h=2 rows.
+
+
+      h
+
+
+      Held-out group
+
+
+      Geometry
+
+
+      Log item count
+
+
+      All, HGB
+
+
+      1
+
+
+      environment
+
+
+      .621
+
+
+      .648
+
+
+      .511
+
+
+      1
+
+
+      experimental arm
+
+
+      .659
+
+
+      .666
+
+
+      .623
+
+
+      1
+
+
+      memory method
+
+
+      .638
+
+
+      .665
+
+
+      .495
+
+
+      2
+
+
+      environment
+
+
+      .613
+
+
+      .642
+
+
+      .544
+
+
+      2
+
+
+      experimental arm
+
+
+      .678
+
+
+      .662
+
+
+      .678
+
+
+      2
+
+
+      memory method
+
+
+      .650
+
+
+      .663
+
+
+      .531
+
+
+      5
+
+
+      environment
+
+
+      .620
+
+
+      .639
+
+
+      .497
+
+
+      5
+
+
+      experimental arm
+
+
+      .680
+
+
+      .655
+
+
+      .660
+
+
+      5
+
+
+      memory method
+
+
+      .651
+
+
+      .663
+
+
+      .473
+
+
+      At strict method holdout, the all-feature HGB permutation p -values are 0.871
+      , 0.545 , and
+
+
+      0.557 for h=1,2,5 , respectively. The secondary local-crowding pattern therefore
+      does not yield
+
+
+      reliable transfer to unseen memory designs.
+
+
+      Table 9: Prospective PropWorld decisions at the frozen Phase-2 threshold. Each
+      checkpoint state
+
+
+      contributes one decision for each model and horizon. The post-failure rows are
+      the 12 GPT checkpoints
+
+
+      where context-limit rejections make recorded success zero.
+
+
+      Decision pool
+
+
+      False alarms on 80 bounded states
+
+
+      Detections on 12 post-failure states
+
+
+      Both models, three horizons
+
+
+      273/480 (56.9%)
+
+
+      13/72 (18%)
+
+
+      Logistic regression
+
+
+      168/240 (70.0%)
+
+
+      0/36 (0%)
+
+
+      Histogram gradient boosting
+
+
+      105/240 (43.8%)
+
+
+      13/36 (36.1%)'
+    location: https://arxiv.org/html/2611.33184v1#A5.SS3
+  - id: S30
+    title: E.4 Robustness and corroborating analyses
+    text: 'Repeating universal geometry under MPNet preserves the key distinction:
+      \rho retains zero median
+
+
+      lead under the secondary locator, nearest-neighbour distance retains a +50 median
+      lead, and no
+
+
+      primary PELT row survives correction under either encoder. Retrieval metrics
+      are tied to the
+
+
+      archived retrieval representation and are not an independent encoder replication.
+      Across a grid of
+
+
+      13 PELT penalty multipliers and three accuracy references, \rho is significant
+      in none of the 39
+
+
+      settings, even before BH multiplicity correction.
+
+
+      Two prespecified secondary analyses also fail to strengthen the warning claim.
+      A random-intercept
+
+
+      model of lead by environment gives a best one-sided p=0.565 among nonsingular
+      geometry and graph
+
+
+      fits at the post-peak reference, while the size controls reach p=1.9\times 10^{-10}
+      . A separate
+
+
+      cross-correlation analysis of first differences includes 108 series: the peak
+      lag is negative in
+
+
+      63.0%, zero in 6.5%, and positive in 30.6%, so accuracy more often moves first.
+      Because these
+
+
+      series are short and the lag distribution is concentrated at interior values,
+      this is corroboration
+
+
+      rather than a primary test.'
+    location: https://arxiv.org/html/2611.33184v1#A5.SS4
+  - id: S31
+    title: E.5 Memory-method-specific analyses
+    text: 'Pooling memory methods may conceal design-specific warnings. In an exploratory
+      follow-up conducted after the registered analyses, we evaluated h=2 forecasts
+      on 74 series (274 checkpoints, 107 positive labels), holding out one complete
+      series at a time. Positive labels indicate accuracy below the matched no-memory
+      baseline within the next two checkpoints. We compare pooled out-of-fold AUROC
+      against 1,000 label permutations within each series. This preserves differences
+      in failure prevalence across series, so the null need not equal 0.5.
+
+
+      Table 10 compares pooled models, models with method identity, and models trained
+      on ACE alone. ACE was the only method meeting a minimum of 10 series and 10
+      positive checkpoints, and the only method with sufficiently populated metadata.
+      Metadata features were specified before fitting. No model significantly exceeds
+      its permutation null (all two-sided p\geq 0.18 ). Adding method identity provides
+      no established improvement. For ACE, adding metadata yields an uncertain AUROC
+      gain of +0.028 (95% CI [-0.009,0.084] ), and the full ACE model does not outperform
+      the pooled model evaluated on the same ACE series.
+
+
+      Table 10: Exploratory forecasting at h=2 . Standard inputs are the 40 predictors
+      in Appendix C; metadata comprises method-specific attributes such as usage counters
+      and record ages. The null mean is the average AUROC across 1,000 within-series
+      label
+
+
+      permutations; the two-sided p -value assesses how unusual the observed
+
+
+      AUROC is under this null.
+
+
+      Inputs
+
+
+      AUROC
+
+
+      Null mean
+
+
+      p
+
+
+      Pooled models: all eligible methods
+
+
+      Stream position + store size
+
+
+      0.633
+
+
+      0.624
+
+
+      0.46
+
+
+      Standard predictors
+
+
+      0.687
+
+
+      0.686
+
+
+      0.89
+
+
+      Standard predictors + method identity
+
+
+      0.662
+
+
+      0.644
+
+
+      0.22
+
+
+      Method-specific models: ACE only
+
+
+      Stream position + store size
+
+
+      0.658
+
+
+      0.704
+
+
+      0.20
+
+
+      Standard predictors
+
+
+      0.674
+
+
+      0.647
+
+
+      0.43
+
+
+      Metadata only
+
+
+      0.622
+
+
+      0.652
+
+
+      0.34
+
+
+      Standard predictors + metadata
+
+
+      0.702
+
+
+      0.645
+
+
+      0.18
+
+
+      Lowering the minimum to eight series admits LangMem, mem0, and Letta, whose
+      method-specific models score below the pooled model. Across 30 random subsets
+      matched in training size, pooled AUROC ranges include every method-specific
+      score. These analyses therefore establish no method-specific forecasting advantage
+      on these methods, while the limited samples leave such signals unresolved for
+      less-represented methods.'
+    location: https://arxiv.org/html/2611.33184v1#A5.SS5
+  - id: S32
+    title: Appendix F Reproducibility and assets
+    text: 'The offline analysis uses Python 3.12.10, with package versions frozen
+      in the released environment
+
+
+      file. Stochastic analyses use seed 20260824; the PropWorld streams use seed
+      1. The snapshot pipeline
+
+
+      can be reproduced on CPU; GPU acceleration was used only for the original embedding
+      pass and is not
+
+
+      required when cached embeddings are supplied. PropWorld itself is a CPU environment,
+      but its agent
+
+
+      and memory updates require access to the named hosted backbones and paid inference.
+      The released
+
+
+      Memory-Collapse-Eval code is MIT-licensed and its result data are CC BY 4.0
+
+
+      [Zhang et al., 2026a].'
+    location: https://arxiv.org/html/2611.33184v1#A6
+  format: html
+  coverage: full_text
+  source_url: https://arxiv.org/html/2611.33184v1
+  attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.33184v1
+    status: success
+    reason: extracted
+  text_sha256: d7652a2e9f48b49cb09a028950f7aee8e6bd327db882a66d056ec47482274697
+  total_chars: 45697
+  limitations:
+  - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  extraction_scope: complete extracted document text including available references
+  back_matter_sections:
+  - S15
+  - S16
+  - S17
+  - S18
+  - S19
+  - S20
+  - S21
+  - S22
+  - S23
+  - S24
+  - S25
+  - S26
+  - S27
+  - S28
+  - S29
+  - S30
+  - S31
+  - S32
+  http:
+    url: https://arxiv.org/html/2611.33184v1
+    requested_url: https://arxiv.org/html/2611.33184v1
+    content_type: text/html
+    fetched_at: '2026-11-30T09:44:10.489677+00:00'
+    sha256: 25f43240c603ed168b67ca5d7ea9bab845c64d1fda9d228d848670caae04b39f
+responses:
+- url: https://arxiv.org/abs/2611.33184v1
+  requested_url: https://arxiv.org/abs/2611.33184v1
+  content_type: text/html
+  fetched_at: '2026-11-30T09:44:03.792336+00:00'
+  status: 200
+  redirects: []
+  sha256: 496e4cc790a0d80a897750477d72699e0b06f74934e7051ec8d51f9def0eb540
+- url: https://arxiv.org/html/2611.33184v1
+  requested_url: https://arxiv.org/html/2611.33184v1
+  content_type: text/html
+  fetched_at: '2026-11-30T09:44:10.489677+00:00'
+  status: 200
+  redirects: []
+  sha256: 25f43240c603ed168b67ca5d7ea9bab845c64d1fda9d228d848670caae04b39f
+captured_at: '2026-11-30T09:44:15.959839+00:00'

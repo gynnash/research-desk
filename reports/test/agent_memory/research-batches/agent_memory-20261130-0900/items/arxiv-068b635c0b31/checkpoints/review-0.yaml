@@ -1,0 +1,115 @@
+binding: 2ef83ff7f1663d2c8a25a2286722e0f03a3c21069ee6e1e8ce76164154810e03
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A9","quote":"We
+    analyze 805 released snapshots from 154 memory-building series, covering six experimental\n\nsettings
+    across five benchmark families: ALFWorld, AppWorld, ScienceWorld, WebShop, and
+    two ARC-AGI\n\nsettings (Zhang et al., 2026a).","verdict":"supported"},{"evidence_id":"A9","quote":"Only
+    82 series contain both an\n\neligible structural trace and a matched accuracy
+    trace, and therefore enter the lead analysis.\n\nAppWorld and WebShop provide
+    most of these pairings; the ARC-AGI settings contribute to the\n\ndescriptive
+    corpus but not to the paired timing tests.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A9","quote":"The
+    13 methods are ACE, A-MEM, AWM, Dynamic\n\nCheatsheet, ExpeL, LangMem, Letta,
+    mem0, MEMP, ProPlay, raw memory, ReasoningBank, and a strategy\n\nbuffer. They
+    store trajectories, distilled rules, workflows, strategies, experiences, or linked\n\ntextual
+    records.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"In\n\nthe
+    primary analysis, we locate the first downward change in each accuracy series
+    with the Pruned\n\nExact Linear Time (PELT) algorithm and,\n\nindependently, the
+    first change in each memory statistic in its specified degradation direction\n\n(Killick
+    et al., 2012; Truong et al., 2020). For statistic s , its lead is\n\n\\Delta_{s}=N_{\\mathrm{acc}}-N_{s}
+    , so \\Delta_{s}>0 means that the store changed before accuracy\n\ndeclined. A
+    paired lead is available only when both turns can be located.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"We
+    registered mean pairwise cosine similarity ( \\rho ) and 13 additional geometry,
+    retrieval, and graph statistics on 805 snapshots from 13 memory methods across
+    ALFWorld, AppWorld, ScienceWorld, WebShop, and two ARC-AGI settings.","verdict":"supported"},{"evidence_id":"A10","quote":"Only
+    85 snapshots contain links created by\n\nthe memory method itself; elsewhere we
+    construct a cosine 10 -nearest-neighbour graph and mark the\n\nresult as derived.
+    Retrieval statistics are undefined for methods that place the complete\n\nstore
+    in the prompt. We compare all structural statistics with two directly observable
+    size\n\ncontrols, stored-item count and total token count.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"The
+    hypothesis requires at least one positive lead at q<0.05 and requires \\rho to
+    remain informative relative to stored-item and token counts. This second condition
+    tests whether semantic similarity provides warning beyond store size.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"Under
+    the primary PELT analysis, none of the registered structural statistics precedes
+    accuracy decline at the threshold of q<0.05 . The strongest candidate is mean
+    nearest-neighbour distance: among the 18 series in which PELT detects both a structural
+    and an accuracy turn, its median lead is +50 tasks. Its uncorrected value is p=0.0053
+    , but this becomes q=0.105 after BH correction. The primary statistic \\rho has
+    a median lead of zero across seven paired series ( p=0.500 , q=0.588 ).","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"A
+    lead can be calculated only when both turns are detected, leaving at most 18 paired
+    series for any statistic and none for some tests. Thus the registered hypothesis
+    is not supported. However, the small number of paired detections limits statistical
+    power and does not establish that all structural effects are absent.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"Our
+    secondary analysis\n\nretains the structural PELT turn but uses the checkpoint
+    immediately after the first observed\n\naccuracy maximum as its reference point;
+    a maximum at the final checkpoint yields no reference\n\npoint. This definition
+    yields more comparisons for short series, but measures whether memory changed
+    before a post-peak checkpoint, not before a statistically detected accuracy decline.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"The
+    secondary analysis, which uses the checkpoint after the first observed accuracy
+    maximum as its reference, produces a different pattern (Table 1). Mean nearest-neighbour
+    distance turns a median of 50 writes before this reference point, indicating that
+    individual memories are moving closer to their nearest neighbours. The 99th percentile
+    of pairwise similarity turns 75 writes earlier, showing increasing similarity
+    among the most similar pairs. In contrast, the store-wide mean similarity \\rho
+    has zero median lead.","verdict":"supported"},{"evidence_id":"A14","quote":"Item
+    count and token count also turn a median of 50 writes before the post-peak reference.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"Nineteen
+    statistic–representation combinations, corresponding to nine distinct statistics,
+    pass BH correction; 11 pass the more conservative Benjamini–Yekutieli correction.
+    Five of the 19 have distribution-free confidence intervals that include zero,
+    indicating that some results are sensitive to how uncertainty is estimated. The
+    evidence is also concentrated in AppWorld and WebShop, which provide 45 of the
+    51 paired series for nearest-neighbour distance.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"In
+    the 11 series where both \\rho and item-count turns are available, \\rho turns
+    a median of 50 writes later than item count (paired two-sided p=0.016 ). Global
+    similarity therefore does not provide an earlier signal than store size. This
+    result concerns advance warning, not contemporaneous description: geometry may
+    characterize the current store without forecasting when its accuracy will decline.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"At
+    checkpoint t , a classifier predicts whether accuracy will fall below the matched
+    no-memory baseline, defined using the same backbone and environment without memory,
+    within the next h\\in\\{1,2,5\\} checkpoints. Its inputs are the current memory
+    statistics, their changes since the previous checkpoint, and log item and token
+    counts; current and past accuracy are excluded. Logistic regression is the primary
+    model and histogram gradient boosting is secondary. We evaluate them by holding
+    out complete environments, experimental arms, or memory methods, and report AUROC.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"At
+    the two-checkpoint horizon, the pooled out-of-fold AUROC for geometry versus log
+    item count is 0.613 versus 0.642 when holding out environments, 0.678 versus 0.662
+    when holding out experimental arms, and 0.650 versus 0.663 when holding out complete
+    memory methods. Geometry performs better only in the arm-held-out split, and the
+    difference is small. Under strict method holdout, the secondary gradient-boosting
+    classifier using all features obtains AUROC 0.531 , which is indistinguishable
+    from chance under a permutation test ( p=0.545 ).","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"For
+    the prospective test, we train each classifier once on the released corpus and
+    apply it unchanged to new PropWorld streams. These single-seed runs contain up
+    to 5,000 crafting tasks, with accuracy measured on the same 50 held-out tasks
+    every 250 tasks. We test a 40-entry sliding window, a family-capped trajectory-hint
+    store, a budget-limited Dynamic Cheatsheet, and an accumulating adapter that uses
+    ReasoningBank’s writing format (Ouyang et al., 2026).","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"Two
+    classifiers evaluated at three forecast horizons produce six prediction decisions
+    per checkpoint state. Across 80 states from size-limited stores with no observed
+    catastrophic decline, 273 of 480 decisions are false alarms ( 56.9\\% ). Across
+    the 12 checkpoints at which context-limit rejections make recorded task success
+    zero, only 13 of 72 decisions detect failure ( 18\\% ).","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"All
+    five PropWorld arms completed 5,000 tasks on both Qwen3-32B and\n\ngpt-5.4-mini.
+    On either backbone, the no-memory control and three size-limited policies\n\nshowed
+    no catastrophic decline at the observed checkpoints; only the accumulating whole-store\n\npolicy
+    reached persistent zero success. Because each run used one task ordering, these
+    experiments cannot exclude gradual\n\ndegradation.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"The
+    gpt-5.4-mini experiment identifies prompt overflow as the failure mechanism. Task\n\nsuccess
+    remains between 0.04 and 0.08 through task 2,000 and is zero from task 2,250 onward.
+    The\n\ninjected memory block contains 258,952 tokens at the last nonzero checkpoint
+    and 291,064 at the\n\nfirst zero checkpoint, bracketing the model’s verified 272,000-token
+    input limit. The experiment records\n\n2,400 context-overflow rejections, which
+    the evaluation counts as task failures.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"The
+    accumulating adapter bypasses ReasoningBank’s top- k retrieval and inserts the
+    complete store into each evaluation prompt. We therefore treat it as a whole-store
+    capacity diagnostic, not as an evaluation of the published ReasoningBank retrieval
+    method.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"In
+    the GPT run, token accounting anticipates the\n\ninput-capacity failure. This
+    does not show that unbounded memory generally causes semantic\n\ndegradation.
+    Whether local crowding can forecast failures after prompt\n\ncapacity is controlled
+    remains open.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0b1de7089c4df9ef016b0d48c292c487d0b498adeb6eca92ba
+  usage:
+    input_tokens: 10690
+    output_tokens: 2371
+    total_tokens: 13061

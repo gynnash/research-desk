@@ -1,0 +1,152 @@
+evidence_gate: original_quotes_v1
+insights:
+- body: 我们推断，保留原文溯源与判断信息能否用于当前决策应分别验证：前者保证能追查证据来源，不能替代对使用条件的判断。
+  citations:
+  - quote: 'Provenance-preserving: raw episodes are the source of truth; the memory
+      locates them and never substitutes a generated artifact, so every retrieved
+      episode has an audit trail back to specific dialogue turns; this does not guarantee
+      faithful reader generation.'
+    source_id: R2
+  - quote: Scientific memory must recover a true record and determine whether it is
+      licensed for the current decision.
+    source_id: R4
+  source_ids:
+  - R2
+  - R4
+  title: 研究洞察 1
+- body: 我们推断，压缩最终上下文不足以证明记忆系统更快；在需要扩展候选池的设计中，应单独测量检索成本。
+  citations:
+  - quote: Candidate-pool depth, feedback depth, and answer depth therefore control
+      reach, observation, and context respectively; only in-pool memories can enter
+      the answer context, and acquiring an expanded pool can incur additional retrieval
+      work.
+    source_id: R1
+  - quote: Compared with SimpleMem, TrawMem( H=3 ) uses less context under both backbone
+      models and achieves a higher J , but its total time increases because of greater
+      retrieval overhead.
+    source_id: R5
+  source_ids:
+  - R1
+  - R5
+  title: 研究洞察 2
+outcome: ready
+report:
+  body: 'AMIE 将记忆更新拆出一个独立的访问层：保留存储内容，通过跨查询累积的有界状态调整后续检索排序，部署时无需重训宿主记忆系统。
+
+
+    AMIE 的抑制动作可能损害之后仍有用的证据，因此反复被检索不能直接等同于应被遗忘。
+
+
+    MGMem 不调用生成式模型构建索引，而是以确定性的判别式解析组织跨会话提及，并将原始对话片段返回给回答模型。
+
+
+    MGMem 的验证范围是英语对话问答，其固定检索预算仍可能漏掉跨会话及时间推理所需证据。
+
+
+    记忆退化研究的预注册主分析中，没有结构统计量在多重检验校正后显著早于准确率下降，但可配对检测较少，不能据此排除所有结构效应。
+
+
+    PropWorld 实验确认的整库提示失败发生在输入容量边界；该结果不能证明无限增长的记忆普遍造成语义退化。
+
+
+    SciValidityBench 在四个模型家族上的结果表明，编译科学决策状态相较通用事件图提高了有效动作选择率，增幅为9.2至18.8个百分点。
+
+
+    TrawMem 在与 SimpleMem 的比较中，以更短的回答上下文获得更高评分，却因额外检索开销增加了总耗时。'
+  claims:
+  - citations:
+    - quote: We formulate this target as Memory Index Evolution and instantiate it
+        with Adaptive Memory Index Evolution (AMIE), a lightweight plug-in layer that
+        evolves per-memory access state from deployment retrievals without modifying
+        stored content or retraining the host memory system.
+      source_id: R1
+    source_ids:
+    - R1
+    text: AMIE 将记忆更新拆出一个独立的访问层：保留存储内容，通过跨查询累积的有界状态调整后续检索排序，部署时无需重训宿主记忆系统。
+  - citations:
+    - quote: Controlled analyses show that persistent competitor suppression can expose
+        previously unseen evidence, while suppressing repeatedly useful memories creates
+        the complementary failure mode.
+      source_id: R1
+    source_ids:
+    - R1
+    text: AMIE 的抑制动作可能损害之后仍有用的证据，因此反复被检索不能直接等同于应被遗忘。
+  - citations:
+    - quote: 'We propose MGMem, a framework with no generative indexing calls that
+        replaces this step with a deterministic discriminative-parser pipeline: recurring
+        mentions across sessions are organized into an incidence graph, question mentions
+        are resolved by a subject-conditioned three-stage resolver, and raw dialogue
+        episodes are returned to the reader.'
+      source_id: R2
+    source_ids:
+    - R2
+    text: MGMem 不调用生成式模型构建索引，而是以确定性的判别式解析组织跨会话提及，并将原始对话片段返回给回答模型。
+  - citations:
+    - quote: Evaluation is on English conversational QA with en_core_web_trf; non-English
+        and code-switched settings need dedicated evaluation. Fixed retrieval budgets
+        can omit evidence for multi-session and temporal reasoning, and graph operations
+        depend on history size.
+      source_id: R2
+    source_ids:
+    - R2
+    text: MGMem 的验证范围是英语对话问答，其固定检索预算仍可能漏掉跨会话及时间推理所需证据。
+  - citations:
+    - quote: Under the primary PELT analysis, none of the registered structural statistics
+        precedes accuracy decline at the threshold of q<0.05 .
+      source_id: R3
+    - quote: However, the small number of paired detections limits statistical power
+        and does not establish that all structural effects are absent.
+      source_id: R3
+    source_ids:
+    - R3
+    text: 记忆退化研究的预注册主分析中，没有结构统计量在多重检验校正后显著早于准确率下降，但可配对检测较少，不能据此排除所有结构效应。
+  - citations:
+    - quote: In the GPT run, token accounting anticipates the input-capacity failure.
+        This does not show that unbounded memory generally causes semantic degradation.
+      source_id: R3
+    source_ids:
+    - R3
+    text: PropWorld 实验确认的整库提示失败发生在输入容量边界；该结果不能证明无限增长的记忆普遍造成语义退化。
+  - citations:
+    - quote: Across four model families, compiled state improves valid-action selection
+        over Event Graph by 9.2–18.8 points.
+      source_id: R4
+    source_ids:
+    - R4
+    text: SciValidityBench 在四个模型家族上的结果表明，编译科学决策状态相较通用事件图提高了有效动作选择率，增幅为9.2至18.8个百分点。
+  - citations:
+    - quote: Compared with SimpleMem, TrawMem( H=3 ) uses less context under both
+        backbone models and achieves a higher J , but its total time increases because
+        of greater retrieval overhead.
+      source_id: R5
+    source_ids:
+    - R5
+    text: TrawMem 在与 SimpleMem 的比较中，以更短的回答上下文获得更高评分，却因额外检索开销增加了总耗时。
+  source_ids:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  title: 综合研究报告
+topics:
+- angle: 待确认：控制提示容量后，局部拥挤或查询相关指标能否预警记忆性能下降。
+  audience: 读者待确认
+  citations:
+  - quote: Whether local crowding can forecast failures after prompt capacity is controlled
+      remains open.
+    source_id: R3
+  source_ids:
+  - R3
+  title: 待确认选题 1
+- angle: 待确认：记忆服务的完整读取边界保护，能否改善下游回答质量。
+  audience: 读者待确认
+  citations:
+  - quote: Six-role coverage is a service contract rather than downstream answer quality.
+    source_id: H3
+  - quote: Neither policy repairs pre-existing inconsistency or guarantees freshness
+      until later consumption.
+    source_id: H3
+  source_ids:
+  - H3
+  title: 待确认选题 2
