@@ -159,6 +159,109 @@ class SetupWizardTest(unittest.TestCase):
                 worker.join(6)
         self.assertFalse(worker.is_alive())
 
+    def test_refresh_marks_ready_sections_checking_then_publishes_each_result(self):
+        self.wizard.perform('check')
+        self.wizard.perform('create_schedule', WEEKLY)
+        names = tuple(setup.CHECKING_MESSAGES)
+        self.assertTrue(all(self.wizard.snapshot()[name]['state'] == 'ready' for name in names))
+
+        entered = {name: threading.Event() for name in ('initialize', 'chatgpt', 'github', 'obsidian')}
+        release = {name: threading.Event() for name in entered}
+        initialize = workbench.initialize
+
+        def hold(name, result):
+            def check(*args, **kwargs):
+                entered[name].set()
+                if not release[name].wait(5):
+                    raise TimeoutError(f'{name} check was not released')
+                return result(*args, **kwargs)
+            return check
+
+        def wait_for(name, state):
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                if self.wizard.snapshot()[name]['state'] == state:
+                    return
+                time.sleep(0.01)
+            self.fail(f'{name} never reached {state}: {self.wizard.snapshot()}')
+
+        def wait_for_done():
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                if self.wizard.snapshot()['operation'] is None:
+                    return
+                time.sleep(0.01)
+            self.fail(f'check operation did not finish: {self.wizard.snapshot()}')
+
+        with (mock.patch.object(workbench, 'initialize', side_effect=hold('initialize', initialize)),
+              mock.patch.object(self.chatgpt, 'models', side_effect=hold('chatgpt',
+                                lambda: [{'slug': 'available-generation'}, {'slug': 'available-review'}])),
+              mock.patch.object(self.wizard.github, 'status', side_effect=hold(
+                                'github', lambda: {'state': 'ready', 'repository': 'fixture/workbench',
+                                                  'private': True, 'workflow_scope': True})),
+              mock.patch.object(self.wizard.obsidian, 'status', side_effect=hold(
+                                'obsidian', lambda: {'state': 'ready'}))):
+            try:
+                self.assertTrue(self.wizard.submit('check'))
+                self.assertTrue(entered['initialize'].wait(3))
+                snapshot = self.wizard.snapshot()
+                self.assertEqual(snapshot['operation']['action'], 'check')
+                self.assertEqual({name: snapshot[name]['state'] for name in names},
+                                 dict.fromkeys(names, 'checking'))
+                self.assertEqual(snapshot['setup']['weekly'], WEEKLY)
+                self.assertEqual(snapshot['github']['repository'], 'fixture/workbench')
+
+                release['initialize'].set()
+                wait_for('setup', 'ready')
+                for name in ('chatgpt', 'github', 'obsidian'):
+                    self.assertTrue(entered[name].wait(3), name)
+                self.assertEqual({name: self.wizard.snapshot()[name]['state']
+                                  for name in names if name != 'setup'},
+                                 dict.fromkeys((name for name in names if name != 'setup'), 'checking'))
+
+                release['github'].set()
+                wait_for('github', 'ready')
+                self.assertEqual(self.wizard.snapshot()['deployment']['state'], 'checking')
+
+                release['chatgpt'].set()
+                wait_for('deployment', 'ready')
+                self.assertEqual(self.wizard.snapshot()['obsidian']['state'], 'checking')
+
+                release['obsidian'].set()
+                wait_for_done()
+                self.assertEqual({name: self.wizard.snapshot()[name]['state'] for name in names},
+                                 dict.fromkeys(names, 'ready'))
+            finally:
+                for event in release.values():
+                    event.set()
+                wait_for_done()
+
+    def test_check_failure_clears_every_checking_section(self):
+        self.wizard.perform('check')
+        self.wizard.perform('create_schedule', WEEKLY)
+        with mock.patch.object(workbench, 'initialize', side_effect=setup.store.OfflineError('已有配置无效')):
+            self.wizard.perform('check')
+        snapshot = self.wizard.snapshot()
+        self.assertEqual(snapshot['setup']['state'], 'blocked')
+        self.assertTrue(all(snapshot[name]['state'] != 'checking' for name in setup.CHECKING_MESSAGES))
+        self.assertIsNone(snapshot['operation'])
+
+        with mock.patch.object(self.wizard, 'schedule_status', side_effect=RuntimeError('schedule failed')):
+            self.wizard.perform('check')
+        snapshot = self.wizard.snapshot()
+        self.assertEqual(snapshot['setup']['state'], 'ready')
+        self.assertEqual(snapshot['deployment']['state'], 'blocked')
+        self.assertTrue(all(snapshot[name]['state'] != 'checking' for name in setup.CHECKING_MESSAGES))
+        self.assertIsNone(snapshot['operation'])
+
+    def test_check_clears_checking_if_worker_cannot_start(self):
+        with mock.patch.object(setup.threading.Thread, 'start', side_effect=RuntimeError('thread unavailable')):
+            with self.assertRaisesRegex(RuntimeError, 'thread unavailable'):
+                self.wizard.submit('check')
+        snapshot = self.wizard.snapshot()
+        self.assertIsNone(snapshot['operation'])
+        self.assertTrue(all(snapshot[name]['state'] == 'blocked' for name in setup.CHECKING_MESSAGES))
+
     def test_creation_is_explicit_and_local_activation_follows_github(self):
         self.chatgpt.status.return_value['plan_permission'] = False
         self.wizard.github.status.return_value = {'state': 'needs_login'}
@@ -221,7 +324,9 @@ class SetupWizardTest(unittest.TestCase):
         github.status.return_value.update(workflow_scope=False, can_create=True)
         self.wizard.perform('check')
         self.wizard.perform('github_create')
+        self.assertEqual(self.wizard.snapshot()['notice']['action'], 'github_create')
         self.wizard.perform('create_schedule', WEEKLY)
+        self.assertEqual(self.wizard.snapshot()['notice']['action'], 'create_schedule')
         github.create_repository.assert_not_called()
         github.prepare.assert_not_called()
         github.health.assert_not_called()
@@ -234,6 +339,7 @@ class SetupWizardTest(unittest.TestCase):
         self.assertEqual(snapshot['github']['state'], 'ready')
         self.assertFalse(snapshot['github']['workflow_scope'])
         self.assertEqual(snapshot['notice']['message'], '等待 GitHub 授权超时。')
+        self.assertEqual(snapshot['notice']['action'], 'github_workflow_auth')
 
         def grant_workflow_scope(_notify):
             github.status.return_value['workflow_scope'] = True
@@ -276,6 +382,7 @@ class SetupWizardTest(unittest.TestCase):
                     self.assertTrue(snapshot['github']['workflow_scope'])
                     self.assertIsNone(snapshot['operation'])
                     self.assertEqual(snapshot['notice']['state'], 'ready')
+                    self.assertEqual(snapshot['notice']['action'], action)
                     self.assertEqual(snapshot['notice']['attempt'], action + '-attempt')
             browser.assert_not_called()
 
@@ -301,6 +408,7 @@ class SetupWizardTest(unittest.TestCase):
         snapshot = self.wizard.snapshot()
         self.assertFalse(snapshot['github']['workflow_scope'])
         self.assertEqual(snapshot['notice']['message'], setup.GITHUB_WORKFLOW_REQUIRED)
+        self.assertEqual(snapshot['notice']['action'], 'create_schedule')
         self.assertEqual(snapshot['deployment']['state'], 'ready')
         self.assertEqual(snapshot['setup']['weekly'], WEEKLY)
         github.prepare.assert_called_once()
@@ -355,6 +463,7 @@ class SetupWizardTest(unittest.TestCase):
         self.wizard.perform('save_topics', topics)
         snapshot = self.wizard.snapshot()
         self.assertEqual(snapshot['notice']['state'], 'ready', snapshot)
+        self.assertEqual(snapshot['notice']['action'], 'save_topics')
         saved = snapshot['setup']['topics']
         self.assertEqual([topic['name'] for topic in saved], ['向量数据库', 'C++', 'C#'])
         ids = [topic['id'] for topic in saved]
@@ -376,8 +485,82 @@ class SetupWizardTest(unittest.TestCase):
         self.assertEqual(old_note.read_text(encoding='utf-8'), '已有研究')
         self.start_runner.assert_not_called()
 
+    def test_obsidian_path_notice_identifies_success_and_failure_action(self):
+        self.wizard.obsidian.choose_path.return_value = True
+        self.wizard.perform('obsidian_choose_path')
+        self.assertEqual((self.wizard.snapshot()['notice']['state'],
+                          self.wizard.snapshot()['notice']['action']), ('ready', 'obsidian_choose_path'))
+
+        self.wizard.obsidian.choose_path.side_effect = setup.ObsidianSetupError('未能保存路径')
+        self.wizard.perform('obsidian_choose_path')
+        notice = self.wizard.snapshot()['notice']
+        self.assertEqual((notice['state'], notice['action']), ('blocked', 'obsidian_choose_path'))
+
+        self.wizard.obsidian.choose_path.side_effect = RuntimeError('unexpected failure')
+        self.wizard.perform('obsidian_choose_path')
+        notice = self.wizard.snapshot()['notice']
+        self.assertEqual((notice['state'], notice['action']), ('blocked', 'obsidian_choose_path'))
+
+
+class SetupMainTest(unittest.TestCase):
+    def test_startup_waits_for_page_check_and_no_browser_only_prints_url(self):
+        for args, opens_browser in ((['--no-browser'], False), ([], True)):
+            with self.subTest(args=args), tempfile.TemporaryDirectory(prefix='researchdesk-main-test-') as temporary:
+                root = Path(temporary).resolve()
+                with (mock.patch.object(setup.workbench, 'REPOSITORY', root),
+                      mock.patch.object(setup.tempfile, 'gettempdir', return_value=temporary),
+                      mock.patch.object(setup, 'SetupWizard') as wizard_type,
+                      mock.patch.object(setup, 'create_server') as create_server,
+                      mock.patch.object(setup.webbrowser, 'open') as browser,
+                      mock.patch.object(sys, 'stdout', new_callable=io.StringIO) as output):
+                    server = create_server.return_value.__enter__.return_value
+                    server.server_port = 45678
+                    self.assertEqual(setup.main(args), 0)
+                    url = 'http://127.0.0.1:45678'
+                    self.assertEqual(output.getvalue(), f'ResearchDesk 配置向导 {url}\n')
+                    wizard_type.assert_called_once_with(root)
+                    create_server.assert_called_once_with(wizard_type.return_value)
+                    wizard_type.return_value.submit.assert_not_called()
+                    server.serve_forever.assert_called_once_with()
+                    if opens_browser:
+                        browser.assert_called_once_with(url, new=1)
+                    else:
+                        browser.assert_not_called()
+
 
 class SetupHttpTest(unittest.TestCase):
+    def test_page_load_waits_for_browser_check_action(self):
+        wizard = mock.Mock()
+        wizard.snapshot.return_value = {'operation': None}
+        wizard.submit.return_value = True
+        with setup.create_server(wizard) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            connection = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)
+            try:
+                connection.request('GET', '/')
+                response = connection.getresponse()
+                self.assertEqual(response.status, 200)
+                response.read()
+                connection.request('GET', '/api/status')
+                response = connection.getresponse()
+                self.assertEqual(response.status, 200)
+                csrf = json.loads(response.read())['csrf']
+                wizard.submit.assert_not_called()
+
+                connection.request('POST', '/api/action', json.dumps({'action': 'check'}), {
+                    'Content-Type': 'application/json', 'X-ResearchDesk-CSRF': csrf,
+                    'Origin': f'http://127.0.0.1:{server.server_port}',
+                })
+                response = connection.getresponse()
+                self.assertEqual(response.status, 202)
+                response.read()
+                wizard.submit.assert_called_once_with('check')
+            finally:
+                connection.close()
+                server.shutdown()
+                thread.join(timeout=5)
+
     def test_mutations_require_the_same_local_origin_and_session(self):
         wizard = mock.Mock()
         wizard.snapshot.return_value = {'operation': None}

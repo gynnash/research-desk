@@ -47,6 +47,14 @@ ACTIONS = {
     'obsidian_open': '正在打开 Obsidian…',
     'confirmation_open': '正在准备选题确认页…',
 }
+CHECKING_MESSAGES = {
+    'setup': '正在校验本地工作台…',
+    'chatgpt': '正在校验 ChatGPT 授权…',
+    'github': '正在校验 GitHub 授权…',
+    'deployment': '正在校验定时研究…',
+    'obsidian': '正在校验 Obsidian 阅读库…',
+}
+CHECK_FAILED_MESSAGE = '此项检查暂时无法完成，请检查本机环境和网络后重试。'
 GITHUB_WORKFLOW_REQUIRED = '请在「连接账号」中完成 GitHub Actions 授权。'
 START_ERRORS = {
     'github_repository_runner_admin_permission_required': '当前 GitHub 账号没有目标仓库的管理员权限。',
@@ -291,11 +299,23 @@ class SetupWizard:
                 return False
             self.state.pop('notice', None)
             self.state['operation'] = {'action': action, 'message': ACTIONS[action]}
+            if action == 'check':
+                self.state.update({name: {**self.state[name], 'state': 'checking', 'message': message}
+                                   for name, message in CHECKING_MESSAGES.items()})
             if action in ('github_login', 'github_workflow_auth'):
                 self.state['operation']['attempt'] = secrets.token_urlsafe(16)
             if action == 'x_tracker_recheck':
                 self.state.pop('x_tracker_recheck', None)
-        threading.Thread(target=self.perform, args=(action, payload), daemon=True).start()
+        try:
+            threading.Thread(target=self.perform, args=(action, payload), daemon=True).start()
+        except Exception:
+            with self.lock:
+                self.state['operation'] = None
+                if action == 'check':
+                    for name in CHECKING_MESSAGES:
+                        if self.state[name]['state'] == 'checking':
+                            self.state[name] = section('blocked', CHECK_FAILED_MESSAGE)
+            raise
         return True
 
     def recheck_x_tracker(self):
@@ -350,37 +370,49 @@ class SetupWizard:
         try:
             result = check()
         except Exception:
-            result = section('blocked', '此项检查暂时无法完成，请检查本机环境和网络后重试。')
+            result = section('blocked', CHECK_FAILED_MESSAGE)
         self.update(name, result)
         return result
 
     def inspect(self):
-        with automatic.pipeline_lock(self.root):
-            adopt = not workbench._path(self.root, workbench.LOCAL_CONFIG).exists() and any(
-                workbench._path(self.root, name).exists() for name in workbench.generated_config_paths())
-            workbench.initialize(self.root, adopt_existing=adopt)
-        automation = self.update_setup()
-        github_done = threading.Event()
-        # GitHub may inspect the working tree. Finish that before writing model config.
-        chatgpt = threading.Thread(target=self.inspect_section, daemon=True, args=(
-            'chatgpt', lambda: self.check_chatgpt(before_configure=github_done.wait),
-        ))
-        obsidian = threading.Thread(target=self.inspect_section, daemon=True, args=('obsidian', self.obsidian.status))
-        chatgpt.start()
-        obsidian.start()
+        with self.lock:
+            self.state.update({name: {**self.state[name], 'state': 'checking', 'message': message}
+                               for name, message in CHECKING_MESSAGES.items()})
         try:
-            github = self.inspect_section('github', self.github.status)
-            github_done.set()
-            deployment = None
-            if github['state'] == 'ready' and (chatgpt.is_alive() or self.snapshot()['chatgpt']['state'] == 'ready'):
-                deployment = self.schedule_status(github, automation,
-                                                  observed_workflow_state=github.get('research_workflow_state'))
-            chatgpt.join()
-            self.refresh_schedule(checked=deployment)
+            with automatic.pipeline_lock(self.root):
+                adopt = not workbench._path(self.root, workbench.LOCAL_CONFIG).exists() and any(
+                    workbench._path(self.root, name).exists() for name in workbench.generated_config_paths())
+                workbench.initialize(self.root, adopt_existing=adopt)
+            automation = self.update_setup()
+            github_done = threading.Event()
+            # GitHub may inspect the working tree. Finish that before writing model config.
+            chatgpt = threading.Thread(target=self.inspect_section, daemon=True, args=(
+                'chatgpt', lambda: self.check_chatgpt(before_configure=github_done.wait),
+            ))
+            obsidian = threading.Thread(target=self.inspect_section, daemon=True, args=('obsidian', self.obsidian.status))
+            chatgpt.start()
+            obsidian.start()
+            try:
+                github = self.inspect_section('github', self.github.status)
+                github_done.set()
+                deployment = None
+                if github['state'] == 'ready' and (chatgpt.is_alive() or self.snapshot()['chatgpt']['state'] == 'ready'):
+                    try:
+                        deployment = self.schedule_status(
+                            github, automation, observed_workflow_state=github.get('research_workflow_state'))
+                    except Exception:
+                        deployment = section('blocked', CHECK_FAILED_MESSAGE)
+                chatgpt.join()
+                self.refresh_schedule(checked=deployment)
+            finally:
+                github_done.set()
+                chatgpt.join()
+                obsidian.join()
         finally:
-            github_done.set()
-            chatgpt.join()
-            obsidian.join()
+            with self.lock:
+                for name in CHECKING_MESSAGES:
+                    if self.state[name]['state'] == 'checking':
+                        self.state[name] = section('blocked', CHECK_FAILED_MESSAGE)
 
     def refresh_schedule(self, *, checked=None):
         current = self.snapshot()
@@ -419,7 +451,7 @@ class SetupWizard:
             self.update('deployment', section('needs_setup', '连接 ChatGPT 和 GitHub 后即可创建。'))
             return
         if current['github'].get('workflow_scope') is not True:
-            self.update('notice', section('blocked', GITHUB_WORKFLOW_REQUIRED))
+            self.update('notice', section('blocked', GITHUB_WORKFLOW_REQUIRED, action='create_schedule'))
             return
         if platform.system() != 'Darwin':
             self.update('deployment', section('blocked', '请在执行每周研究的 Mac 上运行 ./setup。'))
@@ -551,7 +583,7 @@ class SetupWizard:
                 if not github.get('can_create'):
                     raise SetupError('请在 GitHub 创建自己的仓库，然后返回检查。')
                 if github.get('workflow_scope') is not True:
-                    self.update('notice', section('blocked', GITHUB_WORKFLOW_REQUIRED))
+                    self.update('notice', section('blocked', GITHUB_WORKFLOW_REQUIRED, action=action))
                     return
                 self.github.create_repository()
                 self.update(stage, self.github.status())
@@ -559,7 +591,7 @@ class SetupWizard:
                 stage = 'notice'
                 if self.obsidian.choose_path():
                     self.update('obsidian', self.obsidian.status())
-                    self.update(stage, section('ready', '已保存阅读库路径。'))
+                    self.update(stage, section('ready', '已保存阅读库路径。', action=action))
                 return
             elif action in {'obsidian_sync', 'obsidian_open'}:
                 stage = 'obsidian'
@@ -583,15 +615,20 @@ class SetupWizard:
         except GitHubSetupError as exc:
             if action in ('create_schedule', 'github_create') and exc.code == 'github_workflow_scope_required':
                 self.update('github', {**self.snapshot()['github'], 'workflow_scope': False})
-                self.update('notice', section('blocked', str(exc)))
+                self.update('notice', section('blocked', str(exc), action=action))
                 return
             details = {**self.snapshot().get(stage, {}), 'code': exc.code}
+            if stage == 'notice':
+                details['action'] = action
             if exc.url:
                 details['url'] = exc.url
             details.update(state='needs_login' if action == 'github_login' else 'blocked', message=str(exc))
             self.update(stage, details)
         except (ObsidianSetupError, SetupError) as exc:
-            self.update(stage, {**self.snapshot().get(stage, {}), 'state': 'blocked', 'message': str(exc)})
+            details = {**self.snapshot().get(stage, {}), 'state': 'blocked', 'message': str(exc)}
+            if stage == 'notice':
+                details['action'] = action
+            self.update(stage, details)
         except MembershipError as exc:
             message = {
                 'authorization_timeout': '授权超时。请重新点击连接 ChatGPT。',
@@ -606,10 +643,16 @@ class SetupWizard:
                 message = str(exc)
             else:
                 message = '工作台配置未通过检查。请检查本地配置后重试。'
-            self.update(stage, {**self.snapshot().get(stage, {}), 'state': 'blocked', 'message': message})
+            details = {**self.snapshot().get(stage, {}), 'state': 'blocked', 'message': message}
+            if stage == 'notice':
+                details['action'] = action
+            self.update(stage, details)
         except Exception:
-            self.update(stage, {**self.snapshot().get(stage, {}), 'state': 'blocked',
-                                'message': '此步骤暂时无法完成，请检查本机环境和网络后重试。'})
+            details = {**self.snapshot().get(stage, {}), 'state': 'blocked',
+                       'message': '此步骤暂时无法完成，请检查本机环境和网络后重试。'}
+            if stage == 'notice':
+                details['action'] = action
+            self.update(stage, details)
         finally:
             self.update('operation', None)
 
@@ -777,7 +820,6 @@ def main(argv=None):
             os.ftruncate(fd, 0)
             os.write(fd, url.encode('ascii'))
             print('ResearchDesk 配置向导 ' + url, flush=True)
-            wizard.submit('check')
             if not args.no_browser:
                 webbrowser.open(url, new=1)
             try:

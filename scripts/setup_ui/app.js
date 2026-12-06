@@ -7,7 +7,8 @@
   const labels = {
     ready: '已就绪', needs_login: '待授权', needs_repository: '待连接仓库',
     needs_workflow_scope: '待补充授权',
-    idle: '待配置', running: '处理中', blocked: '需要处理', needs_setup: '待设置',
+    idle: '待配置', checking: '正在校验', saving: '保存中', unsaved: '待保存',
+    running: '处理中', blocked: '需要处理', needs_setup: '待设置',
     not_ready: '待准备', unavailable: '暂不可用', failed: '需要处理', error: '需要处理',
     missing_tool: '待安装',
   };
@@ -35,6 +36,22 @@
   const scheduleClock = byId('schedule-clock');
   const scheduleZone = byId('schedule-zone');
   const githubAuthorizationWindow = byId('github-auth-window');
+  const viewPanels = Array.from(document.querySelectorAll('[data-view-panel]'));
+  const viewLinks = Array.from(document.querySelectorAll('[data-view]'));
+  const viewCopy = {
+    overview: ['设置总览', '完成基础配置后，研究会按计划运行，结果自动整理到你的仓库。', 'WORKSPACE SETUP'],
+    topics: ['研究方向', '选择每轮研究关注的主题；保存后，下次定时研究会使用这份列表。', 'RESEARCH TOPICS'],
+    accounts: ['账号连接', '分别检查 ChatGPT 会员授权与 GitHub 仓库权限。', 'CONNECTED ACCOUNTS'],
+    schedule: ['定时研究', '选择这台 Mac 执行研究的日期、时间和时区。', 'RESEARCH SCHEDULE'],
+    'x-tracker': ['X 账号跟踪', '按需跟踪公开账号，并复查已经归档的旧帖。', 'OPTIONAL EXTENSION'],
+    obsidian: ['Obsidian 阅读库', '在独立 Vault 阅读从 GitHub 同步的研究资料。', 'OPTIONAL EXTENSION'],
+    help: ['每轮研究会保存什么', '了解研究资料的处理步骤和保存位置。', 'ABOUT YOUR RESEARCH'],
+  };
+  const noticeViews = {
+    save_topics: 'topics', chatgpt_login: 'accounts', github_login: 'accounts',
+    github_workflow_auth: 'accounts', github_create: 'accounts', create_schedule: 'schedule',
+    obsidian_choose_path: 'obsidian', obsidian_sync: 'obsidian', obsidian_open: 'obsidian',
+  };
   let snapshot = null;
   let loadingStatus = null;
   let requestedAction = null;
@@ -55,6 +72,8 @@
   let previewTimer;
   let announcementFade;
   let chatgptAuthorizationTab = null;
+  let navigationQueued = false;
+  let entryCheckPending = true;
 
   function setText(id, value) {
     const element = byId(id);
@@ -104,10 +123,54 @@
   function setSection(name, data, readyLabel) {
     if (!data) return;
     const badge = byId(`${name}-state`);
-    const status = data.state;
-    badge.dataset.state = Object.hasOwn(labels, status) ? status : '';
-    setText(`${name}-state`, (status === 'ready' && readyLabel) || labels[badge.dataset.state] || '等待检查');
+    const status = requestedAction === 'check' && ['setup', 'chatgpt', 'github', 'deployment', 'obsidian'].includes(name)
+      ? 'checking' : data.state;
+    setStatus(badge, status, (status === 'ready' && readyLabel) || labels[status] || '等待检查');
     if (valueOf(data.message)) setText(`${name}-message`, data.message);
+  }
+
+  function setStatus(element, state, label) {
+    element.dataset.state = Object.hasOwn(labels, state) ? state : '';
+    element.textContent = label || labels[element.dataset.state] || '等待检查';
+  }
+
+  function mirrorStatus(targetId, sourceId) {
+    const source = byId(sourceId);
+    setStatus(byId(targetId), source.dataset.state, source.textContent);
+  }
+
+  function queueNavigationRender() {
+    if (navigationQueued) return;
+    navigationQueued = true;
+    queueMicrotask(() => {
+      navigationQueued = false;
+      renderNavigation();
+    });
+  }
+
+  function currentView() {
+    const requested = window.location.hash.slice(1);
+    return Object.hasOwn(viewCopy, requested) ? requested : 'overview';
+  }
+
+  function selectView({focus = false} = {}) {
+    const view = currentView();
+    for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
+    for (const link of viewLinks) {
+      link.classList.toggle('active', link.dataset.view === view);
+      if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    const [title, lead, eyebrow] = viewCopy[view];
+    setText('page-title', title === '设置总览' ? '设置你的研究工作台' : title);
+    setText('page-lead', lead);
+    setText('page-eyebrow', eyebrow);
+    setText('breadcrumb-current', title);
+    document.title = `${title} · ResearchDesk`;
+    if (focus) {
+      window.scrollTo(0, 0);
+      byId('page-title').focus({preventScroll: true});
+    }
   }
 
   function isBusy() {
@@ -190,6 +253,10 @@
     const saving = Boolean(pendingTopics) || requestedAction === 'save_topics' || snapshot?.operation?.action === 'save_topics';
     const hasInput = topicEntryOpen && Boolean(valueOf(topicInput.value));
     const changed = available && !sameTopics(savedTopics, draftTopics);
+    if (byId('setup-state').dataset.state !== 'checking') {
+      if (saving) setStatus(byId('setup-state'), 'saving');
+      else if (changed) setStatus(byId('setup-state'), 'unsaved');
+    }
     setVisible('topic-editor', available);
     setVisible('topic-entry', topicEntryOpen);
     setVisible('topic-save', available && (changed || hasInput));
@@ -203,6 +270,7 @@
     byId('topic-save').disabled = !snapshot?.csrf || isBusy() || saving
       || !(hasInput || (draftTopics.length > 0 && changed));
     for (const tag of topicTags.children) tag.firstElementChild.disabled = saving;
+    queueNavigationRender();
   }
 
   function addTopic() {
@@ -285,14 +353,20 @@
     }
     const changed = xTrackerChanged();
     const conflict = available && changed && xTrackerBase.revision !== settings.revision;
-    const state = error ? 'blocked' : changed ? 'running' : configured ? 'ready' : available ? 'idle' : '';
+    const rechecking = (snapshot?.operation?.action || requestedAction) === 'x_tracker_recheck';
+    const state = error || conflict ? 'blocked' : xTrackerSaving ? 'saving' : rechecking ? 'running'
+      : changed ? 'unsaved' : configured ? 'ready' : available ? 'idle' : '';
     setSection('x-tracker', {state}, '已配置');
-    if (changed && !error) setText('x-tracker-state', conflict ? '配置有更新' : '待保存');
+    if (conflict && !error) setText('x-tracker-state', '配置有更新');
+    else if (rechecking && !error) setText('x-tracker-state', '复查中');
     setText('x-tracker-config-error', error);
     setVisible('x-tracker-config-error', Boolean(error));
     setVisible('x-tracker-editor', Boolean(xTrackerDraft));
     renderXTrackerRecheck(configured);
-    if (!xTrackerDraft) return;
+    if (!xTrackerDraft) {
+      queueNavigationRender();
+      return;
+    }
     const hasInput = Boolean(valueOf(xTrackerInput.value));
     xTrackerInput.disabled = xTrackerSaving;
     xTrackerScheduled.checked = xTrackerDraft.scheduled;
@@ -303,6 +377,7 @@
     byId('x-tracker-reload').disabled = xTrackerSaving;
     byId('x-tracker-editor').setAttribute('aria-busy', String(xTrackerSaving));
     for (const tag of xTrackerAccounts.children) tag.firstElementChild.disabled = xTrackerSaving;
+    queueNavigationRender();
   }
 
   function renderXTrackerRecheck(configured) {
@@ -438,11 +513,18 @@
     const {setup = {}, chatgpt = {}, github = {}, deployment = {}, operation} = snapshot || {};
     const actual = scheduleFromSetup(setup);
     const ready = deployment.state === 'ready';
+    const checking = deployment.state === 'checking' || requestedAction === 'check';
     const accountsReady = chatgpt.state === 'ready' && github.state === 'ready';
     const workflowReady = github.workflow_scope === true;
     const canCreate = setup.state === 'ready' && accountsReady && workflowReady;
     const saving = Boolean(pendingSchedule) || requestedAction === 'create_schedule' || operation?.action === 'create_schedule';
-    const editing = !ready || scheduleEditorOpen;
+    if (byId('deployment-state').dataset.state !== 'checking') {
+      if (saving) setStatus(byId('deployment-state'), 'running', '正在配置');
+      else if (ready && scheduleEdited && !sameSchedule(actual, scheduleDraft())) {
+        setStatus(byId('deployment-state'), 'unsaved');
+      }
+    }
+    const editing = !checking && (!ready || scheduleEditorOpen);
     setVisible('schedule-editor', editing);
     setVisible('schedule-edit', ready && !editing);
     setVisible('schedule-cancel', ready && editing);
@@ -463,6 +545,7 @@
     }
     setText('schedule-connection-hint', connectionHint);
     renderSchedulePreview(editing && Boolean(snapshot));
+    queueNavigationRender();
   }
 
   function renderSchedulePreview(visible) {
@@ -539,6 +622,7 @@
   }
 
   function renderAccounts(chatgpt, github, operation) {
+    const checking = operation?.action === 'check' || requestedAction === 'check';
     const chatgptRunning = operation?.action === 'chatgpt_login' ? operation : null;
     const chatgptLink = httpsUrl(chatgptRunning?.url || chatgpt.url, ({hostname}) => (
       hostname === 'chatgpt.com' || hostname === 'openai.com' || hostname.endsWith('.openai.com')
@@ -570,9 +654,9 @@
     const toolUrl = httpsUrl(github.url, ({hostname}) => hostname === 'cli.github.com' || hostname === 'git-scm.com');
     const fixUrl = github.state === 'missing_tool' ? toolUrl
       : problemStates.has(github.state) ? githubPage(github.url) : '';
-    const showLogin = githubLogin && !code && githubRunning?.action !== 'github_create';
-    const showWorkflowAuth = needsWorkflowScope && !code;
-    const showCreate = githubCreate && github.workflow_scope === true && !githubRunning;
+    const showLogin = githubLogin && !code && githubRunning?.action !== 'github_create' && !checking;
+    const showWorkflowAuth = needsWorkflowScope && !code && !checking;
+    const showCreate = githubCreate && github.workflow_scope === true && !githubRunning && !checking;
     setButton('github_login', showLogin, githubRunning ? '正在获取设备码…' : '登录 GitHub');
     setButton('github_workflow_auth', showWorkflowAuth,
       githubRunning?.action === 'github_workflow_auth' ? '正在获取设备码…' : '补充授权');
@@ -580,8 +664,8 @@
     setText('github-fix-link', toolUrl ? '查看安装说明 ↗' : '打开 GitHub 检查 ↗');
     externalLink('github-fix-link', fixUrl);
     setText('github-workflow-detail', scopeMessage || '创建或修改定时研究需要 GitHub 工作流权限（workflow）。');
-    setVisible('github-workflow-detail', !githubLogin && (needsWorkflowScope || scopeMessage));
-    setVisible('github-create-detail', githubCreate && github.workflow_scope === true);
+    setVisible('github-workflow-detail', !checking && !githubLogin && (needsWorkflowScope || scopeMessage));
+    setVisible('github-create-detail', showCreate);
     setVisible('github-connect-detail', github.state === 'needs_repository' && !githubCreate);
     setVisible('github-actions', showLogin || showWorkflowAuth || showCreate || fixUrl);
     byId('account-cards').classList.toggle('is-compact', chatgpt.state === 'ready' && github.state === 'ready'
@@ -593,7 +677,7 @@
     const deployed = deployment.state === 'ready';
     const actual = scheduleFromSetup(setup);
     reconcileSchedule(actual, deployed);
-    setSection('deployment', deployment, '已启用');
+    setSection('deployment', deployment, '已设置');
     setVisible('deployment-message', !deployed && (deployment.state !== 'needs_setup' || setup.automation));
     setVisible('schedule-current', deployed);
     setText('schedule-time', describeSchedule(actual));
@@ -637,6 +721,96 @@
     setVisible('obsidian-actions', canSync || canOpen || showDownload);
   }
 
+  function renderNavigation() {
+    const setup = snapshot?.setup || {};
+    const deployment = snapshot?.deployment || {};
+    const obsidian = snapshot?.obsidian || {};
+    const accountStates = [byId('chatgpt-state').dataset.state, byId('github-state').dataset.state];
+    let accountState = 'idle';
+    if (accountStates.includes('checking')) accountState = 'checking';
+    else if (accountStates.every((state) => state === 'ready')) accountState = 'ready';
+    else if (accountStates.some((state) => problemStates.has(state))) accountState = 'blocked';
+    else if (accountStates.includes('needs_login')) accountState = 'needs_login';
+    else if (accountStates.includes('needs_workflow_scope')) accountState = 'needs_workflow_scope';
+    else if (accountStates.includes('needs_repository')) accountState = 'needs_repository';
+    const accountLabel = accountState === 'ready' ? '已连接' : labels[accountState];
+
+    mirrorStatus('nav-topics-state', 'setup-state');
+    setStatus(byId('nav-accounts-state'), accountState, accountLabel);
+    mirrorStatus('nav-schedule-state', 'deployment-state');
+    mirrorStatus('nav-x-tracker-state', 'x-tracker-state');
+    mirrorStatus('nav-obsidian-state', 'obsidian-state');
+    mirrorStatus('overview-setup-state', 'setup-state');
+    setStatus(byId('overview-accounts-state'), accountState, accountLabel);
+    mirrorStatus('overview-deployment-state', 'deployment-state');
+    mirrorStatus('overview-confirmation-state', 'confirmation-state');
+    mirrorStatus('overview-x-tracker-state', 'x-tracker-state');
+    mirrorStatus('overview-obsidian-state', 'obsidian-state');
+
+    const topics = topicsFromSetup(setup);
+    setText('overview-setup-summary', topics?.length
+      ? topics.map(({name}) => name).join(' · ') : valueOf(setup.message) || '选择每轮研究关注的主题。');
+    setText('overview-accounts-summary', snapshot
+      ? `ChatGPT：${byId('chatgpt-state').textContent} · GitHub：${byId('github-state').textContent}`
+      : '正在读取账号连接状态…');
+    const deploymentChecking = byId('deployment-state').dataset.state === 'checking';
+    setText('overview-deployment-summary', deploymentChecking ? '正在校验当前日程…'
+      : deployment.state === 'ready' ? describeSchedule(scheduleFromSetup(setup))
+        : valueOf(deployment.message) || '连接账号后选择运行时间。');
+    setText('overview-confirmation-summary', deploymentChecking ? '日程校验完成后可打开确认页。'
+      : deployment.state === 'ready' ? '可以打开独立确认页，查看待确认选题。'
+        : '定时研究就绪后可打开确认页。');
+    const xSettings = snapshot?.x_tracker;
+    setText('overview-x-tracker-summary', xSettings?.accounts?.length
+      ? `已保存 ${xSettings.accounts.length} 个账号${xSettings.scheduled ? '，随日程采集新帖' : ''}。`
+      : valueOf(xSettings?.error) || '按需跟踪公开账号的新帖。');
+    setText('overview-obsidian-summary', valueOf(obsidian.message) || '在独立 Vault 阅读同步的资料。');
+
+    const basicNames = ['setup', 'chatgpt', 'github', 'deployment'];
+    const basicStates = basicNames.map((name) => byId(`${name}-state`).dataset.state);
+    const checked = basicStates.filter((state) => state && state !== 'checking' && state !== 'idle').length;
+    const ready = basicNames.filter((name) => snapshot?.[name]?.state === 'ready'
+      && (name !== 'github' || snapshot.github.workflow_scope !== false)).length;
+    const checking = requestedAction === 'check' || snapshot?.operation?.action === 'check'
+      || (!snapshot && !connectionIssue);
+    const banner = byId('overview-check-banner');
+    banner.dataset.state = connectionIssue ? 'error' : checking ? 'checking' : ready === 4 ? 'ready' : 'action';
+    banner.setAttribute('aria-busy', String(checking));
+    setText('overview-progress-label', checking ? `校验进度 ${checked} / 4` : `已就绪 ${ready} / 4`);
+    const progress = byId('overview-progress-fill');
+    progress.style.width = `${(checking ? checked : ready) * 25}%`;
+    progress.parentElement.setAttribute('aria-valuenow', String(checking ? checked : ready));
+    if (connectionIssue) {
+      setText('overview-banner-title', '暂时无法读取设置状态');
+      setText('overview-banner-copy', connectionIssue);
+    } else if (checking) {
+      setText('overview-banner-title', '正在检查连接和授权');
+      const pending = ['setup', 'chatgpt', 'github', 'deployment']
+        .filter((name) => byId(`${name}-state`).dataset.state === 'checking')
+        .map((name) => ({setup: '研究方向', chatgpt: 'ChatGPT', github: 'GitHub', deployment: '定时研究'})[name]);
+      setText('overview-banner-copy', pending.length
+        ? `正在校验${pending.join('、')}；每项完成后立即更新。`
+        : byId('obsidian-state').dataset.state === 'checking'
+          ? '基础设置已完成，正在校验 Obsidian 阅读库…' : '正在整理校验结果…');
+    } else if (ready === 4) {
+      setText('overview-banner-title', '基础设置已就绪');
+      const drafts = [byId('setup-state'), byId('deployment-state')]
+        .filter((badge) => badge.dataset.state === 'unsaved').length;
+      setText('overview-banner-copy', drafts
+        ? `当前配置已生效，另有 ${drafts} 项修改尚未保存。`
+        : '研究方向、账号连接与定时研究均已完成校验。');
+    } else {
+      setText('overview-banner-title', '还有设置需要完成');
+      setText('overview-banner-copy', `已有 ${ready} 项就绪，请打开待处理的设置项继续。`);
+    }
+    const confirmationNav = byId('confirmation-nav-button');
+    const confirmationAvailable = deployment.state === 'ready' && !isBusy();
+    confirmationNav.disabled = !confirmationAvailable;
+    confirmationNav.title = confirmationAvailable ? '打开独立的选题确认页' : '定时研究就绪后可打开';
+    setText('confirmation-nav-hint', confirmationAvailable
+      ? '打开独立的选题确认页。' : '定时研究就绪后可打开。');
+  }
+
   function render() {
     if (chatgptAuthorizationTab && requestedAction !== 'chatgpt_login'
         && (snapshot || actionIssue) && snapshot?.operation?.action !== 'chatgpt_login') {
@@ -653,13 +827,14 @@
       && snapshot?.deployment?.state === 'ready';
     const confirmationNotice = notice?.action === 'confirmation_open';
     const busy = isBusy();
-    const showNotice = Boolean(valueOf(notice?.message)) && !busy && !scheduleReady && !confirmationNotice;
+    const showNotice = Boolean(valueOf(notice?.message)) && !busy && !scheduleReady && !confirmationNotice
+      && (!notice.action || !noticeViews[notice.action] || noticeViews[notice.action] === currentView());
     setText('result-notice', showNotice ? notice.message : '');
     setVisible('result-notice', showNotice);
     byId('result-notice').classList.toggle('error', problemStates.has(notice?.state));
     if (snapshot) {
       const {setup = {}, chatgpt = {}, github = {}, deployment = {}, obsidian = {}, operation} = snapshot;
-      setSection('setup', setup);
+      setSection('setup', setup, '已保存');
       setVisible('setup-message', setup.state !== 'ready');
       setSection('chatgpt', chatgpt, '已授权');
       const githubDisplay = github.state === 'ready' && github.workflow_scope === false
@@ -672,7 +847,9 @@
     }
     const activeAction = snapshot?.operation?.action || requestedAction;
     const canOpenConfirmation = snapshot?.deployment?.state === 'ready';
-    setSection('confirmation', {state: canOpenConfirmation ? 'ready' : snapshot ? 'needs_setup' : ''}, '可打开');
+    const confirmationChecking = byId('deployment-state').dataset.state === 'checking';
+    setSection('confirmation', {state: confirmationChecking ? 'checking'
+      : canOpenConfirmation ? 'ready' : snapshot ? 'needs_setup' : ''}, '可打开');
     setVisible('confirmation-hint', !canOpenConfirmation);
     const openingConfirmation = busy && activeAction === 'confirmation_open';
     const confirmationResult = openingConfirmation ? actionLabels.confirmation_open
@@ -888,9 +1065,30 @@
     render();
   });
   byId('copy-path').addEventListener('click', () => copyValue('obsidian-path', '已复制阅读库路径。'));
+  byId('confirmation-nav-button').addEventListener('click', () => {
+    if (currentView() !== 'overview') {
+      window.location.hash = '#overview';
+      selectView();
+    }
+    runAction('confirmation_open');
+  });
+  window.addEventListener('hashchange', () => {
+    selectView({focus: true});
+    render();
+  });
 
   async function poll() {
     await refresh();
+    if (entryCheckPending && snapshot?.csrf) {
+      if (snapshot.operation?.action === 'check') entryCheckPending = false;
+      else if (!snapshot.operation) {
+        entryCheckPending = false;
+        await runAction('check');
+        if (actionIssue || (snapshot?.operation && snapshot.operation.action !== 'check')) {
+          entryCheckPending = true;
+        }
+      }
+    }
     const checking = snapshot?.operation?.action === 'check' || requestedAction === 'check';
     window.setTimeout(poll, checking ? 500 : isBusy() ? 1500 : 4000);
   }
@@ -898,5 +1096,6 @@
     if (!document.hidden) refresh();
   });
   populateTimezones();
+  selectView();
   poll();
 })();
