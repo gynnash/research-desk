@@ -15,7 +15,7 @@ from uuid import uuid4
 import offline as store
 from fulltext import (PAPER_READING_LEGACY, PAPER_READING_NORMALIZED,
                       PaperInputTooLarge, acquire_paper, paper_body_sections)
-from sources import (SourceError, SourceResponseTooLarge, SOURCE_HOSTS, SafeFetcher, validate_url,
+from sources import (SourceError, SourceResponseTooLarge, SOURCE_HOSTS, SafeFetcher, validate_url, _arxiv_identity,
                                  parse_arxiv_feed, parse_arxiv_abstract, parse_blog_article)
 
 
@@ -388,6 +388,10 @@ def fetch_candidate(root, config, source, fetcher, binding=None, capture=None):
             if content_type not in {'text/html', 'application/xhtml+xml'}:
                 raise SourceError('arXiv abstract did not return HTML')
             record = parse_arxiv_abstract(response['text'], response['url'])
+            expected_id, expected_version = _arxiv_identity(source['url'])
+            metadata = record['metadata']
+            if metadata['arxiv_id'] != expected_id or (expected_version and metadata['source_version'] != expected_version):
+                raise SourceError('arXiv response does not match requested paper/version')
         if not record['metadata'].get('source_version'):
             raise SourceError('arXiv version is unknown')
     else:

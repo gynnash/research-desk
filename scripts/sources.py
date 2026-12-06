@@ -259,11 +259,17 @@ def _clean(value):
 def _date(value):
     if not value:
         return None
-    value = _clean(value).replace('/', '-')
+    if not isinstance(value, str):
+        raise SourceError('Invalid explicit source date')
+    cleaned = _clean(value)
+    value = cleaned.replace('/', '-')
     try:
         datetime.fromisoformat(value.replace('Z', '+00:00'))
-    except ValueError as exc:
-        raise SourceError('Invalid explicit source date') from exc
+    except ValueError:
+        try:
+            return parsedate_to_datetime(cleaned).date().isoformat()
+        except (ValueError, TypeError, OverflowError) as exc:
+            raise SourceError('Invalid explicit source date') from exc
     return value[:10]
 
 
@@ -393,7 +399,7 @@ class _Document(HTMLParser):
         return [node.attrs.get('content', '') for node in self.nodes if node.tag == 'meta'
                 and (node.attrs.get('name') == name or node.attrs.get('property') == name)]
 
-    def articles_json(self):
+    def articles_json(self, article_types=frozenset({'Article', 'BlogPosting', 'TechArticle', 'NewsArticle'})):
         result = []
         def visit(value):
             if isinstance(value, list):
@@ -403,7 +409,7 @@ class _Document(HTMLParser):
                 types = value.get('@type', [])
                 if isinstance(types, str):
                     types = [types]
-                if any(t in {'Article', 'BlogPosting', 'TechArticle', 'NewsArticle'} for t in types):
+                if any(t in article_types for t in types):
                     result.append(value)
                 if '@graph' in value:
                     visit(value['@graph'])
@@ -538,16 +544,16 @@ def parse_arxiv_abstract(text, url):
     actual, meta_version = _arxiv_identity(get('citation_arxiv_id') or '')
     if actual != base:
         raise SourceError('arXiv abstract identity mismatch')
-    if requested_version and meta_version and requested_version != meta_version:
+    dateline = ' '.join(n.text() for n in doc.nodes
+                        if n.has_class('dateline') or n.has_class('submission-history'))
+    match = re.search(r'this version,\s*(v\d+)', dateline, re.I)
+    visible_version = match.group(1).lower() if match else None
+    versions = {value for value in (requested_version, meta_version, visible_version) if value}
+    if len(versions) > 1:
         raise SourceError('arXiv abstract version mismatch')
-    version = requested_version or meta_version
-    if not version:
-        datelines = [n.text() for n in doc.nodes if n.has_class('dateline')]
-        match = re.search(r'this version,\s*(v\d+)', ' '.join(datelines), re.I)
-        if match:
-            version = match.group(1)
-        elif re.search(r'\[Submitted on', ' '.join(datelines)) and not re.search(r'revised', ' '.join(datelines), re.I):
-            version = 'v1'
+    version = requested_version or meta_version or visible_version
+    if not version and re.search(r'\[Submitted on', dateline) and not re.search(r'revised', dateline, re.I):
+        version = 'v1'
     abstract = get('citation_abstract')
     if not abstract:
         abstract = next((n.text() for n in doc.nodes if n.tag == 'blockquote' and n.has_class('abstract')), None)

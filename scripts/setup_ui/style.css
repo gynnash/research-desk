@@ -65,6 +65,13 @@ h1 { font-size: clamp(25px, 4vw, 32px); font-weight: 680; letter-spacing: -.04em
 .topic-error, .field-error { color: var(--red); }
 .topic-footer { text-align: right; }
 .topic-footer .button { margin-top: 7px; }
+.x-tracker .step-body { margin-left: 0; }
+.x-tracker .topic-tags { margin-top: 8px; }
+.x-tracker-footer, .x-tracker-recheck { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.x-tracker-footer label { display: inline-flex; align-items: center; gap: 5px; margin-right: auto; color: var(--subtle); font-size: 13px; }
+.x-tracker-footer input { margin: 0; accent-color: var(--green); }
+.x-tracker-recheck { padding-top: 9px; border-top: 1px solid var(--line); }
+.x-tracker-recheck .detail { flex: 1 1 270px; margin: 0; }
 .status { border-radius: 20px; padding: 3px 8px; background: var(--background); color: var(--subtle); font-size: 11px; line-height: 1.45; font-weight: 650; white-space: nowrap; }
 .step-heading > .status, .account-heading > .status { margin-inline-start: auto; }
 .status[data-state="ready"] { color: var(--green); background: var(--green-wash); }

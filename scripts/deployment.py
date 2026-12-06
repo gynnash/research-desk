@@ -217,6 +217,9 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
+    x_command = commands.add_parser('track-x', help='Run enabled X tracking on the scheduled worker')
+    x_command.add_argument('--source', required=True, type=Path)
+    x_command.add_argument('--base-commit', required=True)
     command = commands.add_parser('dispatch')
     command.add_argument('--source', required=True, type=Path)
     command.add_argument('--base-commit', required=True)
@@ -227,6 +230,13 @@ def main(argv=None):
     command.add_argument('--github-output', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'track-x':
+            import x_tracker
+
+            if os.environ.get('GITHUB_EVENT_NAME') != 'schedule':
+                raise DeploymentError('x_tracking_schedule_event_required')
+            root = _binding(args.source, args.base_commit, os.environ)
+            return x_tracker.main(['run', '--scheduled', '--root', str(root)])
         result = dispatch(args.source, args.base_commit, args.artifact, args.event, args.operation,
                           args.cycle_id, github_output=args.github_output)
         print(json.dumps(result, ensure_ascii=False))

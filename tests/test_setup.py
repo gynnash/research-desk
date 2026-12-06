@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 
@@ -431,6 +432,90 @@ class SetupHttpTest(unittest.TestCase):
             finally:
                 server.shutdown()
                 thread.join(timeout=5)
+
+    def test_x_tracker_manual_settings_and_recheck_are_protected_and_independent(self):
+        with tempfile.TemporaryDirectory(prefix='researchdesk-x-setup-') as temporary:
+            root = Path(temporary)
+            wizard = setup.SetupWizard(root)
+            x_config = root / setup.x_tracker.CONFIG_PATH
+            workbench._write(x_config, workbench._yaml({'lookback_days': 7}))
+            started = threading.Event()
+            release = threading.Event()
+            result = {'status': 'partial', 'checked_posts': 3, 'updated_posts': 1,
+                      'removed_posts': 1, 'collection_errors': ['rate_or_quota_limit']}
+
+            def recheck(*_):
+                started.set()
+                if not release.wait(timeout=5):
+                    raise TimeoutError('Expected the test to release the background recheck.')
+                return result
+
+            with (setup.create_server(wizard) as server,
+                  mock.patch.object(setup.x_tracker, 'new_client') as new_client,
+                  mock.patch.object(setup.x_tracker, 'run', side_effect=recheck) as run):
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                connection = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)
+
+                def request(method, path, body=None, headers=None):
+                    encoded = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
+                    connection.request(method, path, encoded, headers or {})
+                    response = connection.getresponse()
+                    return response.status, json.loads(response.read())
+
+                try:
+                    status, state = request('GET', '/api/status')
+                    self.assertEqual(status, 200)
+                    initial = state['x_tracker']
+                    self.assertEqual((initial['accounts'], initial['scheduled']), ([], False))
+                    self.assertEqual(state['setup']['state'], 'idle')
+                    headers = {'Content-Type': 'application/json', 'X-ResearchDesk-CSRF': state['csrf'],
+                               'Origin': f'http://127.0.0.1:{server.server_port}'}
+                    search = '/api/x-tracker/search'
+                    save = '/api/x-tracker'
+                    actions = '/api/action'
+                    body = {'accounts': ['@Example', 'another'], 'scheduled': True, 'revision': initial['revision']}
+                    recheck_body = {'action': 'x_tracker_recheck'}
+                    self.assertEqual(request('GET', search + '?query=example')[0], 404)
+                    self.assertEqual(request('POST', search, {'query': 'example'}, headers)[0], 404)
+                    self.assertEqual(request('POST', save, body, {**headers, 'X-ResearchDesk-CSRF': ''})[0], 403)
+                    for invalid in ({'Origin': 'https://example.org'}, {'Sec-Fetch-Site': 'cross-site'},
+                                    {'X-ResearchDesk-CSRF': ''}):
+                        self.assertEqual(request('POST', actions, recheck_body, {**headers, **invalid})[0], 403)
+                    self.assertEqual(request('POST', actions, {**recheck_body, 'accounts': ['draft']}, headers)[0], 400)
+                    run.assert_not_called()
+                    self.assertEqual(request('POST', save, {**body, 'accounts': ['bad account']}, headers)[0], 400)
+                    status, saved = request('POST', save, body, headers)
+                    self.assertEqual((status, saved['accounts'], saved['scheduled']), (200, ['example', 'another'], True))
+                    self.assertEqual(request('POST', save, {**body, 'accounts': []}, headers)[0], 409)
+
+                    status, current = request('POST', save, {**saved, 'scheduled': False}, headers)
+                    self.assertEqual((status, current['scheduled']), (200, False))
+                    self.assertEqual(request('POST', actions, recheck_body, headers), (202, {'accepted': True}))
+                    self.assertTrue(started.wait(timeout=5))
+                    state = request('GET', '/api/status')[1]
+                    self.assertEqual(state['operation']['action'], 'x_tracker_recheck')
+                    self.assertEqual(request('POST', actions, recheck_body, headers)[0], 409)
+                    release.set()
+                    deadline = time.monotonic() + 5
+                    while state['operation'] and time.monotonic() < deadline:
+                        time.sleep(0.01)
+                        state = request('GET', '/api/status')[1]
+                    self.assertIsNone(state['operation'])
+                    self.assertEqual(state['x_tracker_recheck'], result)
+                    self.assertEqual(state['x_tracker'], current)
+                    self.assertEqual(state['setup']['state'], 'idle')
+                    run.assert_called_once_with(root.resolve(), 'recheck')
+                    new_client.assert_not_called()
+                    self.assertEqual(setup.x_tracker.load_config(root)['lookback_days'], 7)
+                    removed = {'accounts': [], 'scheduled': False, 'revision': current['revision']}
+                    status, updated = request('POST', save, removed, headers)
+                    self.assertEqual((status, updated['accounts'], updated['scheduled']), (200, [], False))
+                finally:
+                    release.set()
+                    connection.close()
+                    server.shutdown()
+                    thread.join(timeout=5)
 
 
 class SetupSchedulePreviewTest(unittest.TestCase):

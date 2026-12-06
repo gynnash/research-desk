@@ -1,14 +1,16 @@
-"""Official sitemap discovery with fixed transport; no network or model calls."""
+"""Official blog discovery with fixed transport and no network or model calls."""
 
 import copy
 from email.message import Message
 import io
+import json
 from pathlib import Path
 import socket
 import sys
 import tempfile
 import unittest
 from unittest import mock
+from urllib.parse import urlencode
 
 import yaml
 
@@ -18,6 +20,21 @@ import sources
 
 
 NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+HUGGINGFACE_SOURCE = {'id': 'huggingface-blog', 'adapter': 'rss',
+    'entry_url': 'https://huggingface.co/blog/feed.xml', 'publisher': 'Hugging Face Blog',
+    'allowed_hosts': ['huggingface.co']}
+SEARCH_SNIPPET = 'Search-only memory snippet must stay out of the original.'
+
+
+def huggingface_query(keyword, limit):
+    return 'https://huggingface.co/api/docs/search/full-text?' + urlencode({
+        'q': keyword, 'domain': 'blog', 'limit': limit})
+
+
+def search_results(*urls):
+    return 'application/json', json.dumps({'hits': [
+        {'url': url, 'title': 'Memory search result', 'snippet': SEARCH_SNIPPET,
+         'publishedAt': '2026-10-30'} for url in urls]})
 
 
 def sitemap(rows):
@@ -57,7 +74,13 @@ class Fetcher:
         if isinstance(response, Exception):
             raise response
         kind, text = response
-        return {'url': url, 'content_type': kind, 'text': text}
+        return {'url': url, 'requested_url': url, 'status': 200, 'redirects': [],
+                'content_type': kind, 'text': text}
+
+    def fetch_json(self, url):
+        response = self.fetch(url)
+        response['json'] = json.loads(response['text'])
+        return response
 
 
 class BlogArchiveDiscovery(unittest.TestCase):
@@ -223,6 +246,66 @@ class BlogArchiveDiscovery(unittest.TestCase):
                                     url: ('text/html', article('2024-01-01'))})
         self.assertEqual(old['candidates'], [])
         self.assertEqual(old['deferred'][0]['reason'], 'outside_window')
+
+    def test_huggingface_search_interleaves_and_caps_originals_before_selection(self):
+        self.config['discovery'].update(max_candidates=5, sources=[HUGGINGFACE_SOURCE])
+        (self.root / 'config/research_topics.yaml').write_text(yaml.safe_dump({
+            'topics': {'custom-topic': {'enabled': True, 'keywords': ['memory', '智能体记忆']}}}))
+        first = huggingface_query('memory', 5)
+        second = huggingface_query('智能体记忆', 5)
+        base = 'https://huggingface.co/blog/'
+        old, community, recent, unrelated, undated = (
+            base + slug for slug in ('old', 'fixture-lab/community', 'recent', 'unrelated', 'undated'))
+        result, calls = self.run_discovery({
+            first: search_results('https://outside.invalid/blog/memory', '/blog/old?match=1#top',
+                                  '/blog/recent#intro', '/blog/unrelated', '/blog/over-cap'),
+            second: search_results('/docs/en/memory', community + '?match=2#overview',
+                                   recent + '?match=2', '/blog/undated', '/blog/feed.xml'),
+            old: ('text/html', article('2024-01-01')),
+            community: ('text/html', article('2026-10-16').replace('memory', '智能体记忆')),
+            recent: ('text/html', article('2026-10-18')),
+            unrelated: ('text/html', article().replace('memory', 'astronomy')),
+            undated: ('text/html', article('')),
+        })
+        self.assertEqual(calls, [first, second, old, community, recent, unrelated, undated])
+        self.assertEqual(result['status'], 'partial')
+        status = result['source_status'][0]
+        self.assertEqual((status['discovered'], status['inspected']), (6, 5))
+        self.assertFalse(status['complete_window'])
+        self.assertEqual({item['url']: item['reason'] for item in result['deferred']}, {
+            old: 'outside_window', unrelated: 'topic_mismatch', undated: 'unknown_publication_date'})
+        self.assertEqual({item['url']: item['published_at'] for item in result['candidates']}, {
+            community: '2026-10-16', recent: '2026-10-18'})
+        for candidate in result['candidates']:
+            self.assertEqual(candidate['source']['adapter'], 'rss')
+            self.assertEqual(candidate['source']['publisher'], 'Hugging Face Blog')
+            self.assertEqual(candidate['source']['allowed_hosts'], ['huggingface.co'])
+            self.assertNotIn('feed_metadata', candidate['source'])
+        self.assertNotIn(SEARCH_SNIPPET, repr(result))
+
+    def test_huggingface_search_keeps_successful_keywords_and_never_falls_back_to_feed(self):
+        self.config['discovery'].update(max_candidates=3, sources=[HUGGINGFACE_SOURCE])
+        (self.root / 'config/research_topics.yaml').write_text(yaml.safe_dump({
+            'topics': {'custom-topic': {'enabled': True, 'keywords': ['memory', 'retrieval']}}}))
+        first = huggingface_query('memory', 3)
+        second = huggingface_query('retrieval', 3)
+        url = 'https://huggingface.co/blog/original'
+        responses = {first: sources.SourceError('Synthetic search outage'),
+                     second: search_results(url), url: ('text/html', article())}
+        result, calls = self.run_discovery(responses)
+        self.assertEqual(calls, [first, second, url])
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual([item['url'] for item in result['candidates']], [url])
+        self.assertTrue(result['source_status'][0]['error_types'])
+        self.assertFalse(result['source_status'][0]['complete_window'])
+
+        responses[second] = ('application/json', '{"unexpected": []}')
+        result, calls = self.run_discovery(responses)
+        self.assertEqual(calls, [first, second])
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['source_status'][0]['status'], 'failed')
+        self.assertFalse(result['source_status'][0]['complete_window'])
+        self.assertEqual(result['candidates'], [])
 
     def test_multiple_rss_sources_balance_and_limit_by_source_id(self):
         entries = ['https://www.letta.com/feed-%s.xml' % number for number in range(2)]

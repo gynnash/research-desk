@@ -116,6 +116,7 @@ def load_config(root, path, snapshot=None):
     if not isinstance(sources, list) or not 1 <= len(sources) <= 12:
         raise store.OfflineError('发现来源须为1–12项')
     ids = set()
+    from hackernews import SEARCH_URL as HACKERNEWS_SEARCH
     from sources import approved_hosts, validate_url, SourceError
     for source in sources:
         if not isinstance(source, dict):
@@ -123,10 +124,13 @@ def load_config(root, path, snapshot=None):
         expected = {'id', 'adapter', 'entry_url'}
         if source.get('adapter') == 'rss':
             expected |= {'publisher', 'allowed_hosts'}
-        expected |= {key for key in ('sitemap_url', 'sitemap_max_pages') if key in source}
+        elif source.get('adapter') == 'hackernews':
+            expected.add('allowed_hosts')
+        if source.get('adapter') != 'hackernews':
+            expected |= {key for key in ('sitemap_url', 'sitemap_max_pages') if key in source}
         common.fields(source, expected, '发现来源')
         if (not isinstance(source['id'], str) or not store.SAFE_ID.fullmatch(source['id'])
-                or source['id'] in ids or source['adapter'] not in {'arxiv', 'letta', 'langchain', 'rss'}):
+                or source['id'] in ids or source['adapter'] not in {'arxiv', 'letta', 'langchain', 'rss', 'hackernews'}):
             raise store.OfflineError('发现来源身份重复或适配器无效')
         ids.add(source['id'])
         try:
@@ -139,6 +143,13 @@ def load_config(root, path, snapshot=None):
                 validate_url(source['entry_url'], hosts)
                 if 'sitemap_url' in source or 'sitemap_max_pages' in source:
                     raise store.OfflineError('RSS来源不使用sitemap配置')
+            elif source['adapter'] == 'hackernews':
+                if (not isinstance(source['allowed_hosts'], list)
+                        or not 1 <= len(source['allowed_hosts']) <= 20):
+                    raise store.OfflineError('Hacker News 原文允许域名须为1–20项')
+                approved_hosts(source['allowed_hosts'])
+                if validate_url(source['entry_url']) != HACKERNEWS_SEARCH:
+                    raise store.OfflineError('Hacker News 来源必须使用官方 Algolia 搜索接口')
             else:
                 validate_url(source['entry_url'])
             if 'sitemap_url' in source:
@@ -283,13 +294,14 @@ def plan_candidates(root, config, cycle_id, snapshot, fetcher, collection_base=N
                   and item.get('published_at')
                   and discovery._instant(snapshot['window_start']) <= discovery._instant(item['published_at'])
                       < discovery._instant(snapshot['window_end'])}
-        if 'selection' in config:
-            latest = dict(sorted(latest.items(), key=lambda pair: discovery.attention_order(pair[1])))
+    candidates = list(latest.values())
+    if rolling and 'selection' in config:
+        candidates = discovery.newest_blogs_on_ties(sorted(candidates, key=discovery.attention_order))
     selected, skipped, pending, per_source, per_kind, seen = [], [], [], {}, {}, set()
     limits = config['discovery']
     kind_limit = limits.get('max_per_kind', limits['max_documents'])
     child_config = {'topic':config['topic']}
-    for item in list(latest.values())[:1000]:
+    for item in candidates[:1000]:
         source = dict(item['source'])
         per_source_key = item.get('source_id', source['adapter'])
         if config.get('archive'):

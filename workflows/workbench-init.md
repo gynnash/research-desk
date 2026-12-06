@@ -4,7 +4,8 @@
 
 | 文件 | 内容 | 是否提交 GitHub |
 | --- | --- | --- |
-| `config/system.yaml` | 完整系统默认，含内置来源、SDK 和较少调整的参数 | 是 |
+| `config/system.yaml` | 系统默认，含内置来源、SDK 和较少调整的参数 | 是 |
+| `config/hackernews.yaml` | Hacker News 发现入口及允许采集原文的域名 | 是 |
 | `config/workbench.example.yaml` | 简短的用户配置模板 | 是 |
 | `config/local/workbench.yaml` | 从模板复制的本人设置，只写需要覆盖的部分 | 否 |
 

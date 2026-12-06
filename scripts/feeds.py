@@ -171,15 +171,26 @@ def parse_feed(text, feed_url, allowed_hosts):
     return result
 
 
-def _json_identity(article, requested, base, allowed_hosts):
+def _json_identity(article, requested, base, allowed_hosts, *, require_url=False):
     values = [article.get('url'), article.get('@id'), article.get('mainEntityOfPage')]
+    explicit_url = False
     for value in values:
         if isinstance(value, dict):
             value = value.get('@id') or value.get('url')
         if isinstance(value, str) and value:
-            if _identity(_url(value, base, allowed_hosts)) != _identity(requested):
+            try:
+                normalized = _url(value, base, allowed_hosts)
+                if require_url:
+                    parts = urlsplit(value)
+                    if parts.path and not parts.fragment:
+                        explicit_url = True
+            except ValueError:
+                if require_url:
+                    return False
+                raise
+            if _identity(normalized) != _identity(requested):
                 return False
-    return True
+    return explicit_url or not require_url
 
 
 def _feed_date_evidence(value, allowed_hosts):
@@ -217,8 +228,10 @@ def parse_article(text, url, publisher, allowed_hosts, retain_full=False, feed_m
         canonical = _url(declarations[0], requested, allowed_hosts)
         if _identity(canonical) != _identity(requested):
             raise SourceError('Canonical article identity differs from requested source')
-    host = urlsplit(requested).hostname
+    parts = urlsplit(requested)
+    host = parts.hostname
     selector = {'huggingface.co': 'blog-content', 'tech.meituan.com': 'vp-page-content',
+                'developer.nvidia.com': 'entry-content',
                 'www.ruanyifeng.com': 'entry-content', 'ruanyifeng.com': 'entry-content'}.get(host)
     bodies = [n for n in doc.nodes if selector and n.has_class(selector)]
     if not bodies:
@@ -247,6 +260,14 @@ def parse_article(text, url, publisher, allowed_hosts, retain_full=False, feed_m
     if not published and host == 'tech.meituan.com':
         dates = [n.text() for n in doc.nodes if n.has_class('vp-post-date')]
         if len(dates) == 1:
+            published = dates[0]
+    if not published and feed_date is None and host == 'huggingface.co' and parts.path.startswith('/blog/'):
+        dates = [post['datePublished'] for post in doc.articles_json({'SocialMediaPosting'})
+                 if post.get('datePublished')
+                 and _json_identity(post, canonical, requested, allowed_hosts, require_url=True)]
+        if len(dates) > 1:
+            raise SourceError('Ambiguous matching Hugging Face community publication dates')
+        if dates:
             published = dates[0]
     date_basis = 'article' if published else None
     if not published and feed_date and feed_date['published_at']:

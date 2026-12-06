@@ -2,10 +2,13 @@
 
 import copy
 from datetime import datetime, timezone
+from http.client import IncompleteRead
+import json
 from pathlib import Path
 import sys
 from unittest import mock
 import unittest
+from urllib.parse import urlencode
 
 import yaml
 
@@ -13,8 +16,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import archive
 import membership
 import offline as store
+from sources import SourceError
 import writing
 import test_cycle as cycle_fixtures
+from test_blog_archive_discovery import (Fetcher, HUGGINGFACE_SOURCE, SEARCH_SNIPPET,
+                                         huggingface_query, search_results)
 from test_fulltext_review import FulltextFetcher
 
 
@@ -128,6 +134,182 @@ class CollectionOnly(unittest.TestCase):
         self.assertFalse(list(batch.glob('items/*/report.md')))
         self.assertFalse(list(batch.glob('items/*/result.yaml')))
         self.assertFalse(list(batch.glob('items/*/original.*')))
+
+    def test_huggingface_search_archives_only_the_dated_community_original(self):
+        self.config['discovery']['sources'] = [HUGGINGFACE_SOURCE]
+        self.config_path.write_text(yaml.safe_dump(self.config))
+        query = huggingface_query('memory', self.config['discovery']['max_candidates'])
+        path = '/blog/fixture-lab/source-retrieval'
+        url = 'https://huggingface.co' + path
+        body = 'This fictional Hugging Face article describes memory retrieval controls. ' * 110
+        tail = 'This concluding sentence comes from the original only.'
+        html = ('<script type="application/ld+json">{"@type":"SocialMediaPosting",'
+                '"url":"%s","datePublished":"2026-10-15T12:00:00Z"}</script>'
+                '<h1>Fictional community article</h1><div class="blog-content prose">'
+                '<p>%s%s</p></div>') % (url, body, tail)
+        self.fetcher = Fetcher({query: search_results(path + '?match=memory#details'), url: ('text/html', html)})
+
+        receipt = self.collect()
+
+        self.assertEqual(receipt['status'], 'collected')
+        self.assertEqual(receipt['model_calls'], 0)
+        self.assert_no_models()
+        self.assertEqual(self.fetcher.calls, [query, url])
+        self.assertEqual(len(receipt['records']), 1)
+        record = receipt['records'][0]
+        self.assertEqual(record['coverage'], 'full_text')
+        candidate, material, snapshot = archive.load(self.root, self.read_candidate(record))
+        self.assertEqual(candidate['metadata']['source_url'], url)
+        self.assertEqual(candidate['metadata']['published_at'], '2026-10-15')
+        self.assertEqual(snapshot['source']['adapter'], 'rss')
+        self.assertNotIn('feed_metadata', snapshot['source'])
+        self.assertEqual(snapshot['record']['body_text'], body + tail)
+        self.assertEqual([response['url'] for response in snapshot['responses']], [url])
+        self.assertIn(tail, material)
+        for key in ('original_path', 'original_markdown_path'):
+            original = (self.root / record[key]).read_text()
+            self.assertIn(tail, original)
+            self.assertNotIn(SEARCH_SNIPPET, original)
+
+    def test_hackernews_collection_uses_original_dates_and_one_shared_source_quota(self):
+        source = yaml.safe_load((cycle_fixtures.REPOSITORY / 'config/hackernews.yaml').read_text())
+        self.config['discovery'].update(sources=[source])
+        self.config_path.write_text(yaml.safe_dump(self.config))
+        topics_path = self.root / self.config['topics_file']
+        topics = yaml.safe_load(topics_path.read_text())
+        topics['topics']['custom-topic']['keywords'] = ['memory', 'retrieval']
+        topics_path.write_text(yaml.safe_dump(topics))
+
+        start = int(datetime(2026, 9, 1, 12, tzinfo=timezone.utc).timestamp())
+        end = int(FixedClock.now(timezone.utc).timestamp())
+        story_time = int(datetime(2026, 10, 30, tzinfo=timezone.utc).timestamp())
+        headline = 'Memory retrieval according to a fictional HN submission'
+
+        def query(keyword):
+            return source['entry_url'] + '?' + urlencode({
+                'query': keyword, 'tags': 'story', 'hitsPerPage': self.config['discovery']['max_candidates'],
+                'numericFilters': 'created_at_i>=%s,created_at_i<%s' % (start, end),
+            })
+
+        def story(identifier, url, **fields):
+            return {'objectID': str(identifier), 'url': url, 'title': headline,
+                    'story_text': SEARCH_SNIPPET, 'created_at_i': story_time, '_tags': ['story'], **fields}
+
+        def results(*hits):
+            return 'application/json', json.dumps({'hits': hits})
+
+        body = 'This fictional original examines memory retrieval and source evidence. ' * 110
+        tail = 'The final paragraph came from the publisher.'
+
+        def article(date=None):
+            publication = '<meta property="article:published_time" content="%s">' % date if date else ''
+            publication += '<meta property="article:modified_time" content="Fri, 30 Oct 2026 12:00:00 GMT">'
+            return ('text/html', '%s<h1>Memory retrieval from the publisher</h1><article><p>%s%s</p></article>'
+                    % (publication, body, tail))
+
+        first, second = query('memory'), query('retrieval')
+        original = 'https://www.anthropic.com/engineering/fixture-memory'
+        other = 'https://www.letta.com/blog/fixture-retrieval'
+        old = 'https://honcho.dev/fixture-old'
+        undated = 'https://honcho.dev/fixture-undated'
+        broken = 'https://honcho.dev/fixture-incomplete-response'
+        discussion = 'https://news.ycombinator.com/item?id='
+        _, letta_article = article('2026-10-15')
+        letta_article += ('<script type="application/ld+json">{"@type":"Article",'
+                          '"dateModified":"Fri, 23 Oct 2026 12:00:00 GMT"}</script>')
+        self.fetcher = Fetcher({
+            first: results(story(101, original + '?utm_source=hn#details'), story(111, broken), story(102, old),
+                           story(103, undated), story(104, discussion + '104'), story(105, None),
+                           story(106, 'http://honcho.dev/fixture-insecure'),
+                           story(107, 'https://example.org/fixture-unapproved'),
+                           story(108, 'https://honcho.dev/fixture-comment', parent_id=101),
+                           story(109, 'https://honcho.dev/fixture-late', created_at_i=end),
+                           story(110, 'https://huggingface.co/fixture-lab/fixture-model')),
+            second: results(story(201, original + '?fbclid=tracking'), story(202, other)),
+            original: article('2026-10-20'), other: ('text/html', letta_article),
+            old: article('2026-08-31'), undated: article(), broken: IncompleteRead(b'<html'),
+        })
+
+        receipt = self.collect()
+
+        self.assertEqual((receipt['status'], receipt['discovery_status'], receipt['model_calls']),
+                         ('collected', 'partial', 0))
+        self.assert_no_models()
+        self.assertEqual(self.fetcher.calls[:2], [first, second])
+        self.assertCountEqual(self.fetcher.calls[2:], [original, old, undated, broken, other])
+        self.assertEqual([item['source_url'] for item in receipt['records']], [original])
+        record = receipt['records'][0]
+        self.assertEqual(record['coverage'], 'full_text')
+        candidate, material, archived = archive.load(self.root, self.read_candidate(record))
+        self.assertEqual(candidate['metadata']['published_at'], '2026-10-20')
+        self.assertEqual(archived['source']['adapter'], 'rss')
+        self.assertEqual(archived['record']['body_text'], body + tail)
+        self.assertEqual([response['url'] for response in archived['responses']], [original])
+        self.assertIn(tail, material)
+        for key in ('original_path', 'original_markdown_path'):
+            content = (self.root / record[key]).read_text()
+            self.assertIn(tail, content)
+            self.assertNotIn(headline, content)
+            self.assertNotIn(SEARCH_SNIPPET, content)
+            self.assertNotIn(discussion, content)
+
+        base = 'reports/test/custom-topic/cycles/first/'
+        discovery = store.checked_yaml(self.root, base + 'discovery.yaml')
+        status, = discovery['source_status']
+        self.assertEqual((status['id'], status['adapter']), ('hackernews', 'hackernews'))
+        self.assertEqual((status['discovered'], status['inspected'], status['eligible'], status['selected']),
+                         (5, 5, 2, 1))
+        self.assertEqual(status['rejected_search_hits'], 7)
+        self.assertFalse(status['complete_window'])
+        linked_stories = status.pop('linked_stories')
+        self.assertEqual({item['url']: item['stories'] for item in linked_stories}, {
+            original: [discussion + '101', discussion + '201'], old: [discussion + '102'],
+            undated: [discussion + '103'], broken: [discussion + '111'], other: [discussion + '202'],
+        })
+        self.assertNotIn(discussion, repr(discovery))
+        deferred = {item['url']: item for item in discovery['deferred']}
+        self.assertEqual({url: item['reason'] for url, item in deferred.items()}, {
+            old: 'outside_window', undated: 'unknown_publication_date', broken: 'article_failed',
+            other: 'per_source_limit',
+        })
+        self.assertEqual(deferred[other]['source']['adapter'], 'letta')
+        self.assertEqual(deferred[other]['source_id'], 'hackernews')
+        selection = store.checked_yaml(self.root, base + 'selection.yaml')
+        self.assertEqual([(item['url'], item['reason']) for item in selection['pending']],
+                         [(other, 'cycle_capacity')])
+
+    def test_hackernews_arxiv_link_is_resolved_to_and_archived_at_one_version(self):
+        source = yaml.safe_load((cycle_fixtures.REPOSITORY / 'config/hackernews.yaml').read_text())
+        self.config['discovery']['sources'] = [source]
+        self.config_path.write_text(yaml.safe_dump(self.config))
+        story_time = int(datetime(2026, 10, 20, tzinfo=timezone.utc).timestamp())
+        self.fetcher.fetch_json = mock.Mock(side_effect=lambda url: {'url': url, 'json': {'hits': [{
+            'objectID': '301', 'url': 'https://arxiv.org/pdf/2610.01234.pdf',
+            'created_at_i': story_time, '_tags': ['story'],
+        }]}})
+
+        receipt = self.collect()
+
+        record, = receipt['records']
+        candidate, _, archived = archive.load(self.root, self.read_candidate(record))
+        pinned_url = 'https://arxiv.org/abs/2610.01234v2'
+        self.assertEqual(archived['source']['url'], pinned_url)
+        self.assertEqual(candidate['metadata']['source_version'], 'v2')
+        self.assertEqual(candidate['evidence']['coverage'], 'full_text')
+        self.assert_no_models()
+
+        # A redirect to another version must fail before any full-text fetch.
+        redirected = mock.Mock()
+        redirected.fetch.return_value = self.fetcher.fetch(pinned_url)
+        requested = dict(archived['source'], url='https://arxiv.org/abs/2610.01234v1')
+        with self.assertRaisesRegex(SourceError, 'does not match requested paper/version'):
+            self.cycle.common.fetch_candidate(self.root, self.config, requested, redirected)
+        self.assertEqual(redirected.fetch.call_count, 1)
+        redirected.fetch_pdf.assert_not_called()
+        redirected.fetch.return_value['url'] = requested['url']
+        with self.assertRaisesRegex(SourceError, 'arXiv abstract version mismatch'):
+            self.cycle.common.fetch_candidate(self.root, self.config, requested, redirected)
+        redirected.fetch_pdf.assert_not_called()
 
     def test_cached_collection_uses_no_http_and_human_modified_original_is_not_replaced(self):
         first = self.collect()

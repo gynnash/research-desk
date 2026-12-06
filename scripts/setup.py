@@ -30,11 +30,13 @@ import schedule
 from setup_github import GitHubSetup, GitHubSetupError, apply_system_github_proxy
 from setup_obsidian import ObsidianSetup, ObsidianSetupError
 import workbench
+import x_tracker
 
 
 ACTIONS = {
     'check': '正在检查已有配置和授权…',
     'save_topics': '正在保存研究方向…',
+    'x_tracker_recheck': '正在复查已归档的 X 帖子…',
     'chatgpt_login': '请在浏览器中的 OpenAI 页面授权…',
     'github_login': '请在浏览器中的 GitHub 页面授权…',
     'github_workflow_auth': '请在浏览器中补充 GitHub Actions 授权…',
@@ -291,8 +293,21 @@ class SetupWizard:
             self.state['operation'] = {'action': action, 'message': ACTIONS[action]}
             if action in ('github_login', 'github_workflow_auth'):
                 self.state['operation']['attempt'] = secrets.token_urlsafe(16)
+            if action == 'x_tracker_recheck':
+                self.state.pop('x_tracker_recheck', None)
         threading.Thread(target=self.perform, args=(action, payload), daemon=True).start()
         return True
+
+    def recheck_x_tracker(self):
+        try:
+            result = x_tracker.run(self.root, 'recheck')
+        except x_tracker.XError as exc:
+            result = {'status': 'error', 'collection_errors': [exc.code]}
+        except x_tracker.TrackerError as exc:
+            result = {'status': 'error', 'message': str(exc)}
+        except (OSError, UnicodeError):
+            result = {'status': 'error', 'collection_errors': ['local_archive_error']}
+        self.update('x_tracker_recheck', result)
 
     def client(self):
         host = runner.load_config(self.root)
@@ -509,6 +524,10 @@ class SetupWizard:
                 self.update(stage, section('ready', '研究方向已保存，下次定时研究会使用这份列表。',
                                            action='save_topics'))
                 return
+            elif action == 'x_tracker_recheck':
+                stage = 'x_tracker_recheck'
+                self.recheck_x_tracker()
+                return
             elif action == 'chatgpt_login':
                 stage = 'chatgpt'
                 self.client().login(open_authorization=lambda url: self.notify(ACTIONS[action], url=url))
@@ -595,6 +614,11 @@ class SetupWizard:
             self.update('operation', None)
 
 
+def x_tracker_settings(config):
+    settings = {'accounts': config['accounts'], 'scheduled': config['scheduled']}
+    return {**settings, 'revision': store.digest(settings)}
+
+
 def create_server(wizard, port=0):
     assets = Path(__file__).resolve().parent / 'setup_ui'
     routes = {'/': ('index.html', 'text/html; charset=utf-8'),
@@ -603,6 +627,8 @@ def create_server(wizard, port=0):
               '/github-auth.html': ('github-auth.html', 'text/html; charset=utf-8'),
               '/github-auth.js': ('github-auth.js', 'text/javascript; charset=utf-8')}
     token = secrets.token_urlsafe(32)
+    root = getattr(wizard, 'root', None)
+    x_settings_lock = threading.Lock()
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -644,7 +670,15 @@ def create_server(wizard, port=0):
             url = urlsplit(self.path)
             path = url.path
             if path == '/api/status':
-                return self.reply(200, {**wizard.snapshot(), 'csrf': token})
+                status = {**wizard.snapshot(), 'csrf': token}
+                if isinstance(root, Path):
+                    try:
+                        status['x_tracker'] = x_tracker_settings(x_tracker.load_config(root))
+                    except x_tracker.TrackerError as exc:
+                        status['x_tracker'] = {'error': str(exc)}
+                    except OSError:
+                        status['x_tracker'] = {'error': '暂时无法读取本机 X 账号配置。'}
+                return self.reply(200, status)
             if path == '/api/schedule-preview':
                 try:
                     preview = schedule_preview(url.query, getattr(wizard, 'root', None))
@@ -660,7 +694,7 @@ def create_server(wizard, port=0):
         def do_POST(self):
             if not self.trusted(mutation=True):
                 return self.reply(403, {'error': '请刷新本机向导页面后重试。'})
-            if self.path != '/api/action':
+            if self.path not in {'/api/action', '/api/x-tracker'}:
                 return self.reply(404, {'error': '未找到此操作。'})
             if self.headers.get('Content-Type', '').split(';')[0].strip() != 'application/json':
                 return self.reply(415, {'error': '请求需要 JSON。'})
@@ -669,7 +703,14 @@ def create_server(wizard, port=0):
                 if not 0 < length <= 8192:
                     raise ValueError()
                 data = json.loads(self.rfile.read(length))
-                action = data.get('action') if isinstance(data, dict) else None
+                if not isinstance(data, dict):
+                    raise ValueError()
+            except (ValueError, OSError):
+                return self.reply(400, {'error': '请求格式或操作无效。'})
+            if self.path == '/api/x-tracker':
+                return self.save_x_accounts(data)
+            try:
+                action = data.get('action')
                 if not isinstance(action, str) or action not in ACTIONS:
                     raise ValueError()
                 payload = None
@@ -690,6 +731,23 @@ def create_server(wizard, port=0):
             if not accepted:
                 return self.reply(409, {'error': '向导正在处理另一步，请稍后再试。'})
             self.reply(202, {'accepted': True})
+
+        def save_x_accounts(self, data):
+            revision = data.get('revision')
+            if (set(data) != {'accounts', 'scheduled', 'revision'} or not isinstance(revision, str)
+                    or not re.fullmatch(r'[a-f0-9]{64}', revision)):
+                return self.reply(400, {'error': 'X 账号配置请求格式无效。'})
+            try:
+                with x_settings_lock:
+                    current = x_tracker_settings(x_tracker.load_config(root))
+                    if current['revision'] != revision:
+                        return self.reply(409, {'error': '配置已在其他页面更新。请载入最新配置后再编辑。'})
+                    saved = x_tracker.save_settings(root, accounts=data['accounts'], scheduled=data['scheduled'])
+            except x_tracker.TrackerError as exc:
+                return self.reply(400, {'error': str(exc)})
+            except OSError:
+                return self.reply(500, {'error': '暂时无法保存本机 X 账号配置。'})
+            return self.reply(200, x_tracker_settings(saved))
 
     return ThreadingHTTPServer(('127.0.0.1', port), Handler)
 

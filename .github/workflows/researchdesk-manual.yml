@@ -119,6 +119,24 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  track-x:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.RESEARCHDESK_DEPLOYED == 'true'
+    runs-on: [self-hosted, researchdesk]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: researchdesk-x-code
+          persist-credentials: false
+      - name: Track configured X accounts on this machine
+        shell: 'bash --noprofile --norc -eo pipefail "{0}"'
+        run: |
+          "${RESEARCHDESK_RUNTIME_PYTHON:?Register the ResearchDesk runtime first.}" \
+            researchdesk-x-code/scripts/deployment.py track-x \
+            --source "$GITHUB_WORKSPACE/researchdesk-x-code" \
+            --base-commit "$(git -C researchdesk-x-code rev-parse HEAD)"
+
   save-checkpoints:
     needs: research
     if: always() && github.ref == 'refs/heads/main' && needs.research.outputs.artifact_id != ''

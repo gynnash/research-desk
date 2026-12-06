@@ -18,6 +18,7 @@
     confirmation_open: '正在打开选题确认页…',
     obsidian_sync: '更新阅读库', obsidian_open: '打开 Vault 管理器',
     save_topics: '正在保存研究方向',
+    x_tracker_recheck: '正在复查已归档的 X 帖子…',
   };
   const problemStates = new Set(['blocked', 'failed', 'error']);
   const defaultSchedule = {weekdays: [1], time: '09:00', timezone: 'Asia/Shanghai'};
@@ -26,6 +27,9 @@
   const maxTopicLength = 80;
   const topicInput = byId('topic-input');
   const topicTags = byId('topic-tags');
+  const xTrackerInput = byId('x-tracker-input');
+  const xTrackerAccounts = byId('x-tracker-accounts');
+  const xTrackerScheduled = byId('x-tracker-scheduled');
   const scheduleEditor = byId('schedule-editor');
   const scheduleDays = Array.from(scheduleEditor.querySelectorAll('input[name="weekday"]'));
   const scheduleClock = byId('schedule-clock');
@@ -41,6 +45,9 @@
   let topicsEdited = false;
   let topicEntryOpen = false;
   let pendingTopics = null;
+  let xTrackerBase = null;
+  let xTrackerDraft = null;
+  let xTrackerSaving = false;
   let scheduleEdited = false;
   let scheduleEditorOpen = false;
   let pendingSchedule = null;
@@ -220,6 +227,162 @@
     renderTopicTags();
     renderTopicControls();
     return true;
+  }
+
+  function xUsername(value) {
+    const username = valueOf(value).replace(/^@/, '');
+    return /^[A-Za-z0-9_]{1,15}$/.test(username) ? username.toLowerCase() : '';
+  }
+
+  function xTrackerChanged() {
+    return Boolean(xTrackerDraft && (xTrackerDraft.scheduled !== xTrackerBase.scheduled
+      || xTrackerDraft.accounts.join(',') !== xTrackerBase.accounts.join(',')));
+  }
+
+  function xTrackerFeedback(message, isError = false) {
+    setText('x-tracker-feedback', message);
+    setVisible('x-tracker-feedback', Boolean(message));
+    byId('x-tracker-feedback').classList.toggle('field-error', isError);
+  }
+
+  function renderXTrackerAccounts() {
+    xTrackerAccounts.replaceChildren(...xTrackerDraft.accounts.map((username, index) => {
+      const tag = document.createElement('li');
+      tag.className = 'topic-tag';
+      tag.textContent = `@${username}`;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'topic-remove';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', `移除 @${username}`);
+      remove.addEventListener('click', () => {
+        xTrackerDraft.accounts.splice(index, 1);
+        if (!xTrackerDraft.accounts.length) xTrackerDraft.scheduled = false;
+        xTrackerFeedback('');
+        renderXTrackerAccounts();
+        renderXTracker();
+        const next = xTrackerAccounts.children[Math.min(index, xTrackerDraft.accounts.length - 1)];
+        (next?.firstElementChild || xTrackerInput).focus();
+      });
+      tag.append(remove);
+      return tag;
+    }));
+  }
+
+  function resetXTrackerDraft(settings) {
+    xTrackerBase = settings;
+    xTrackerDraft = {accounts: settings.accounts.slice(), scheduled: settings.scheduled};
+    renderXTrackerAccounts();
+  }
+
+  function renderXTracker() {
+    const settings = snapshot?.x_tracker;
+    const configured = Boolean(settings?.accounts?.length);
+    const available = Boolean(settings?.revision);
+    const error = valueOf(settings?.error);
+    if (available && !xTrackerSaving && !xTrackerChanged() && xTrackerBase?.revision !== settings.revision) {
+      resetXTrackerDraft(settings);
+    }
+    const changed = xTrackerChanged();
+    const conflict = available && changed && xTrackerBase.revision !== settings.revision;
+    const state = error ? 'blocked' : changed ? 'running' : configured ? 'ready' : available ? 'idle' : '';
+    setSection('x-tracker', {state}, '已配置');
+    if (changed && !error) setText('x-tracker-state', conflict ? '配置有更新' : '待保存');
+    setText('x-tracker-config-error', error);
+    setVisible('x-tracker-config-error', Boolean(error));
+    setVisible('x-tracker-editor', Boolean(xTrackerDraft));
+    renderXTrackerRecheck(configured);
+    if (!xTrackerDraft) return;
+    const hasInput = Boolean(valueOf(xTrackerInput.value));
+    xTrackerInput.disabled = xTrackerSaving;
+    xTrackerScheduled.checked = xTrackerDraft.scheduled;
+    xTrackerScheduled.disabled = xTrackerSaving || !xTrackerDraft.accounts.length;
+    byId('x-tracker-add').disabled = xTrackerSaving || !hasInput;
+    byId('x-tracker-save').disabled = xTrackerSaving || !available || !changed || conflict;
+    setVisible('x-tracker-reload', conflict);
+    byId('x-tracker-reload').disabled = xTrackerSaving;
+    byId('x-tracker-editor').setAttribute('aria-busy', String(xTrackerSaving));
+    for (const tag of xTrackerAccounts.children) tag.firstElementChild.disabled = xTrackerSaving;
+  }
+
+  function renderXTrackerRecheck(configured) {
+    const action = 'x_tracker_recheck';
+    const active = (snapshot?.operation?.action || requestedAction) === action;
+    const result = !active && snapshot?.x_tracker_recheck;
+    let message = '';
+    if (active) {
+      message = valueOf(snapshot?.operation?.message) || actionLabels[action];
+    } else if (result?.status === 'skipped') {
+      message = result.reason === 'no_accounts' ? '尚未保存跟踪账号，已跳过复查。' : '没有可复查的归档旧帖。';
+    } else if (result) {
+      const headings = {complete: '复查完成。', partial: '部分复查失败。', error: '复查失败。'};
+      const errors = {
+        missing_token: '请先在本机配置 X API 令牌。',
+        unsafe_token_file: '请检查本机 X API 令牌文件和权限。',
+        invalid_bearer_token: '请检查 X API 令牌格式。',
+        authentication_failed: '请检查 X API 令牌是否有效。',
+        access_denied: '请检查 X API 的读取权限。',
+        credits_required: 'X API 余额不足。',
+        rate_or_quota_limit: '已达到 X API 用量限制。',
+        network_error: '连接 X API 失败。',
+        local_archive_error: '无法读取或更新本机 X 归档。',
+      };
+      const details = (result.collection_errors || []).map((code) => errors[code] || 'X 帖子复查请求未完成。');
+      const counts = Number.isInteger(result.checked_posts)
+        ? `已检查 ${result.checked_posts} 条，更新 ${result.updated_posts} 条，移除 ${result.removed_posts} 条。` : '';
+      message = [headings[result.status], counts, result.message, ...new Set(details)].join('');
+    }
+    buttons.get(action).disabled = isBusy() || !snapshot?.csrf || !configured || xTrackerSaving;
+    setText('x-tracker-recheck-result', message);
+    setVisible('x-tracker-recheck-result', Boolean(message));
+    byId('x-tracker-recheck-result').classList.toggle('field-error',
+      result?.status === 'partial' || result?.status === 'error' || result?.state === 'blocked');
+  }
+
+  function addXTrackerInput() {
+    const username = xUsername(xTrackerInput.value);
+    if (!username) {
+      xTrackerFeedback('X 用户名须由 1 至 15 个字母、数字或下划线组成。', true);
+      return;
+    }
+    if (xTrackerDraft.accounts.includes(username)) {
+      xTrackerFeedback(`已添加 @${username}。`, true);
+      return;
+    }
+    if (xTrackerDraft.accounts.length >= 20) {
+      xTrackerFeedback('最多可跟踪 20 个 X 账号。', true);
+      return;
+    }
+    xTrackerDraft.accounts.push(username);
+    xTrackerInput.value = '';
+    xTrackerFeedback(`已将 @${username} 加入待保存列表。`);
+    renderXTrackerAccounts();
+    renderXTracker();
+  }
+
+  async function saveXTracker() {
+    if (byId('x-tracker-save').disabled) return;
+    xTrackerSaving = true;
+    xTrackerFeedback('正在保存 X 账号…');
+    renderXTracker();
+    try {
+      const response = await fetch('/api/x-tracker', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'X-ResearchDesk-CSRF': snapshot.csrf},
+        body: JSON.stringify({...xTrackerDraft, revision: xTrackerBase.revision}),
+      }).catch(() => null);
+      const saved = await response?.json().catch(() => null);
+      if (!response?.ok || !saved) throw new Error(valueOf(saved?.error) || '暂时无法连接本机向导，请重试。');
+      resetXTrackerDraft(saved);
+      xTrackerFeedback('已保存 X 账号配置。');
+    } catch (error) {
+      xTrackerFeedback(error.message, true);
+    } finally {
+      if (loadingStatus) await loadingStatus;
+      await refresh();
+      xTrackerSaving = false;
+      renderXTracker();
+    }
   }
 
   function scheduleFromSetup(setup) {
@@ -523,13 +686,15 @@
     byId('confirmation-result').classList.toggle('field-error', !busy && confirmationNotice && problemStates.has(notice.state));
     const activeMessage = valueOf(snapshot?.operation?.message) || actionLabels[activeAction] || '正在处理当前步骤…';
     setText('operation-message', activeMessage);
-    setVisible('operation', busy && activeAction !== 'obsidian_choose_path' && !openingConfirmation);
+    setVisible('operation', busy && activeAction !== 'obsidian_choose_path'
+      && activeAction !== 'x_tracker_recheck' && !openingConfirmation);
     for (const [action, button] of buttons) {
       button.disabled = busy || (!snapshot?.csrf && action !== 'check')
         || (action === 'confirmation_open' && !canOpenConfirmation)
         || (action === 'github_workflow_auth' && snapshot?.github?.can_authorize_workflow === false);
     }
     renderTopicControls();
+    renderXTracker();
     renderScheduleControls();
   }
 
@@ -657,6 +822,37 @@
       topicError('');
       return runAction('save_topics', {topics: draftTopics.slice()});
     }
+  });
+  xTrackerInput.addEventListener('input', () => {
+    xTrackerFeedback('');
+    renderXTracker();
+  });
+  xTrackerInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (!byId('x-tracker-add').disabled) addXTrackerInput();
+  });
+  byId('x-tracker-add').addEventListener('click', () => {
+    addXTrackerInput();
+    xTrackerInput.focus();
+  });
+  xTrackerScheduled.addEventListener('change', () => {
+    xTrackerDraft.scheduled = xTrackerScheduled.checked;
+    xTrackerFeedback('');
+    renderXTracker();
+  });
+  byId('x-tracker-reload').addEventListener('click', async () => {
+    await refresh();
+    const latest = snapshot?.x_tracker;
+    if (!latest?.revision) return;
+    resetXTrackerDraft(latest);
+    xTrackerFeedback('已载入最新配置。');
+    renderXTracker();
+    xTrackerInput.focus();
+  });
+  byId('x-tracker-editor').addEventListener('submit', (event) => {
+    event.preventDefault();
+    return saveXTracker();
   });
   byId('schedule-edit').addEventListener('click', () => {
     scheduleEditorOpen = true;

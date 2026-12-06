@@ -236,6 +236,45 @@
         </details>
       </div>
 
+      <section class="step x-tracker" aria-labelledby="x-tracker-heading">
+        <div class="step-heading">
+          <h2 id="x-tracker-heading">X 账号跟踪（可选）</h2>
+          <span class="status" id="x-tracker-state">正在读取</span>
+        </div>
+        <div class="step-body">
+          <p class="message">输入想跟踪的公开账号的 @用户名。</p>
+          <p id="x-tracker-config-error" class="detail field-error" role="alert" hidden></p>
+          <form id="x-tracker-editor" hidden>
+            <ul id="x-tracker-accounts" class="topic-tags" role="list" aria-label="已添加的 X 账号"></ul>
+            <div class="topic-entry">
+              <label class="sr-only" for="x-tracker-input">X 账号的 @用户名</label>
+              <input id="x-tracker-input" type="text" autocomplete="off" autocapitalize="off"
+                spellcheck="false" placeholder="@用户名">
+              <button type="button" class="button" id="x-tracker-add">添加用户名</button>
+            </div>
+            <p id="x-tracker-feedback" class="detail" role="status" aria-live="polite" hidden></p>
+            <div class="x-tracker-footer">
+              <label><input type="checkbox" id="x-tracker-scheduled" aria-describedby="x-tracker-schedule-hint"> 随现有日程采集新帖</label>
+              <button type="button" class="button" id="x-tracker-reload" hidden>载入最新配置</button>
+              <button type="submit" class="button primary" id="x-tracker-save" disabled>保存 X 账号</button>
+            </div>
+            <p class="detail" id="x-tracker-schedule-hint">采集新帖会使用付费 X API。</p>
+          </form>
+          <div class="x-tracker-recheck">
+            <p class="detail" id="x-tracker-recheck-hint">复查已保存账号的归档旧帖会使用付费 X API。归档越多，用量可能越大。</p>
+            <button type="button" class="button" data-action="x_tracker_recheck"
+              aria-describedby="x-tracker-recheck-hint" disabled>复查旧帖</button>
+          </div>
+          <p id="x-tracker-recheck-result" class="detail" role="status" aria-live="polite" hidden></p>
+          <details class="guidance">
+            <summary>配置 X API 令牌</summary>
+            <div class="guidance-content">
+              <p>在启动向导或运行采集的本机环境中设置 <code>X_BEARER_TOKEN</code>，或将令牌存到工作台外的本机文件 <code>~/.config/researchdesk/x-bearer-token</code>，权限设为 <code>600</code>。直接添加 @用户名时无需令牌。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <details class="step disclosure" aria-labelledby="outputs-heading">
         <summary class="step-heading"><span id="outputs-heading" class="step-title">每轮研究会保存什么</span></summary>
         <div class="outputs-body">

@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 import yaml
 
 from test_blog_archive_discovery import article, feed
+from test_attention import story
 import test_cycle as fixtures
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -202,6 +203,46 @@ class RollingSelectionAcceptance(unittest.TestCase):
         unknown = next(item for item in result['deferred'] if item['metadata'].get('arxiv_id') == '2610.10003')
         self.assertEqual(unknown['reason'], 'attention_unknown')
         self.assertIsNone(unknown['attention']['community_attention_score'])
+
+    def test_blog_ties_prefer_newest_at_discovery_and_final_selection(self):
+        config = copy.deepcopy(self.config)
+        config.update(window_start=START, window_end=END)
+        entry = 'https://www.letta.com/fixture.xml'
+        config['discovery'].update(max_per_kind=5, sources=[{
+            'id': 'fixture-blog', 'adapter': 'rss', 'entry_url': entry,
+            'publisher': 'Fixture Blog', 'allowed_hosts': ['www.letta.com'],
+        }])
+        base = 'https://www.letta.com/blog/'
+        dates = {
+            'hot-a-older': '2026-09-20', 'hot-z-newer': '2026-10-01',
+            'zero-older': '2026-10-15', 'zero-newer': '2026-10-20',
+            'unknown-older': '2026-10-21', 'unknown-newer': '2026-10-25',
+        }
+
+        class BlogFetcher:
+            def fetch(self, url):
+                if url == entry:
+                    return {'url': url, 'content_type': 'application/rss+xml',
+                            'text': feed([base + slug for slug in dates])}
+                return {'url': url, 'content_type': 'text/html', 'text': article(dates[url.removeprefix(base)])}
+
+            def fetch_json(self, url):
+                original = parse_qs(urlsplit(url).query)['query'][0]
+                slug = original.removeprefix(base)
+                if slug.startswith('unknown-'):
+                    raise SourceError('Synthetic discussion lookup failure')
+                hits = [story(original, points=10, comments=0)] if slug.startswith('hot-') else []
+                return {'json': {'hits': hits}, 'fetched_at': END}
+
+        fetcher = BlogFetcher()
+        snapshot = REAL_DISCOVER(self.root, config, 'blog-ties', fetcher)
+        expected = [base + slug for slug in (
+            'hot-z-newer', 'hot-a-older', 'zero-newer', 'zero-older', 'unknown-newer')]
+        self.assertEqual([item['url'] for item in snapshot['candidates']], expected)
+        with mock.patch.object(self.cycle.common, 'fetch_candidate', return_value=({}, 'unused')), \
+                mock.patch.object(self.cycle.research, 'classify', return_value={'action': 'research'}):
+            plan = self.cycle.plan_candidates(self.root, config, 'blog-ties', snapshot, fetcher)
+        self.assertEqual([item['url'] for item in plan['candidates']], expected)
 
     def test_old_selected_pdf_identity_excludes_new_arxiv_version_before_fetching(self):
         old = paper('2610.10001', version='v1')

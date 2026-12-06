@@ -1,3 +1,4 @@
+import json
 import pathlib
 import sys
 import unittest
@@ -72,6 +73,44 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(result['extraction']['boundary'], 'blog-content')
         self.assertNotIn('Unrelated', result['body_text'])
         self.assertIsNone(result['metadata']['published_at'])
+
+    def test_huggingface_community_date_requires_matching_article_url(self):
+        url = 'https://huggingface.co/blog/contributor/memory'
+        body = 'Original article body explains how agents retrieve their saved memories.'
+        posting = {'@type': 'SocialMediaPosting', 'datePublished': '2026-10-29T13:30:17.062Z',
+                   'articleBody': 'Additional structured data is not the original page body.'}
+        cases = [({'url': url, '@id': url, 'mainEntityOfPage': url}, '2026-10-29'),
+                 ({'mainEntityOfPage': {'@id': url}}, '2026-10-29'),
+                 ({'url': url, '@id': '/blog/contributor/other'}, None),
+                 ({'url': 'https://other.example/blog/contributor/memory'}, None),
+                 ({'@id': url + '#posting'}, None),
+                 ({'@id': '#posting'}, None),
+                 ({}, None)]
+        for identifiers, expected in cases:
+            with self.subTest(identifiers=identifiers):
+                html = ('<script type="application/ld+json">' + json.dumps(dict(posting, **identifiers))
+                        + f'</script><h1>Memory</h1><div class="blog-content">{body}</div>')
+                result = parse_article(html, url, 'Hugging Face', ['huggingface.co'])
+                self.assertEqual(result['metadata']['published_at'], expected)
+                self.assertEqual(result['publication_date_basis'], 'article' if expected else None)
+                self.assertEqual(result['body_text'], body)
+                self.assertEqual(result['extraction']['boundary'], 'blog-content')
+
+    def test_huggingface_community_date_preserves_publisher_feed_path(self):
+        url = 'https://huggingface.co/blog/contributor/memory'
+        html = f'''<script type="application/ld+json">{{"@type":"SocialMediaPosting",
+          "url":"{url}","datePublished":"2026-10-29"}}</script>
+          <h1>Memory</h1><article>Original article body about retrieving saved agent memories.</article>'''
+        feed = {'published_at': '2026-10-30', 'feed_url': 'https://huggingface.co/blog/feed.xml',
+                'response_sha256': 'a' * 64}
+        result = parse_article(html, url, 'Hugging Face', ['huggingface.co'], feed_metadata=feed)
+        self.assertEqual(result['metadata']['published_at'], '2026-10-30')
+        self.assertEqual(result['publication_date_basis'], 'publisher_feed')
+        for other_url in (url.replace('/blog/', '/models/'), url.replace('huggingface.co', 'tech.example')):
+            with self.subTest(url=other_url):
+                host = other_url.split('/')[2]
+                result = parse_article(html.replace(url, other_url), other_url, host, [host])
+                self.assertIsNone(result['metadata']['published_at'])
 
     def test_meituan_visible_date_and_article_container(self):
         html = '''<h1>AI 记忆系统</h1><span class="vp-post-date">2026-10-29</span>

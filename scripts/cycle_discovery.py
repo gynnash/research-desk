@@ -7,14 +7,16 @@ is a bounded observation, never a claim that an entire publisher was scanned.
 
 from collections import Counter
 from datetime import datetime, timezone
+from itertools import zip_longest
 from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 
+import hackernews
 import offline as store
-from sources import (HOSTS, SafeFetcher, SourceError, parse_arxiv_feed,
-                                  parse_blog_article, parse_blog_list, validate_url)
+from sources import (HOSTS, SOURCE_HOSTS, SafeFetcher, SourceError, _arxiv_identity, parse_arxiv_abstract,
+                     parse_arxiv_feed, parse_blog_article, parse_blog_list, validate_url)
 
 
 SOURCE_ID = re.compile(r'(?:paper|blog)-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z')
@@ -24,6 +26,9 @@ DEFAULT_ENTRIES = {
     'letta': 'https://www.letta.com/blog/',
     'langchain': 'https://www.langchain.com/blog',
 }
+HUGGINGFACE_BLOG_FEED = 'https://huggingface.co/blog/feed.xml'
+HUGGINGFACE_BLOG_SEARCH = 'https://huggingface.co/api/docs/search/full-text'
+HUGGINGFACE_BLOG_HOSTS = frozenset({'huggingface.co'})
 ATTENTION_FALLBACK_REASONS = {'attention_below_minimum', 'attention_unknown'}
 
 
@@ -37,6 +42,22 @@ def discovery_limits(rolling):
 def attention_order(item):
     score = item.get('attention', {}).get('community_attention_score')
     return score is None, -(score or 0), item.get('published_at', ''), item['source']['id']
+
+
+def newest_blogs_on_ties(ranked):
+    """Reorder equal-scoring blogs within their existing slots."""
+    ranked = list(ranked)
+    blog_positions = {}
+    for index, item in enumerate(ranked):
+        if (item.get('kind') or item.get('source', {}).get('kind')) == 'blog':
+            score = item.get('attention', {}).get('community_attention_score')
+            blog_positions.setdefault(score, []).append(index)
+    for positions in blog_positions.values():
+        blogs = sorted((ranked[index] for index in positions),
+                       key=lambda item: _instant(item['published_at']), reverse=True)
+        for index, blog in zip(positions, blogs):
+            ranked[index] = blog
+    return ranked
 
 
 def _instant(value):
@@ -103,17 +124,91 @@ def _arxiv_url(entry, keywords, limit, start=None, end=None, offset=0):
         'sortOrder': 'descending', 'start': offset, 'max_results': limit}), ''))
 
 
+def _huggingface_article_url(url):
+    if isinstance(url, str) and url.startswith('/'):
+        url = 'https://huggingface.co' + url
+    parts = urlsplit(validate_url(url, HUGGINGFACE_BLOG_HOSTS))
+    path = parts.path.rstrip('/')
+    if (not re.fullmatch(r'/blog/[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)?', path)
+            or path in {'/blog/community', '/blog/feed.xml', '/blog/assets'}
+            or path.startswith('/blog/assets/')):
+        raise SourceError('Hugging Face search URL does not identify a blog article')
+    return urlunsplit(('https', parts.hostname, path, '', ''))
+
+
+def _huggingface_blog_urls(fetcher, keywords, limit, status):
+    status.update(entry_url=HUGGINGFACE_BLOG_SEARCH, coverage='publisher_keyword_search_window_unproven',
+                  requested_urls=[], search_response_hashes={}, rejected_search_hits=0)
+    matches = []
+    for keyword in dict.fromkeys(keyword.strip() for keyword in keywords):
+        request = HUGGINGFACE_BLOG_SEARCH + '?' + urlencode({
+            'q': keyword, 'domain': 'blog', 'limit': limit})
+        status['requested_urls'].append(request)
+        try:
+            response = fetcher.fetch_json(request)
+            final = urlsplit(validate_url(response.get('url'), HUGGINGFACE_BLOG_HOSTS))
+            if final._replace(query='').geturl() != HUGGINGFACE_BLOG_SEARCH:
+                raise SourceError('Unexpected Hugging Face search endpoint')
+            payload = response.get('json')
+            hits = payload.get('hits') if isinstance(payload, dict) else None
+            if not isinstance(hits, list):
+                raise SourceError('Hugging Face search response is missing its hit list')
+        except SourceError as exc:
+            status['error_types'].append(type(exc).__name__)
+            continue
+        status['status'] = 'truncated'
+        status['search_response_hashes'][request] = response.get('sha256') or store.digest(payload)
+        urls = []
+        for hit in hits[:limit]:
+            try:
+                urls.append(_huggingface_article_url(hit.get('url') if isinstance(hit, dict) else None))
+            except SourceError:
+                status['rejected_search_hits'] += 1
+        matches.append(urls)
+    # Preserve each keyword's result order while giving each query part of the article budget.
+    return list(dict.fromkeys(url for row in zip_longest(*matches) for url in row if url is not None))
+
+
+def _hackernews_original(fetcher, url, allowed_hosts):
+    from feeds import parse_article
+
+    response = fetcher.fetch(url)
+    _content(response)
+    final_url = validate_url(response['url'], allowed_hosts)
+    parts = urlsplit(final_url)
+    if urlsplit(url).hostname == 'arxiv.org':
+        paper_id, version = _arxiv_identity(url)
+        record = parse_arxiv_abstract(response['text'], final_url)
+        metadata = record['metadata']
+        if metadata['arxiv_id'] != paper_id or (version and metadata['source_version'] != version):
+            raise SourceError('Hacker News original resolved to a different paper')
+        source = {'adapter': 'arxiv'}
+    else:
+        adapter = next((name for name, hosts in SOURCE_HOSTS.items() if parts.hostname in hosts), None)
+        if adapter and parts.path.startswith('/blog/'):
+            record = parse_blog_article(response['text'], final_url, adapter)
+            source = {'adapter': adapter}
+        else:
+            publisher = 'Hugging Face Blog' if parts.hostname == 'huggingface.co' else parts.hostname
+            hosts = [parts.hostname]
+            record = parse_article(response['text'], final_url, publisher, hosts)
+            source = {'adapter': 'rss', 'publisher': publisher, 'allowed_hosts': hosts}
+    validate_url(record['metadata']['source_url'], allowed_hosts)
+    store.identities(record['metadata'])
+    return record, source
+
+
 def _window_reason(record, start, end, published_only=False):
     published = record['metadata'].get('published_at')
     if published is None:
         return None, 'unknown_publication_date'
     date = _instant(published)
-    updated = record.get('upstream_updated_at')
-    update_date = _instant(updated) if updated else None
     if start <= date < end:
         return 'published', None
-    if not published_only and date < end and update_date is not None and start <= update_date < end:
-        return 'updated', None
+    if not published_only and date < end:
+        updated = record.get('upstream_updated_at')
+        if updated and start <= _instant(updated) < end:
+            return 'updated', None
     return None, 'outside_window'
 
 
@@ -294,12 +389,12 @@ def discover(root, config, cycle_id, fetcher=None):
     fixed = [adapter for adapter in adapters if adapter != 'rss']
     if (any(not isinstance(identifier, str) or not store.SAFE_ID.fullmatch(identifier) for identifier in source_ids)
             or len(set(source_ids)) != len(source_ids) or len(set(fixed)) != len(fixed)
-            or any(adapter not in set(DEFAULT_ENTRIES) | {'rss'} for adapter in adapters)):
+            or any(adapter not in set(DEFAULT_ENTRIES) | {'rss', 'hackernews'} for adapter in adapters)):
         raise store.OfflineError('Cycle 来源重复或未实现')
     if fetcher is None:
         hosts = set(HOSTS)
         for source, adapter in zip(sources, adapters):
-            if adapter == 'rss':
+            if adapter in {'rss', 'hackernews'}:
                 hosts.update(source.get('allowed_hosts', []))
         fetcher = SafeFetcher(retries=1, allowed_hosts=hosts)
     candidates, deferred, statuses, eligible = [], [], [], []
@@ -314,7 +409,7 @@ def discover(root, config, cycle_id, fetcher=None):
                   'discovered': 0, 'inspected': 0, 'eligible': 0, 'selected': 0,
                   'complete_window': False, 'error_types': []}
         statuses.append(status)
-        records, feed_bindings = [], {}
+        records, feed_bindings, original_sources = [], {}, {}
         try:
             cap = values['max_candidates']
             if adapter == 'arxiv':
@@ -361,33 +456,71 @@ def discover(root, config, cycle_id, fetcher=None):
                                   inspected=min(len(records), cap), status='complete' if complete else 'truncated',
                                   complete_window=complete, requested_url=query)
                     records = records[:cap]
+            elif adapter == 'hackernews':
+                if entry != hackernews.SEARCH_URL:
+                    raise SourceError('Hacker News source must use its official search endpoint')
+                hits = hackernews.search(fetcher, topic['keywords'], start, end, cap,
+                                         source['allowed_hosts'], status)
+                status['linked_stories'] = [{'url': url, 'stories': stories} for url, stories in hits.items()]
+                for url in hits:
+                    try:
+                        keys = store.identities({'source_url': url})
+                        reason = None
+                        if seen.intersection(keys):
+                            reason = 'same_cycle_duplicate'
+                        elif used.intersection(keys):
+                            reason = 'previously_selected'
+                        if reason:
+                            deferred.append({'adapter': adapter, 'source_id': source_id, 'url': url, 'reason': reason})
+                            continue
+                        status['inspected'] += 1
+                        record, original_source = _hackernews_original(fetcher, url, source['allowed_hosts'])
+                        records.append(record)
+                        original_sources[record['metadata']['source_url']] = original_source
+                    except Exception as exc:
+                        status['error_types'].append(type(exc).__name__)
+                        deferred.append({'adapter': adapter, 'source_id': source_id, 'url': url,
+                                         'reason': 'article_failed', 'error_type': type(exc).__name__})
+                if status['inspected'] and not records:
+                    status.update(status='failed', error_type=status['error_types'][-1])
             elif adapter == 'rss':
                 from feeds import parse_feed, parse_article
                 allowed_hosts = source['allowed_hosts']
-                response = fetcher.fetch(entry)
-                _content(response, xml=True)
-                entries = parse_feed(response['text'], response['url'], allowed_hosts)
-                entries.sort(key=lambda item: (
-                    item.get('published_at') is None and item.get('upstream_updated_at') is None,
-                    -_instant(item.get('published_at') or item.get('upstream_updated_at')).timestamp()
-                    if item.get('published_at') or item.get('upstream_updated_at') else 0,
-                    item['source_url']))
-                status.update(discovered=len(entries), status='truncated',
-                              requested_url=entry, coverage='publisher_feed_window_unproven',
-                              feed_response_hash=response.get('sha256') or store.digest(response['text'].encode('utf-8')))
-                for item in entries[:cap]:
-                    url = item['source_url']
+                search_blog = source_id == 'huggingface-blog' and entry == HUGGINGFACE_BLOG_FEED
+                if search_blog:
+                    # Keep the RSS article adapter for candidate and archive compatibility.
+                    urls = _huggingface_blog_urls(fetcher, topic['keywords'], cap, status)
+                    status['discovered'] = len(urls)
+                    articles = [(url, None) for url in urls[:cap]]
+                else:
+                    response = fetcher.fetch(entry)
+                    _content(response, xml=True)
+                    entries = parse_feed(response['text'], response['url'], allowed_hosts)
+                    entries.sort(key=lambda item: (
+                        item.get('published_at') is None and item.get('upstream_updated_at') is None,
+                        -_instant(item.get('published_at') or item.get('upstream_updated_at')).timestamp()
+                        if item.get('published_at') or item.get('upstream_updated_at') else 0,
+                        item['source_url']))
+                    status.update(discovered=len(entries), status='truncated',
+                                  requested_url=entry, coverage='publisher_feed_window_unproven',
+                                  feed_response_hash=response.get('sha256') or store.digest(response['text'].encode('utf-8')))
+                    articles = [(item['source_url'], {
+                        'published_at': item['published_at'], 'feed_url': item['feed_url'],
+                        'response_sha256': status['feed_response_hash'],
+                    }) for item in entries[:cap]]
+                for url, feed_metadata in articles:
                     status['inspected'] += 1
                     try:
                         article_response = fetcher.fetch(url)
                         _content(article_response)
-                        feed_metadata = {'published_at': item['published_at'], 'feed_url': item['feed_url'],
-                                         'response_sha256': status['feed_response_hash']}
+                        if search_blog:
+                            _huggingface_article_url(article_response['url'])
                         record = parse_article(article_response['text'], article_response['url'],
                                                source['publisher'], allowed_hosts,
                                                feed_metadata=feed_metadata)
                         records.append(record)
-                        feed_bindings[record['metadata']['source_url']] = feed_metadata
+                        if feed_metadata is not None:
+                            feed_bindings[record['metadata']['source_url']] = feed_metadata
                     except Exception as exc:
                         status['error_types'].append(type(exc).__name__)
                         deferred.append({'adapter': adapter, 'source_id': source_id, 'url': url,
@@ -444,7 +577,7 @@ def discover(root, config, cycle_id, fetcher=None):
                 if not relevant:
                     reason = 'topic_mismatch'
                 else:
-                    event, reason = _window_reason(record, start, end, published_only=rolling)
+                    event, reason = _window_reason(record, start, end, published_only=rolling or adapter == 'hackernews')
                 if reason == 'unknown_publication_date' and status.get('complete_window'):
                     status.update(status='truncated', complete_window=False)
                 item = {'adapter': adapter, 'source_id': source_id, 'kind': record['kind'], 'url': url,
@@ -461,28 +594,31 @@ def discover(root, config, cycle_id, fetcher=None):
                     deferred.append(dict(item, reason=reason))
                 else:
                     status['eligible'] += 1
+                    original_source = original_sources.get(url, {'adapter': adapter})
+                    original_adapter = original_source['adapter']
                     # Version-pin papers so the later Research fetch cannot
                     # silently substitute a newer version after discovery.
                     research_url = url
-                    if adapter == 'arxiv':
+                    if original_adapter == 'arxiv':
                         version = metadata.get('source_version')
                         if not version:
                             deferred.append(dict(item, reason='unknown_arxiv_version'))
                             continue
                         research_url = 'https://arxiv.org/abs/' + metadata['arxiv_id'] + version
                     identity = store.digest(keys if len(source_id) <= 80 else [source_id, keys])[:12]
-                    item['source'] = {'id': '%s-%s' % (source_id[:80], identity),
-                                      'adapter': adapter, 'kind': record['kind'], 'url': research_url,
+                    item['source'] = {**original_source, 'id': '%s-%s' % (source_id[:80], identity),
+                                      'kind': record['kind'], 'url': research_url,
                                       'evidence_max_chars': values['evidence_max_chars']}
-                    if 'reading' in config and (adapter == 'arxiv'
+                    if 'reading' in config and (original_adapter == 'arxiv'
                             or config['reading']['mode'] == 'full_text_required'):
                         item['source'].update(reading={'mode': config['reading']['mode']},
-                            evidence_max_chars=config['reading']['paper_max_chars'] if adapter == 'arxiv'
+                            evidence_max_chars=config['reading']['paper_max_chars'] if original_adapter == 'arxiv'
                                                else config['reading'].get('blog_max_chars', 200000))
                     if adapter == 'rss':
                         item['source'].update(publisher=source['publisher'],
-                                              allowed_hosts=source['allowed_hosts'],
-                                              feed_metadata=feed_bindings[url])
+                                              allowed_hosts=source['allowed_hosts'])
+                        if url in feed_bindings:
+                            item['source']['feed_metadata'] = feed_bindings[url]
                     eligible.append(item)
         except Exception as exc:
             status.update(status='failed', complete_window=False)
@@ -493,7 +629,6 @@ def discover(root, config, cycle_id, fetcher=None):
     if 'selection' in config:
         from attention import rank_candidates
         # Alternate publishers before applying a shared lookup budget.
-        from itertools import zip_longest
         balanced = [item for row in zip_longest(*groups) for item in row if item is not None]
         ranked, attention_summary = rank_candidates(balanced, fetcher, config['selection'],
                                                     start.isoformat(), end.isoformat())
@@ -506,6 +641,7 @@ def discover(root, config, cycle_id, fetcher=None):
             else:
                 deferred.append(item)
         ranked.extend(sorted(fallbacks, key=attention_order))
+        ranked = newest_blogs_on_ties(ranked)
     else:
         ranked = [item for group in groups for item in sorted(group, key=lambda item: (
             item.get('upstream_updated_at') or item['published_at'], item['url']), reverse=True)]

@@ -21,6 +21,7 @@ import offline as store
 REPOSITORY = Path(__file__).resolve().parents[1]
 TEMPLATE = 'config/workbench.example.yaml'
 SYSTEM_CONFIG = 'config/system.yaml'
+HACKERNEWS_CONFIG = 'config/hackernews.yaml'
 LOCAL_CONFIG = 'config/local/workbench.yaml'
 MANIFEST = 'config/local/generated.json'
 MIGRATION_BACKUP = 'config/local/workbench.before-layers.yaml'
@@ -126,7 +127,15 @@ def merge_config(system, user, path=()):
 
 def _defaults(root):
     path = _path(root, SYSTEM_CONFIG)
-    return _read(path if path.is_file() else REPOSITORY / SYSTEM_CONFIG)
+    defaults = _read(path if path.is_file() else REPOSITORY / SYSTEM_CONFIG)
+    # Older deployed collectors still read system.yaml. Load this source only
+    # with code that supports it, before applying any personal overrides.
+    path = _path(root, HACKERNEWS_CONFIG)
+    hackernews = _read(path if path.is_file() else REPOSITORY / HACKERNEWS_CONFIG)
+    sources = defaults['research']['discovery']['sources']
+    if hackernews['id'] not in _sources(sources):
+        sources.append(hackernews)
+    return defaults
 
 
 def _legacy_complete(value):

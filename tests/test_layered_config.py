@@ -97,7 +97,7 @@ class LayeredConfiguration(unittest.TestCase):
         self.assertEqual(sources[-1]['id'], 'fixture-blog')
         self.assertEqual(sources[-1]['allowed_hosts'], ['example.org'])
         self.assertTrue(all('enabled' not in source for source in sources))
-        self.assertEqual(len(sources), len(self.system['research']['discovery']['sources']))
+        self.assertEqual(len(sources), len(self.effective({})['research']['discovery']['sources']))
 
     def test_changing_adapter_replaces_incompatible_source_fields(self):
         replacement = {'id': 'huggingface-blog', 'adapter': 'letta',
