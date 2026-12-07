@@ -1,0 +1,276 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: rss
+  id: huggingface-blog-8d964d83dc35
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  archive: true
+candidate:
+  key: huggingface-blog-8d964d83dc35
+  kind: blog
+  topic: agent_memory
+  metadata:
+    title: What to Log and Measure in a Production Agent Memory Service
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+    authors: []
+    published_at: '2026-11-27'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+    source_version: null
+    content_hash: 3eb682aed48d8b029aa2a1c9de9a18d5b3846f760e1cb8d638b57139c1dd6477
+    evidence_sha256: fc6d5169f1fc8ed246238f7256144b74500a7c504f7a349465aad579a85417a5
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo;
+        chars 1-1340
+      text_sha256: 966f58b76d560b5771bacc085e6bdee09929d6fa2385dba0a51691d0e1fbe626
+      quote: Back to Articles What to Log and Measure in a Production Agent Memory
+        Service Community Article Published November 27, 2026 Upvote 2 MemT MemTensor-MemT
+        Follow
+    - id: A2
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo;
+        chars 1341-2705
+      text_sha256: f348a62f8feffc7494fbd0b17c0a6ee779cfe5d3abc74588dc998d46e799360a
+      quote: ''
+    - id: A3
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo;
+        chars 2706-4042
+      text_sha256: 89895bd3be07c395c169c1ea63b9ff16044e0e460c37c968e94fa5ef01089b8f
+      quote: ''
+    - id: A4
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo;
+        chars 4043-5435
+      text_sha256: 8f6e8f633f910274c070149fdba16b57dc5739c48c06a556302a0d56435886a4
+      quote: ''
+    - id: A5
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo;
+        chars 5436-6207
+      text_sha256: 3f450612c9583caa2d42ddcd5633a09a6583d5e207f5a23ae45914a2e281256a
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+    sections:
+    - id: S1
+      title: What to Log and Measure in a Production Agent Memory Service
+      location: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+      total_chars: 6207
+      selected_chars: 6207
+    total_chars: 6207
+    selected_chars: 6207
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+  source_id: blog-6967c9e0-80cd-47e5-b9ec-f8bce72ef786
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 3eb682aed48d8b029aa2a1c9de9a18d5b3846f760e1cb8d638b57139c1dd6477
+  metadata_hash: f2e644ea136c09d003fafaafc4b659bb44914a744d30aac468896dcd965a96c5
+  upstream_updated_at: null
+material: '[S1] What to Log and Measure in a Production Agent Memory Service (https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo)
+
+  A1: Back to Articles What to Log and Measure in a Production Agent Memory Service
+  Community Article Published November 27, 2026 Upvote 2 MemT MemTensor-MemT Follow
+  MemTensor Archie Ang angarchie Follow MemTensor Start with a simple question: did
+  the information the agent needed make it from memory into the model’s request? A
+  retrieval dashboard can look healthy while the application drops a useful record
+  before the model call. Even when the record reaches the model, the task can still
+  fail. To find out where to make a change, track the write, retrieval, context assembly,
+  and final action separately. Anthropic’s November 6 agent memory study offers one
+  example. On a CL-Bench database task, Sonnet 4.6 earned a mean reward of 0.364 with
+  memory and 0.641 with memory and refined instructions. Those instructions asked
+  the model to read its memory before answering and test its explanations. The result
+  is specific to that task, but it illustrates why retrieval alone is not enough to
+  evaluate an application. Teams also need to check what reaches the model and whether
+  the resulting action succeeds. Put these measures on the dashboard Use live request
+  data for reliability and latency. Use labeled replays or reviewed samples for measures
+  that depend on knowing which record or action was correct. Show the sample count
+  beside each rate.
+
+  A2:  Measure Definition and denominator Where to collect it Write readiness Of accepted
+  writes expected to create or update a known record and whose deadline has passed,
+  the share whose expected result was visible by that deadline. Keep failed and overdue
+  writes in the total. Write acknowledgment, task status where available, and a scoped
+  read-back probe. Report failed and overdue jobs separately. Lookup failures and
+  latency Failed or timed-out lookups divided by attempted lookups. Report p95 latency
+  over successful lookups, including empty results, and show the timeout count next
+  to it. The application''s retrieval call, from start to response or timeout. Hit
+  rate at k Labeled lookups with the expected record in the top k divided by labeled
+  lookups with a known target. Keep k fixed across comparisons. Retrieval response,
+  before context assembly. Context delivery rate Of labeled turns that retrieved the
+  expected record, the share that sent the record or its relevant content to the model.
+  Compare retrieval results with the application’s final context assembly. Track which
+  record IDs contributed to each included block. Stale or out-of-scope context For
+  each category, divide inspected requests containing a violating record by inspected
+  requests containing any memory. The outgoing model request after scope and freshness
+  checks. Count blocks separately.
+
+  A3:  Task success Runs meeting the workflow''s outcome criteria divided by scored
+  runs. In a delivery workflow, check the destination actually submitted. Tool result
+  or business event, joined to the originating turn. Memory processing tokens For
+  sampled turns with complete usage data, report the tokens or other billed units
+  used by memory-related processing. Keep extraction, embedding, and ranking separate
+  where their usage is available. Provider usage and billing records for memory-related
+  calls, including linked background work when reported. Show coverage and missing
+  usage. Memory added to the prompt Estimated tokens in included memory blocks divided
+  by sampled model requests that contain memory. Final prompt assembly, using the
+  model''s tokenizer where available. For write readiness, use an authorized probe
+  with a known target and a fixed query. Record the probe interval alongside the observed
+  time. If the expected record does not appear, check both the write status and the
+  search conditions. A search can miss a record because of its query, filters, or
+  result limit. Count empty responses separately from lookup errors, since some turns
+  need no memory. For stale context, check the record against the current version
+  or validity window. For scope, alert on any confirmed violation and report how many
+  inputs were inspected.
+
+  A4:  Review task success by case type, including routine recall, a corrected preference,
+  and a case where the agent should ask for clarification. Trace a turn from search
+  to action Give each user turn a trace ID. Record the write job ID when one exists,
+  the retrieval outcome and duration, the record IDs returned and included, and the
+  final action result. Link background jobs back to their originating turn. Keep user
+  and memory IDs in restricted traces, and leave memory text out of routine logs.
+  Use dimensions such as workflow, model version, and result status for aggregate
+  metrics. The estimated prompt footprint is part of the main request. Keep it separate
+  from provider-reported usage for memory-only calls. OpenTelemetry’s GenAI conventions
+  can help structure model and retrieval telemetry. The application still needs to
+  define how it labels freshness, authorization, and task success for its own workflow.
+  With MemOS Cloud, keep the task ID returned for an asynchronous write and use Task
+  Status to follow processing. Once the task completes, its response can summarize
+  memory changes and the affected IDs. Then use a scoped Search Memory request to
+  check what the application can retrieve. During context assembly, record which returned
+  memories contributed to the model request. This helps distinguish a record that
+  was not found from one that was found but never reached the model.
+
+  A5:  Read the rates together In an illustrative replay of 120 turns, search found
+  the expected record in 96 turns, and 82 of those turns included it in the model
+  request. The hit rate is 80%. Delivery among hits is 85.4%, and delivery across
+  all 120 turns is 68.3%. The 14 turns where the record was retrieved but not delivered
+  point the team toward context assembly. Inspect those before changing the search
+  index. If the expected record arrived and the action still failed, hold that record
+  and the tool responses fixed while testing revised instructions. If the agent proposed
+  the right action and the system executed the wrong one, follow the tool call and
+  its receipt. Use matched replays with and without memory when you want to measure
+  its contribution to task success.'
+record:
+  kind: blog
+  metadata:
+    title: What to Log and Measure in a Production Agent Memory Service
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+    authors: []
+    published_at: '2026-11-27'
+  body_text: 'Back to Articles What to Log and Measure in a Production Agent Memory
+    Service Community Article Published November 27, 2026 Upvote 2 MemT MemTensor-MemT
+    Follow MemTensor Archie Ang angarchie Follow MemTensor Start with a simple question:
+    did the information the agent needed make it from memory into the model’s request?
+    A retrieval dashboard can look healthy while the application drops a useful record
+    before the model call. Even when the record reaches the model, the task can still
+    fail. To find out where to make a change, track the write, retrieval, context
+    assembly, and final action separately. Anthropic’s November 6 agent memory study
+    offers one example. On a CL-Bench database task, Sonnet 4.6 earned a mean reward
+    of 0.364 with memory and 0.641 with memory and refined instructions. Those instructions
+    asked the model to read its memory before answering and test its explanations.
+    The result is specific to that task, but it illustrates why retrieval alone is
+    not enough to evaluate an application. Teams also need to check what reaches the
+    model and whether the resulting action succeeds. Put these measures on the dashboard
+    Use live request data for reliability and latency. Use labeled replays or reviewed
+    samples for measures that depend on knowing which record or action was correct.
+    Show the sample count beside each rate. Measure Definition and denominator Where
+    to collect it Write readiness Of accepted writes expected to create or update
+    a known record and whose deadline has passed, the share whose expected result
+    was visible by that deadline. Keep failed and overdue writes in the total. Write
+    acknowledgment, task status where available, and a scoped read-back probe. Report
+    failed and overdue jobs separately. Lookup failures and latency Failed or timed-out
+    lookups divided by attempted lookups. Report p95 latency over successful lookups,
+    including empty results, and show the timeout count next to it. The application''s
+    retrieval call, from start to response or timeout. Hit rate at k Labeled lookups
+    with the expected record in the top k divided by labeled lookups with a known
+    target. Keep k fixed across comparisons. Retrieval response, before context assembly.
+    Context delivery rate Of labeled turns that retrieved the expected record, the
+    share that sent the record or its relevant content to the model. Compare retrieval
+    results with the application’s final context assembly. Track which record IDs
+    contributed to each included block. Stale or out-of-scope context For each category,
+    divide inspected requests containing a violating record by inspected requests
+    containing any memory. The outgoing model request after scope and freshness checks.
+    Count blocks separately. Task success Runs meeting the workflow''s outcome criteria
+    divided by scored runs. In a delivery workflow, check the destination actually
+    submitted. Tool result or business event, joined to the originating turn. Memory
+    processing tokens For sampled turns with complete usage data, report the tokens
+    or other billed units used by memory-related processing. Keep extraction, embedding,
+    and ranking separate where their usage is available. Provider usage and billing
+    records for memory-related calls, including linked background work when reported.
+    Show coverage and missing usage. Memory added to the prompt Estimated tokens in
+    included memory blocks divided by sampled model requests that contain memory.
+    Final prompt assembly, using the model''s tokenizer where available. For write
+    readiness, use an authorized probe with a known target and a fixed query. Record
+    the probe interval alongside the observed time. If the expected record does not
+    appear, check both the write status and the search conditions. A search can miss
+    a record because of its query, filters, or result limit. Count empty responses
+    separately from lookup errors, since some turns need no memory. For stale context,
+    check the record against the current version or validity window. For scope, alert
+    on any confirmed violation and report how many inputs were inspected. Review task
+    success by case type, including routine recall, a corrected preference, and a
+    case where the agent should ask for clarification. Trace a turn from search to
+    action Give each user turn a trace ID. Record the write job ID when one exists,
+    the retrieval outcome and duration, the record IDs returned and included, and
+    the final action result. Link background jobs back to their originating turn.
+    Keep user and memory IDs in restricted traces, and leave memory text out of routine
+    logs. Use dimensions such as workflow, model version, and result status for aggregate
+    metrics. The estimated prompt footprint is part of the main request. Keep it separate
+    from provider-reported usage for memory-only calls. OpenTelemetry’s GenAI conventions
+    can help structure model and retrieval telemetry. The application still needs
+    to define how it labels freshness, authorization, and task success for its own
+    workflow. With MemOS Cloud, keep the task ID returned for an asynchronous write
+    and use Task Status to follow processing. Once the task completes, its response
+    can summarize memory changes and the affected IDs. Then use a scoped Search Memory
+    request to check what the application can retrieve. During context assembly, record
+    which returned memories contributed to the model request. This helps distinguish
+    a record that was not found from one that was found but never reached the model.
+    Read the rates together In an illustrative replay of 120 turns, search found the
+    expected record in 96 turns, and 82 of those turns included it in the model request.
+    The hit rate is 80%. Delivery among hits is 85.4%, and delivery across all 120
+    turns is 68.3%. The 14 turns where the record was retrieved but not delivered
+    point the team toward context assembly. Inspect those before changing the search
+    index. If the expected record arrived and the action still failed, hold that record
+    and the tool responses fixed while testing revised instructions. If the agent
+    proposed the right action and the system executed the wrong one, follow the tool
+    call and its receipt. Use matched replays with and without memory when you want
+    to measure its contribution to task success.'
+  coverage: fulltext
+  upstream_updated_at: null
+  content_hash: 3eb682aed48d8b029aa2a1c9de9a18d5b3846f760e1cb8d638b57139c1dd6477
+  extraction:
+    kind: official_html
+    boundary: blog-content
+    url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+  publication_date_basis: article
+document: null
+responses:
+- url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+  requested_url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+  content_type: text/html
+  fetched_at: '2026-12-07T09:36:47.111287+00:00'
+  status: 200
+  redirects: []
+  sha256: 429b6195f8ab21326e47343f5d5a0e90436d2e962293f9e0175c6493b515133a
+captured_at: '2026-12-07T09:40:29.110729+00:00'

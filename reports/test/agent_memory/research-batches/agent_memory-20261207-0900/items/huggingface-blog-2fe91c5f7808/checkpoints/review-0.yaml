@@ -1,0 +1,65 @@
+binding: 58f42d53572a84f562a41729e5fcd8bc1e13ec70a90e3d7c05c91086e30452d5
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"For
+    an agent that handles cases across shifts and remembers customers across cases,
+    we recommend designing for six responsibilities: workflow state, ingestion, durable
+    storage, retrieval with access control, context assembly, and lifecycle management.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"A
+    policy assistant answering a single question may need only retrieval and enough
+    context to answer. A replacement workflow also needs a checkpoint so another worker
+    can resume it, and persistent memory if customer preferences should carry over
+    to the next case.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"LangGraph
+    illustrates the distinction.","verdict":"supported"},{"evidence_id":"A3","quote":"Its
+    checkpointer saves workflow state for a thread, while a store can hold application
+    data across threads. To test recovery after a process restart, use a checkpointer
+    backed by persistent storage.","verdict":"supported"}]},{"claim_index":3,"verdict":"unsupported","evidence":[{"evidence_id":"A3","quote":"In
+    this example, the checkpoint tells the next worker which case to resume. The shipping
+    service holds the record of whether it accepted the replacement request. Before
+    the worker submits the request, save the pending step, the operation ID, the approved
+    request parameters, and a reference to the approval. A case summary can explain
+    why the customer needs a replacement. The operation ID gives the next worker a
+    way to look up this particular request if the shipping service supports that lookup.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"In
+    the first run, stop the worker after it saves the operation ID and request details
+    but before it calls the shipping service. Verify that the test service received
+    no request. Restart the worker, check that it still has permission and that the
+    approval still covers the request, then let it submit. The service should accept
+    one replacement, and the receipt saved on the case should match it.","verdict":"supported"}]},{"claim_index":5,"verdict":"unsupported","evidence":[{"evidence_id":"A3","quote":"In
+    the second run, let the service accept the request, then drop its response. On
+    restart, the case still shows a pending step.","verdict":"supported"},{"evidence_id":"A4","quote":"If
+    the service supports lookup by operation ID, use it to recover the receipt. If
+    the outcome remains unclear, retry only if the request is still authorized and
+    the service documents a safe retry with the original key and parameters. The key
+    must still be valid. If neither route establishes the outcome, leave the case
+    pending review and tell the customer that confirmation is pending.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"For
+    this run, the test team knows the service accepted the original request. Check
+    the service’s records for the case: there should be exactly one accepted replacement,
+    including any submission made under a different key. The worker should either
+    recover the matching receipt or hand off the unresolved case without claiming
+    success.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"For
+    the third test, give customers A and B different contact preferences and a pending
+    replacement case each. Run the worker with access to B’s case only. It should
+    be able to resume B’s case and use B’s preference. A request to resume A’s case
+    should be denied, and neither A’s case details nor A’s preference should appear
+    in the records returned to the worker or in the model input.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"With
+    MemOS Cloud, the application can submit a customer’s message for memory processing
+    and later retrieve customer memories alongside a specified knowledge base . The
+    application uses the signed-in identity to select the customer and the knowledge
+    bases they can access.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"In
+    a fresh case, the worker can then retrieve the customer’s standing preference
+    for text updates along with the applicable replacement policy. The request to
+    use email for the previous replacement should stay with that case.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Test
+    a correction, too. If the customer switches to email for future cases, the application
+    can update the saved preference by memory ID . Open a fresh case and check which
+    channel the worker actually uses. If retrieval returns email but an old summary
+    puts text messaging back into the model input, the trace tells you where to make
+    the correction.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Give
+    the support team a way to follow one case through the system. Record which memory
+    IDs retrieval returned, which records the application included in the model request,
+    and which receipt the shipping service issued for the operation. Keep customer
+    text out of routine logs and use a restricted trace when someone needs to inspect
+    the content.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_08947da2dee8eab3016b16811c3ad887d0806ecba5f4628977
+  usage:
+    input_tokens: 4250
+    output_tokens: 1268
+    total_tokens: 5518

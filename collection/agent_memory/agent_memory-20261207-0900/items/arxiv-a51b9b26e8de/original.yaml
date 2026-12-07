@@ -1,0 +1,2409 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: arxiv
+  id: arxiv-a51b9b26e8de
+  kind: paper
+  url: https://arxiv.org/abs/2612.04831v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+candidate:
+  key: arxiv-a51b9b26e8de
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: 'LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise
+      AI Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.04831
+    authors:
+    - Wang, Yi
+    published_at: '2026-12-03'
+    arxiv_id: '2612.04831'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2612.04831
+    source_version: v1
+    content_hash: 424e25dea3d091bbae203d88af325f4bb8e0c48629c94fdf756937d6db4896f2
+    evidence_sha256: 8184c154ecc07b19ef43244bbfcc6a5400bad84a195b6043d88883a8a18b2fc1
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2612.04831v1; chars 1-124
+      text_sha256: 872eb0baa2849b57c2a2bc98bb3592960bdf55951e5947ae8ae32169d2627c5f
+      quote: 'Yi Wang Affiliation: Fidwell Technology (Dalian Fidwell Technology Co.,
+        Ltd.) Email: eval@longmemos.com November 28, 2026'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2612.04831v1#abstract1; chars 1-1126
+      text_sha256: 62671f789ab90c527d749574aa740f774fa088daf4da58264051b225d71bfdec
+      quote: Long-horizon enterprise AI agents must preserve evolving facts, implicit
+        user
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/html/2612.04831v1#abstract1; chars 1127-2518
+      text_sha256: 220429f2fe22899b4a19898f90aa2b1fe96efa4df90b4d60f34a84e4d1f6def3
+      quote: ''
+    - id: A4
+      section_id: S2
+      location: https://arxiv.org/html/2612.04831v1#abstract1; chars 2519-2803
+      text_sha256: f250a8f851e9644d70b2413148ff6de2ec0e174dab62cf8ccf5715b7d12d86d7
+      quote: ''
+    - id: A5
+      section_id: S3
+      location: https://arxiv.org/html/2612.04831v1#S1; chars 1-1374
+      text_sha256: cc393944fde5b72129243c5efecd1866192f60f7df2d3a4f69fd8c392b64553b
+      quote: ''
+    - id: A6
+      section_id: S3
+      location: https://arxiv.org/html/2612.04831v1#S1; chars 1375-2589
+      text_sha256: 39a197cdf327619daafb2a1185eeccfbcd13f32a9c2a0f43704ab49379ef2c46
+      quote: ''
+    - id: A7
+      section_id: S3
+      location: https://arxiv.org/html/2612.04831v1#S1; chars 2590-3144
+      text_sha256: da4ab581aeeae39c8eb9be6477d41ad6568b7a38b93dbe840a79d8bc18f01f76
+      quote: ''
+    - id: A8
+      section_id: S4
+      location: https://arxiv.org/html/2612.04831v1#S2; chars 1-754
+      text_sha256: e5bcb80bf3cd0d8a65942d5a294327ed63ab6af374b919ae74481e526f0c8c8c
+      quote: ''
+    - id: A9
+      section_id: S5
+      location: https://arxiv.org/html/2612.04831v1#S2.SS1; chars 1-1055
+      text_sha256: 3c3ec1c4d5cd18adc6be06760a40e97620e976631f69709be1946651bdbcd882
+      quote: ''
+    - id: A10
+      section_id: S6
+      location: https://arxiv.org/html/2612.04831v1#S2.SS2; chars 1-1128
+      text_sha256: 421965431270410d4e4e76544d25bfb72264cc5d7cf253e5b3e044de7f78da81
+      quote: ''
+    - id: A11
+      section_id: S7
+      location: https://arxiv.org/html/2612.04831v1#S2.SS3; chars 1-1302
+      text_sha256: 2055fee80c562885db2d5f37dbc5039f169ca16daf5c9348d594923a0fc4d06b
+      quote: ''
+    - id: A12
+      section_id: S7
+      location: https://arxiv.org/html/2612.04831v1#S2.SS3; chars 1303-1638
+      text_sha256: 58d1bd91305a4053c8f5abd231a360899767766c2c93f83155ffae35d0841bc9
+      quote: ''
+    - id: A13
+      section_id: S8
+      location: https://arxiv.org/html/2612.04831v1#S3; chars 1-1357
+      text_sha256: 1fd3fe205c9a3ce359cf3ca71c187c1988d0a509945530c0dfe6a9a586902481
+      quote: ''
+    - id: A14
+      section_id: S8
+      location: https://arxiv.org/html/2612.04831v1#S3; chars 1358-2566
+      text_sha256: 8f709f117c2d507e1e6b3bf54d04c40846b8494b925bcfc2665ccb5a097dda26
+      quote: ''
+    - id: A15
+      section_id: S8
+      location: https://arxiv.org/html/2612.04831v1#S3; chars 2567-3815
+      text_sha256: 5483ff354ee6dc829278be2220aa45e49c75c4513e9e5c8d65f355ccd60d2a84
+      quote: ''
+    - id: A16
+      section_id: S8
+      location: https://arxiv.org/html/2612.04831v1#S3; chars 3816-4028
+      text_sha256: 7ea2f58b9258840509b72b7a4481b25cdbc9958028f5dab0ebd0fddc3f04f622
+      quote: ''
+    - id: A17
+      section_id: S9
+      location: https://arxiv.org/html/2612.04831v1#S4; chars 1-1337
+      text_sha256: 270253385b280a6acb87491bf148c4dd9db75d6cbe1204c5787ce4dd649dffa2
+      quote: ''
+    - id: A18
+      section_id: S9
+      location: https://arxiv.org/html/2612.04831v1#S4; chars 1338-2682
+      text_sha256: 0a87e03f9cdabf3c9020298b7c6280d1bab8b08efac41ed6d230bff1133dc386
+      quote: ''
+    - id: A19
+      section_id: S9
+      location: https://arxiv.org/html/2612.04831v1#S4; chars 2683-2757
+      text_sha256: a88323b5ac5c1da38a2dc812272fe807e5d70fb2a34446c5c245ec98c4f84641
+      quote: ''
+    - id: A20
+      section_id: S10
+      location: https://arxiv.org/html/2612.04831v1#S4.SS1; chars 1-599
+      text_sha256: efd9f978e5d13a0af3d43c20c1901b0c4f503dcfb2fee76f23ff37850daf8536
+      quote: ''
+    - id: A21
+      section_id: S11
+      location: https://arxiv.org/html/2612.04831v1#S4.SS2; chars 1-1333
+      text_sha256: d0b321838315e414c976ce470d599a5b3bf8f3589edc544cc51786d88d9e4df0
+      quote: ''
+    - id: A22
+      section_id: S11
+      location: https://arxiv.org/html/2612.04831v1#S4.SS2; chars 1334-1777
+      text_sha256: a8a2ae5c5b9c6f2704bd879ebb821d265eb32d940d9a60293d20751da553ddf0
+      quote: ''
+    - id: A23
+      section_id: S12
+      location: https://arxiv.org/html/2612.04831v1#S4.SS3; chars 1-1376
+      text_sha256: fc83f6c55635f67625b28b6548e2b4429dacdabd51943ef843d2863059bc453b
+      quote: ''
+    - id: A24
+      section_id: S12
+      location: https://arxiv.org/html/2612.04831v1#S4.SS3; chars 1377-2574
+      text_sha256: f581213bc8043819c0604d9043075673d96c4f2ef4140044f1198b8b73c8016a
+      quote: ''
+    - id: A25
+      section_id: S13
+      location: https://arxiv.org/html/2612.04831v1#S4.SS4; chars 1-874
+      text_sha256: 3c5c04934b26f2a93b856071e272d5f502bb11663c76593841bafdd341a0659f
+      quote: ''
+    - id: A26
+      section_id: S14
+      location: https://arxiv.org/html/2612.04831v1#S5.SS1; chars 1-1400
+      text_sha256: 0d1f6613e07a2147a2594adadf916defd76cc5ebcc3e12e0646acd5f7b269be5
+      quote: ''
+    - id: A27
+      section_id: S14
+      location: https://arxiv.org/html/2612.04831v1#S5.SS1; chars 1401-1856
+      text_sha256: fc4a5419a3697f5ed8a62ea7d03f87c0b20d8fb1ae3efeeab6a865e68b0c567e
+      quote: ''
+    - id: A28
+      section_id: S15
+      location: https://arxiv.org/html/2612.04831v1#S5.SS2; chars 1-1323
+      text_sha256: 903101175af21529db569d82527bed2317db40b44a7a6f9bec82763999bce0d6
+      quote: ''
+    - id: A29
+      section_id: S15
+      location: https://arxiv.org/html/2612.04831v1#S5.SS2; chars 1324-2065
+      text_sha256: bda84b04f6e5b2f68f1dac161c0658fe6af3ae607c2e84b919c8e4d0f4d6a366
+      quote: ''
+    - id: A30
+      section_id: S16
+      location: https://arxiv.org/html/2612.04831v1#S6; chars 1-1385
+      text_sha256: 840083eeda329cbd4a425322a87617f75138cdfafebb9e73caf26b553913fcea
+      quote: ''
+    - id: A31
+      section_id: S16
+      location: https://arxiv.org/html/2612.04831v1#S6; chars 1386-1770
+      text_sha256: 11dc3a9812c1b3d29a2501a970d8da42efaab9bb5115adb5bb66e375860bf49e
+      quote: ''
+    - id: A32
+      section_id: S17
+      location: https://arxiv.org/html/2612.04831v1#S6.SS0.SSS0.Px1; chars 1-820
+      text_sha256: 2f284bb59befb0e204b63d87040fc9a90e86e388f067b04fd95c9d7f00a93ea6
+      quote: ''
+    - id: A33
+      section_id: S18
+      location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px1; chars 1-392
+      text_sha256: 79d5c54d68ab358e2169a22fa6e06356ee53a6e5d304faae7e2b1f63d1dccdec
+      quote: ''
+    - id: A34
+      section_id: S19
+      location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px2; chars 1-605
+      text_sha256: 0617b40929acb54eced85cafa3f5c68d723953fdb6437cb3f2a855e885dcb0db
+      quote: ''
+    - id: A35
+      section_id: S20
+      location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px3; chars 1-433
+      text_sha256: 96e0ecc15ff177f9368e4d81f094b62d4f066ff513dbcb8b704794ac06250943
+      quote: ''
+    - id: A36
+      section_id: S21
+      location: https://arxiv.org/html/2612.04831v1#S8; chars 1-1169
+      text_sha256: e78603fbba5bb5dfafb656d820039febd06aeb0b01fbe554250bc97adbb085e3
+      quote: ''
+    abstract_content_hash: 3aca14b9d25b3935c4403be8160c9ecd31505029a67092e7c361cfc0dcc7b495
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2612.04831v1
+    sections:
+    - id: S1
+      title: 'LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise
+        AI Agents A Single-Executable, Verifiable Memory Operating System Evaluated
+        Across Five Public Benchmarks (10,957 Dataset–Item Evaluations)'
+      location: https://arxiv.org/html/2612.04831v1
+      total_chars: 124
+      selected_chars: 124
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2612.04831v1#abstract1
+      total_chars: 2803
+      selected_chars: 2803
+    - id: S3
+      title: 1 Introduction
+      location: https://arxiv.org/html/2612.04831v1#S1
+      total_chars: 3144
+      selected_chars: 3144
+    - id: S4
+      title: 2 System Architecture and Design Principles
+      location: https://arxiv.org/html/2612.04831v1#S2
+      total_chars: 754
+      selected_chars: 754
+    - id: S5
+      title: 2.1 Zero-LLM-Write Immutable Truth Ledger
+      location: https://arxiv.org/html/2612.04831v1#S2.SS1
+      total_chars: 1055
+      selected_chars: 1055
+    - id: S6
+      title: 2.2 Multi-Path Deterministic Retrieval and Version Chains
+      location: https://arxiv.org/html/2612.04831v1#S2.SS2
+      total_chars: 1128
+      selected_chars: 1128
+    - id: S7
+      title: 2.3 UAMP v0.2.0 Data Plane and Enterprise Isolation
+      location: https://arxiv.org/html/2612.04831v1#S2.SS3
+      total_chars: 1638
+      selected_chars: 1638
+    - id: S8
+      title: 3 Evaluation Methodology and Audit Protocol
+      location: https://arxiv.org/html/2612.04831v1#S3
+      total_chars: 4028
+      selected_chars: 4028
+    - id: S9
+      title: 4 Main Results Across Five Benchmarks
+      location: https://arxiv.org/html/2612.04831v1#S4
+      total_chars: 2757
+      selected_chars: 2757
+    - id: S10
+      title: '4.1 LongMemEval-S and LongMemEval-M: Accuracy by History Length'
+      location: https://arxiv.org/html/2612.04831v1#S4.SS1
+      total_chars: 599
+      selected_chars: 599
+    - id: S11
+      title: '4.2 PersonaMem-v2 128k: Score Distribution and Slice Analysis'
+      location: https://arxiv.org/html/2612.04831v1#S4.SS2
+      total_chars: 1777
+      selected_chars: 1777
+    - id: S12
+      title: '4.3 MemoryAgentBench (2,071 Items): All Aggregation Conventions'
+      location: https://arxiv.org/html/2612.04831v1#S4.SS3
+      total_chars: 2574
+      selected_chars: 2574
+    - id: S13
+      title: 4.4 LoCoMo and BEAM (1M and 10M Subsets)
+      location: https://arxiv.org/html/2612.04831v1#S4.SS4
+      total_chars: 874
+      selected_chars: 874
+    - id: S14
+      title: 5.1 Physical Footprint Separated by Build and Workload
+      location: https://arxiv.org/html/2612.04831v1#S5.SS1
+      total_chars: 1856
+      selected_chars: 1856
+    - id: S15
+      title: 5.2 Reader Sensitivity on 225 Paired Items (AB-225)
+      location: https://arxiv.org/html/2612.04831v1#S5.SS2
+      total_chars: 2065
+      selected_chars: 2065
+    - id: S16
+      title: 6 Diagnostic Failure Analysis and Limitations
+      location: https://arxiv.org/html/2612.04831v1#S6
+      total_chars: 1770
+      selected_chars: 1770
+    - id: S17
+      title: Paired Recall-Depth Coverage Replay ( K=20\to 50\to 100 ).
+      location: https://arxiv.org/html/2612.04831v1#S6.SS0.SSS0.Px1
+      total_chars: 820
+      selected_chars: 820
+    - id: S18
+      title: Write-Time LLM Extraction and Temporal Graph Frameworks.
+      location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px1
+      total_chars: 392
+      selected_chars: 392
+    - id: S19
+      title: Agentic Multi-Turn Retrieval and Sparse Long-Context Methods.
+      location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px2
+      total_chars: 605
+      selected_chars: 605
+    - id: S20
+      title: Long-Horizon Evaluation Benchmarks.
+      location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px3
+      total_chars: 433
+      selected_chars: 433
+    - id: S21
+      title: 8 Conclusion
+      location: https://arxiv.org/html/2612.04831v1#S8
+      total_chars: 1169
+      selected_chars: 1169
+    total_chars: 32365
+    selected_chars: 32365
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2612.04831
+  - url:https://arxiv.org/abs/2612.04831
+  source_id: paper-349401ae-2396-4eb9-baa0-710642faecfe
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 424e25dea3d091bbae203d88af325f4bb8e0c48629c94fdf756937d6db4896f2
+  metadata_hash: 922d7a5157ba330937f3d018ae8dd33eec9eb714d245b751974f5e748142167f
+  upstream_updated_at: '2026-12-03'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2612.04831v1
+    status: success
+    reason: extracted
+material: "[S1] LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise\
+  \ AI Agents A Single-Executable, Verifiable Memory Operating System Evaluated Across\
+  \ Five Public Benchmarks (10,957 Dataset–Item Evaluations) (https://arxiv.org/html/2612.04831v1)\n\
+  A1: Yi Wang\n\nAffiliation: Fidwell Technology (Dalian Fidwell Technology Co., Ltd.)\n\
+  \nEmail: eval@longmemos.com\n\nNovember 28, 2026\n[S2] Abstract (https://arxiv.org/html/2612.04831v1#abstract1)\n\
+  A2: Long-horizon enterprise AI agents must preserve evolving facts, implicit user\
+  \ preferences, and policy revisions across extended multi-session histories. Many\
+  \ existing agent memory pipelines invoke Large Language Models (LLMs) and dense\
+  \ embedding models during ingestion to extract atomic facts, build graphs, or rewrite\
+  \ summaries. In enterprise settings, write-time model invocation adds per-turn inference\
+  \ charges, couples write availability to model endpoints, and can obscure verbatim\
+  \ provenance when summaries are repeatedly rewritten.\n\nWe present LongMemOS, a\
+  \ single-executable Rust deterministic memory operating system built around a zero-LLM,\
+  \ zero-learned-embedding write path. Incoming turns are persisted offline into an\
+  \ encrypted, append-only local store partitioned at 32 KiB UTF-8 character boundaries,\
+  \ paired with server-assigned monotonic sequence numbers, SHA-256 digest verification\
+  \ interfaces, and an embedded lightweight graph index. Conflict tracking and multi-path\
+  \ retrieval are decoupled from critical-path writes via explicit supersedes version\
+  \ chains and optional off-path asynchronous consolidation.\n\n\nA3: Using a single\
+  \ frozen engine binary (SHA-256: 6fe5dc92...), we report system-level results across\
+  \ five public benchmarks spanning six evaluation sets and 10,957 dataset–item evaluations\
+  \ (reusing the 500 LongMemEval item IDs across S and M): 95.40% on LongMemEval-S\
+  \ (477/500), 92.40% on LongMemEval-M (462/500), 92.86% on LoCoMo Cat 1–4 (1,430/1,540;\
+  \ Cat 5: 65.02%, 290/446), 71.22% pass rate on BEAM 1M and 10M subsets (641/900;\
+  \ mean rubric score 65.24%), 75.92% mean score (80.36% pass rate, 65.42% scoring\
+  \ \\geq 0.9 ) on PersonaMem-v2 128k (5,000 open-ended items), and 75.92% micro-average\
+  \ (66.96% four-capability item-pooled; 64.75% paper subtask-grouped at R@10; 63.67%\
+  \ five-bucket pooled; 63.64% R@5 sensitivity; 91.00% CR-SH; 10.00% CR-MH) on MemoryAgentBench\
+  \ (2,071 items). Historical measurements for frozen engine 6fe5dc92 report a 167\
+  \ ms cold start, \\sim 75 MB typical resident memory (47.1 MiB observed floor),\
+  \ and \\sim 195 MB peak memory on BEAM-10M, with USD 0 in write-time model charges.\
+  \ Separate v2.1 enterprise release tests measured median cold starts of 40.3 ms\
+  \ on Linux/WSL2 (5.97 MB idle VmRSS, receipt units) and 59.3 ms on Windows NTFS\
+  \ (8.33 MiB working set). We release the 10,957-record sanitized judgment kit [12],\
+  \ offline verifier, and Unified Agent Memory Protocol (UAMP v0.2.0) specification\
+  \ [7], alongside a diagnostic analysis of selected failure slices.11\n\n1\n\n\n\
+  A4: Public Audit Kit: https://github.com/LongmemOS/longmemos-benchmarks and https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks.\
+  \ UAMP v0.2.0 Specification & SDKs: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0.\
+  \ Blind 72-hour credential inquiries: eval@longmemos.com.\n[S3] 1 Introduction (https://arxiv.org/html/2612.04831v1#S1)\n\
+  A5: As AI agents move from short-lived chat sessions to persistent enterprise workflows\
+  \ across engineering, compliance, industrial operations, and customer support, long-term\
+  \ memory has become a core systems challenge. Extending model context windows alone\
+  \ does not resolve long-horizon memory: long prompts incur substantial inference\
+  \ latency and cost, and models exhibit position-dependent degradation such as “lost\
+  \ in the middle” [6]. Meanwhile, ad-hoc local note files struggle when multi-month\
+  \ histories accumulate concurrent writers, access boundaries, and multi-round specification\
+  \ overrides.\n\nSeveral agent memory frameworks—including Mem0 [2], Zep/Graphiti\
+  \ [9], and agentic topic-document architectures such as Infini Memory [4]—invoke\
+  \ LLMs or dense embedding models during ingestion or retrieval loops to extract\
+  \ facts, maintain temporal graphs, or update topic documents. For regulated or offline\
+  \ enterprise deployments, write-time model dependency introduces four practical\
+  \ tensions:\n\n1.\n\nWrite-Time Model Cost and Coupling: Invoking extraction LLMs\
+  \ or embedding services on every turn adds ongoing inference charges and ties write\
+  \ availability to external or GPU-backed model endpoints.\n\n2.\n\nLossy Iterative\
+  \ Rewriting: Repeatedly compressing prior turns into mutable summaries can drop\
+  \ negative constraints, exact numerical thresholds, or minority exceptions.\n\n\
+  3.\n\n\nA6: Deployment Footprint: Multi-service stacks combining external vector\
+  \ stores, graph databases, and worker processes increase operational complexity\
+  \ and memory requirements on constrained edge or branch hosts.\n\n4.\n\nAuditability\
+  \ and Access Boundaries: Regulated workflows require local data residency, organizational\
+  \ access scoping, and the ability to verify whether recalled text matches an immutable\
+  \ stored record.\n\nWe present LongMemOS, a single-executable Rust memory operating\
+  \ system designed around write-path separation and deterministic local indexing.\
+  \ Our contributions are fourfold:\n\n•\n\nZero-LLM-Write Architecture: We separate\
+  \ append-only, deterministic ingestion (zero write-time LLM calls, zero learned\
+  \ embeddings, zero network calls) from multi-path deterministic retrieval, explicit\
+  \ supersedes version chains, and optional off-path asynchronous consolidation (Section\
+  \ 2).\n\n•\n\nUnified Agent Memory Protocol (UAMP v0.2.0) and Enterprise Isolation:\
+  \ We specify an open Data Plane (/v2/memories/*) with hierarchical Scope URI pre-filtering,\
+  \ atomic idempotency, strong commit visibility, and offline Ed25519 license domain\
+  \ isolation, physically separated from an administrative Control Plane (Section\
+  \ 2).\n\n•\n\n\nA7: Recomputable Five-Benchmark Evaluation (10,957 Evaluations):\
+  \ We evaluate a single frozen engine digest across six benchmark sets (Section 4),\
+  \ report per-benchmark execution and judging metadata explicitly (Section 3), and\
+  \ publish all 10,957 sanitized judgments for offline recomputation [12].\n\n•\n\n\
+  Diagnostic Failure Analysis: We examine 1,638 unique failure/partial-loss items\
+  \ across six targeted slices and a paired recall-depth replay ( K\\in\\{20,50,100\\\
+  } ), separating observed dossier/literal-match counts from unmeasured causal hypotheses\
+  \ (Section 6).\n[S4] 2 System Architecture and Design Principles (https://arxiv.org/html/2612.04831v1#S2)\n\
+  A8: LongMemOS adopts a database-style separation between a lean core engine (mb-server)\
+  \ serving agent runtimes over the open UAMP v0.2.0 Data Plane (/v2/memories/*) and\
+  \ an optional management studio (lmos-studio) communicating exclusively over an\
+  \ isolated Control Plane (/admin/v1/*). Stopping the management console does not\
+  \ interrupt live agent ingestion or recall. Figure 1 summarizes the architecture.\n\
+  \nFigure 1: Architecture of LongMemOS. The write path executes deterministic, zero-LLM,\
+  \ zero-embedding local ingestion into an encrypted append-only store with UTF-8\
+  \ byte-span anchors and SHA-256 digest checks. Multi-path retrieval, version resolution,\
+  \ and isolated control-plane management operate without routing data-plane traffic\
+  \ through the studio.\n[S5] 2.1 Zero-LLM-Write Immutable Truth Ledger (https://arxiv.org/html/2612.04831v1#S2.SS1)\n\
+  A9: Production agent memory cannot rely on an LLM probabilistically deciding when\
+  \ to call a memory tool. On every POST /v2/memories/ingest request, LongMemOS executes\
+  \ zero LLM calls, zero learned embedding computations, and zero outbound network\
+  \ calls.\n\nIncoming UTF-8 payloads are stored verbatim in an encrypted append-only\
+  \ local ledger. Payloads exceeding 32 KiB are split strictly on UTF-8 character\
+  \ boundaries so multi-byte CJK or Unicode code points are never corrupted. Each\
+  \ committed event receives a server-assigned monotonic logical sequence number and\
+  \ UTC commit timestamp, insulating event ordering from multi-host client clock drift.\n\
+  \nTo support evidence integrity checks, the UAMP v0.2.0 POST /v2/memories/verify\
+  \ interface accepts an event identifier, optional UTF-8 byte span [a,b) , and an\
+  \ independently retained expected_sha256 digest, reading the exact immutable bytes\
+  \ from storage and returning recomputed_sha256 and a boolean match verdict. Any\
+  \ byte-level alteration between commit and verification is detected against the\
+  \ retained digest.\n[S6] 2.2 Multi-Path Deterministic Retrieval and Version Chains\
+  \ (https://arxiv.org/html/2612.04831v1#S2.SS2)\nA10: Rather than destructively overwriting\
+  \ historical entries at write time, LongMemOS retains prior versions and resolves\
+  \ active truth at query and consolidation time:\n\n•\n\nMandatory Pre-Filtering:\
+  \ Prior to candidate scoring or graph traversal, queries filter strictly by authorized\
+  \ read_scopes, ABAC classification ceilings (public < internal < confidential <\
+  \ restricted), and optional Time-Travel snapshot timestamps (as_of).\n\n•\n\nMulti-Path\
+  \ Deterministic Hybrid Retrieval: The local query engine combines lexical-morphological\
+  \ matching, deterministic structural anchors from an embedded lightweight graph\
+  \ index, offline cross-lingual concept bridging, and temporal neighborhood signals.\
+  \ An optional semantic plugin interface is retained without altering the zero-dependency\
+  \ default path.\n\n•\n\nExplicit supersedes Chains and Async Consolidation: Policy\
+  \ or fact revisions are linked via explicit supersedes edges separating Active records\
+  \ from Superseded history while preserving Time-Travel auditability. Cross-session\
+  \ consolidation can optionally run asynchronously during off-peak windows (Deep-Dream),\
+  \ off the critical write path.\n[S7] 2.3 UAMP v0.2.0 Data Plane and Enterprise Isolation\
+  \ (https://arxiv.org/html/2612.04831v1#S2.SS3)\nA11: LongMemOS exposes the open\
+  \ Unified Agent Memory Protocol (UAMP v0.2.0) [7] with three practical integration\
+  \ options: (L0) a transparent reverse proxy (lmos-proxy) supporting OpenAI and Anthropic\
+  \ streaming SSE via BASE_URL redirection; (L1) an MCP server adapter (lmos-mcp,\
+  \ stdio/SSE); and (L2) lightweight Python and TypeScript Thin SDKs.\n\nFor multi-agent\
+  \ consistency, UAMP v0.2.0 defines atomic Idempotency-Key handling (replaying cached\
+  \ receipts on duplicate retries and returning HTTP 409 on tampered payload conflicts)\
+  \ and strong commit visibility (X-LMOS-Consistency: strong): an acknowledged write\
+  \ is immediately visible to an authorized subsequent recall against the same committed\
+  \ store.\n\nEnterprise access control uses hierarchical Scope URIs (e.g., org:acme/branch:tokyo/dept:ops\
+  \ or org:acme/proj:alpha) with Write-Single / Read-Merge rules validated offline\
+  \ via OIDC/JWKS Scoped JWTs. Enterprise builds enforce offline Ed25519 licensing\
+  \ without network activation, binding customer-held root keys ( K_{\\text{cust}}\
+  \ ) to a cryptographic license domain identifier ( d ) and domain salt ( \\sigma_{d}\
+  \ ) via HKDF-SHA256:\n\nK_{\\text{eff}}=\\mathrm{HKDF\\text{-}SHA256}(K_{\\text{cust}},\\\
+  ,\\sigma_{d},\\,d),\n\n(1)\n\nand binding d as AEAD associated data on vault headers\
+  \ and encrypted snapshots (.lmosbak).\nA12:  Within the tested vault and .lmosbak\
+  \ paths, a single license supports unlimited offline nodes and cross-node recovery\
+  \ within the same customer domain while rejecting cross-license snapshot restoration\
+  \ or wrong-key vault mounting. Optional per-scope sub-keys support targeted cryptographic\
+  \ erasure (Crypto-Shredding) for retired scopes.\n[S8] 3 Evaluation Methodology\
+  \ and Audit Protocol (https://arxiv.org/html/2612.04831v1#S3)\nA13: To ensure reproducible\
+  \ system-level evaluation across five distinct benchmarks, we enforce four audit\
+  \ practices:\n\nTable 1: Per-benchmark evaluation configuration. Execution revisions\
+  \ are taken from the archived benchmark matrix. The published run locks record the\
+  \ engine digest, Reader IDs, and configured LLM judge. Item-level judge counts are\
+  \ computed from the published judgments [12]. All six sets share the engine SHA-256\
+  \ prefix 6fe5dc92.\n\nBenchmark\n\nExec. Commit\n\nReader Model ID (Run Lock)\n\n\
+  Item-Level Judge Distribution\n\nLongMemEval (S, M)\n\nd186fe63\n\ndeepseek-v4-1-flash-261017\n\
+  \ngpt-4o-2024-08-06 ( \\times 1,000)\n\nLoCoMo\n\n266a89e5\n\ndeepseek-v4.1-flash-1017\n\
+  \ngpt-4o-2024-08-06 ( \\times 1,986)\n\nBEAM (1M, 10M)\n\n3019b3df\n\ndeepseek-v4.1-flash-1017\n\
+  \ngpt-4o-2024-08-06 ( \\times 900)\n\nPersonaMem-v2 128k\n\nf82705d8\n\ndeepseek-v4.1-flash-1017\n\
+  \ngpt-4o-2024-08-06 ( \\times 5,000)\n\nMemoryAgentBench\n\ndf6f14c8\n\ndeepseek-v4.1-flash-1017\n\
+  \ndeterministic ( \\times 1,671); gpt-4o-2024-08-06 ( \\times 400)\n\n1.\n\nShared\
+  \ Frozen Engine Digest: All six evaluation sets record the identical frozen engine\
+  \ SHA-256 digest: 6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba.\
+  \ The later repository freeze tag freeze-261124benchmark points to commit 7fdd7416,\
+  \ while per-benchmark execution harness revisions and literal Reader IDs are documented\
+  \ verbatim in Table 1.\nA14:  (Note: LongMemEval logs record the literal vendor\
+  \ ID deepseek-v4-1-flash-261017, whereas the other four benchmarks record deepseek-v4.1-flash-1017;\
+  \ provider-side alias equivalence is not separately proven in the lock files.) Across\
+  \ all 10,957 evaluations, 9,286 items were scored by gpt-4o-2024-08-06 and 1,671\
+  \ MemoryAgentBench items used deterministic official metrics.\n\n2.\n\nAnti-Leakage\
+  \ Guardrails: Ingestion, indexing, retrieval, and selection paths are engineered\
+  \ to exclude oracle fields (answer, expected_answer, has_answer, answer_session_ids,\
+  \ judge_verdict) and to keep internal event IDs corpus-neutral. On PersonaMem-v2\
+  \ 128k, project preflight and run receipts record stripping all 200 role=system\
+  \ persona profile headers prior to ingestion in accordance with the RAG evaluation\
+  \ protocol [5].\n\n3.\n\nOffline Verifiability of Published Judgments: All 10,957\
+  \ sanitized predictions, item-level judge scores, and manifests are published [12]\
+  \ with an offline verifier (python -I verify_public_kit.py; manifest SHA256SUMS.txt\
+  \ digest faa2b703...). We explicitly distinguish offline verification of published\
+  \ judgments and aggregate scores from independent replay of unpublished raw prompt\
+  \ transcripts.\n\n4.\n\n\nA15: Operational Hygiene Disclosures: Three provenance\
+  \ facts are reported transparently: (i) 719 of 10,957 published prediction lines\
+  \ (6.56%, 1,347 localized lexical spans) carry conservative [redacted] masks applied\
+  \ to free-text answers. Across the three runs cross-checked against private cold-archive\
+  \ records (BEAM, PersonaMem-v2, MemoryAgentBench; 7,971 items), item_id, primary\
+  \ scores, and verdicts matched identically, and text changes coincided with the\
+  \ masked rows; during public export, the 1,671 deterministic MemoryAgentBench items\
+  \ (stored as raw JSON null under eval_kind=deterministic) were normalized to judge_model=\"\
+  deterministic\"; (ii) across the PersonaMem-v2 and MemoryAgentBench cold ledgers,\
+  \ 59,197 sequential records (43,969 + 15,228) verified against all 177,591 per-row\
+  \ request and response SHA-256 digests (per-line digests with contiguous sequence\
+  \ numbers; no cross-row hash chain). Three attempts ended with no recorded response\
+  \ bytes (1 in PersonaMem-v2, 2 in MemoryAgentBench); each authorized retry returned\
+  \ HTTP 200; (iii) recorded token usage across all 5,600 successful Stage-J calls\
+  \ (4,502,455 input and 1,635,387 output tokens) corresponds to USD 27.61 at the\
+  \ run’s accounting rates (USD 2.50 / USD 10.00 per 1M tokens).\nA16:  For third-party\
+  \ blind testing, reviewers may request a 72-hour evaluation credential via eval@longmemos.com;\
+  \ the protocol version and engine digest of the allocated endpoint are confirmed\
+  \ in the issuance receipt.\n[S9] 4 Main Results Across Five Benchmarks (https://arxiv.org/html/2612.04831v1#S4)\n\
+  A17: Table 2 summarizes LongMemOS’s recomputed system-level results across all six\
+  \ evaluation sets totaling 10,957 dataset–item evaluations. For contextual orientation,\
+  \ Table 3 lists published system-level reference results from original papers under\
+  \ their own readers, metrics, and aggregation conventions; we did not rerun external\
+  \ systems under a shared protocol and do not assert controlled head-to-head dominance\
+  \ across mismatched protocols.\n\nTable 2: Recomputed system-level results of LongMemOS\
+  \ across six evaluation sets (10,957 dataset–item evaluations; LongMemEval-S and\
+  \ M reuse the same 500 item IDs). Per-benchmark execution commits, Reader IDs, and\
+  \ judges are listed in Table 1.\n\nEvaluation Set\n\nRecords\n\nRecomputed Results\
+  \ (Verified Offline from Published Kit)\n\nLongMemEval-S [13]\n\n500\n\n477/500\
+  \ (95.40% accuracy)\n\nLongMemEval-M [13]\n\n500\n\n462/500 (92.40% accuracy)\n\n\
+  LoCoMo (Full) [8]\n\n1,986\n\nOverall 1,720/1,986 (86.61%); Cat 1–4: 1,430/1,540\
+  \ (92.86%); Cat 5: 290/446 (65.02%)\n\nBEAM (1M & 10M subsets) [10]\n\n900\n\n45\
+  \ conversations: 641/900 (71.22% pass; mean rubric 65.24%); 1M (700): 73.86% pass\
+  \ / 67.56% mean; 10M (200): 62.00% pass / 57.13% mean\n\nPersonaMem-v2 128k [5]\n\
+  \n5,000\n\nOpen-ended mean 75.92%; pass ( \\geq 0.5 ) 4,018/5,000 (80.36%); high-scoring\
+  \ ( \\geq 0.9 ) 3,271/5,000 (65.42%)\n\nMemoryAgentBench (Full) [3]\n\n2,071\n\n\
+  \nA18: Micro-avg 75.9210%; pass 1,579/2,071 (76.24%); CR-SH 91/100 (91.00%); CR-MH\
+  \ 10/100 (10.00%); full aggregations in Table 4\n\nTotal Audited\n\n10,957\n\nAll\
+  \ 10,957 published judgments and aggregate scores verified offline [12]\n\nTable\
+  \ 3: Published system-level reference results from original papers (different readers,\
+  \ prompts, and aggregation conventions; not rerun under a shared protocol).\n\n\
+  Benchmark\n\nReference System\n\nSource\n\nReported Original Metric, Protocol &\
+  \ Scope\n\nLongMemEval-S\n\nGPT-4o Full-Context\n\n[13] (Fig. 3b)\n\n60.6% without\
+  \ Chain-of-Note; 64.0% with Chain-of-Note\n\nLongMemEval-S\n\nZep (GPT-4o)\n\n[9]\n\
+  \n71.2% (vs. 60.2% GPT-4o baseline in same study)\n\nLongMemEval (500k)\n\nDS-V4\
+  \ / FM-DS-V4\n\n[11] (Table 1)\n\n39.3% (DS-V4) and 40.2% (FM-DS-V4) at 500k context\n\
+  \nPersonaMem-v2 128k\n\nPreCoMem (GPT-4.1)\n\n[14] (Fig. 3e/f)\n\n67.84% open-ended\
+  \ score at 128k context\n\nPersonaMem-v2\n\nGPT-5-Chat\n\n[5]\n\n46.2% open-ended\
+  \ (45.6% MCQ in original study)\n\nMemoryAgentBench\n\nGPT-5-mini Full-Ctx\n\n[3]\
+  \ (v4, Table 3)\n\n60.6% overall; 28.0% FC-MH (Hu et al. v2/v3 max FC-MH: 7.0%)\n\
+  \nMemoryAgentBench\n\nGPT-4o / Mem0\n\n[3] (v4)\n\nCR-SH: 60.0% (GPT-4o Full-Ctx),\
+  \ 18.0% (Mem0; 25.0% in [4])\n\nMemoryAgentBench\n\nInfini Memory-A\n\n[4] (Table\
+  \ 1)\n\n64.7% overall (GPT-5-mini, up to 7 turns, R@5); FC-SH 81.0%; FC-MH 35.0%\n\
+  \nMemoryAgentBench\n\nRaw-RAG / MemMachine\n\n[1] (Table 4)\n\n\nA19: 53.41% (Raw-RAG)\
+  \ and 42.05% (MemMachine) on 2,071 items (DeepSeek-V4-Flash)\n[S10] 4.1 LongMemEval-S\
+  \ and LongMemEval-M: Accuracy by History Length (https://arxiv.org/html/2612.04831v1#S4.SS1)\n\
+  A20: Across LongMemEval [13], LongMemOS achieves 95.40% (477/500) on LongMemEval-S\
+  \ (approximate scale \\sim 115k tokens per instance) and 92.40% (462/500) on LongMemEval-M\
+  \ (approximate scale \\sim 1.5M tokens per instance)—a 3.00 percentage-point decrease\
+  \ across an approximately 13 \\times increase in history length on the same 500\
+  \ item IDs. Because benchmark evaluations vary substantially with context truncation,\
+  \ prompting (e.g., Chain-of-Note), and reader choice [13, 11], our 92.40% result\
+  \ is reported strictly on the full canonical 500-question LongMemEval-M corpus without\
+  \ oracle session injection.\n[S11] 4.2 PersonaMem-v2 128k: Score Distribution and\
+  \ Slice Analysis (https://arxiv.org/html/2612.04831v1#S4.SS2)\nA21: On PersonaMem-v2\
+  \ 128k [5] (5,000 open-ended questions), LongMemOS achieves a mean score of 75.92%\
+  \ (3,796.0/5,000) and a pass rate ( \\geq 0.5 ) of 80.36% (4,018/5,000). Because\
+  \ the official open-ended rubric assigns 11 discrete score levels ( 0.0,0.1,\\dots,1.0\
+  \ ), Figure 2 displays the verified six-bucket distribution across all 5,000 items.\
+  \ Only 4.88% (244/5,000) of items receive the borderline score of 0.5, whereas 65.42%\
+  \ (3,271/5,000) achieve high scores \\geq 0.9 (35.10% at 1.0 and 30.32% at 0.9),\
+  \ and 69.66% (3,483/5,000) score \\geq 0.8 .\n\nWithin the 128k split, Figure 3(a)\
+  \ contrasts key question slices. Across the four category.distance evidence-distance\
+  \ bins, mean scores are 75.70% ( 0\\text{--}32\\text{k} , n=1,047 ), 75.23% ( 32\\\
+  text{--}64\\text{k} , n=1,521 ), 76.63% ( 64\\text{--}96\\text{k} , n=1,589 ), and\
+  \ 76.10% ( 96\\text{k}+ , n=843 ), showing no monotonic drop at the longest evidence\
+  \ distances. Between preference-update groups, updated items (updated=True) average\
+  \ 80.27% ( n=1,047 ) versus 74.77% ( n=3,953 ) for static items (updated=False),\
+  \ a difference of +5.50 pp across distinct question subsets. Two relatively weaker\
+  \ slices are neutral_preferences (68.22%, n=858 ) and knowledge_query (68.40%, n=824\
+  \ ).\n\nFigure 2: Verified distribution of 11 discrete judge score levels on PersonaMem-v2\
+  \ 128k ( N=5,000 ).\nA22:  High-scoring items (judge score \\geq 0.9 ) represent\
+  \ 65.42% of all evaluations, whereas borderline 0.5 items represent 4.88%.\n\nFigure\
+  \ 3: (a) LongMemEval binary accuracy by history length alongside PersonaMem-v2 128k\
+  \ 11-level mean scores across evidence-distance and update slices. (b) Reported\
+  \ memory footprints grouped by build and workload profile (exact units annotated\
+  \ on bars; *Linux/WSL2 server 5.97 MB uses receipt proc_vmrss_mb units).\n[S12]\
+  \ 4.3 MemoryAgentBench (2,071 Items): All Aggregation Conventions (https://arxiv.org/html/2612.04831v1#S4.SS3)\n\
+  A23: MemoryAgentBench [3] spans 14 sub-sources across four competency areas: Accurate\
+  \ Retrieval (AR, n=1,000 ), Test-Time Learning (TTL, n=700 ), Long-Range Understanding\
+  \ (LRU, n=171 ), and Conflict Resolution (CR-SH n=100 , CR-MH n=100 ). Because studies\
+  \ aggregate these 14 sub-sources differently, Table 4 reports all five matrix aggregations\
+  \ plus the Recall@5 cutoff sensitivity, and Figure 4 displays all 14 sub-sources\
+  \ using published primary metrics (recsys_redial at R@10 = 23.00%, with R@5 = 14.08%\
+  \ noted alongside). For reference, an unweighted arithmetic mean across all 14 sub-sources\
+  \ directly yields 75.6112%.\n\nTable 4: Full-suite MemoryAgentBench ( N=2,071 )\
+  \ across all five matrix aggregation formulas and the R@5 cutoff sensitivity.\n\n\
+  Aggregation Formula ( N=2,071 )\n\nScore\n\nMicro-average across all 2,071 items\n\
+  \n75.9210%\n\nEqual capabilities; equal sources within each cap\n\n70.4529%\n\n\
+  Equal capabilities; item-pooled within each cap\n\n66.9565%\n\nPaper subtask-grouped\
+  \ (ReDial@10)\n\n64.7529%\n\nFive pooled buckets (CR-SH & CR-MH separate)\n\n63.6652%\n\
+  \nCutoff sensitivity: Paper grouped w/ ReDial@5\n\n63.6383%\n\nFigure 4: Per-source\
+  \ primary metric scores across all 14 canonical MemoryAgentBench sub-sources ( N=2,071\
+  \ ). recsys_redial is plotted at its primary R@10 score (23.00%) with its R@5 cutoff\
+  \ sensitivity (14.08%) annotated.\n\nThree observations merit explicit note:\n\n\
+  •\n\n\nA24: Single-hop conflict resolution (CR-SH): LongMemOS scores 91.00% SubEM\
+  \ (91/100; 90.00% EM, 90.33% token F1) on factconsolidation_sh_262k. Published system-level\
+  \ references on this split include 60.0% for GPT-4o full-context and 18.0% for Mem0\
+  \ in Hu et al. [3] (25.0% for Mem0 and 81.0% for Infini Memory-A in Ji et al. [4]).\n\
+  \n•\n\nMulti-hop conflict resolution (CR-MH): LongMemOS scores 10.00% SubEM (10/100;\
+  \ 10.00% EM, 11.45% token F1). For historical context, the highest reported score\
+  \ in Hu et al. v2/v3 (22 evaluated rows) was 7.0%; later system-level reports include\
+  \ 28.0% for GPT-5-mini in Hu et al. v4 (Table 3) [3] and 35.0% for Infini Memory-A\
+  \ in Ji et al. (Table 1) [4]. Multi-hop conflict resolution remains a clear limitation\
+  \ of our frozen binary (Section 6).\n\n•\n\nRecall@5 cutoff sensitivity: Recomputing\
+  \ recsys_redial_full strictly at R@5 (14.0833% vs. 23.00% at R@10) yields 63.6383%\
+  \ under the paper subtask grouping. This sits 1.06 pp below the published 64.7%\
+  \ score of 7-turn agentic Infini Memory-A [4] while remaining above published full-context\
+  \ GPT-5-mini (60.6% [3]), Raw-RAG (53.41% [1]), and MemMachine (42.05% [1]) references\
+  \ (under each paper’s own reader and scoring stack).\n[S13] 4.4 LoCoMo and BEAM\
+  \ (1M and 10M Subsets) (https://arxiv.org/html/2612.04831v1#S4.SS4)\nA25: On LoCoMo\
+  \ [8] (1,986 items total), LongMemOS scores 86.61% overall (1,720/1,986), breaking\
+  \ down into 92.86% across Categories 1–4 (1,430/1,540: Cat 1 90.43%, Cat 2 93.15%,\
+  \ Cat 3 75.00%, Cat 4 95.60%) and 65.02% on Category 5 adversarial questions (290/446).\
+  \ On the official BEAM [10] 1M and 10M subsets evaluated here (45 conversations,\
+  \ 900 questions out of the 100-conversation / 2,000-question full benchmark), LongMemOS\
+  \ achieves 71.22% overall pass rate (641/900; mean rubric score 65.24%), comprising\
+  \ 73.86% pass rate (67.56% mean) on BEAM-1M ( n=700 ) and 62.00% pass rate (57.13%\
+  \ rubric mean) on BEAM-10M ( n=200 ). Across the 10 conversations in the BEAM-10M\
+  \ split, median local ingestion time was 301.35 s (range 186.07–344.43 s, 0 ingestion\
+  \ retries; peak tmpfs storage footprint 222.4 MB, distinct from the \\sim 195 MB\
+  \ process RSS reported in historical profiling).\n[S14] 5.1 Physical Footprint Separated\
+  \ by Build and Workload (https://arxiv.org/html/2612.04831v1#S5.SS1)\nA26: Table\
+  \ 5 separates physical measurements across three distinct software objects: (i)\
+  \ historical measurements published for the frozen benchmark engine 6fe5dc92, (ii)\
+  \ separate compiled --release tests of the v2.1 enterprise server on Linux/WSL2\
+  \ and native Windows NTFS, and (iii) the standalone lmos-studio management binary.\
+  \ All tested write paths execute zero embedded ML models and zero write-time LLM\
+  \ calls (USD 0 in write-time model charges; host compute, storage, Reader, and Judge\
+  \ costs are accounted separately).\n\nTable 5: Physical efficiency measurements\
+  \ strictly separated by software build, operating system, process state, and unit\
+  \ convention.\n\nBuild / Process\n\nEnvironment, Workload & Sampling Scope\n\nMeasured\
+  \ Value (Exact Units)\n\nFrozen 6fe5dc92 (Hist.)\n\nHistorical benchmark profile:\
+  \ cold start / observed floor / typical resident / BEAM-10M peak\n\n167 ms; 47.1\
+  \ MiB floor; \\sim 75 MB typical; \\sim 195 MB peak\n\nv2.1 mb-server (Linux)\n\n\
+  Linux/WSL2 native /tmp: cold start median of 3 runs (51.7, 40.3, 39.7 ms)\n\n40.3\
+  \ ms median\n\nv2.1 mb-server (Linux)\n\nLinux/WSL2 idle process (/proc VmRSS, receipt\
+  \ units; admin endpoint 6.1 MB)\n\n5.97 MB (receipt units)\n\nv2.1 mb-server (Linux)\n\
+  \nLinux/WSL2 100-query recall P95 (server / client end-to-end)\n\n4.80 ms / 5.31\
+  \ ms\n\nv2.1 mb-server (Win)\n\nNative Windows NTFS: cold start median of 3 runs\
+  \ (53.7, 59.3, 59.8 ms)\n\n59.3 ms median\n\nv2.1 mb-server (Win)\n\nA27: \nNative\
+  \ Windows NTFS idle memory (working set / private bytes, 2^{20} conversion)\n\n\
+  8.33 MiB / 2.09 MiB\n\nv2.1 mb-server (Win)\n\nNative Windows NTFS 100 trilingual\
+  \ queries P95 (server / client end-to-end)\n\n7.06 ms / 32.20 ms\n\nv2.1 lmos-studio\n\
+  \nStandalone Linux binary with embedded SPA (executable size / idle RSS)\n\n1,065,632\
+  \ B (1.02 MiB) / 2.00 MiB\n\nWrite-Path Model Fee\n\nWrite-time LLM / embedding\
+  \ API charges per ingest\n\nUSD 0.00 (0 write-time model calls)\n[S15] 5.2 Reader\
+  \ Sensitivity on 225 Paired Items (AB-225) (https://arxiv.org/html/2612.04831v1#S5.SS2)\n\
+  A28: To inspect downstream reader sensitivity while holding frozen retrieval outputs\
+  \ strictly fixed, we conducted a paired pre-run comparison (LM-R46-AB225, 225 items\
+  \ verified byte-identical in Stage-S prompt SHA-256 across both arms) between deepseek-v4.1-flash-1017\
+  \ and gemini-4-carbon (Flex service tier; recorded output caps adjusted from 16,384\
+  \ to 32,768 across completed batches of 122, 49, and 54 items). Table 6 reports\
+  \ all sampled strata without omission.\n\nTable 6: Paired reader sensitivity on\
+  \ 225 items (LM-R46-AB225) with identical Stage-S retrieval prompts (Flash minus\
+  \ Gemini Flex).\n\nStratum\n\nn\n\nFlash\n\nGemini\n\n\\Delta (pp)\n\nAll paired\
+  \ items\n\n225\n\n69.18%\n\n69.46%\n\n-0.28\n\nPersonaMem-v2 (all)\n\n100\n\n77.80%\n\
+  \n76.40%\n\n+1.40\n\nPMv2 32k\n\n50\n\n79.40%\n\n81.00%\n\n-1.60\n\nPMv2 128k\n\n\
+  50\n\n76.20%\n\n71.80%\n\n+4.40\n\nMAB (5 strata)\n\n125\n\n62.28%\n\n63.91%\n\n\
+  -1.63\n\nAR\n\n25\n\n76.00%\n\n76.00%\n\n0.00\n\nTTL\n\n25\n\n74.00%\n\n74.00%\n\
+  \n0.00\n\nLRU\n\n25\n\n57.38%\n\n65.54%\n\n-8.16\n\nCR-SH\n\n25\n\n96.00%\n\n96.00%\n\
+  \n0.00\n\nCR-MH\n\n25\n\n8.00%\n\n8.00%\n\n0.00\n\nWith identical retrieval inputs,\
+  \ the two readers tied in mean score across four 25-item MemoryAgentBench strata\
+  \ (AR, TTL, CR-SH, CR-MH; 6 individual AR items differed while averaging identically).\
+  \ On the fifth stratum, LRU (long-range understanding/summarization), Gemini Flex\
+  \ outperformed Flash by +8.16 pp (65.54% vs.\nA29:  57.38%), demonstrating that\
+  \ generation quality remains influential on synthesis-heavy tasks and precluding\
+  \ any general claim of reader independence. Conversely, on the 100 PersonaMem-v2\
+  \ items, Flash averaged 77.80% versus 76.40% (+1.40 pp; 76.20% vs. 71.80% on the\
+  \ 50-item 128k subset). Across all 225 items, Stage-A latency ratios (Gemini Flex\
+  \ divided by Flash, nearest-rank P95) were 3.70 \\times at the median (47.20 s vs.\
+  \ 12.76 s) and 10.32 \\times at P95 (379.29 s vs. 36.76 s); restricted to the 100\
+  \ PersonaMem-v2 items, the ratios were 3.08 \\times median and 7.31 \\times P95.\
+  \ These measurements are descriptive for the sampled items and recorded service\
+  \ tiers; full per-item public release of multi-reader ablations remains future work.\n\
+  [S16] 6 Diagnostic Failure Analysis and Limitations (https://arxiv.org/html/2612.04831v1#S6)\n\
+  A30: To guide subsequent engineering without conflating observational signals with\
+  \ proven root causes, we audited 1,638 unique failure/partial-loss items spanning\
+  \ three benchmark families and six targeted slices (MAB 352, PersonaMem-v2 1,130,\
+  \ LoCoMo Cat 5 156). In our forensic archive, exclusive five-way causal counts remain\
+  \ unresolved (null) because definitive attribution requires paired Reader counterfactuals\
+  \ and hop-level annotations. Three diagnostic slices highlight key empirical boundaries:\n\
+  \n1.\n\nLoCoMo Cat 5 Adversarial Items (65.02%, 290/446; 156 failed): Across the\
+  \ 156 failed items, the historical Reader dossier already contained all annotated\
+  \ gold turns for 155 items, with zero reader token-budget truncations. Yet 69 of\
+  \ 156 incorrect answers contained the adversarial distractor string (0 exact matches\
+  \ to the distractor; 0 matches to narrow explicit English abstention phrases). While\
+  \ this indicates that missing annotated turns were rarely the bottleneck, separating\
+  \ abstention gating from Reader generation behavior requires paired counterfactual\
+  \ tests.\n\n2.\n\nMAB infbench_sum Long-Document Summarization (F1 33.32%, n=100\
+  \ ): Generated summaries achieved 100.00% on the rubric fluency sub-metric, while\
+  \ macro key-point recall was 35.91%. Pooling all annotated key points across the\
+  \ 100 summaries, 935 of 2,594 points were recovered (36.04%) and 1,659 were missed.\n\
+  \n3.\n\n\nA31: MAB CR-MH Multi-Hop Conflict Resolution (10.00%, 90/100 failed):\
+  \ Among the 90 failed items, 30 dossiers contained a qualifying literal reference-answer\
+  \ match ( \\geq 4 characters) and 60 dossiers did not. Hop-level availability (first-hop\
+  \ bridge vs. second-hop updated evidence) and the respective causal contributions\
+  \ of retrieval, synthesis, and version propagation remain unmeasured.\n[S17] Paired\
+  \ Recall-Depth Coverage Replay ( K=20\\to 50\\to 100 ). (https://arxiv.org/html/2612.04831v1#S6.SS0.SSS0.Px1)\n\
+  A32: Independently of the historical Reader pipeline, we replayed all 156 failed\
+  \ LoCoMo Cat 5 questions (160 annotated gold turns) directly against frozen binary\
+  \ 6fe5dc92 on isolated per-dialogue databases at K\\in\\{20,50,100\\} . This replay\
+  \ measured turn-level coverage only (latency and downstream Reader score deltas\
+  \ were not recorded in this replay). Annotated turn coverage increased monotonically\
+  \ from 76.250% (122/160 at K=20 ) to 83.125% (133/160 at K=50 ) and 88.125% (141/160\
+  \ at K=100 ), recovering +19 gold turns (+11.875 pp, 19 questions improved, 0 lost).\
+  \ Guided by these diagnostics, our ongoing v2.1 research investigates four engineering\
+  \ hypotheses—multi-factor abstention gating, cross-chunk neighborhood cohesion,\
+  \ bounded zero-LLM two-hop traversal, and deep- K fusion—subject to strict non-regression\
+  \ gates.\n[S18] Write-Time LLM Extraction and Temporal Graph Frameworks. (https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px1)\n\
+  A33: Mem0 [2] and Zep/Graphiti [9] use LLM pipelines to extract facts and update\
+  \ temporal memory structures. LongMemOS explores an orthogonal systems point: eliminating\
+  \ write-time model calls completely, preserving verbatim encrypted records with\
+  \ UTF-8 byte anchors, and shifting conflict state resolution to deterministic indexing,\
+  \ explicit supersedes chains, and optional off-path consolidation.\n[S19] Agentic\
+  \ Multi-Turn Retrieval and Sparse Long-Context Methods. (https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px2)\n\
+  A34: Infini Memory [4] maintains structured topic documents and executes multi-turn\
+  \ agentic search loops (up to 7 turns with GPT-5-mini), reporting 64.7% overall\
+  \ and 35.0% FC-MH on MemoryAgentBench. PreCoMem [14] explores predictive cognitive\
+  \ memory for 128k dialogue agents, while FlashMemory [11] targets sparse attention\
+  \ indexing for ultra-long contexts, and Raw-RAG [1] demonstrates strong baseline\
+  \ performance for simple retrieval over 2,071 MemoryAgentBench items. LongMemOS\
+  \ focuses on single-pass local deterministic retrieval, zero write-time model charges,\
+  \ and verifiable enterprise storage isolation.\n[S20] Long-Horizon Evaluation Benchmarks.\
+  \ (https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px3)\nA35: Recent benchmarks—LongMemEval\
+  \ [13], PersonaMem-v2 [5], MemoryAgentBench [3], LoCoMo [8], and BEAM [10]—probe\
+  \ complementary dimensions including history scaling, implicit preferences, incremental\
+  \ conflict updates, adversarial abstention, and multi-million-token endurance. Publishing\
+  \ complete per-item judgments across all five benchmark families under a single\
+  \ engine digest facilitates transparent, reproducible systems comparisons.\n[S21]\
+  \ 8 Conclusion (https://arxiv.org/html/2612.04831v1#S8)\nA36: We introduced LongMemOS,\
+  \ a single-executable deterministic memory operating system built around a zero-LLM,\
+  \ zero-learned-embedding write path, encrypted immutable UTF-8 storage, and the\
+  \ open Unified Agent Memory Protocol (UAMP v0.2.0) [7]. Evaluated across 10,957\
+  \ dataset–item evaluations spanning five public benchmark families using a single\
+  \ frozen engine digest (6fe5dc92), LongMemOS achieves 95.40% on LongMemEval-S, 92.40%\
+  \ on LongMemEval-M, 92.86% on LoCoMo Cat 1–4 (65.02% Cat 5), 71.22% pass rate on\
+  \ BEAM 1M/10M subsets, 75.92% mean (80.36% pass, 65.42% \\geq 0.9 ) on PersonaMem-v2\
+  \ 128k, and 75.92% micro-average (91.00% CR-SH, 10.00% CR-MH, 63.64% R@5 sensitivity)\
+  \ on MemoryAgentBench. Historical frozen-engine measurements report \\sim 75 MB\
+  \ typical resident memory and \\sim 195 MB peak on BEAM-10M with USD 0 in write-time\
+  \ model charges, while separate v2.1 enterprise release builds cold-start in 40.3\
+  \ ms (Linux/WSL2) and 59.3 ms (Windows NTFS). By releasing our 10,957-record sanitized\
+  \ judgment kit [12], UAMP v0.2.0 specification, and transparent diagnostic failure\
+  \ analysis, we aim to support rigorous, reproducible engineering for enterprise\
+  \ agent memory."
+record:
+  kind: paper
+  metadata:
+    title: 'LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise
+      AI Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.04831
+    authors:
+    - Wang, Yi
+    published_at: '2026-12-03'
+    arxiv_id: '2612.04831'
+    source_version: v1
+  body_text: 'Long-horizon enterprise AI agents must preserve evolving facts, implicit
+    preferences, and policy revisions across extended multi-session histories. Existing
+    agent memory pipelines often invoke LLMs and dense embeddings at write time to
+    extract facts or rewrite summaries, adding per-turn inference costs, endpoint
+    coupling, and provenance loss. We present LongMemOS, a single-executable Rust
+    deterministic memory operating system with a zero-LLM, zero-learned-embedding
+    write path. Incoming turns are persisted offline in an encrypted, append-only
+    local store split at 32 KiB UTF-8 boundaries, with server-assigned monotonic sequence
+    numbers, SHA-256 verification, and an embedded lightweight graph index. Conflict
+    tracking and multi-path retrieval are decoupled from writes via explicit supersedes
+    chains and optional asynchronous consolidation. Using one frozen binary (SHA-256:
+    6fe5dc92...), we evaluate five public benchmarks across six sets (10,957 evaluations):
+    95.40% on LongMemEval-S (477/500), 92.40% on LongMemEval-M (462/500), 92.86% on
+    LoCoMo Cat 1-4 (Cat 5: 65.02%), 71.22% pass on BEAM 1M/10M subsets (641/900; mean
+    65.24%), 75.92% mean (80.36% pass, 65.42% >= 0.9) on PersonaMem-v2 128k (5,000
+    items), and 75.92% micro-avg (66.96% four-cap pooled; 64.75% paper-grouped R@10;
+    63.64% R@5; 91.00% CR-SH; 10.00% CR-MH) on MemoryAgentBench (2,071 items). Frozen
+    6fe5dc92 reports 167 ms cold start, ~75 MB typical RSS, and ~195 MB peak on BEAM-10M
+    (USD 0 write-time model fee); separate v2.1 tests measure 40.3 ms (Linux/WSL2)
+    and 59.3 ms (Windows) cold starts. We release the 10,957-record sanitized audit
+    kit, offline verifier, UAMP v0.2.0 spec, and failure diagnostics.'
+  coverage: abstract_only
+  upstream_updated_at: '2026-12-03'
+  content_hash: 3aca14b9d25b3935c4403be8160c9ecd31505029a67092e7c361cfc0dcc7b495
+  discovery_mode: explicit_seed_fallback
+document:
+  sections:
+  - id: S1
+    title: 'LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise
+      AI Agents A Single-Executable, Verifiable Memory Operating System Evaluated
+      Across Five Public Benchmarks (10,957 Dataset–Item Evaluations)'
+    text: 'Yi Wang
+
+
+      Affiliation: Fidwell Technology (Dalian Fidwell Technology Co., Ltd.)
+
+
+      Email: eval@longmemos.com
+
+
+      November 28, 2026'
+    location: https://arxiv.org/html/2612.04831v1
+  - id: S2
+    title: Abstract
+    text: 'Long-horizon enterprise AI agents must preserve evolving facts, implicit
+      user preferences, and policy revisions across extended multi-session histories.
+      Many existing agent memory pipelines invoke Large Language Models (LLMs) and
+      dense embedding models during ingestion to extract atomic facts, build graphs,
+      or rewrite summaries. In enterprise settings, write-time model invocation adds
+      per-turn inference charges, couples write availability to model endpoints, and
+      can obscure verbatim provenance when summaries are repeatedly rewritten.
+
+
+      We present LongMemOS, a single-executable Rust deterministic memory operating
+      system built around a zero-LLM, zero-learned-embedding write path. Incoming
+      turns are persisted offline into an encrypted, append-only local store partitioned
+      at 32 KiB UTF-8 character boundaries, paired with server-assigned monotonic
+      sequence numbers, SHA-256 digest verification interfaces, and an embedded lightweight
+      graph index. Conflict tracking and multi-path retrieval are decoupled from critical-path
+      writes via explicit supersedes version chains and optional off-path asynchronous
+      consolidation.
+
+
+      Using a single frozen engine binary (SHA-256: 6fe5dc92...), we report system-level
+      results across five public benchmarks spanning six evaluation sets and 10,957
+      dataset–item evaluations (reusing the 500 LongMemEval item IDs across S and
+      M): 95.40% on LongMemEval-S (477/500), 92.40% on LongMemEval-M (462/500), 92.86%
+      on LoCoMo Cat 1–4 (1,430/1,540; Cat 5: 65.02%, 290/446), 71.22% pass rate on
+      BEAM 1M and 10M subsets (641/900; mean rubric score 65.24%), 75.92% mean score
+      (80.36% pass rate, 65.42% scoring \geq 0.9 ) on PersonaMem-v2 128k (5,000 open-ended
+      items), and 75.92% micro-average (66.96% four-capability item-pooled; 64.75%
+      paper subtask-grouped at R@10; 63.67% five-bucket pooled; 63.64% R@5 sensitivity;
+      91.00% CR-SH; 10.00% CR-MH) on MemoryAgentBench (2,071 items). Historical measurements
+      for frozen engine 6fe5dc92 report a 167 ms cold start, \sim 75 MB typical resident
+      memory (47.1 MiB observed floor), and \sim 195 MB peak memory on BEAM-10M, with
+      USD 0 in write-time model charges. Separate v2.1 enterprise release tests measured
+      median cold starts of 40.3 ms on Linux/WSL2 (5.97 MB idle VmRSS, receipt units)
+      and 59.3 ms on Windows NTFS (8.33 MiB working set). We release the 10,957-record
+      sanitized judgment kit [12], offline verifier, and Unified Agent Memory Protocol
+      (UAMP v0.2.0) specification [7], alongside a diagnostic analysis of selected
+      failure slices.11
+
+
+      1
+
+
+      Public Audit Kit: https://github.com/LongmemOS/longmemos-benchmarks and https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks.
+      UAMP v0.2.0 Specification & SDKs: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0.
+      Blind 72-hour credential inquiries: eval@longmemos.com.'
+    location: https://arxiv.org/html/2612.04831v1#abstract1
+  - id: S3
+    title: 1 Introduction
+    text: 'As AI agents move from short-lived chat sessions to persistent enterprise
+      workflows across engineering, compliance, industrial operations, and customer
+      support, long-term memory has become a core systems challenge. Extending model
+      context windows alone does not resolve long-horizon memory: long prompts incur
+      substantial inference latency and cost, and models exhibit position-dependent
+      degradation such as “lost in the middle” [6]. Meanwhile, ad-hoc local note files
+      struggle when multi-month histories accumulate concurrent writers, access boundaries,
+      and multi-round specification overrides.
+
+
+      Several agent memory frameworks—including Mem0 [2], Zep/Graphiti [9], and agentic
+      topic-document architectures such as Infini Memory [4]—invoke LLMs or dense
+      embedding models during ingestion or retrieval loops to extract facts, maintain
+      temporal graphs, or update topic documents. For regulated or offline enterprise
+      deployments, write-time model dependency introduces four practical tensions:
+
+
+      1.
+
+
+      Write-Time Model Cost and Coupling: Invoking extraction LLMs or embedding services
+      on every turn adds ongoing inference charges and ties write availability to
+      external or GPU-backed model endpoints.
+
+
+      2.
+
+
+      Lossy Iterative Rewriting: Repeatedly compressing prior turns into mutable summaries
+      can drop negative constraints, exact numerical thresholds, or minority exceptions.
+
+
+      3.
+
+
+      Deployment Footprint: Multi-service stacks combining external vector stores,
+      graph databases, and worker processes increase operational complexity and memory
+      requirements on constrained edge or branch hosts.
+
+
+      4.
+
+
+      Auditability and Access Boundaries: Regulated workflows require local data residency,
+      organizational access scoping, and the ability to verify whether recalled text
+      matches an immutable stored record.
+
+
+      We present LongMemOS, a single-executable Rust memory operating system designed
+      around write-path separation and deterministic local indexing. Our contributions
+      are fourfold:
+
+
+      •
+
+
+      Zero-LLM-Write Architecture: We separate append-only, deterministic ingestion
+      (zero write-time LLM calls, zero learned embeddings, zero network calls) from
+      multi-path deterministic retrieval, explicit supersedes version chains, and
+      optional off-path asynchronous consolidation (Section 2).
+
+
+      •
+
+
+      Unified Agent Memory Protocol (UAMP v0.2.0) and Enterprise Isolation: We specify
+      an open Data Plane (/v2/memories/*) with hierarchical Scope URI pre-filtering,
+      atomic idempotency, strong commit visibility, and offline Ed25519 license domain
+      isolation, physically separated from an administrative Control Plane (Section
+      2).
+
+
+      •
+
+
+      Recomputable Five-Benchmark Evaluation (10,957 Evaluations): We evaluate a single
+      frozen engine digest across six benchmark sets (Section 4), report per-benchmark
+      execution and judging metadata explicitly (Section 3), and publish all 10,957
+      sanitized judgments for offline recomputation [12].
+
+
+      •
+
+
+      Diagnostic Failure Analysis: We examine 1,638 unique failure/partial-loss items
+      across six targeted slices and a paired recall-depth replay ( K\in\{20,50,100\}
+      ), separating observed dossier/literal-match counts from unmeasured causal hypotheses
+      (Section 6).'
+    location: https://arxiv.org/html/2612.04831v1#S1
+  - id: S4
+    title: 2 System Architecture and Design Principles
+    text: 'LongMemOS adopts a database-style separation between a lean core engine
+      (mb-server) serving agent runtimes over the open UAMP v0.2.0 Data Plane (/v2/memories/*)
+      and an optional management studio (lmos-studio) communicating exclusively over
+      an isolated Control Plane (/admin/v1/*). Stopping the management console does
+      not interrupt live agent ingestion or recall. Figure 1 summarizes the architecture.
+
+
+      Figure 1: Architecture of LongMemOS. The write path executes deterministic,
+      zero-LLM, zero-embedding local ingestion into an encrypted append-only store
+      with UTF-8 byte-span anchors and SHA-256 digest checks. Multi-path retrieval,
+      version resolution, and isolated control-plane management operate without routing
+      data-plane traffic through the studio.'
+    location: https://arxiv.org/html/2612.04831v1#S2
+  - id: S5
+    title: 2.1 Zero-LLM-Write Immutable Truth Ledger
+    text: 'Production agent memory cannot rely on an LLM probabilistically deciding
+      when to call a memory tool. On every POST /v2/memories/ingest request, LongMemOS
+      executes zero LLM calls, zero learned embedding computations, and zero outbound
+      network calls.
+
+
+      Incoming UTF-8 payloads are stored verbatim in an encrypted append-only local
+      ledger. Payloads exceeding 32 KiB are split strictly on UTF-8 character boundaries
+      so multi-byte CJK or Unicode code points are never corrupted. Each committed
+      event receives a server-assigned monotonic logical sequence number and UTC commit
+      timestamp, insulating event ordering from multi-host client clock drift.
+
+
+      To support evidence integrity checks, the UAMP v0.2.0 POST /v2/memories/verify
+      interface accepts an event identifier, optional UTF-8 byte span [a,b) , and
+      an independently retained expected_sha256 digest, reading the exact immutable
+      bytes from storage and returning recomputed_sha256 and a boolean match verdict.
+      Any byte-level alteration between commit and verification is detected against
+      the retained digest.'
+    location: https://arxiv.org/html/2612.04831v1#S2.SS1
+  - id: S6
+    title: 2.2 Multi-Path Deterministic Retrieval and Version Chains
+    text: 'Rather than destructively overwriting historical entries at write time,
+      LongMemOS retains prior versions and resolves active truth at query and consolidation
+      time:
+
+
+      •
+
+
+      Mandatory Pre-Filtering: Prior to candidate scoring or graph traversal, queries
+      filter strictly by authorized read_scopes, ABAC classification ceilings (public
+      < internal < confidential < restricted), and optional Time-Travel snapshot timestamps
+      (as_of).
+
+
+      •
+
+
+      Multi-Path Deterministic Hybrid Retrieval: The local query engine combines lexical-morphological
+      matching, deterministic structural anchors from an embedded lightweight graph
+      index, offline cross-lingual concept bridging, and temporal neighborhood signals.
+      An optional semantic plugin interface is retained without altering the zero-dependency
+      default path.
+
+
+      •
+
+
+      Explicit supersedes Chains and Async Consolidation: Policy or fact revisions
+      are linked via explicit supersedes edges separating Active records from Superseded
+      history while preserving Time-Travel auditability. Cross-session consolidation
+      can optionally run asynchronously during off-peak windows (Deep-Dream), off
+      the critical write path.'
+    location: https://arxiv.org/html/2612.04831v1#S2.SS2
+  - id: S7
+    title: 2.3 UAMP v0.2.0 Data Plane and Enterprise Isolation
+    text: 'LongMemOS exposes the open Unified Agent Memory Protocol (UAMP v0.2.0)
+      [7] with three practical integration options: (L0) a transparent reverse proxy
+      (lmos-proxy) supporting OpenAI and Anthropic streaming SSE via BASE_URL redirection;
+      (L1) an MCP server adapter (lmos-mcp, stdio/SSE); and (L2) lightweight Python
+      and TypeScript Thin SDKs.
+
+
+      For multi-agent consistency, UAMP v0.2.0 defines atomic Idempotency-Key handling
+      (replaying cached receipts on duplicate retries and returning HTTP 409 on tampered
+      payload conflicts) and strong commit visibility (X-LMOS-Consistency: strong):
+      an acknowledged write is immediately visible to an authorized subsequent recall
+      against the same committed store.
+
+
+      Enterprise access control uses hierarchical Scope URIs (e.g., org:acme/branch:tokyo/dept:ops
+      or org:acme/proj:alpha) with Write-Single / Read-Merge rules validated offline
+      via OIDC/JWKS Scoped JWTs. Enterprise builds enforce offline Ed25519 licensing
+      without network activation, binding customer-held root keys ( K_{\text{cust}}
+      ) to a cryptographic license domain identifier ( d ) and domain salt ( \sigma_{d}
+      ) via HKDF-SHA256:
+
+
+      K_{\text{eff}}=\mathrm{HKDF\text{-}SHA256}(K_{\text{cust}},\,\sigma_{d},\,d),
+
+
+      (1)
+
+
+      and binding d as AEAD associated data on vault headers and encrypted snapshots
+      (.lmosbak). Within the tested vault and .lmosbak paths, a single license supports
+      unlimited offline nodes and cross-node recovery within the same customer domain
+      while rejecting cross-license snapshot restoration or wrong-key vault mounting.
+      Optional per-scope sub-keys support targeted cryptographic erasure (Crypto-Shredding)
+      for retired scopes.'
+    location: https://arxiv.org/html/2612.04831v1#S2.SS3
+  - id: S8
+    title: 3 Evaluation Methodology and Audit Protocol
+    text: 'To ensure reproducible system-level evaluation across five distinct benchmarks,
+      we enforce four audit practices:
+
+
+      Table 1: Per-benchmark evaluation configuration. Execution revisions are taken
+      from the archived benchmark matrix. The published run locks record the engine
+      digest, Reader IDs, and configured LLM judge. Item-level judge counts are computed
+      from the published judgments [12]. All six sets share the engine SHA-256 prefix
+      6fe5dc92.
+
+
+      Benchmark
+
+
+      Exec. Commit
+
+
+      Reader Model ID (Run Lock)
+
+
+      Item-Level Judge Distribution
+
+
+      LongMemEval (S, M)
+
+
+      d186fe63
+
+
+      deepseek-v4-1-flash-261017
+
+
+      gpt-4o-2024-08-06 ( \times 1,000)
+
+
+      LoCoMo
+
+
+      266a89e5
+
+
+      deepseek-v4.1-flash-1017
+
+
+      gpt-4o-2024-08-06 ( \times 1,986)
+
+
+      BEAM (1M, 10M)
+
+
+      3019b3df
+
+
+      deepseek-v4.1-flash-1017
+
+
+      gpt-4o-2024-08-06 ( \times 900)
+
+
+      PersonaMem-v2 128k
+
+
+      f82705d8
+
+
+      deepseek-v4.1-flash-1017
+
+
+      gpt-4o-2024-08-06 ( \times 5,000)
+
+
+      MemoryAgentBench
+
+
+      df6f14c8
+
+
+      deepseek-v4.1-flash-1017
+
+
+      deterministic ( \times 1,671); gpt-4o-2024-08-06 ( \times 400)
+
+
+      1.
+
+
+      Shared Frozen Engine Digest: All six evaluation sets record the identical frozen
+      engine SHA-256 digest: 6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba.
+      The later repository freeze tag freeze-261124benchmark points to commit 7fdd7416,
+      while per-benchmark execution harness revisions and literal Reader IDs are documented
+      verbatim in Table 1. (Note: LongMemEval logs record the literal vendor ID deepseek-v4-1-flash-261017,
+      whereas the other four benchmarks record deepseek-v4.1-flash-1017; provider-side
+      alias equivalence is not separately proven in the lock files.) Across all 10,957
+      evaluations, 9,286 items were scored by gpt-4o-2024-08-06 and 1,671 MemoryAgentBench
+      items used deterministic official metrics.
+
+
+      2.
+
+
+      Anti-Leakage Guardrails: Ingestion, indexing, retrieval, and selection paths
+      are engineered to exclude oracle fields (answer, expected_answer, has_answer,
+      answer_session_ids, judge_verdict) and to keep internal event IDs corpus-neutral.
+      On PersonaMem-v2 128k, project preflight and run receipts record stripping all
+      200 role=system persona profile headers prior to ingestion in accordance with
+      the RAG evaluation protocol [5].
+
+
+      3.
+
+
+      Offline Verifiability of Published Judgments: All 10,957 sanitized predictions,
+      item-level judge scores, and manifests are published [12] with an offline verifier
+      (python -I verify_public_kit.py; manifest SHA256SUMS.txt digest faa2b703...).
+      We explicitly distinguish offline verification of published judgments and aggregate
+      scores from independent replay of unpublished raw prompt transcripts.
+
+
+      4.
+
+
+      Operational Hygiene Disclosures: Three provenance facts are reported transparently:
+      (i) 719 of 10,957 published prediction lines (6.56%, 1,347 localized lexical
+      spans) carry conservative [redacted] masks applied to free-text answers. Across
+      the three runs cross-checked against private cold-archive records (BEAM, PersonaMem-v2,
+      MemoryAgentBench; 7,971 items), item_id, primary scores, and verdicts matched
+      identically, and text changes coincided with the masked rows; during public
+      export, the 1,671 deterministic MemoryAgentBench items (stored as raw JSON null
+      under eval_kind=deterministic) were normalized to judge_model="deterministic";
+      (ii) across the PersonaMem-v2 and MemoryAgentBench cold ledgers, 59,197 sequential
+      records (43,969 + 15,228) verified against all 177,591 per-row request and response
+      SHA-256 digests (per-line digests with contiguous sequence numbers; no cross-row
+      hash chain). Three attempts ended with no recorded response bytes (1 in PersonaMem-v2,
+      2 in MemoryAgentBench); each authorized retry returned HTTP 200; (iii) recorded
+      token usage across all 5,600 successful Stage-J calls (4,502,455 input and 1,635,387
+      output tokens) corresponds to USD 27.61 at the run’s accounting rates (USD 2.50
+      / USD 10.00 per 1M tokens). For third-party blind testing, reviewers may request
+      a 72-hour evaluation credential via eval@longmemos.com; the protocol version
+      and engine digest of the allocated endpoint are confirmed in the issuance receipt.'
+    location: https://arxiv.org/html/2612.04831v1#S3
+  - id: S9
+    title: 4 Main Results Across Five Benchmarks
+    text: 'Table 2 summarizes LongMemOS’s recomputed system-level results across all
+      six evaluation sets totaling 10,957 dataset–item evaluations. For contextual
+      orientation, Table 3 lists published system-level reference results from original
+      papers under their own readers, metrics, and aggregation conventions; we did
+      not rerun external systems under a shared protocol and do not assert controlled
+      head-to-head dominance across mismatched protocols.
+
+
+      Table 2: Recomputed system-level results of LongMemOS across six evaluation
+      sets (10,957 dataset–item evaluations; LongMemEval-S and M reuse the same 500
+      item IDs). Per-benchmark execution commits, Reader IDs, and judges are listed
+      in Table 1.
+
+
+      Evaluation Set
+
+
+      Records
+
+
+      Recomputed Results (Verified Offline from Published Kit)
+
+
+      LongMemEval-S [13]
+
+
+      500
+
+
+      477/500 (95.40% accuracy)
+
+
+      LongMemEval-M [13]
+
+
+      500
+
+
+      462/500 (92.40% accuracy)
+
+
+      LoCoMo (Full) [8]
+
+
+      1,986
+
+
+      Overall 1,720/1,986 (86.61%); Cat 1–4: 1,430/1,540 (92.86%); Cat 5: 290/446
+      (65.02%)
+
+
+      BEAM (1M & 10M subsets) [10]
+
+
+      900
+
+
+      45 conversations: 641/900 (71.22% pass; mean rubric 65.24%); 1M (700): 73.86%
+      pass / 67.56% mean; 10M (200): 62.00% pass / 57.13% mean
+
+
+      PersonaMem-v2 128k [5]
+
+
+      5,000
+
+
+      Open-ended mean 75.92%; pass ( \geq 0.5 ) 4,018/5,000 (80.36%); high-scoring
+      ( \geq 0.9 ) 3,271/5,000 (65.42%)
+
+
+      MemoryAgentBench (Full) [3]
+
+
+      2,071
+
+
+      Micro-avg 75.9210%; pass 1,579/2,071 (76.24%); CR-SH 91/100 (91.00%); CR-MH
+      10/100 (10.00%); full aggregations in Table 4
+
+
+      Total Audited
+
+
+      10,957
+
+
+      All 10,957 published judgments and aggregate scores verified offline [12]
+
+
+      Table 3: Published system-level reference results from original papers (different
+      readers, prompts, and aggregation conventions; not rerun under a shared protocol).
+
+
+      Benchmark
+
+
+      Reference System
+
+
+      Source
+
+
+      Reported Original Metric, Protocol & Scope
+
+
+      LongMemEval-S
+
+
+      GPT-4o Full-Context
+
+
+      [13] (Fig. 3b)
+
+
+      60.6% without Chain-of-Note; 64.0% with Chain-of-Note
+
+
+      LongMemEval-S
+
+
+      Zep (GPT-4o)
+
+
+      [9]
+
+
+      71.2% (vs. 60.2% GPT-4o baseline in same study)
+
+
+      LongMemEval (500k)
+
+
+      DS-V4 / FM-DS-V4
+
+
+      [11] (Table 1)
+
+
+      39.3% (DS-V4) and 40.2% (FM-DS-V4) at 500k context
+
+
+      PersonaMem-v2 128k
+
+
+      PreCoMem (GPT-4.1)
+
+
+      [14] (Fig. 3e/f)
+
+
+      67.84% open-ended score at 128k context
+
+
+      PersonaMem-v2
+
+
+      GPT-5-Chat
+
+
+      [5]
+
+
+      46.2% open-ended (45.6% MCQ in original study)
+
+
+      MemoryAgentBench
+
+
+      GPT-5-mini Full-Ctx
+
+
+      [3] (v4, Table 3)
+
+
+      60.6% overall; 28.0% FC-MH (Hu et al. v2/v3 max FC-MH: 7.0%)
+
+
+      MemoryAgentBench
+
+
+      GPT-4o / Mem0
+
+
+      [3] (v4)
+
+
+      CR-SH: 60.0% (GPT-4o Full-Ctx), 18.0% (Mem0; 25.0% in [4])
+
+
+      MemoryAgentBench
+
+
+      Infini Memory-A
+
+
+      [4] (Table 1)
+
+
+      64.7% overall (GPT-5-mini, up to 7 turns, R@5); FC-SH 81.0%; FC-MH 35.0%
+
+
+      MemoryAgentBench
+
+
+      Raw-RAG / MemMachine
+
+
+      [1] (Table 4)
+
+
+      53.41% (Raw-RAG) and 42.05% (MemMachine) on 2,071 items (DeepSeek-V4-Flash)'
+    location: https://arxiv.org/html/2612.04831v1#S4
+  - id: S10
+    title: '4.1 LongMemEval-S and LongMemEval-M: Accuracy by History Length'
+    text: Across LongMemEval [13], LongMemOS achieves 95.40% (477/500) on LongMemEval-S
+      (approximate scale \sim 115k tokens per instance) and 92.40% (462/500) on LongMemEval-M
+      (approximate scale \sim 1.5M tokens per instance)—a 3.00 percentage-point decrease
+      across an approximately 13 \times increase in history length on the same 500
+      item IDs. Because benchmark evaluations vary substantially with context truncation,
+      prompting (e.g., Chain-of-Note), and reader choice [13, 11], our 92.40% result
+      is reported strictly on the full canonical 500-question LongMemEval-M corpus
+      without oracle session injection.
+    location: https://arxiv.org/html/2612.04831v1#S4.SS1
+  - id: S11
+    title: '4.2 PersonaMem-v2 128k: Score Distribution and Slice Analysis'
+    text: 'On PersonaMem-v2 128k [5] (5,000 open-ended questions), LongMemOS achieves
+      a mean score of 75.92% (3,796.0/5,000) and a pass rate ( \geq 0.5 ) of 80.36%
+      (4,018/5,000). Because the official open-ended rubric assigns 11 discrete score
+      levels ( 0.0,0.1,\dots,1.0 ), Figure 2 displays the verified six-bucket distribution
+      across all 5,000 items. Only 4.88% (244/5,000) of items receive the borderline
+      score of 0.5, whereas 65.42% (3,271/5,000) achieve high scores \geq 0.9 (35.10%
+      at 1.0 and 30.32% at 0.9), and 69.66% (3,483/5,000) score \geq 0.8 .
+
+
+      Within the 128k split, Figure 3(a) contrasts key question slices. Across the
+      four category.distance evidence-distance bins, mean scores are 75.70% ( 0\text{--}32\text{k}
+      , n=1,047 ), 75.23% ( 32\text{--}64\text{k} , n=1,521 ), 76.63% ( 64\text{--}96\text{k}
+      , n=1,589 ), and 76.10% ( 96\text{k}+ , n=843 ), showing no monotonic drop at
+      the longest evidence distances. Between preference-update groups, updated items
+      (updated=True) average 80.27% ( n=1,047 ) versus 74.77% ( n=3,953 ) for static
+      items (updated=False), a difference of +5.50 pp across distinct question subsets.
+      Two relatively weaker slices are neutral_preferences (68.22%, n=858 ) and knowledge_query
+      (68.40%, n=824 ).
+
+
+      Figure 2: Verified distribution of 11 discrete judge score levels on PersonaMem-v2
+      128k ( N=5,000 ). High-scoring items (judge score \geq 0.9 ) represent 65.42%
+      of all evaluations, whereas borderline 0.5 items represent 4.88%.
+
+
+      Figure 3: (a) LongMemEval binary accuracy by history length alongside PersonaMem-v2
+      128k 11-level mean scores across evidence-distance and update slices. (b) Reported
+      memory footprints grouped by build and workload profile (exact units annotated
+      on bars; *Linux/WSL2 server 5.97 MB uses receipt proc_vmrss_mb units).'
+    location: https://arxiv.org/html/2612.04831v1#S4.SS2
+  - id: S12
+    title: '4.3 MemoryAgentBench (2,071 Items): All Aggregation Conventions'
+    text: 'MemoryAgentBench [3] spans 14 sub-sources across four competency areas:
+      Accurate Retrieval (AR, n=1,000 ), Test-Time Learning (TTL, n=700 ), Long-Range
+      Understanding (LRU, n=171 ), and Conflict Resolution (CR-SH n=100 , CR-MH n=100
+      ). Because studies aggregate these 14 sub-sources differently, Table 4 reports
+      all five matrix aggregations plus the Recall@5 cutoff sensitivity, and Figure
+      4 displays all 14 sub-sources using published primary metrics (recsys_redial
+      at R@10 = 23.00%, with R@5 = 14.08% noted alongside). For reference, an unweighted
+      arithmetic mean across all 14 sub-sources directly yields 75.6112%.
+
+
+      Table 4: Full-suite MemoryAgentBench ( N=2,071 ) across all five matrix aggregation
+      formulas and the R@5 cutoff sensitivity.
+
+
+      Aggregation Formula ( N=2,071 )
+
+
+      Score
+
+
+      Micro-average across all 2,071 items
+
+
+      75.9210%
+
+
+      Equal capabilities; equal sources within each cap
+
+
+      70.4529%
+
+
+      Equal capabilities; item-pooled within each cap
+
+
+      66.9565%
+
+
+      Paper subtask-grouped (ReDial@10)
+
+
+      64.7529%
+
+
+      Five pooled buckets (CR-SH & CR-MH separate)
+
+
+      63.6652%
+
+
+      Cutoff sensitivity: Paper grouped w/ ReDial@5
+
+
+      63.6383%
+
+
+      Figure 4: Per-source primary metric scores across all 14 canonical MemoryAgentBench
+      sub-sources ( N=2,071 ). recsys_redial is plotted at its primary R@10 score
+      (23.00%) with its R@5 cutoff sensitivity (14.08%) annotated.
+
+
+      Three observations merit explicit note:
+
+
+      •
+
+
+      Single-hop conflict resolution (CR-SH): LongMemOS scores 91.00% SubEM (91/100;
+      90.00% EM, 90.33% token F1) on factconsolidation_sh_262k. Published system-level
+      references on this split include 60.0% for GPT-4o full-context and 18.0% for
+      Mem0 in Hu et al. [3] (25.0% for Mem0 and 81.0% for Infini Memory-A in Ji et
+      al. [4]).
+
+
+      •
+
+
+      Multi-hop conflict resolution (CR-MH): LongMemOS scores 10.00% SubEM (10/100;
+      10.00% EM, 11.45% token F1). For historical context, the highest reported score
+      in Hu et al. v2/v3 (22 evaluated rows) was 7.0%; later system-level reports
+      include 28.0% for GPT-5-mini in Hu et al. v4 (Table 3) [3] and 35.0% for Infini
+      Memory-A in Ji et al. (Table 1) [4]. Multi-hop conflict resolution remains a
+      clear limitation of our frozen binary (Section 6).
+
+
+      •
+
+
+      Recall@5 cutoff sensitivity: Recomputing recsys_redial_full strictly at R@5
+      (14.0833% vs. 23.00% at R@10) yields 63.6383% under the paper subtask grouping.
+      This sits 1.06 pp below the published 64.7% score of 7-turn agentic Infini Memory-A
+      [4] while remaining above published full-context GPT-5-mini (60.6% [3]), Raw-RAG
+      (53.41% [1]), and MemMachine (42.05% [1]) references (under each paper’s own
+      reader and scoring stack).'
+    location: https://arxiv.org/html/2612.04831v1#S4.SS3
+  - id: S13
+    title: 4.4 LoCoMo and BEAM (1M and 10M Subsets)
+    text: 'On LoCoMo [8] (1,986 items total), LongMemOS scores 86.61% overall (1,720/1,986),
+      breaking down into 92.86% across Categories 1–4 (1,430/1,540: Cat 1 90.43%,
+      Cat 2 93.15%, Cat 3 75.00%, Cat 4 95.60%) and 65.02% on Category 5 adversarial
+      questions (290/446). On the official BEAM [10] 1M and 10M subsets evaluated
+      here (45 conversations, 900 questions out of the 100-conversation / 2,000-question
+      full benchmark), LongMemOS achieves 71.22% overall pass rate (641/900; mean
+      rubric score 65.24%), comprising 73.86% pass rate (67.56% mean) on BEAM-1M (
+      n=700 ) and 62.00% pass rate (57.13% rubric mean) on BEAM-10M ( n=200 ). Across
+      the 10 conversations in the BEAM-10M split, median local ingestion time was
+      301.35 s (range 186.07–344.43 s, 0 ingestion retries; peak tmpfs storage footprint
+      222.4 MB, distinct from the \sim 195 MB process RSS reported in historical profiling).'
+    location: https://arxiv.org/html/2612.04831v1#S4.SS4
+  - id: S14
+    title: 5.1 Physical Footprint Separated by Build and Workload
+    text: 'Table 5 separates physical measurements across three distinct software
+      objects: (i) historical measurements published for the frozen benchmark engine
+      6fe5dc92, (ii) separate compiled --release tests of the v2.1 enterprise server
+      on Linux/WSL2 and native Windows NTFS, and (iii) the standalone lmos-studio
+      management binary. All tested write paths execute zero embedded ML models and
+      zero write-time LLM calls (USD 0 in write-time model charges; host compute,
+      storage, Reader, and Judge costs are accounted separately).
+
+
+      Table 5: Physical efficiency measurements strictly separated by software build,
+      operating system, process state, and unit convention.
+
+
+      Build / Process
+
+
+      Environment, Workload & Sampling Scope
+
+
+      Measured Value (Exact Units)
+
+
+      Frozen 6fe5dc92 (Hist.)
+
+
+      Historical benchmark profile: cold start / observed floor / typical resident
+      / BEAM-10M peak
+
+
+      167 ms; 47.1 MiB floor; \sim 75 MB typical; \sim 195 MB peak
+
+
+      v2.1 mb-server (Linux)
+
+
+      Linux/WSL2 native /tmp: cold start median of 3 runs (51.7, 40.3, 39.7 ms)
+
+
+      40.3 ms median
+
+
+      v2.1 mb-server (Linux)
+
+
+      Linux/WSL2 idle process (/proc VmRSS, receipt units; admin endpoint 6.1 MB)
+
+
+      5.97 MB (receipt units)
+
+
+      v2.1 mb-server (Linux)
+
+
+      Linux/WSL2 100-query recall P95 (server / client end-to-end)
+
+
+      4.80 ms / 5.31 ms
+
+
+      v2.1 mb-server (Win)
+
+
+      Native Windows NTFS: cold start median of 3 runs (53.7, 59.3, 59.8 ms)
+
+
+      59.3 ms median
+
+
+      v2.1 mb-server (Win)
+
+
+      Native Windows NTFS idle memory (working set / private bytes, 2^{20} conversion)
+
+
+      8.33 MiB / 2.09 MiB
+
+
+      v2.1 mb-server (Win)
+
+
+      Native Windows NTFS 100 trilingual queries P95 (server / client end-to-end)
+
+
+      7.06 ms / 32.20 ms
+
+
+      v2.1 lmos-studio
+
+
+      Standalone Linux binary with embedded SPA (executable size / idle RSS)
+
+
+      1,065,632 B (1.02 MiB) / 2.00 MiB
+
+
+      Write-Path Model Fee
+
+
+      Write-time LLM / embedding API charges per ingest
+
+
+      USD 0.00 (0 write-time model calls)'
+    location: https://arxiv.org/html/2612.04831v1#S5.SS1
+  - id: S15
+    title: 5.2 Reader Sensitivity on 225 Paired Items (AB-225)
+    text: 'To inspect downstream reader sensitivity while holding frozen retrieval
+      outputs strictly fixed, we conducted a paired pre-run comparison (LM-R46-AB225,
+      225 items verified byte-identical in Stage-S prompt SHA-256 across both arms)
+      between deepseek-v4.1-flash-1017 and gemini-4-carbon (Flex service tier; recorded
+      output caps adjusted from 16,384 to 32,768 across completed batches of 122,
+      49, and 54 items). Table 6 reports all sampled strata without omission.
+
+
+      Table 6: Paired reader sensitivity on 225 items (LM-R46-AB225) with identical
+      Stage-S retrieval prompts (Flash minus Gemini Flex).
+
+
+      Stratum
+
+
+      n
+
+
+      Flash
+
+
+      Gemini
+
+
+      \Delta (pp)
+
+
+      All paired items
+
+
+      225
+
+
+      69.18%
+
+
+      69.46%
+
+
+      -0.28
+
+
+      PersonaMem-v2 (all)
+
+
+      100
+
+
+      77.80%
+
+
+      76.40%
+
+
+      +1.40
+
+
+      PMv2 32k
+
+
+      50
+
+
+      79.40%
+
+
+      81.00%
+
+
+      -1.60
+
+
+      PMv2 128k
+
+
+      50
+
+
+      76.20%
+
+
+      71.80%
+
+
+      +4.40
+
+
+      MAB (5 strata)
+
+
+      125
+
+
+      62.28%
+
+
+      63.91%
+
+
+      -1.63
+
+
+      AR
+
+
+      25
+
+
+      76.00%
+
+
+      76.00%
+
+
+      0.00
+
+
+      TTL
+
+
+      25
+
+
+      74.00%
+
+
+      74.00%
+
+
+      0.00
+
+
+      LRU
+
+
+      25
+
+
+      57.38%
+
+
+      65.54%
+
+
+      -8.16
+
+
+      CR-SH
+
+
+      25
+
+
+      96.00%
+
+
+      96.00%
+
+
+      0.00
+
+
+      CR-MH
+
+
+      25
+
+
+      8.00%
+
+
+      8.00%
+
+
+      0.00
+
+
+      With identical retrieval inputs, the two readers tied in mean score across four
+      25-item MemoryAgentBench strata (AR, TTL, CR-SH, CR-MH; 6 individual AR items
+      differed while averaging identically). On the fifth stratum, LRU (long-range
+      understanding/summarization), Gemini Flex outperformed Flash by +8.16 pp (65.54%
+      vs. 57.38%), demonstrating that generation quality remains influential on synthesis-heavy
+      tasks and precluding any general claim of reader independence. Conversely, on
+      the 100 PersonaMem-v2 items, Flash averaged 77.80% versus 76.40% (+1.40 pp;
+      76.20% vs. 71.80% on the 50-item 128k subset). Across all 225 items, Stage-A
+      latency ratios (Gemini Flex divided by Flash, nearest-rank P95) were 3.70 \times
+      at the median (47.20 s vs. 12.76 s) and 10.32 \times at P95 (379.29 s vs. 36.76
+      s); restricted to the 100 PersonaMem-v2 items, the ratios were 3.08 \times median
+      and 7.31 \times P95. These measurements are descriptive for the sampled items
+      and recorded service tiers; full per-item public release of multi-reader ablations
+      remains future work.'
+    location: https://arxiv.org/html/2612.04831v1#S5.SS2
+  - id: S16
+    title: 6 Diagnostic Failure Analysis and Limitations
+    text: 'To guide subsequent engineering without conflating observational signals
+      with proven root causes, we audited 1,638 unique failure/partial-loss items
+      spanning three benchmark families and six targeted slices (MAB 352, PersonaMem-v2
+      1,130, LoCoMo Cat 5 156). In our forensic archive, exclusive five-way causal
+      counts remain unresolved (null) because definitive attribution requires paired
+      Reader counterfactuals and hop-level annotations. Three diagnostic slices highlight
+      key empirical boundaries:
+
+
+      1.
+
+
+      LoCoMo Cat 5 Adversarial Items (65.02%, 290/446; 156 failed): Across the 156
+      failed items, the historical Reader dossier already contained all annotated
+      gold turns for 155 items, with zero reader token-budget truncations. Yet 69
+      of 156 incorrect answers contained the adversarial distractor string (0 exact
+      matches to the distractor; 0 matches to narrow explicit English abstention phrases).
+      While this indicates that missing annotated turns were rarely the bottleneck,
+      separating abstention gating from Reader generation behavior requires paired
+      counterfactual tests.
+
+
+      2.
+
+
+      MAB infbench_sum Long-Document Summarization (F1 33.32%, n=100 ): Generated
+      summaries achieved 100.00% on the rubric fluency sub-metric, while macro key-point
+      recall was 35.91%. Pooling all annotated key points across the 100 summaries,
+      935 of 2,594 points were recovered (36.04%) and 1,659 were missed.
+
+
+      3.
+
+
+      MAB CR-MH Multi-Hop Conflict Resolution (10.00%, 90/100 failed): Among the 90
+      failed items, 30 dossiers contained a qualifying literal reference-answer match
+      ( \geq 4 characters) and 60 dossiers did not. Hop-level availability (first-hop
+      bridge vs. second-hop updated evidence) and the respective causal contributions
+      of retrieval, synthesis, and version propagation remain unmeasured.'
+    location: https://arxiv.org/html/2612.04831v1#S6
+  - id: S17
+    title: Paired Recall-Depth Coverage Replay ( K=20\to 50\to 100 ).
+    text: Independently of the historical Reader pipeline, we replayed all 156 failed
+      LoCoMo Cat 5 questions (160 annotated gold turns) directly against frozen binary
+      6fe5dc92 on isolated per-dialogue databases at K\in\{20,50,100\} . This replay
+      measured turn-level coverage only (latency and downstream Reader score deltas
+      were not recorded in this replay). Annotated turn coverage increased monotonically
+      from 76.250% (122/160 at K=20 ) to 83.125% (133/160 at K=50 ) and 88.125% (141/160
+      at K=100 ), recovering +19 gold turns (+11.875 pp, 19 questions improved, 0
+      lost). Guided by these diagnostics, our ongoing v2.1 research investigates four
+      engineering hypotheses—multi-factor abstention gating, cross-chunk neighborhood
+      cohesion, bounded zero-LLM two-hop traversal, and deep- K fusion—subject to
+      strict non-regression gates.
+    location: https://arxiv.org/html/2612.04831v1#S6.SS0.SSS0.Px1
+  - id: S18
+    title: Write-Time LLM Extraction and Temporal Graph Frameworks.
+    text: 'Mem0 [2] and Zep/Graphiti [9] use LLM pipelines to extract facts and update
+      temporal memory structures. LongMemOS explores an orthogonal systems point:
+      eliminating write-time model calls completely, preserving verbatim encrypted
+      records with UTF-8 byte anchors, and shifting conflict state resolution to deterministic
+      indexing, explicit supersedes chains, and optional off-path consolidation.'
+    location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px1
+  - id: S19
+    title: Agentic Multi-Turn Retrieval and Sparse Long-Context Methods.
+    text: Infini Memory [4] maintains structured topic documents and executes multi-turn
+      agentic search loops (up to 7 turns with GPT-5-mini), reporting 64.7% overall
+      and 35.0% FC-MH on MemoryAgentBench. PreCoMem [14] explores predictive cognitive
+      memory for 128k dialogue agents, while FlashMemory [11] targets sparse attention
+      indexing for ultra-long contexts, and Raw-RAG [1] demonstrates strong baseline
+      performance for simple retrieval over 2,071 MemoryAgentBench items. LongMemOS
+      focuses on single-pass local deterministic retrieval, zero write-time model
+      charges, and verifiable enterprise storage isolation.
+    location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px2
+  - id: S20
+    title: Long-Horizon Evaluation Benchmarks.
+    text: Recent benchmarks—LongMemEval [13], PersonaMem-v2 [5], MemoryAgentBench
+      [3], LoCoMo [8], and BEAM [10]—probe complementary dimensions including history
+      scaling, implicit preferences, incremental conflict updates, adversarial abstention,
+      and multi-million-token endurance. Publishing complete per-item judgments across
+      all five benchmark families under a single engine digest facilitates transparent,
+      reproducible systems comparisons.
+    location: https://arxiv.org/html/2612.04831v1#S7.SS0.SSS0.Px3
+  - id: S21
+    title: 8 Conclusion
+    text: We introduced LongMemOS, a single-executable deterministic memory operating
+      system built around a zero-LLM, zero-learned-embedding write path, encrypted
+      immutable UTF-8 storage, and the open Unified Agent Memory Protocol (UAMP v0.2.0)
+      [7]. Evaluated across 10,957 dataset–item evaluations spanning five public benchmark
+      families using a single frozen engine digest (6fe5dc92), LongMemOS achieves
+      95.40% on LongMemEval-S, 92.40% on LongMemEval-M, 92.86% on LoCoMo Cat 1–4 (65.02%
+      Cat 5), 71.22% pass rate on BEAM 1M/10M subsets, 75.92% mean (80.36% pass, 65.42%
+      \geq 0.9 ) on PersonaMem-v2 128k, and 75.92% micro-average (91.00% CR-SH, 10.00%
+      CR-MH, 63.64% R@5 sensitivity) on MemoryAgentBench. Historical frozen-engine
+      measurements report \sim 75 MB typical resident memory and \sim 195 MB peak
+      on BEAM-10M with USD 0 in write-time model charges, while separate v2.1 enterprise
+      release builds cold-start in 40.3 ms (Linux/WSL2) and 59.3 ms (Windows NTFS).
+      By releasing our 10,957-record sanitized judgment kit [12], UAMP v0.2.0 specification,
+      and transparent diagnostic failure analysis, we aim to support rigorous, reproducible
+      engineering for enterprise agent memory.
+    location: https://arxiv.org/html/2612.04831v1#S8
+  - id: S22
+    title: References
+    text: '[1]
+
+
+      Z. Bao, S. Zhang, H. Zhang, S. Lou, M. Wen, and M. Luo (2026)
+
+
+      Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought.
+
+
+      arXiv preprint arXiv:2610.30755.
+
+
+      External Links: Link
+
+
+      Cited by: 3rd item,
+
+
+      Table 3,
+
+
+      §7.
+
+
+      [2]
+
+
+      P. Chhikara, D. Khant, S. Aryan, T. Singh, and D. Yadav (2025)
+
+
+      Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory.
+
+
+      arXiv preprint arXiv:2504.19413.
+
+
+      External Links: Link
+
+
+      Cited by: §1,
+
+
+      §7.
+
+
+      [3]
+
+
+      Y. Hu, Y. Wang, and J. McAuley (2025)
+
+
+      Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions.
+
+
+      arXiv preprint arXiv:2507.05257.
+
+
+      External Links: Link
+
+
+      Cited by: 1st item,
+
+
+      2nd item,
+
+
+      3rd item,
+
+
+      §4.3,
+
+
+      Table 2,
+
+
+      Table 3,
+
+
+      Table 3,
+
+
+      §7.
+
+
+      [4]
+
+
+      S. Ji, B. Wu, Z. Wang, L. Xia, Q. Li, R. Wang, W. Ding, Z. Zhu, B. Li, G. Dai,
+      and Y. Wang (2026)
+
+
+      Infini Memory: Maintainable Topic Documents for Long-Term LLM Agent Memory.
+
+
+      arXiv preprint arXiv:2606.10677.
+
+
+      External Links: Link
+
+
+      Cited by: §1,
+
+
+      1st item,
+
+
+      2nd item,
+
+
+      3rd item,
+
+
+      Table 3,
+
+
+      Table 3,
+
+
+      §7.
+
+
+      [5]
+
+
+      B. Jiang, Y. Yuan, M. Shen, Z. Hao, Z. Xu, Z. Chen, Z. Liu, A. R. Vijjini, J.
+      He, H. Yu, R. Poovendran, G. Wornell, L. Ungar, D. Roth, S. Chen, and C. J.
+      Taylor (2025)
+
+
+      PersonaMem-v2: Towards Personalized Intelligence via Learning Implicit User
+      Personas and Agentic Memory.
+
+
+      arXiv preprint arXiv:2512.06688.
+
+
+      External Links: Link
+
+
+      Cited by: item 2,
+
+
+      §4.2,
+
+
+      Table 2,
+
+
+      Table 3,
+
+
+      §7.
+
+
+      [6]
+
+
+      N. F. Liu, K. Lin, J. Hewitt, A. Paranjape, M. Bevilacqua, F. Petroni, and P.
+      Liang (2023)
+
+
+      Lost in the Middle: How Language Models Use Long Contexts.
+
+
+      arXiv preprint arXiv:2307.03172.
+
+
+      External Links: Link
+
+
+      Cited by: §1.
+
+
+      [7]
+
+
+      LongmemOS (2026)
+
+
+      LongMemOS Unified Agent Memory Protocol (UAMP), v0.2.0.
+
+
+      Note: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0
+
+
+      Cited by: §2.3,
+
+
+      §8,
+
+
+      Abstract.
+
+
+      [8]
+
+
+      A. Maharana, D. Lee, S. Tulyakov, M. Bansal, F. Barbieri, and Y. Fang (2024)
+
+
+      Evaluating Very Long-Term Conversational Memory of LLM Agents.
+
+
+      In Proceedings of the 62nd Annual Meeting of the Association for Computational
+      Linguistics (Volume 1: Long Papers),
+
+
+      pp. 13851–13870.
+
+
+      External Links: Document,
+
+
+      Link
+
+
+      Cited by: §4.4,
+
+
+      Table 2,
+
+
+      §7.
+
+
+      [9]
+
+
+      P. Rasmussen, P. Paliychuk, T. Beauvais, J. Ryan, and D. Chalef (2025)
+
+
+      Zep: A Temporal Knowledge Graph Architecture for Agent Memory.
+
+
+      arXiv preprint arXiv:2501.13956.
+
+
+      External Links: Link
+
+
+      Cited by: §1,
+
+
+      Table 3,
+
+
+      §7.
+
+
+      [10]
+
+
+      M. Tavakoli, A. Salemi, C. Ye, M. Abdalla, H. Zamani, and J. R. Mitchell (2025)
+
+
+      Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs.
+
+
+      arXiv preprint arXiv:2510.27246.
+
+
+      External Links: Link
+
+
+      Cited by: §4.4,
+
+
+      Table 2,
+
+
+      §7.
+
+
+      [11]
+
+
+      Y. Wang, Q. Zhang, J. Yu, T. Liang, D. Ma, X. Hu, Z. Lin, C. Li, Z. Wang, M.
+      Peng, N. Chen, J. Li, Y. Yang, H. Mi, and D. Yu (2026)
+
+
+      FlashMemory-DeepSeek-V4: Lightning Index Ultra-Long Context via Lookahead Sparse
+      Attention.
+
+
+      arXiv preprint arXiv:2606.09079.
+
+
+      External Links: Link
+
+
+      Cited by: §4.1,
+
+
+      Table 3,
+
+
+      §7.
+
+
+      [12]
+
+
+      Y. Wang and Fidwell Technology (2026)
+
+
+      LongMemOS: Deterministic Zero-Write-Tax Long-Term Memory Evaluated Across 10,957
+      Public Benchmark Questions.
+
+
+      Note: https://github.com/LongmemOS/longmemos-benchmarks/tree/v2.0.5-audit-20261127
+
+
+      Cited by: 3rd item,
+
+
+      item 3,
+
+
+      Table 1,
+
+
+      Table 2,
+
+
+      §8,
+
+
+      Abstract.
+
+
+      [13]
+
+
+      D. Wu, H. Wang, W. Yu, Y. Zhang, K. Chang, and D. Yu (2024)
+
+
+      LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory.
+
+
+      arXiv preprint arXiv:2410.10813.
+
+
+      External Links: Link
+
+
+      Cited by: §4.1,
+
+
+      Table 2,
+
+
+      Table 2,
+
+
+      Table 3,
+
+
+      §7.
+
+
+      [14]
+
+
+      J. Zhong, Z. Liu, P. Cao, R. Han, S. Tang, G. Xie, M. Qin, R. Ji, X. Liang,
+      W. Wang, and H. Zhang (2026)
+
+
+      PreCoMem: Predictive Cognitive Memory for Self-Evolving Long-Term Dialogue Agents.
+
+
+      arXiv preprint arXiv:2610.29467.
+
+
+      External Links: Link
+
+
+      Cited by: Table 3,
+
+
+      §7.'
+    location: https://arxiv.org/html/2612.04831v1#bib
+  format: html
+  coverage: full_text
+  source_url: https://arxiv.org/html/2612.04831v1
+  attempts:
+  - format: html
+    url: https://arxiv.org/html/2612.04831v1
+    status: success
+    reason: extracted
+  text_sha256: 424e25dea3d091bbae203d88af325f4bb8e0c48629c94fdf756937d6db4896f2
+  total_chars: 36168
+  limitations:
+  - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  extraction_scope: complete extracted document text including available references
+  back_matter_sections:
+  - S22
+  http:
+    url: https://arxiv.org/html/2612.04831v1
+    requested_url: https://arxiv.org/html/2612.04831v1
+    content_type: text/html
+    fetched_at: '2026-12-07T09:39:41.240872+00:00'
+    sha256: dcc819cc8da0ea9218d6d07a2f9257c24519130fea962818ef3be5b298a960d6
+responses:
+- url: https://arxiv.org/abs/2612.04831v1
+  requested_url: https://arxiv.org/abs/2612.04831v1
+  content_type: text/html
+  fetched_at: '2026-12-07T09:39:37.564151+00:00'
+  status: 200
+  redirects: []
+  sha256: e249ad012b5185166ffc354f93b86dde4c9aae8d3f21246d8527c261a51f49f6
+- url: https://arxiv.org/html/2612.04831v1
+  requested_url: https://arxiv.org/html/2612.04831v1
+  content_type: text/html
+  fetched_at: '2026-12-07T09:39:41.240872+00:00'
+  status: 200
+  redirects: []
+  sha256: dcc819cc8da0ea9218d6d07a2f9257c24519130fea962818ef3be5b298a960d6
+captured_at: '2026-12-07T09:40:22.016062+00:00'

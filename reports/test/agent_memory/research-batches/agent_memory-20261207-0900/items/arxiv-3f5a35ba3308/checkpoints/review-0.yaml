@@ -1,0 +1,91 @@
+binding: 17d6deca82968e0b98db736da816f1c6d59cd32b879f3553c2bb14755ee662d7
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"For
+    a compressed agent memory, the uncompressed embedding is the natural reference.
+    Against it, \\mathrm{DLP}_{k} is the recall of the compressed index at k , the
+    quantity by which approximate nearest-neighbor search is already evaluated 9,
+    and L adds the correction for chance. G is new to this setting. It measures whether
+    topics, episodes or documents that lie far apart in the full memory stay far apart
+    in the compressed one.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A42","quote":"L
+    reads the profile at k=10 and G averages it over 0.3\\leq k/n\\leq 0.5 . Both
+    lie on one scale, so they can be compared directly.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A35","quote":"At
+    the midpoint it is the agreement on which half of the data is near each point.
+    This agreement is Blomqvist’s rank correlation of the distances, and Kendall’s
+    \\tau under a Gaussian copula.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"Over
+    the 84 maps of the twelve large datasets, G has rank correlation 0.84 with the
+    distance rank correlation and 0.93 with random-triplet accuracy.","verdict":"supported"},{"evidence_id":"A11","quote":"The
+    area under R_{NX} , the usual summary of neighbor curves 17, reaches 0.22 and
+    0.30, because it weights the lower end.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A82","quote":"An
+    agent keeps one million MS MARCO passages as BGE-base vectors and retrieves in
+    that 768-dimensional space. A two-dimensional map is the view in which a person
+    or the agent inspects and organizes the memory, and it serves two kinds of question.
+    One asks which passages lie near a query and its retrieved set, a question about
+    a few points. The other asks which topics lie far apart and which to merge or
+    delete, a question about large parts of the memory.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A50","quote":"A
+    is declared local and B global, a reversal, when both nulls are rejected at level
+    \\alpha . With p_{L} and p_{G} the p-values of the two tests, the p-value of the
+    declaration is p=\\max(p_{L},p_{G}) .","verdict":"supported"},{"evidence_id":"A50","quote":"Two
+    points that are near each other share neighbors, so a map that tears one region
+    apart lowers the L(i) of every point in it, and the per-point differences are
+    dependent.","verdict":"supported"},{"evidence_id":"A51","quote":"We cut the data
+    into C=20 blocks by k -means in the input space, so that most shared neighborhoods
+    fall inside one block.","verdict":"supported"},{"evidence_id":"A51","quote":"The
+    delete-a-group jackknife 29 leaves out one block c at a time and recomputes the
+    mean difference \\bar{d}_{(c)} from the remaining points.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"We
+    test t-SNE against PCA on a uniform subsample of 5,000 passages with 20 k -means
+    blocks (Figure 2b–d). The local test gives L^{\\rm t\\text{-}SNE}-L^{\\rm PCA}=0.213
+    with jackknife standard error 0.009 and p_{L}=3.6\\times 10^{-16} . The global
+    test gives G^{\\rm PCA}-G^{\\rm t\\text{-}SNE}=0.062 with standard error 0.012
+    and p_{G}=2.6\\times 10^{-5} . Both nulls are rejected, and the reversal is declared
+    with p=2.6\\times 10^{-5} .","verdict":"supported"},{"evidence_id":"A17","quote":"The
+    crossover is s^{\\times}=0.150 , with 95% interval 0.079 to 0.222, that is, 150,400
+    passages (79,100 to 221,700).","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A53","quote":"On
+    the large datasets the test runs on a uniform subsample of 5,000 points. On this
+    subsample k=10 is a coarser relative scale than in the exact L of Supplementary
+    Table 4, so the local differences of the test are read at that scale. On MS MARCO
+    the local difference of t-SNE is 0.213 in the test and 0.253 in the table.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A45","quote":"E
+    applies the chance correction of Equation (3) at a scale that varies with the
+    point, so it is corrected point by point before the average. E uses the entity
+    sizes alone. When every entity has n_{0} members, E=\\nu_{n_{0}-1} , a single
+    point of the profile; E adds most where entity sizes differ.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"An
+    agent’s memory of 8,356 passages from the annual reports of 106 S&P 500 companies
+    22, embedded with BGE-base 20, was compressed to binary codes. Each company’s
+    passages were selected as a vector database does: twice as many candidates as
+    passages, at least 100, were taken on the codes and rescored at full precision
+    23. The selection missed passages of their own company for 65 of the 106 companies,
+    223 passages in all.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"E
+    , read on the codes before any query, has rank correlation -0.74 with the miss
+    rate, and L has -0.44 . The partial correlation of E given L is -0.66 (95% interval
+    -0.76 to -0.52 ; Figure 2l). PNC Financial Services (PNC) keeps L=0.96 after rescoring
+    and loses 17 of its 105 passages (Figure 2a); its E is the 16th lowest of 106.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A59","quote":"The
+    task retrieves each entity from its centroid. For entity c , the exact selection
+    is the n_{c} points nearest to the centroid of c in the data. The map selection
+    is the n_{c} points nearest to its centroid on the map. The miss rate is the share
+    of the exact selection that the map does not return.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A48","quote":"At
+    m=2{,}000 the mean estimate lies within 0.010 of its value at m=8{,}000 on every
+    dataset and for both maps, and at m=4{,}000 within 0.005. The standard deviation
+    over draws is at most 0.012 at m=2{,}000 .","verdict":"supported"},{"evidence_id":"A48","quote":"We
+    therefore report G as the mean over ten subsamples of 2,000 points, which takes
+    seconds for any n .","verdict":"supported"},{"evidence_id":"A48","quote":"L is
+    therefore computed exactly from the 10 nearest neighbors of every point.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A83","quote":"The
+    maps of each large dataset were kept fixed, and the test was rerun on 50 independent
+    uniform subsamples of 5,000 points (Figure 6, Supplementary Table 10). For t-SNE
+    against PCA the declaration is the same in all 50 subsamples of every dataset,
+    and the crossover moves by a standard deviation of 0.002 to 0.008.","verdict":"supported"},{"evidence_id":"A54","quote":"The
+    test makes inference for the two fitted maps.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A90","quote":"In
+    a pilot on four LoCoMo conversations 47, Qwen2.5-14B read a compressed context
+    of about a quarter of the conversation’s tokens and restated each turn from the
+    turn before it. We embedded the restated turns and compared them with the originals.
+    Five compressions, among them the dataset’s session summaries, lowered L from
+    0.57 to 0.05–0.08 and G from 0.69 to 0.09–0.15, close to the values of an empty
+    context (0.04 and 0.07).","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A27","quote":"The
+    user chooses the geometry, and the test answers for it. In each of these uses,
+    global structure is defined relative to a reference dissimilarity. Here the reference
+    is the Euclidean or cosine distance for real data and the geodesic distance for
+    the synthetic manifolds, where Isomap and the neighbor embeddings lead.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0b68ecf8d576d0fb016b1683381c8c87d0bdf33c35f2227443
+  usage:
+    input_tokens: 49278
+    output_tokens: 2130
+    total_tokens: 51408

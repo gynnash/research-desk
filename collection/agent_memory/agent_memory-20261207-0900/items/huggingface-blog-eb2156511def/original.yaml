@@ -1,0 +1,308 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: rss
+  id: huggingface-blog-eb2156511def
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  archive: true
+candidate:
+  key: huggingface-blog-eb2156511def
+  kind: blog
+  topic: agent_memory
+  metadata:
+    title: Source Agent Memory Framework Your Team Can Extend
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+    authors: []
+    published_at: '2026-12-02'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+    source_version: null
+    content_hash: 9f46be9466c740829a80766e749291c95717b918e30b8b02f998e1d5fa096da6
+    evidence_sha256: 884753e3cc72e64326d408437fc8e2927848b4de8fba540d944e2164a81e9ef3
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend;
+        chars 1-1367
+      text_sha256: 2b52f14c758a41d45ff9d5c78d114cfe64e288f8292805ccd0655923e4945fe0
+      quote: Back to Articles Source Agent Memory Framework Your Team Can Extend Community
+        Article Published December 2, 2026 Upvote 2 MemT MemTensor-MemT Follow MemTensor
+        Archie Ang
+    - id: A2
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend;
+        chars 1368-2767
+      text_sha256: 40cedbdcd3cd421703d165a59784652bf9eaec5f20732189471730133ba3cdab
+      quote: ''
+    - id: A3
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend;
+        chars 2768-4107
+      text_sha256: 2483d6f92a6fc00d77dc24298809b6eebf34376480d4524ad9855a429406a544
+      quote: ''
+    - id: A4
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend;
+        chars 4108-5439
+      text_sha256: a53007a686c47ea7b47b58de427bc53aa8f346ee68b3c2a83c3377589daf06a5
+      quote: ''
+    - id: A5
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend;
+        chars 5440-6790
+      text_sha256: 93a67e620edc5e1ce1c3e536a591b56fb9dc5131be041195989ad8477dcda82c
+      quote: ''
+    - id: A6
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend;
+        chars 6791-7209
+      text_sha256: 5124d2fa1603d8fb3c5b94eff1251c129382444f19b6e822360ea3e747b964e1
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+    sections:
+    - id: S1
+      title: Source Agent Memory Framework Your Team Can Extend
+      location: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+      total_chars: 7209
+      selected_chars: 7209
+    total_chars: 7209
+    selected_chars: 7209
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+  source_id: blog-9b56087d-d389-49d2-b47f-4a78affd8228
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 9f46be9466c740829a80766e749291c95717b918e30b8b02f998e1d5fa096da6
+  metadata_hash: df2c622afcac97e30f32a03f563d073e2214942f1b7a0b93d94f7dd581cf5749
+  upstream_updated_at: null
+material: '[S1] Source Agent Memory Framework Your Team Can Extend (https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend)
+
+  A1: Back to Articles Source Agent Memory Framework Your Team Can Extend Community
+  Article Published December 2, 2026 Upvote 2 MemT MemTensor-MemT Follow MemTensor
+  Archie Ang angarchie Follow MemTensor An enterprise support team wants its assistant
+  to remember how each customer prefers to be contacted. One preference per account
+  works until a customer asks for email in the West region, phone calls in the East,
+  and portal updates for priority cases. How much code would your team have to change
+  to honor that request? The answer helps narrow the field. Mem0 can add memory extraction
+  and search to an agent you already run. Graphiti is worth considering when the task
+  depends on how relationships change over time. Letta gives memory a home inside
+  a stateful agent runtime. LangGraph’s PostgresStore fits teams that want to define
+  their own records and write rules in an existing PostgreSQL deployment. MemOS Open
+  Source is a fit when several agents need to call the same self-hosted memory service
+  and your team wants to customize how that service processes, retrieves, or corrects
+  a memory. Built-in memory belongs in the comparison, too. On November 25, 2026,
+  OpenClaw shipped its opt-in Knowledge plugin in v2026.11.10. It keeps linked Markdown
+  records, supports local Git checkpoints when Git is available, and offers a shadow
+  mode for evaluating recall decisions.
+
+  A2:  If the agents that need a preference already share a runtime, try the rule
+  change there first. A separate service becomes more attractive when a correction
+  made in one application also needs to reach the others. Maturity signals, extension
+  points, and limitations The table below reflects publicly documented open-source
+  capabilities. Production throughput, latency, and audit compliance still require
+  testing on your own target hardware and pinned release versions. Framework Public
+  maturity signals Main extension points Limitations to verify before adoption Mem0
+  Open Source Widely adopted Python and JavaScript SDKs with broad vector-store adapters
+  Wrap extraction, filtering, and business write rules in your application; swap configured
+  LLM, embedder, and vector stores Check feature parity between open-source and hosted
+  editions; test filter consistency and index migration when switching vector backends
+  Graphiti (Zep) Active open-source temporal knowledge-graph project built for evolving
+  entities Custom entity and edge schemas, graph queries, and temporal invalidation
+  rules over a graph database Adds a graph database to your operational stack; profile
+  ingestion cost and extraction latency under real message volume Letta Open-source
+  stateful agent server with documented core memory blocks and archival APIs Extend
+  memory blocks, tools, and archival workflows inside the Letta runtime
+
+  A3:  Closer runtime coupling: if you already operate custom workflow orchestration
+  or approval gates, check how cleanly state stays synchronized LangGraph PostgresStore
+  Production-oriented LangGraph persistence backed by standard PostgreSQL Full control
+  over namespaces, schemas, SQL migrations, and transactional writes Not a turnkey
+  memory pipeline: your team writes and maintains extraction, deduplication, and conflict
+  resolution MemOS Open Source Public modular architecture ( MOS , MemCube , memory
+  readers and schedulers) plus a FastAPI REST server Integrate through REST endpoints
+  ( add , search , get , feedback , chat ) or extend Python modules for scheduling
+  and storage Verify live modules against items marked coming soon (such as parametric
+  memory in docs); test dependency upgrades and export boundaries on pinned releases
+  In MemOS, the Components and Handlers architecture gives engineers a specific place
+  to investigate each failure. Suppose a customer says, “Text me about this ticket
+  only.” If the stored record says the customer prefers texts for all cases, inspect
+  how MemReader processed the message. If the record retained “this ticket only” but
+  appears in a different case, inspect the scope supplied by the application and the
+  records selected by SearchHandler . A MemCube holds the memories those components
+  work with.
+
+  A4:  The application still decides which records the caller may access. For the
+  regional-preference change, start by passing the authorized account and region through
+  the existing service. That gives the team a chance to meet the requirement in application
+  code before taking on a change it will have to maintain inside the framework. Score
+  extension effort with one fictional rule-change pilot Use two fictional accounts,
+  Alpha and Beta, and start with a single default contact channel for each. Keep the
+  answer model, prompts, and expected results the same across candidates. For every
+  request, compare what retrieval returned, what reached the model, and which channel
+  the assistant selected on the test ticket. Add region and service tier. Give Alpha
+  three defaults: email for standard cases in the West, phone for standard cases in
+  the East, and portal updates for priority cases in the West. Open a fresh session
+  for each. Comparing East and West tests whether region matters. Comparing standard
+  and priority cases in the West tests tier without changing region. Then ask for
+  SMS on one ticket only. That ticket should switch to SMS, and the next ticket in
+  the same region and tier should return to its usual channel. Revoke access while
+  a case is still open. Let a contractor read Alpha’s preference and use it in a conversation.
+
+  A5:  Revoke the contractor’s access to Alpha, keep the session open, and ask again.
+  Check both the retrieved records and the final model input. An old summary can carry
+  the preference forward even after retrieval has stopped returning it. An authorized
+  colleague should still be able to handle Alpha’s case. Repeat the query as Beta
+  to confirm it gets its own default, and without a signed-in identity to confirm
+  the application rejects the request before looking up customer records. Correct
+  one preference and remove another. Change Alpha’s West standard preference from
+  email to phone. Delete the East override, where the account default now applies.
+  Query each case in a new session using both the original wording and a paraphrase.
+  Check the target records as well as the replies. The West priority case should still
+  use the portal, which gives you a quick way to spot an update or deletion that reached
+  too far. Repeat after an upgrade. Snapshot the test data, upgrade one framework
+  dependency, and run the cases again. Record the adapter code your team maintains,
+  the upstream files it had to patch, the services it operates, and the engineering
+  hours the upgrade took. If switching embedding providers is also on the roadmap,
+  test that separately so you can tell which change affected retrieval. Those results
+  give the shortlist a practical order.
+
+  A6:  If a few keyed records in PostgreSQL handle the policy, PostgresStore may be
+  all the team needs. If several existing agents need the same correction and one
+  change to a MemOS handler fixes the behavior for all of them, the pilot has identified
+  a concrete reason to run a shared service. The most useful number in the comparison
+  may be how many places an engineer has to touch the next time a customer changes
+  the rule.'
+record:
+  kind: blog
+  metadata:
+    title: Source Agent Memory Framework Your Team Can Extend
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+    authors: []
+    published_at: '2026-12-02'
+  body_text: 'Back to Articles Source Agent Memory Framework Your Team Can Extend
+    Community Article Published December 2, 2026 Upvote 2 MemT MemTensor-MemT Follow
+    MemTensor Archie Ang angarchie Follow MemTensor An enterprise support team wants
+    its assistant to remember how each customer prefers to be contacted. One preference
+    per account works until a customer asks for email in the West region, phone calls
+    in the East, and portal updates for priority cases. How much code would your team
+    have to change to honor that request? The answer helps narrow the field. Mem0
+    can add memory extraction and search to an agent you already run. Graphiti is
+    worth considering when the task depends on how relationships change over time.
+    Letta gives memory a home inside a stateful agent runtime. LangGraph’s PostgresStore
+    fits teams that want to define their own records and write rules in an existing
+    PostgreSQL deployment. MemOS Open Source is a fit when several agents need to
+    call the same self-hosted memory service and your team wants to customize how
+    that service processes, retrieves, or corrects a memory. Built-in memory belongs
+    in the comparison, too. On November 25, 2026, OpenClaw shipped its opt-in Knowledge
+    plugin in v2026.11.10. It keeps linked Markdown records, supports local Git checkpoints
+    when Git is available, and offers a shadow mode for evaluating recall decisions.
+    If the agents that need a preference already share a runtime, try the rule change
+    there first. A separate service becomes more attractive when a correction made
+    in one application also needs to reach the others. Maturity signals, extension
+    points, and limitations The table below reflects publicly documented open-source
+    capabilities. Production throughput, latency, and audit compliance still require
+    testing on your own target hardware and pinned release versions. Framework Public
+    maturity signals Main extension points Limitations to verify before adoption Mem0
+    Open Source Widely adopted Python and JavaScript SDKs with broad vector-store
+    adapters Wrap extraction, filtering, and business write rules in your application;
+    swap configured LLM, embedder, and vector stores Check feature parity between
+    open-source and hosted editions; test filter consistency and index migration when
+    switching vector backends Graphiti (Zep) Active open-source temporal knowledge-graph
+    project built for evolving entities Custom entity and edge schemas, graph queries,
+    and temporal invalidation rules over a graph database Adds a graph database to
+    your operational stack; profile ingestion cost and extraction latency under real
+    message volume Letta Open-source stateful agent server with documented core memory
+    blocks and archival APIs Extend memory blocks, tools, and archival workflows inside
+    the Letta runtime Closer runtime coupling: if you already operate custom workflow
+    orchestration or approval gates, check how cleanly state stays synchronized LangGraph
+    PostgresStore Production-oriented LangGraph persistence backed by standard PostgreSQL
+    Full control over namespaces, schemas, SQL migrations, and transactional writes
+    Not a turnkey memory pipeline: your team writes and maintains extraction, deduplication,
+    and conflict resolution MemOS Open Source Public modular architecture ( MOS ,
+    MemCube , memory readers and schedulers) plus a FastAPI REST server Integrate
+    through REST endpoints ( add , search , get , feedback , chat ) or extend Python
+    modules for scheduling and storage Verify live modules against items marked coming
+    soon (such as parametric memory in docs); test dependency upgrades and export
+    boundaries on pinned releases In MemOS, the Components and Handlers architecture
+    gives engineers a specific place to investigate each failure. Suppose a customer
+    says, “Text me about this ticket only.” If the stored record says the customer
+    prefers texts for all cases, inspect how MemReader processed the message. If the
+    record retained “this ticket only” but appears in a different case, inspect the
+    scope supplied by the application and the records selected by SearchHandler .
+    A MemCube holds the memories those components work with. The application still
+    decides which records the caller may access. For the regional-preference change,
+    start by passing the authorized account and region through the existing service.
+    That gives the team a chance to meet the requirement in application code before
+    taking on a change it will have to maintain inside the framework. Score extension
+    effort with one fictional rule-change pilot Use two fictional accounts, Alpha
+    and Beta, and start with a single default contact channel for each. Keep the answer
+    model, prompts, and expected results the same across candidates. For every request,
+    compare what retrieval returned, what reached the model, and which channel the
+    assistant selected on the test ticket. Add region and service tier. Give Alpha
+    three defaults: email for standard cases in the West, phone for standard cases
+    in the East, and portal updates for priority cases in the West. Open a fresh session
+    for each. Comparing East and West tests whether region matters. Comparing standard
+    and priority cases in the West tests tier without changing region. Then ask for
+    SMS on one ticket only. That ticket should switch to SMS, and the next ticket
+    in the same region and tier should return to its usual channel. Revoke access
+    while a case is still open. Let a contractor read Alpha’s preference and use it
+    in a conversation. Revoke the contractor’s access to Alpha, keep the session open,
+    and ask again. Check both the retrieved records and the final model input. An
+    old summary can carry the preference forward even after retrieval has stopped
+    returning it. An authorized colleague should still be able to handle Alpha’s case.
+    Repeat the query as Beta to confirm it gets its own default, and without a signed-in
+    identity to confirm the application rejects the request before looking up customer
+    records. Correct one preference and remove another. Change Alpha’s West standard
+    preference from email to phone. Delete the East override, where the account default
+    now applies. Query each case in a new session using both the original wording
+    and a paraphrase. Check the target records as well as the replies. The West priority
+    case should still use the portal, which gives you a quick way to spot an update
+    or deletion that reached too far. Repeat after an upgrade. Snapshot the test data,
+    upgrade one framework dependency, and run the cases again. Record the adapter
+    code your team maintains, the upstream files it had to patch, the services it
+    operates, and the engineering hours the upgrade took. If switching embedding providers
+    is also on the roadmap, test that separately so you can tell which change affected
+    retrieval. Those results give the shortlist a practical order. If a few keyed
+    records in PostgreSQL handle the policy, PostgresStore may be all the team needs.
+    If several existing agents need the same correction and one change to a MemOS
+    handler fixes the behavior for all of them, the pilot has identified a concrete
+    reason to run a shared service. The most useful number in the comparison may be
+    how many places an engineer has to touch the next time a customer changes the
+    rule.'
+  coverage: fulltext
+  upstream_updated_at: null
+  content_hash: 9f46be9466c740829a80766e749291c95717b918e30b8b02f998e1d5fa096da6
+  extraction:
+    kind: official_html
+    boundary: blog-content
+    url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+  publication_date_basis: article
+document: null
+responses:
+- url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+  requested_url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+  content_type: text/html
+  fetched_at: '2026-12-07T09:35:29.855217+00:00'
+  status: 200
+  redirects: []
+  sha256: f9c1a952e006c823f7d92afb26998961b6b51619fe014470a1ea5782c965eaf1
+captured_at: '2026-12-07T09:40:24.852163+00:00'

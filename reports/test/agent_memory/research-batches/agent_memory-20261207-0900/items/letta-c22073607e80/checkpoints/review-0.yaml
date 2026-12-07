@@ -1,0 +1,40 @@
+binding: ff89c636c78160285c0ed7abd018fc69546c7ec7aa5caf8f96f0dc13b47b8b07
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"We
+    recently introduced FrontierMemory to evaluate how agents learn from past experience
+    to improve on end tasks , enabling comparison of agent learning across models
+    and techniques.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"We
+    use FrontierMemory to compare search versus dreaming (i.e. sleep-time compute)
+    : Trajectory search: Agents have access to past trajectories (in local files)
+    and are instructed to search them for relevant experience. Dreaming: Agents are
+    given memory formed by dreaming across past trajectories (with direct trajectory
+    search removed for a clean comparison).","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"While
+    simple file-based trajectory search has saturated recall benchmarks since last
+    year , we find that for end-task improvement, dreaming is a significant improvement
+    over raw trajectory search.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"Dreaming
+    with frontier models is up to 1.4x more performant and up to 1.5x cheaper per
+    task than trajectory search alone.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"At
+    lower reasoning levels (less effort at test time), search achieves minimal improvement
+    over having no memory or search at all, largely because the agent does not know
+    when to search under minimal reasoning. By contrast, agents with dreamed memory
+    achieve much higher performance even with minimal test-time reasoning.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"Always-in-context
+    memory (such as skill descriptions and a top-level MEMORY.md ) steers the agent’s
+    behavior without retrieval, and also cues the agent on when to retrieve what.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"However,
+    since dreaming and self-improvement are still frontier capabilities, trajectory
+    search is better than \"bad dreams\" produced by weaker models.","verdict":"supported"},{"evidence_id":"A2","quote":"Dreaming
+    is an unsolved research problem and most models today perform poorly at it.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"Frontier
+    models like Gemini 4 Neon, Fable 5.2, and Opus 5.5, however, generate learned
+    context that substantially improves both cost and performance for the task agent,
+    even with no access to past trajectories.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"Because
+    effective dreaming currently relies on frontier models during learning, search
+    can be more practical today when dream-time compute is constrained.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"We
+    compare dreaming and search in isolation, showing that dreaming is more effective
+    for learning and self-improvement when the right harness and model are used. In
+    practice, today’s most advanced stateful agents combine both dreams and search
+    — allowing them to reprogram their behavior and search past experience more effectively.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0f8e12ab814b58be016b1680926b4487d09d45acb0e2e910a7
+  usage:
+    input_tokens: 2634
+    output_tokens: 750
+    total_tokens: 3384

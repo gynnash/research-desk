@@ -1,0 +1,154 @@
+binding: 0e0c93c94cba221c9932e5be6ed0128428a2000bbe4f8f33ccc51bf00e296c9b
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"By
+    “agent memory,” we mean knowledge that Claude gains from experience—including
+    interactions with users and tasks it’s been assigned—and that it retains between
+    sessions, saved as context it can read later. It excludes other ways models can
+    learn or manage context, such as changes to their weights (the internal parameters
+    set during training), in-context learning (knowledge gained within a single conversation),
+    and compaction (summaries written by Claude that replace its older turns so it
+    can continue working in a new context window).","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"Researchers
+    at Letta and UC Berkeley proposed sleep-time compute as a way for models to use
+    idle time between interactions to reorganize their existing context. The same
+    idea can help agents organize their memory by reflecting on logs to fix mistakes
+    or produce new notes and representations. This process is often called dreaming
+    (Figure 1).","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"By
+    writing down a rule, an agent predicts that the pattern it’s describing will be
+    relevant again.","verdict":"supported"},{"evidence_id":"A3","quote":"After Claude
+    gives an answer, it’s told the correct solution and can write a memory to help
+    answer future questions. Memory can support a learning loop here. If Claude gets
+    a question wrong, it can record the failure, come up with theories about what
+    went wrong, test those theories, and turn what it finds into a rule about how
+    to answer in the future.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"We
+    ran the CL-Bench 1.0 task using Claude Managed Agents . Claude started each question
+    in a fresh session, with one exception: it could retrieve files from a memory
+    directory that persisted from one session to the next. Different models achieved
+    different levels of success at creating their own learning loops. Claude Sonnet
+    4.6 got as far as generating theories about why an answer was wrong. Its memory
+    directory contained a scattering of files, each listing several untested guesses.","verdict":"supported"},{"evidence_id":"A4","quote":"Claude
+    Opus 5 was the first of these models to close the loop. Most of its entries included
+    a rule (and also how it knew the rule was true), answers to earlier questions,
+    and clear warnings about traps it had discovered along the way (Figure 3).","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"We
+    compared the memory folders from one run each of Claude Sonnet 3.7 and Claude
+    Fable 5, when each was about 10,000 steps into the game.","verdict":"supported"},{"evidence_id":"A5","quote":"Ultimately,
+    Sonnet 3.7 wrote 413 memory files across 225 folders and earned one badge (badges
+    mark a player’s progress through the game). Fable 5, by comparison, wrote nine
+    files in two folders, plus a single top-level file called global.md , and earned
+    four badges.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Sonnet
+    3.7’s approach was a problem mainly because the game state of Pokémon changes
+    constantly—Sonnet 3.7’s detailed record was continuously going out of date.","verdict":"supported"},{"evidence_id":"A6","quote":"Around
+    step 10,000, for example, Sonnet 3.7 started its fourth folder of “master” memory
+    files. Over the next 17 steps, it created six files, deleted nine others, and
+    took no actions in the game itself.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"Some
+    of the kinds of information Sonnet 3.7 wrote to memory—such as how much money
+    the player has or where the player is on the map—can be read off the screen every
+    turn, so storing it is redundant. By contrast, memory files about strategy, plans,
+    and tested rules exist only if Claude works them out, and they disappear unless
+    Claude writes them down. Fable 5 organized its memory accordingly. Its global.md
+    file acted as a dashboard, holding the current goal, a prewritten plan for tackling
+    gyms (the challenges where badges are won), and the model’s own rules for using
+    memory. A locations folder held plans for navigating particular routes, and a
+    gameplay folder held strategies based on what it had learned about how the game
+    works.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"When
+    we set a rule to “record only failures,” both Opus 5 and Opus 4.7 lost much of
+    the performance boost that memory gave them (Figure 5, right). For stronger models,
+    giving them freedom to judge salience was more effective than setting fixed rules
+    in advance, and those rules could end up weakening performance.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"We
+    also noticed that steering helped older models the most. For instance, Sonnet
+    4.6 often didn’t read files from its memory directory and failed to test its theories
+    about why an answer was wrong. In this case, prompting Claude to read its memory
+    files before answering—and then to explicitly test its theories—nearly doubled
+    its benchmark score (Figure 5, left). Sonnet 5 does this on its own. Without being
+    prompted to, it read its memory before answering 9 out of 10 times. By comparison,
+    Sonnet 4.6 did this less than half of the time.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"Since
+    Claude writes to memory based on what it judges to be salient in-session, a note
+    that’s wrong from the start or that drifts as the environment changes can be read,
+    and trusted, by Claude in a later session. Dreaming gives Claude a way to test
+    its notes against the original transcripts (Figure 6).","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A10","quote":"We
+    ran dreaming on the memory folder that contained the wrong location for the PokéCenter:
+    Claude checked the note against the session transcript, caught its error, and
+    rewrote it. The transcript gave Claude a ground truth to validate its memory against.
+    With the corrected memory note, Claude went straight back into Mt. Moon and eventually
+    reached Cerulean City. In the run with the uncorrected note, Claude dropped back
+    onto that earlier route three times.","verdict":"supported"},{"evidence_id":"A10","quote":"The
+    run ended without Claude ever reaching Cerulean City.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A10","quote":"One
+    type of memory representation it uses is called a wiki , a collection of pages
+    written and maintained by Claude that gathers what Claude knows about one subject
+    and links it to other notes.","verdict":"supported"},{"evidence_id":"A11","quote":"These
+    links effectively provide Claude with a map it can use to sift through its memory
+    and efficiently locate memories when they’re needed.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"We
+    explored the benefit of wikis as a memory representation using a corpus of internal
+    documents—about 350,000 files, roughly 420M tokens—from Stainless, a software
+    company we acquired in May. We created an evaluation set of 25 questions about
+    this corpus and gave Claude a search tool to explore it. We also instructed Claude
+    to build a wiki based on these files using dreaming. Over 128 sessions, we prompted
+    Opus 5 agents to explore the files, write or correct linked wiki pages, merge
+    duplicates, and check claims against the sources. Each session built on the progress
+    that agents made in prior sessions, using a shared log to coordinate work. As
+    we scaled dreaming from two sessions to 128, performance on the 25 questions grew
+    from 13% to 48% of graded criteria (Figure 10).","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"In
+    our tests, we found that the wiki helped Claude the most when we also gave it
+    access to a search tool. When it used both search and the wiki, Claude’s aggregate
+    score rose from 54% to 61% as that wiki grew, compared with 53% when it had access
+    to the search tool alone. Claude’s best score was 48% when it used only the wiki
+    to answer questions. Using search and the wiki also saved about 20,000 tokens
+    per question.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"One
+    test asked 24 questions about the merger (Figure 11, left), more than half of
+    which needed Claude to find information across several documents, and many of
+    which also needed Claude to use judgment or do math. On those items (red and orange
+    lines), Claude scored 87% when it consulted the wiki, compared with 73% when it
+    used search alone.","verdict":"supported"},{"evidence_id":"A13","quote":"On one
+    LAB task (Figure 11, right), brief criteria often could be retrieved with a text
+    search from a single document, and the wiki showed no clear gain in performance
+    relative to search.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"On
+    another LAB task, the wiki grew larger than the documents themselves (Figure 12).","verdict":"supported"},{"evidence_id":"A14","quote":"Like
+    the mapmakers in Borges’s one-paragraph short story “On Exactitude in Science,”
+    who drafted a map so detailed it was as large as the empire it represented, Claude
+    had made an extremely detailed wiki that effectively abstracted nothing.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"Dreaming
+    can also float notes to the top of the memory hierarchy, and the agent harness
+    can preemptively load them into Claude’s context at the start of every session
+    (Figure 13). This means Claude doesn’t need to search for them, or even to know
+    there’s something to search for. Promoting memories into a new session (a form
+    of context injection ) must be done carefully. Injected memories use up valuable
+    tokens, and an incorrect note can be carried into every session.","verdict":"supported"},{"evidence_id":"A14","quote":"So
+    the top layer of the memory hierarchy has to stay relatively small, and much of
+    dreaming’s work here is keeping it that way—by moving some details down the hierarchy
+    and leaving links behind.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"Claude
+    doesn’t load all of its auto memory into every session’s context window.","verdict":"supported"},{"evidence_id":"A15","quote":"It
+    loads only the first 200 lines or 25 KB of MEMORY.md . This header serves as an
+    index, which shows Claude what it knows and where to find it.","verdict":"supported"},{"evidence_id":"A15","quote":"Injected
+    context is loaded into every session, and the layers below it are read or searched
+    when Claude needs them.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"The
+    result was a wiki that was missing key facts. When we graded a brief generated
+    from the wiki, Claude had included only 41 of the 57 facts (72%). When we looked
+    at what had gone wrong, we found that the shared table summarized the contract
+    terms poorly and was missing some of them altogether, because agents had overwritten
+    one another’s work.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"To
+    find better instructions, we ran a loop in which Claude reflected on its failures,
+    proposed a change to the instructions, and rebuilt the wiki. This loop allowed
+    Claude to discover how important it was to follow the contract terms, and it rewrote
+    the instructions for building the wiki accordingly. Each contract got its own
+    page in the wiki, written by a single agent, which quoted the terms word for word
+    rather than summarizing them into a shared table. When we graded the brief generated
+    from this improved wiki, 100% of the criteria could be met, up from 72%.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"On
+    one task (Figure 15), dreaming found nine links to a missing page in the wiki
+    and repointed them to an existing page for the same document. It also added three
+    new pages, including an index, to improve the wiki.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"When
+    Claude works on a task, it can write to a memory store (e.g., a folder, file,
+    or database), capturing salience at the source and making important details immediately
+    available for future turns or sessions. But logging notes in the moment inevitably
+    draws Claude’s attention away from its main task. In contrast, dreaming can push
+    memory creation to the background, but any outputs from dreaming may not be immediately
+    accessible to Claude.","verdict":"supported"}]},{"claim_index":22,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"Directing
+    Claude to continuously check all its memories might not be practical. It may be
+    important instead to focus dreaming on information that’s likely to change or
+    to carefully tune the cadence of dreaming (e.g., based on how often memories are
+    accessed).","verdict":"supported"},{"evidence_id":"A18","quote":"But Claude needs
+    to use compute to maintain memory representations and make sure they don’t accumulate
+    errors or hallucinations.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_036ed5dfad8c0986016b167f931ddc87d0bc0dfe58b827c287
+  usage:
+    input_tokens: 11293
+    output_tokens: 3096
+    total_tokens: 14389
