@@ -1,0 +1,421 @@
+candidate:
+  key: arxiv-717e2f707753
+  kind: paper
+  topic: world-model
+  metadata:
+    title: 'AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional
+      Trajectory Regression'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.05524
+    authors:
+    - Gu, Yuchao
+    - Fang, Guian
+    - Song, Yiren
+    - Wu, Junyi
+    - Chen, Lan
+    - Xin, Jingyu
+    - Jiang, Yuxin
+    - Zhan, Guanqi
+    - Lu, Liming
+    - Chen, Junyu
+    - Ge, Wenhang
+    - Mao, Qi
+    - Ye, Yixuan
+    - Lu, Dongyue
+    - Huang, Junchao
+    - Shou, Mike Zheng
+    - Han, Song
+    - Cai, Han
+    published_at: '2026-12-03'
+    arxiv_id: '2612.05524'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2612.05524
+    source_version: v1
+    content_hash: 7558c5e50b92d4e0e7e50b435ce0225426a423f34ff167c4b63569b60c5578a2
+    evidence_sha256: 7e51dd0af5f53af623ce69278d7bb79d430717ce555c9a22b53a4df825a94681
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2612.05524v1; chars 1-376
+      text_sha256: 4980c8e4f8fcca48f1cd641eb1620331acbce591febe8164f82511227dc1bf3b
+      quote: 'Yuchao Gu†, Guian Fang†, Yiren Song†, Junyi Wu†, Lan Chen†, Jingyu Xin†
+        Affiliation: Yuxin Jiang, Guanqi Zhan, Liming Lu, Junyu Chen, Wenhang Ge,
+        Qi Mao'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2612.05524v1#abstract1; chars 1-1282
+      text_sha256: b67fccb07ede958f749d36f2fcdc3d7e9957eccfd0d5888080668d25a0e09ca2
+      quote: ''
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/html/2612.05524v1#abstract1; chars 1283-1809
+      text_sha256: 4d4acb0f52cec22702c922b196630a24808dec44f801acc8479af26b02e792a2
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2612.05524v1; chars 1-86
+      text_sha256: 53bf32c01c927cf444cdbd53877b9e4d15c936106f2225af2fd6008f0a7e0753
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/html/2612.05524v1#S1; chars 1-1340
+      text_sha256: 49809141fb7b5dbe5d123e30dbc9a150866e7c8c230d7addb35584512cc7c503
+      quote: ''
+    - id: A6
+      section_id: S4
+      location: https://arxiv.org/html/2612.05524v1#S1; chars 1341-2685
+      text_sha256: 5cfd5268146ed0cdbdbd31b4bd6f62029aff692eac138f887e80949637476797
+      quote: ''
+    - id: A7
+      section_id: S4
+      location: https://arxiv.org/html/2612.05524v1#S1; chars 2686-4080
+      text_sha256: 0928e8d089a4a95a06c35f6421be8e73be8df8e64737f26529181d1452f52c11
+      quote: ''
+    - id: A8
+      section_id: S4
+      location: https://arxiv.org/html/2612.05524v1#S1; chars 4081-4967
+      text_sha256: d729c795e73193a6dd80c39d515e2a806512bc255e42dba43e28a9bdcd67f7c0
+      quote: ''
+    - id: A9
+      section_id: S5
+      location: https://arxiv.org/html/2612.05524v1#S2.SS1; chars 1-1338
+      text_sha256: 25de78d0f1495dd142966b01b75056841aad584d91a9edc0e76a62b150dc354b
+      quote: ''
+    - id: A10
+      section_id: S5
+      location: https://arxiv.org/html/2612.05524v1#S2.SS1; chars 1339-1696
+      text_sha256: 67a3ac46ee5f113b31dae71db4eacd92c3184c9df93273bbd0c5651e15854af0
+      quote: ''
+    - id: A11
+      section_id: S6
+      location: https://arxiv.org/html/2612.05524v1#S2.SS2; chars 1-1281
+      text_sha256: e5684b618d279349031f057dde18b5adf5cb2cd51a1dfe5ae38cd03a57c82c20
+      quote: ''
+    - id: A12
+      section_id: S7
+      location: https://arxiv.org/html/2612.05524v1#S2.SS3; chars 1-1398
+      text_sha256: 444fe01c189592e5105fc9b513d4991ce09c048beda6ee3116802c6bbeff56ea
+      quote: ''
+    - id: A13
+      section_id: S7
+      location: https://arxiv.org/html/2612.05524v1#S2.SS3; chars 1399-1508
+      text_sha256: ade77fdbbdfe7af3e99914f158a4708b6f8f36f5448457a9b58a6ffcc838efcd
+      quote: ''
+    - id: A14
+      section_id: S8
+      location: https://arxiv.org/html/2612.05524v1#S2.SS4; chars 1-1391
+      text_sha256: a106ef0043de135b1322ad7cdaa4ee20e95cc35273ba8f3dd103880303641128
+      quote: ''
+    - id: A15
+      section_id: S8
+      location: https://arxiv.org/html/2612.05524v1#S2.SS4; chars 1392-2347
+      text_sha256: f332ab166ba60ee379fbbc4e054bacddc10aae4ea33c55ff28055d21aeb7d4eb
+      quote: ''
+    - id: A16
+      section_id: S9
+      location: https://arxiv.org/html/2612.05524v1#S3.SS1; chars 1-1355
+      text_sha256: 5de83af57b4de6c3c4d6ce0507cd871416fb7ccb12ca19f1bfb5ae9d690dddd5
+      quote: ''
+    - id: A17
+      section_id: S9
+      location: https://arxiv.org/html/2612.05524v1#S3.SS1; chars 1356-1721
+      text_sha256: 4168d63f8f0160bfeee228379a6060d2921c6aa437c346b90accd9701adef25e
+      quote: ''
+    - id: A18
+      section_id: S10
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2; chars 1-1396
+      text_sha256: eb8876da5152efd28a975757cbfac4eb3a2bc54d85be74ad5f562c151e0d069e
+      quote: ''
+    - id: A19
+      section_id: S10
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2; chars 1397-1680
+      text_sha256: a38f1e7116056f54bea175848530b562719ffb3fd8677e4fea5bfae069b529e6
+      quote: ''
+    - id: A20
+      section_id: S11
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS1; chars 1-1346
+      text_sha256: d11f7094905dd99f2393d3b4b11145bce6dd401be160fb763abfca23f1f7aa57
+      quote: ''
+    - id: A21
+      section_id: S11
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS1; chars 1347-2746
+      text_sha256: b9fb73d8078e8a7f08ce20161725483326de0edc649838fe277bcd2d8684b9a8
+      quote: ''
+    - id: A22
+      section_id: S11
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS1; chars 2747-3119
+      text_sha256: 81b177c5be4fd6f1cd21279d922e1b0a28a9e407b0c8a2420b639719043e1a94
+      quote: ''
+    - id: A23
+      section_id: S12
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS2; chars 1-1392
+      text_sha256: 3b2fe67baf996119c74da8f457d7920562a7277848ddb459e9f81b2f7456efc4
+      quote: ''
+    - id: A24
+      section_id: S12
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS2; chars 1393-2778
+      text_sha256: dedc42522a5a186f5d87d7597811a4c47d54c5202a602b362ce603c4e2fa472f
+      quote: ''
+    - id: A25
+      section_id: S12
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS2; chars 2779-4120
+      text_sha256: dde547d6086261116e38b87b8c55e9c44a38b6accfa8de138cfb166df054ae9e
+      quote: ''
+    - id: A26
+      section_id: S12
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS2; chars 4121-5478
+      text_sha256: b2d4e8cabd877c47ed77de1b594f6d2318631e7e9d067d86661aef81e3118942
+      quote: ''
+    - id: A27
+      section_id: S12
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS2; chars 5479-6805
+      text_sha256: 8c42c5b1a0a6d9e1ac32b99104eb6aa2a430d0eb5162345b87ab3fbc2ab4162c
+      quote: ''
+    - id: A28
+      section_id: S12
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS2; chars 6806-7574
+      text_sha256: 4736c6529ec9c1cb72a1897a14a781220ab79d54c97a26567f52fe60beea785a
+      quote: ''
+    - id: A29
+      section_id: S13
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS3; chars 1-1391
+      text_sha256: c9d6919b2c782c1be3c70c0fd0d6ff3e9e016a121d365adee7ceed0814c6c6e2
+      quote: ''
+    - id: A30
+      section_id: S13
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS3; chars 1392-2784
+      text_sha256: df18a17567ca8e324cb97893cf2a76349aee195404094052dd0fcf94a6b02728
+      quote: ''
+    - id: A31
+      section_id: S13
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS3; chars 2785-3502
+      text_sha256: 37af86ca840532221f8dabe91d30c36c192f589f40e987bcb3e6f6102bfcade2
+      quote: ''
+    - id: A32
+      section_id: S14
+      location: https://arxiv.org/html/2612.05524v1#S3.SS3; chars 1-1178
+      text_sha256: e064858c873b6e77cf08d3b792a01d9431ff10da70ae625b18245e2676c9b62a
+      quote: ''
+    - id: A33
+      section_id: S15
+      location: https://arxiv.org/html/2612.05524v1#S4.SS1; chars 1-1345
+      text_sha256: 3194273cf03e37610d90971a9e56c8363eff5b30ed0cb30ddcbbe48df868d022
+      quote: ''
+    - id: A34
+      section_id: S15
+      location: https://arxiv.org/html/2612.05524v1#S4.SS1; chars 1346-2718
+      text_sha256: 98a918ffc45cc9aa23f73ab968be673e37462896f23bb92dc91f64055f1c8515
+      quote: ''
+    - id: A35
+      section_id: S15
+      location: https://arxiv.org/html/2612.05524v1#S4.SS1; chars 2719-3018
+      text_sha256: 063707c51cf314be2d63f5dc28a890cf0709907ac854d27a292ac71fb88352e1
+      quote: ''
+    - id: A36
+      section_id: S16
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS1; chars 1-1244
+      text_sha256: 0dc00fe4b507ac635aea5f9af971b6c07bfbfe0dda4bc821e296803ef0792f9a
+      quote: ''
+    - id: A37
+      section_id: S17
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS2; chars 1-1337
+      text_sha256: e9e3642a4a01e217a752835dc3eb66e82fd51e268b7d85df203767fe5879be10
+      quote: ''
+    - id: A38
+      section_id: S17
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS2; chars 1338-2686
+      text_sha256: 45534db9fbb885b90506aed4a4811fc7ab2e2071d8a858d0f9eb73e523855179
+      quote: ''
+    - id: A39
+      section_id: S17
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS2; chars 2687-2847
+      text_sha256: 7528789faa1216e7e749d04467ec3d41ff5001e4ffefac55fac9d74f5f38fabe
+      quote: ''
+    - id: A40
+      section_id: S18
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS3; chars 1-1335
+      text_sha256: cd500c4072b7083fb4094d94ca601de993c0c24bb30be8593059d9951ca0aea3
+      quote: ''
+    - id: A41
+      section_id: S18
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS3; chars 1336-2625
+      text_sha256: 2b6ee18753a308f1ed967528821106ac002c0690f353f2aa2cfa9140eea6f200
+      quote: ''
+    - id: A42
+      section_id: S18
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS3; chars 2626-3361
+      text_sha256: 42e342e7f373e349a3b48c36484a8c309bcb0f309ec72ef5e0f32e5ea383d8d3
+      quote: ''
+    - id: A43
+      section_id: S19
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS4; chars 1-1394
+      text_sha256: 1568b93c00f869859f324c4fcb5ae46ea4eacbc4c67828feab79b96716b7a33b
+      quote: ''
+    - id: A44
+      section_id: S19
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS4; chars 1395-1771
+      text_sha256: 5b262f37fe6667c8435cc92bd0613d88590577749c535596749469431687ecd5
+      quote: ''
+    - id: A45
+      section_id: S20
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS5; chars 1-967
+      text_sha256: dd88b9bad0bb3aa7c2f53b209da0324e61dad2e8f1967f53936806723b8dd0cf
+      quote: ''
+    - id: A46
+      section_id: S20
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS5; chars 968-1777
+      text_sha256: 44dfd830649418bdd2b50a42f789c1e39ad96a256e6495efd3d926e565cefccb
+      quote: ''
+    - id: A47
+      section_id: S21
+      location: https://arxiv.org/html/2612.05524v1#S5; chars 1-1381
+      text_sha256: a86b39194f2618926907f3deb71739310c01fe8e334d091d01749fff10273d9b
+      quote: ''
+    - id: A48
+      section_id: S21
+      location: https://arxiv.org/html/2612.05524v1#S5; chars 1382-1486
+      text_sha256: 6b86a3173f5a45adde6823dec30513dc1138e13f135e7075b313bb956abf16a8
+      quote: ''
+    abstract_content_hash: 2c60eeb1a4e54daff5dad35b44519f066789b5f73dc332abd17da7f416c599f2
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2612.05524v1
+    sections:
+    - id: S1
+      title: 'AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional
+        Trajectory Regression'
+      location: https://arxiv.org/html/2612.05524v1
+      total_chars: 376
+      selected_chars: 376
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2612.05524v1#abstract1
+      total_chars: 1809
+      selected_chars: 1809
+    - id: S3
+      title: keywords
+      location: https://arxiv.org/html/2612.05524v1
+      total_chars: 86
+      selected_chars: 86
+    - id: S4
+      title: 1 Introduction
+      location: https://arxiv.org/html/2612.05524v1#S1
+      total_chars: 4967
+      selected_chars: 4967
+    - id: S5
+      title: 2.1 Trajectory-Based Distillation
+      location: https://arxiv.org/html/2612.05524v1#S2.SS1
+      total_chars: 1696
+      selected_chars: 1696
+    - id: S6
+      title: 2.2 Distribution-Based Distillation
+      location: https://arxiv.org/html/2612.05524v1#S2.SS2
+      total_chars: 1281
+      selected_chars: 1281
+    - id: S7
+      title: 2.3 Joint Trajectory and Distribution Distillation
+      location: https://arxiv.org/html/2612.05524v1#S2.SS3
+      total_chars: 1508
+      selected_chars: 1508
+    - id: S8
+      title: 2.4 Autoregressive Video Diffusion Post-Training
+      location: https://arxiv.org/html/2612.05524v1#S2.SS4
+      total_chars: 2347
+      selected_chars: 2347
+    - id: S9
+      title: 3.1 AnyFlow 2.0 Motivation
+      location: https://arxiv.org/html/2612.05524v1#S3.SS1
+      total_chars: 1721
+      selected_chars: 1721
+    - id: S10
+      title: 3.2 AnyFlow 2.0 Pipeline
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2
+      total_chars: 1680
+      selected_chars: 1680
+    - id: S11
+      title: 3.2.1 Continuous Curvature Head
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS1
+      total_chars: 3119
+      selected_chars: 3119
+    - id: S12
+      title: 3.2.2 Distributional Trajectory Regression
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS2
+      total_chars: 7574
+      selected_chars: 7574
+    - id: S13
+      title: 3.2.3 Parameterized Fake Score
+      location: https://arxiv.org/html/2612.05524v1#S3.SS2.SSS3
+      total_chars: 3502
+      selected_chars: 3502
+    - id: S14
+      title: 3.3 AnyFlow 2.0 Applications
+      location: https://arxiv.org/html/2612.05524v1#S3.SS3
+      total_chars: 1178
+      selected_chars: 1178
+    - id: S15
+      title: 4.1 Implementation Details
+      location: https://arxiv.org/html/2612.05524v1#S4.SS1
+      total_chars: 3018
+      selected_chars: 3018
+    - id: S16
+      title: 4.2.1 Text-to-Image Diffusion Distillation
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS1
+      total_chars: 1244
+      selected_chars: 1244
+    - id: S17
+      title: 4.2.2 Text-to-Video Diffusion Distillation
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS2
+      total_chars: 2847
+      selected_chars: 2847
+    - id: S18
+      title: 4.2.3 Omnimodal Diffusion Distillation
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS3
+      total_chars: 3361
+      selected_chars: 3361
+    - id: S19
+      title: 4.2.4 Video World Models
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS4
+      total_chars: 1771
+      selected_chars: 1771
+    - id: S20
+      title: 4.2.5 Streaming Generative Rendering
+      location: https://arxiv.org/html/2612.05524v1#S4.SS2.SSS5
+      total_chars: 1777
+      selected_chars: 1777
+    - id: S21
+      title: 5 Conclusion
+      location: https://arxiv.org/html/2612.05524v1#S5
+      total_chars: 1486
+      selected_chars: 1486
+    total_chars: 48348
+    selected_chars: 48348
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2612.05524
+  - url:https://arxiv.org/abs/2612.05524
+  source_id: paper-e79ad713-4d0c-4516-abe5-e17df3332d7b
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 7558c5e50b92d4e0e7e50b435ce0225426a423f34ff167c4b63569b60c5578a2
+  metadata_hash: 1b54a620d87be17997cf67f2be557c99637d7dae06bf1ef709a843b2593e7fdb
+  upstream_updated_at: '2026-12-03'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2612.05524v1
+    status: success
+    reason: extracted
+  archive:
+    path: collection/world-model/world-model-20261207-0900/items/arxiv-717e2f707753/original.yaml
+    sha256: 437a038613d3584d15eabccdab9591f1439892f6f86b7b28b07f71df89ff12fc
+    markdown_path: collection/world-model/world-model-20261207-0900/items/arxiv-717e2f707753/original.md
+    markdown_sha256: cebefede5f39cc1b4e01c146211478b53eb04897f3720535eca620bd88f275b8
+material_sha256: 7e51dd0af5f53af623ce69278d7bb79d430717ce555c9a22b53a4df825a94681
+action: research
+reason: no_completed_real_research

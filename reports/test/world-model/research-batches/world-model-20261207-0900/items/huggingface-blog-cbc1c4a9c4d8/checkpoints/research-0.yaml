@@ -1,0 +1,159 @@
+binding: 5feb68fe1b4fab7a10a73767627b942ba3fe8e6a0755b30d2d1e9fa7df62de8e
+result:
+  text: "{\n  \"claims\": [\n    {\n      \"kind\": \"author_claim\",\n      \"text\"\
+    : \"作者将 Mundo 描述为一种由特定场所图像构建的世界模型：以三维代理表示场景布局与物体，以场景程序定义物理属性，由模拟器计算运动和交互，再由视频模型结合输入图像渲染结果。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A1\",\n    \
+    \      \"quote\": \"Mundo builds such a world from images of a specific place.\
+    \ It represents the scene’s layout and objects in a 3D proxy and defines their\
+    \ physical properties in a scene program. A simulator computes how the objects\
+    \ move and interact, while a video model renders the results using the input images\
+    \ as visual context.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"\
+    author_claim\",\n      \"text\": \"Mundo 使用三维包围盒近似物体形状，并匹配输入视图中的位置和尺寸；初始构建依赖三维基础模型恢复相机位姿与稠密几何，以及三维检测器提供主要物体的初始包围盒。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A2\",\n    \
+    \      \"quote\": \"Mundo represents the scene with 3D bounding boxes that approximate\
+    \ the objects' shapes while closely matching their positions and sizes in the\
+    \ input views. It builds this proxy world in two stages. First, a 3D foundation\
+    \ model [3] [4] [5] [6] [7] can recover camera poses and dense geometry from the\
+    \ input views. Mundo uses a 3D detector [8] to get an initial bounding box for\
+    \ each main object.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\"\
+    ,\n      \"text\": \"初始代理通过 VLM 智能体的分析—合成循环细化：智能体修改场景程序，从输入相机视角渲染代理，并将渲染结果与原图比较，以决定下一步修改。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A2\",\n    \
+    \      \"quote\": \"A Vision-Language Model (VLM) agent then refines the proxy\
+    \ world through an analysis-by-synthesis loop [9] . The agent edits the scene\
+    \ program in a render engine, renders the proxy from the input camera viewpoints,\
+    \ and compares the renders with the original images to decide what to change next.\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n     \
+    \ \"text\": \"作者采用视觉推理与数值优化互补的拟合机制：VLM 负责识别漏检、跨物体包围盒或错误开门方向等问题，但不擅长厘米级定位；优化器根据多视图标注边缘拟合位置、尺寸和偏航角，且拟合结果必须通过未参与拟合的视图检验才予以保留。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A3\",\n    \
+    \      \"quote\": \"A VLM reliably spots missing objects, boxes that cover two\
+    \ objects, or doors that swing the wrong way, but it cannot place a box edge to\
+    \ within a few centimetres. Numerical optimization can fit the box precisely,\
+    \ but it can also fit it to clutter or the wrong edge. The agent decides what\
+    \ to fix and which evidence to trust. It marks object edges in several views,\
+    \ and an optimizer fits the box's position, size and yaw to those edges. We keep\
+    \ the fit only if it also matches the object in a view that was not used for fitting.\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n     \
+    \ \"text\": \"代理重建包含独立审核环节：每轮编辑后，审核智能体对照全部输入视图检查结果但不修改代理；审核通过、几何不再改善或达到编辑次数／时间上限时停止，否则继续按审核意见编辑。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A4\",\n    \
+    \      \"quote\": \"After each round of edits, a separate reviewer agent checks\
+    \ the proxy world against every input view without modifying it. The loop stops\
+    \ if the reviewer accepts the result, the geometry no longer improves, or the\
+    \ edit or time limit is reached. Otherwise, the editing agent uses the reviewer's\
+    \ findings to guide the next round.\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"kind\": \"author_claim\",\n      \"text\": \"作者报告，在使用相同输入几何的同一酒店房间示例中，Boxer\
+    \ 和 SpatialLM 存在漏物体及包围盒偏位，而 Mundo 的包围盒与图像物体对齐得更好；该比较在原文中限定为这个示例。\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A3\",\n          \"quote\"\
+    : \"We compare Boxer [8] , SpatialLM [11] and Mundo on the same hotel room, using\
+    \ the same input geometry. The figure shows each reconstruction in 3D and overlaid\
+    \ on one of the input views. In this example, Boxer and SpatialLM miss some objects\
+    \ and place some boxes away from the objects they represent. Mundo's boxes align\
+    \ more closely with the objects in the image.\"\n        }\n      ]\n    },\n\
+    \    {\n      \"kind\": \"author_claim\",\n      \"text\": \"包围盒表示的适用边界是无需精细接触几何的交互：作者认为它通常足以支持空间探索和简单刚体模拟；涉及精细交互的物体则需要更详细的几何，可由智能体粗建模或借助\
+    \ TRELLIS 等三维生成器。\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"For spatial exploration in Mundo, boxes are\
+    \ usually enough, so we can leave out fine geometric details. Boxes also provide\
+    \ a simple representation for rigid-body simulation. This works when the interaction\
+    \ does not require detailed contact geometry. In most cases, only objects involved\
+    \ in fine-grained interaction need more detailed geometry. The agent can build\
+    \ a rough model of these objects or use a 3D generator such as TRELLIS [12] .\"\
+    \n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n     \
+    \ \"text\": \"Mundo 的代码世界模型显式记录物体、位姿、物理属性及状态随时间更新的规则；大多数模拟使用 MuJoCo，但作者表示其他模拟引擎或自定义脚本也可以承担类似角色。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A5\",\n    \
+    \      \"quote\": \"The scene program is a code world model [1] [2] that explicitly\
+    \ records the objects, their poses and their physical properties. It also defines\
+    \ the rules for updating this state over time. The program can read and modify\
+    \ the state to simulate motion and interactions in the reconstructed scene. Mundo\
+    \ runs most of its simulations in MuJoCo [10] . However, other simulation engines\
+    \ or custom scripts could serve a similar role.\"\n        }\n      ]\n    },\n\
+    \    {\n      \"kind\": \"author_claim\",\n      \"text\": \"模拟所需的质量、摩擦和施加力等参数由智能体读取场景后推导并写入程序；模拟器计算重力作用下的碰撞、接触和机器人操作等运动与交互，其结果用于引导视频渲染。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A5\",\n    \
+    \      \"quote\": \"The agent reads the scene and derives the physical parameters\
+    \ needed for the simulation, including mass, friction and applied forces. It then\
+    \ writes the scene program using these parameters. The simulator computes motion\
+    \ and interactions under gravity, including collisions, contact and robot manipulation.\
+    \ These results guide the video model's rendering.\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"kind\": \"author_claim\",\n      \"text\": \"视频渲染以模拟世界在目标相机下的代理帧为条件，代理中的物体按类别显示为纯色；代理视频和上下文视图经视频\
+    \ VAE 编码后，其潜变量被追加到目标视频的潜变量序列。\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A6\",\n          \"quote\": \"Mundo renders proxy frames\
+    \ from the simulated world using the chosen camera. In these frames, objects are\
+    \ shown in flat colours according to their categories, as on the left of the figure\
+    \ above. The context frames, together with the proxy video under the target camera\
+    \ trajectory, are injected into a video diffusion model for rendering. We encode\
+    \ the proxy video and context views with the video VAE. We append the resulting\
+    \ latents to the target video's latent sequence.\"\n        }\n      ]\n    },\n\
+    \    {\n      \"kind\": \"author_claim\",\n      \"text\": \"对于原始上下文视图中不存在的新增主体，Mundo\
+    \ 额外提供该主体的参考图像，并以与上下文视图相同的方式输入渲染器。\",\n      \"evidence\": [\n        {\n    \
+    \      \"evidence_id\": \"A6\",\n          \"quote\": \"Since the context views\
+    \ cannot show a newly added subject (e.g., the robot added to the scene in Navigation\
+    \ in a given scene ), we provide reference images of it in the same way as the\
+    \ context views.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\"\
+    ,\n      \"text\": \"代理视频承担从三维模拟到二维视频模型的控制接口：物体运动、碰撞时空位置及相机视角先在三维中计算，再转为帧序列。作者报告，在其实验中，相比仅使用相机嵌入，代理视频条件带来更精确的相机控制和更高的场景保真度。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A7\",\n    \
+    \      \"quote\": \"The proxy video is how the results of the 3D simulation reach\
+    \ the video model. Object motion, the timing and location of collisions, and camera\
+    \ viewpoints are all computed in 3D. The proxy video renders this information\
+    \ into frames that the 2D video diffusion model can follow. In our experiments,\
+    \ conditioning on the proxy video gives more precise camera control and higher\
+    \ fidelity to the scene than using camera embeddings alone.\"\n        }\n   \
+    \   ]\n    },\n    {\n      \"kind\": \"author_claim\",\n      \"text\": \"长视频采用分块流式推理，文中设置示例为每块\
+    \ 124 帧，并将上一块最后 34 帧重新编码为下一块的固定前缀，以维持块间运动连续性；大型场景或上下文视图较多时，还会逐块更新视图选择以覆盖即将经过的相机路径。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A7\",\n    \
+    \      \"quote\": \"For long videos, the renderer runs streaming inference in\
+    \ chunks of N frames (e.g., 124 in our setting). The last M frames of each chunk\
+    \ (e.g., 34) are re-encoded as a fixed prefix for the next chunk. This keeps motion\
+    \ continuous between chunks.\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A8\",\n          \"quote\": \"For very large scenes or inputs with many context\
+    \ views, we select the context views separately for each chunk. As the camera\
+    \ moves, we update the selection to cover the upcoming camera path.\"\n      \
+    \  }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\",\n      \"text\"\
+    : \"渲染器训练使用同场景的真实或渲染视频与代理视频配对数据，约 4 万对，覆盖真实室内扫描、合成室内、驾驶、手物交互、单物体、游戏及自渲染数据；作者以\
+    \ 124 帧、640×480 分辨率的片段微调 MiniMax-H3 的 Ref2VA。\",\n      \"evidence\": [\n    \
+    \    {\n          \"evidence_id\": \"A8\",\n          \"quote\": \"Mundo's renderer\
+    \ is trained on pairs of videos: a real or rendered video and the proxy video\
+    \ of the same scene. Our training data includes about 40k pairs from multiple\
+    \ datasets covering real indoor scans, synthetic indoor scenes, driving, hand-object\
+    \ interaction, single objects and game footage, as well as data we render ourselves.\
+    \ On this data, we finetuned MiniMax-H3's Ref2VA [13] with clips of 124 frames\
+    \ at 640×480 resolution.\"\n        }\n      ]\n    },\n    {\n      \"kind\"\
+    : \"author_claim\",\n      \"text\": \"作者展示的空间探索设置使用真实场所的 1 至 12 张上下文图像，按指定相机路径生成新视图。更多输入视图可减少需要推断的区域，但所有输入均未覆盖的区域仍必须由模型推断。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A8\",\n    \
+    \      \"quote\": \"Given 1 to 12 context images of a real place, Mundo generates\
+    \ new views along a camera path you specify. It uses the input images as visual\
+    \ context and infers areas they do not show.\"\n        },\n        {\n      \
+    \    \"evidence_id\": \"A9\",\n          \"quote\": \"More context images give\
+    \ Mundo more evidence about the scene. They can also reveal previously unseen\
+    \ areas, reducing how much the model needs to infer. Areas not covered by any\
+    \ input view still have to be inferred.\"\n        }\n      ]\n    },\n    {\n\
+    \      \"kind\": \"author_claim\",\n      \"text\": \"作者提出 Mundo 可在由上下文图像重建的环境中模拟机器人导航与物体交互，用于\
+    \ Real-to-Sim 测试和训练；三维代理记录物体身份与位置，可供机器人规划语义指定起点与终点之间的路线。\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A9\",\n          \"quote\": \"Mundo\
+    \ simulates robot navigation and object interactions in the environment reconstructed\
+    \ from the context images. This supports robot testing and training in Real-to-Sim\
+    \ workflows. The 3D proxy records what each object is and where it is. A robot\
+    \ can use this information to plan a route between a semantically specified start\
+    \ and goal.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"author_claim\"\
+    ,\n      \"text\": \"当前版本速度有限：对于文中真实场所探索示例一类的场景，重建通常耗时 10 至 20 分钟；代理到视频的渲染在八张\
+    \ A100 GPU 上约为每秒 1.5 帧，作者尚未加速视频模型推理。\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A9\",\n          \"quote\": \"Mundo is not fast in\
+    \ its current version. For scenes like those in Exploring real places , reconstruction\
+    \ usually takes ten to twenty minutes.\"\n        },\n        {\n          \"\
+    evidence_id\": \"A10\",\n          \"quote\": \"Video rendering from the proxy\
+    \ runs at roughly 1.5 frames per second on eight A100 GPUs. We have not yet accelerated\
+    \ video model inference.\"\n        }\n      ]\n    },\n    {\n      \"kind\"\
+    : \"author_claim\",\n      \"text\": \"精细物体交互仍存在明显局限：小物体在重建场景中容易悬浮，视频模型在渲染涉及小物体操作的交互时也容易出现幻觉。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A10\",\n   \
+    \       \"quote\": \"Small objects tend to float in the reconstructed scene. The\
+    \ video model is also prone to hallucinations when rendering interactions that\
+    \ involve handling small objects.\"\n        }\n      ]\n    },\n    {\n     \
+    \ \"kind\": \"author_claim\",\n      \"text\": \"Mundo 尚无长时程记忆机制；上下文视图虽有助于保持静态场景，但长时间动态变化后，或先前被遮挡区域重新出现时，场景细节可能无法一致保留。\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A10\",\n   \
+    \       \"quote\": \"Mundo has no long-horizon memory mechanism yet. Although\
+    \ the context views help preserve the static scene, Mundo may fail to preserve\
+    \ scene details consistently after extended dynamic changes, or when a previously\
+    \ occluded area comes back into view.\"\n        }\n      ]\n    }\n  ]\n}"
+  model: gpt-6.1-sol
+  response_id: resp_01157171abd81ae6016b1689ffc5f087d0ae314e54c36cb5d5
+  usage:
+    input_tokens: 4766
+    output_tokens: 3534
+    total_tokens: 8300

@@ -1,0 +1,125 @@
+binding: 04478dab4ba503e0ce7e95806c79b6eb754a758dcf3c3287f3c2701256f45b3b
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"To
+    evaluate interaction across diverse temporal scales, sessions are structured into
+    seven duration tiers, denoted L1 through L6 and H, spanning 1, 3, 5, 10, 20, 40,
+    and 60 minutes.\n\nEach tier comprises 120 sessions, one per scene, yielding a
+    cumulative total of 840 sessions and 278 hours of commanded video per evaluated
+    model.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A10","quote":"Given
+    an initial image, a text prompt, and a causal stream of navigation commands, each
+    model generates video chunk by chunk without access to future inputs.\n\nEach
+    navigation script specifies a sequence of constant translational and rotational
+    velocities. These commands are converted into 6-DoF camera poses for pose-conditioned
+    models and discrete keyboard and mouse signals for action-conditioned models,
+    as detailed in Section 4.1.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"WBench-Long
+    includes 120 synthesized scenes distributed across 10 categories, covering natural
+    landscapes, architectural interiors, and fantasy environments. These scenes are
+    rendered in a photorealistic style and eight stylized styles, with one example
+    of each shown in Figure 2(a).\n\nThese environments are curated from 250 candidate
+    scenes based on initial frames with clear paths, strong depth cues, and distinct
+    landmarks.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"To
+    account for differences in native movement speeds across models, scheduled return
+    paths employ equal-duration inverse actions. Reversing an action sequence naturally
+    closes the spatial trajectory under steady forward and reverse rates, enabling
+    identical action scripts and synchronized revisit timestamps across models. Camera
+    departure and subsequent recovery of the previously visited view are then verified
+    directly from the generated video, as described in Section 4.3.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"Depth
+    Anything 3 [37] estimates relative camera motion over 0.5 s steps within short
+    windows, and we integrate these estimates from the commanded start pose within
+    non-overlapping 10 s segments to limit estimator drift.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"To
+    prevent degenerate shortcuts, a departure gate combines measured rotation with
+    DINOv2 [38] covisibility to verify that the camera actually left the original
+    view, while a validity gate uses patch self-similarity to reject collapsed frames.\n\nA
+    pair is considered successful when both gates pass and the DreamSim [39] distance
+    between its two frames is at most 0.1, as shown by t_{a} and t_{b} in Figure 3.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A20","quote":"A
+    revisit may also pass due to generic similarity between two views of the same
+    scene. To account for this, we pair each planned return (a,b) with an off-view
+    pair (a,o) , where frame o is within 30 s of b but corresponds to a commanded
+    viewpoint at least 45^{\\circ} away.\n\nAn off-view pair passes only if its return
+    passed the departure gate and both of its frames pass the same validity and DreamSim
+    gates.\n\nRevisit Excess is the session-averaged pass rate of returns minus that
+    of off-view pairs, as shown in Figure 3, and the main tables rank models by this
+    margin.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"Closed.
+    A model that ignores forward walks may still match the first view by turning back.
+    Hence, Closed requires the measured rotation between the 2 visits to be within
+    20^{\\circ} and the measured displacement to remain below 12% of the distance
+    walked and thus counts only a measured return.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A22","quote":"Without
+    forward walks a camera that turns back still faces the start view, so Revisit
+    Success stays at 62.86%, whereas Closed, which also requires the measured pose
+    to close between the 2 visits, falls to 7.74% while the oracle keeps 94.97%, and
+    it keeps the model ranking at a rank correlation of 0.94.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A22","quote":"In
+    Table 14 in the appendix, 10 human raters agree with the metric on 82.86% to 99.17%
+    of model pairs for most metrics, and on 73.91% for RRE, 87.18% for RTE and 59.48%
+    for Geometry, with Geometry and RRE the least validated.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A24","quote":"Even
+    the most precise models, Lyra 2.0 at 73.21%, WorldPlay2 at 69.75% and WorldCrafter,
+    show the same view on only 62% to 73% of their passes, so we read Revisit Success
+    as recovery of the place rather than the exact view and compare all models on
+    Revisit Excess and the labeled view rate.","verdict":"supported"},{"evidence_id":"A24","quote":"When
+    half of the boxes in a rendered world move every 30 s, the rule still passes 63.2%
+    of pairs and geometric verification supports 99.3% of those passes, while raters
+    call none of them the same view, as Table 17 in the appendix shows.\n\nA pass
+    is thus evidence of the same place, weaker evidence of the same view, and no evidence
+    of preserved content.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"When
+    a session exceeds a model’s native inference limit, generation restarts from the
+    last generated frame with a cleared model state.\n\nAll scheduled revisits remain
+    in the evaluation, and the temporal analysis separates continuous hour-long rollouts
+    from sessions sustained by restarts.\n\nSince their control signals differ, action-
+    and pose-conditioned models are ranked in separate groups.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"As
+    evaluated, 8 models stop between 150 s and 512 s.\n\nWe continue them from their
+    last frame, and across the 52,492 reached model–pair observations that span a
+    restart, revisit success is at most 0.4% for Lyra 2.0 and below 0.1% for every
+    other model, far below their within-segment rates in Table 8 in the appendix.\n\nA
+    restart keeps no earlier view, so this result reflects the released configurations
+    rather than an inherent limit of the architectures.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"Because
+    duration tiers in Figure 4 use different scripts, Table 3 compares the first and
+    last 10 minutes of each hour session by matching 10 s segments with identical
+    commanded motion.\n\nAmong the 9 continuous-hour models, 6 show a significant
+    increase in RRE after Holm correction, and the increase holds for all 6 when poses
+    are estimated with VGGT [42].","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"Image
+    degradation alone can raise measured error. On a rendered world with known poses,
+    progressive blur raises matched RRE by 2.85^{\\circ} .\n\nOn each model’s own
+    frames, a known homography pan raises the error by at most 0.44^{\\circ} except
+    for DreamX-World, and matching early sharpness to late sharpness explains 4.59^{\\circ}
+    of its increase and at most 0.25^{\\circ} for the others.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"RAFT
+    optical flow, which needs no pose estimate, confirms a late loss of turn direction
+    for DreamX-World, SolarWM and HelixWorld, by 21.56, 10.47 and 7.23 points. For
+    ABot-World-0, Alaya-EVOKE and Echo-WM, the increase appears only in pose error.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A35","quote":"Every
+    model loses most of its revisits as the gap grows in Table 41 in the appendix.
+    WorldCrafter passes 82.52% of pairs at 0.5 to 2 minutes, 40.08% at 2 to 10 minutes
+    and 19.39% [14.49,24.91] beyond 10 minutes, and AlayaWorld and Alaya-EVOKE fall
+    to 7.22% and 2.55% beyond 10 minutes.\n\nWith the measured pose also closed, WorldCrafter
+    keeps 5.58% beyond 10 minutes and every other model stays below 1%.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A36","quote":"Pose
+    estimates drift over an hour, so even the rendered oracle closes only 62.22% of
+    its hour-session returns and these Closed rates are lower bounds.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A34","quote":"The
+    gap is largest for AlayaWorld, which passes 29.14% of revisits at input views
+    but only 1.53% at generated views, and Alaya-EVOKE falls from 23.27% to 10.61%,
+    whereas WorldCrafter keeps 57.84% at generated views against 61.92% at input views,
+    recovering its own views almost as well as the input image.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A36","quote":"Table
+    44 in the appendix disables memory retrieval in Matrix-Game 3.0 [18] on 36 sessions
+    up to 5 minutes, all within its native limit, which lowers Revisit Success from
+    3.44% to 0.00% for the released loop and from 5.31% to 0.00% for the 2 s adapter.\n\nIts
+    departure rate stays at 99.83%, so the loss comes from retrieval itself.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A30","quote":"Quality
+    is a poor proxy for memory, with a correlation of only 0.29 with Revisit Excess,
+    as Echo-WM has the second highest Quality but an Excess of only 0.62.","verdict":"supported"},{"evidence_id":"A31","quote":"The
+    Static Baseline scores 76.38 on Quality by never changing its frame, so Quality
+    must be read with control and revisit.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"Revisit
+    ability currently comes at a high compute cost, as all 5 models with Excess above
+    5 need at least 3.43 s of compute per generated second and 45 GB of GPU memory.\n\nOnly
+    Matrix-Game 2.0 runs faster than real time. Latency correlates with Runtime at
+    0.84, and among these 5 models it ranges from 4.18 s for WorldPlay2 to 52.83 s
+    for Lyra 2.0, so none responds to a new command within a second, as Section E.7
+    in the appendix details.","verdict":"supported"}]},{"claim_index":22,"verdict":"supported","evidence":[{"evidence_id":"A37","quote":"Revisit
+    Success at 1 minute and 1 hour has a correlation of 0.89, largely because 12 models
+    remain below 1% at 1 hour. Among the 5 models exceeding 5%, the correlation drops
+    to 0.60, with 3 of 10 pairwise rankings reversed. For example, Alaya-EVOKE leads
+    AlayaWorld by 9.65 points at 1 minute but trails by 13.14 at 1 hour.","verdict":"supported"}]},{"claim_index":23,"verdict":"supported","evidence":[{"evidence_id":"A39","quote":"Limitations.
+    WBench-Long focuses on camera navigation in synthesized static scenes, excluding
+    dynamic environments and object interactions.","verdict":"supported"},{"evidence_id":"A39","quote":"Visual
+    degradation can also affect measured control fidelity, while learned visual judges
+    introduce additional uncertainty.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_06a6edb2ce934a6d016b168803d8f087d08523afa999a51b74
+  usage:
+    input_tokens: 20168
+    output_tokens: 2861
+    total_tokens: 23029

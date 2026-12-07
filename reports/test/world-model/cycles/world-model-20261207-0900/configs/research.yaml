@@ -1,0 +1,112 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+topics_file: config/local/automation/world-model-20261207-0900/topics.yaml
+models:
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+budget:
+  max_documents: 10
+  max_calls_per_item: 100
+  max_calls_per_batch: 100
+  month_max_calls: 100
+  max_input_chars: 600000
+  max_output_chars: 24000
+  timeout_seconds: 240
+  max_revisions: 1
+prompts:
+  version: research-batch-v8
+sources:
+- adapter: arxiv
+  id: arxiv-99487a646aa7
+  kind: paper
+  url: https://arxiv.org/abs/2612.05086v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: hackernews-73dfe3a87176
+  kind: paper
+  url: https://arxiv.org/abs/2610.13912v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-717e2f707753
+  kind: paper
+  url: https://arxiv.org/abs/2612.05524v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-4ddcc18b1193
+  kind: paper
+  url: https://arxiv.org/abs/2612.05396v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-92d3844d93e7
+  kind: paper
+  url: https://arxiv.org/abs/2612.07628v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: rss
+  publisher: developer.nvidia.com
+  allowed_hosts:
+  - developer.nvidia.com
+  id: hackernews-3d070ab3f91f
+  kind: blog
+  url: https://developer.nvidia.com/blog/build-world-models-for-interactive-simulation-with-nvidia-cosmos/
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: rss
+  id: huggingface-blog-42c14f7b5f11
+  kind: blog
+  url: https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: &id001
+  - huggingface.co
+  archive: true
+- adapter: rss
+  id: huggingface-blog-837fb7c1ede1
+  kind: blog
+  url: https://huggingface.co/blog/allenai/toyblocks
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: *id001
+  archive: true
+- adapter: rss
+  id: huggingface-blog-cbc1c4a9c4d8
+  kind: blog
+  url: https://huggingface.co/blog/Luo-Yihang/mundo-world-model
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: *id001
+  archive: true
+- adapter: rss
+  id: huggingface-blog-6605564b1e42
+  kind: blog
+  url: https://huggingface.co/blog/lucidml/gta-in-a-neural-network-an-open-world-model-and-th
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: *id001
+  archive: true

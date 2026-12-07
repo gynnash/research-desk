@@ -1,0 +1,82 @@
+binding: 440eaaf80e5f06bcd60c0a4c8d6dc537f9957d35fcff746eaac62cd6d129b61d
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"Cosmos
+    Framework provides agent skills and recipes for world model training, multimodal
+    data processing, optimization and inference. Cosmos NIM microservices supports
+    GPU-accelerated serving through application APIs.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"Use
+    LoRA for parameter-efficient adaptation, or full supervised fine-tuning (SFT)
+    to update all model parameters. Load data through JSONL, WebDataset, LeRobot,
+    or custom adapters and train across GPUs and save checkpoints to resume runs.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"DPO:
+    offline preference optimization. GRPO: online RL with a rule or model reward and
+    vLLM rollouts. PPO: actor-critic RL with frozen reference and critic, including
+    RL for embodied policies in simulation. OPD: on-policy distillation from a frozen
+    teacher. DiffusionNFT: online RL for diffusion world models.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Pin
+    all revisions, validate the dataset, and keep training and evaluation episodes
+    separate. Run the smoke test, save the configuration, and stop at <N> GPU-hours.
+    Export and compare against the base model on held-out data using three seeds.
+    Repeat evaluation at a supported lower precision; record quality, peak memory,
+    and latency.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"New
+    Cosmos 3 Nano simulation recipes and example checkpoints enable developers to
+    use agent runnable skills to evaluate our example checkpoints and adapt Cosmos
+    3 Nano to custom sensors, action space, and data domains. These checkpoints support
+    PyTorch and vLLM-Omni, tested on NVIDIA Hopper and Blackwell GPUs.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Both
+    AV checkpoints take a prompt and World Scenario Map (WSM) controls representing
+    lanes, objects, road markings, traffic signs, and road boundaries. Joint RGB–LiDAR
+    generation additionally uses HD-map rangemap controls and supports optional initial
+    LiDAR observations.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Cosmos3-Nano-Transfer-Auto
+    uses bidirectional generation to denoise an entire multi-view clip at once for
+    offline synthetic data generation . It supports 30 fps input and output video,
+    with up to 400 frames at 480p or 720p; longer sequences can be generated through
+    autoregressive chunking.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Change
+    the prompt to turn a daytime drive into a rainy night while keeping the same road
+    layout and vehicle trajectories. Use these variations to train and evaluate perception
+    and driving models across weather and lighting conditions.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"The
+    reference run produces seven 720p videos (297 frames at 30 FPS) and 99 LiDAR sweeps.
+    Check sample_outputs.json for success and lidar.safetensors for finite range and
+    intensity values, then verify WSM alignment and consistency across camera views
+    and LiDAR.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Cosmos3-Nano-Sim-Auto
+    is the causal, few-step-distilled variant of Cosmos3-Nano-Transfer-Auto, enabling
+    autoregressive streaming generation.","verdict":"supported"},{"evidence_id":"A6","quote":"It
+    generates observations incrementally as an AV policy or human driving input updates
+    the scenario through a WSM renderer. Generated camera and LiDAR observations return
+    to the policy, enabling closed-loop evaluation","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"For
+    Sim-Auto, reproduce the reference rollout using the published Sim-Auto sample
+    checkpoint and pre-rendered WSM controls to generate synchronized camera videos
+    and LiDAR observations autoregressively.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Cosmos3-Nano-Sim-Transfer
+    converts depth video and a prompt into RGB video with varied lighting, textures,
+    and backgrounds while preserving geometry and motion. For robot demonstrations,
+    it changes the third-person view while retaining actions, states, and wrist-camera
+    recordings.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Cosmos3-Nano-Sim-Bimanual
+    generates the next visual observation from the scene and robot actions. It supports
+    interactive two-arm simulation for YAM and AgiBot embodiments, controlled by a
+    policy or human-operated joysticks. Here, Sim-Transfer generates visuals from
+    a physics simulator’s updated state; Sim-Bimanual generates the next observation
+    directly from the scene and robot actions.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Generative
+    simulation offers a complementary approach: rather than explicitly modeling scene
+    geometry, tissue deformation, and physical interactions, world foundation models
+    learn visual dynamics directly from synchronized surgical video and robot kinematics.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"Cosmos3-H-Embodied-Nano
+    , built on Cosmos3 and post-trained on Open-H-Embodiment, generates surgical video
+    from robot actions, predicts actions from video, or generates both together. It
+    takes an initial RGB frame, a task prompt, the last 16 executed actions, and subsequent
+    robot actions.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"Distilled
+    from Cosmos3-H-Embodied-Nano, this causal, few-step model generates frames from
+    live robot kinematics for real-time, closed-loop simulation controlled by a human
+    or learned policy. This gives developers an interactive environment to explore
+    surgical maneuvers and evaluate policies before testing on physical hardware.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"Accelerate
+    inference through quantization, speculative decoding, caching, token pruning,
+    and KV-cache-aware routing. Speculative decoding delivers measured mean speedups
+    of roughly 2–3× on H200.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A10","quote":"latency
+    (default) : Prioritizes finishing one request sooner. Choose it for interactive
+    experimentation; supported multi-GPU configurations use GPUs together on a request.
+    throughput : Prioritizes completing more requests over time. Choose it for dataset
+    generation or concurrent users; independent replicas process requests in parallel.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"These
+    settings apply to Generator; throughput benefits require concurrent requests.
+    Latency supports 1, 2, 4, or 8 GPUs, while throughput requires 2, 4, or 8 compatible
+    GPUs. Changing only NIM_PERF_PROFILE to throughput in the single-GPU example will
+    fail profile selection.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0dc78f8617386951016b16891a5cf887d0af04ec8b730f5ce1
+  usage:
+    input_tokens: 7145
+    output_tokens: 1654
+    total_tokens: 8799

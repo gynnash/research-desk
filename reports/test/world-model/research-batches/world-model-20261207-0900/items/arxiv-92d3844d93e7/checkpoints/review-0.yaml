@@ -1,0 +1,127 @@
+binding: 118f338dde2fa85126406c94f210525866e687eef5a3215c2e60e4a1d8ae4f43
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"We
+    study Pokémon Emerald from the beginning of the game to the first gym badge, as
+    in the speedrunning track of the PokéAgent Challenge [26], averaging 2.25 hours
+    of play with sixteen story scenes, scripted events triggered by story progress
+    (Appendix A).","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"A
+    second specialized dataset contains complete playthroughs annotated with program
+    state: 61 scripted and 12 human playthroughs for training (8.85M ticks), plus
+    nine playthroughs held out for evaluation, three per partner.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A10","quote":"In
+    contrast, PokéLogic tests memory for correctness rather than plausibility.\n\nEach
+    test has one right outcome, given by the game’s program state, that depends on
+    play from minutes to hours earlier.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"The
+    model builds memory from all recorded frames x and inputs before t_{0} , potentially
+    hours of play, then generates a closed-loop rollout:","verdict":"supported"},{"evidence_id":"A41","quote":"We
+    study one game, from its start to the first gym badge, and initialize each test
+    from recorded history.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"Place
+    requires generating the player on the exact map and tile after a battle, menu
+    UI or screen fade, where the location is hidden for a certain period.\n\nPartner
+    requires generating the correct identity of the partner Pokémon, chosen at an
+    early stage, when it reappears.\n\nNo replay requires remembering that a certain
+    event is completed, so that it remains inactive when its location is revisited.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"Each
+    history pair consists of two independent sequences with different pasts, but the
+    same screen just before the trigger and identical subsequent inputs, leading to
+    different outcomes.\n\nA pair passes only when each generated continuation is
+    closer to the recorded outcome of its own history than to that of the other history.\n\nWe
+    keep only the pairs that are not distinguishable from screens alone, testing whether
+    the model actually recalls the fact.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"For
+    GDN-2, effective presses on time rise from 37% to 97% and events on time from
+    11% to 71%.\n\nMemory does not improve in the same way: Place rises only from
+    18% to 51%, Partner stays at chance (31% against 33%), and History stays below
+    1% (results by gap length in Tab. S12).","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A23","quote":"Each
+    clip spans at most 102 s and starts with an empty state.\n\nIf the partner last
+    appeared before the clip begins, the model must predict its reappearances without
+    knowing which Pokémon was chosen.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A24","quote":"Only
+    0.2% of training ticks reveal content hidden for more than 0.5 s, such as the
+    partner entering battle or the overworld returning after a menu.\n\nFor our trained
+    models, giving 26 s of history instead of one second in this diagnosis reduces
+    loss by about 30% at these ticks, but only 5% over evenly sampled ticks (Tab.
+    S7).","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A25","quote":"Under
+    diffusion forcing, the model predicts each frame from the preceding recorded frames.\n\nOnce
+    a story scene starts in the recording, those frames already show it, such as a
+    character walking toward the player, so the rest of the scene can be predicted
+    by continuing what is on screen.\n\nOnly the first frame requires deciding from
+    history whether the scene should start, so these onsets receive little training
+    signal.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"We
+    train PokéWorld in three stages, all on the same GDN-2 backbone with independent
+    channel retention (Fig. 3).\n\nWe adopt the architecture of a recurrent video
+    world model and add no game-specific memory mechanism.\n\nPretraining is the standard
+    training of Sec. 3.3.\n\nStateful training then trains recovery of facts that
+    have left the screen on the 73 playthroughs, combining carried state, hidden answers
+    and supervised registers.\n\nPaired rollout training practices story events that
+    depend on those facts, with paired histories and gradients through recurrent state.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"The
+    recurrent state is compact: each GDN-2 head summarizes the entire history in a
+    fixed-size 128\\times 128 matrix (Eq. 5), whereas attention would need a cache
+    that grows with the history.\n\nWe process each playthrough in successive windows
+    of 1,536 ticks and pass these matrices unchanged from one window to the next,
+    stopping gradients at each boundary (truncated BPTT [60]).","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"To
+    verify this, an ablation that resets the state between windows reduces Partner
+    from 90% to 41% and History from 17% to 2% (Tab. 2a).\n\nPlace changes little
+    (90% to 85%), since most of its gaps fit within a single window.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"We
+    therefore corrupt the frames at revealing ticks R , where a fact hidden from view
+    reappears on screen (Sec. 4.2).\n\nThey enter memory only at noise levels \\sigma\\geq\\sigma_{\\min}
+    , while their clean versions remain prediction targets.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"As
+    an ablation, removing hidden-answer training ( \\lambda=1 , no noise floor, no
+    added windows) reduces Place from 90% to 60% and Partner from 90% to 36% (Tab.
+    2a).","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"To
+    give the generator direct access to stored facts, we append sixteen register tokens
+    [11] to each frame’s 150 tokens.\n\nThey read and update recurrent state through
+    the same scan as frame tokens.\n\nAt four depths, frame tokens attend to the previous
+    tick’s registers.\n\nWe supervise these registers with an auxiliary readout of
+    88 program-state fields, including location, story progress and the team ( \\mathcal{L}_{\\text{read}}
+    ).","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"Replacing
+    the registers with a readout directly on recurrent state gives 52% on Partner,
+    compared with 90% when the readout supervises registers that the generator reads.\n\nWithout
+    the registers and the readout, Partner falls to 41% (Tab. 2a).","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"For
+    each paired-rollout example, we first replay the recorded history until just before
+    the scene’s trigger.\n\nThe model then continues from its own generated frames
+    (a self-rollout).","verdict":"supported"},{"evidence_id":"A32","quote":"We also
+    construct history pairs by using the emulator to repeat the approach to a trigger
+    with the same position, inputs and random draws, once with the scene due and once
+    with it already over.\n\nOnly the history distinguishes the required outcomes.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"Paired
+    rollout training raises on-time event generation from 55% to 96% and History from
+    17% to 86% (Tab. 2b).\n\nWithout history pairs, self-rollout training starts events
+    on time just as often (98%) but responds identically to the two pasts, and History
+    falls to 0.2%.\n\nKeeping the pairs but using recorded frames as context on the
+    same windows reaches 82% on time and 68% on History.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A34","quote":"Gradients
+    from later decisions reach earlier ticks only through the recurrent state, which
+    trains the state to carry information to the trigger.\n\nThe generated frame is
+    detached before the update (Eq. 4).\n\nThe per-tick flow loss still trains the
+    generator.\n\nAllowing gradients through generated frames gives similar accuracy
+    on practiced training pairs (95% vs. 94%) but lower held-out History (71% vs.
+    86%; Fig. S5).","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"In
+    closed-loop tests initialized from recorded history, our recipe improves partner
+    recall from 31% to 91% and the history score from 1% to 86%, compared with standard
+    training of the same backbone on the same data and training ticks.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A36","quote":"It
+    recalls the correct partner in 92% of rollouts after 2–3 min out of view and 79%
+    after 3–6 min, compared with 30% and 40% for standard training (Tab. S12).","verdict":"supported"}]},{"claim_index":22,"verdict":"supported","evidence":[{"evidence_id":"A37","quote":"For
+    each of the three studied facts, transplanting one head changes the generated
+    outcome as reliably as transplanting the whole state (Fig. 6).\n\nA single head
+    is responsible for each fact.\n\nTransplanting other heads has no such effect.\n\nErasing
+    each head also disrupts its fact while preserving the others (Fig. S8).\n\nOn
+    the battles used for these interventions, erasing the partner head reduces correct
+    generation from 97% to 35% (Tab. S15).","verdict":"supported"}]},{"claim_index":23,"verdict":"supported","evidence":[{"evidence_id":"A38","quote":"Channel
+    half-lives on overworld ticks, excluding erasure.","verdict":"supported"},{"evidence_id":"A38","quote":"During
+    stateful training, one channel in each fact head develops a much longer retention
+    half-life.\n\nOn overworld ticks, the half-life grows from 1–3 s in the pretrained
+    model to 7–11 min in PokéWorld, whereas standard training on the same data leaves
+    it largely unchanged (Tabs. S16 and S17).\n\nMost other channels forget within
+    a second and keep processing the current screen (Fig. 7).","verdict":"supported"}]},{"claim_index":24,"verdict":"supported","evidence":[{"evidence_id":"A39","quote":"These
+    memories are refreshed during play: the partner appears in every battle, and 97%
+    of battles begin within 6 min of the previous one.","verdict":"supported"},{"evidence_id":"A39","quote":"These
+    updates let minute-scale retention support hour-scale decisions (Sec. F.3).","verdict":"supported"}]},{"claim_index":25,"verdict":"supported","evidence":[{"evidence_id":"A40","quote":"The
+    model trained without hidden answers (Tab. 2a) develops the same slow partner
+    head as PokéWorld (Tab. S17).\n\nA probe decodes the partner from layer 3 with
+    83% accuracy, compared with 28% from the screen alone, but generation is correct
+    in only 36% of tests.\n\nTransplanting the head also leaves the output unchanged.","verdict":"supported"}]},{"claim_index":26,"verdict":"supported","evidence":[{"evidence_id":"A41","quote":"Training
+    uses program-state annotations, which require an instrumented game.\n\nAt test
+    time the model receives only frames and inputs.","verdict":"supported"}]},{"claim_index":27,"verdict":"supported","evidence":[{"evidence_id":"A41","quote":"We
+    do not grade unrestricted free play.\n\nOnce a long rollout diverges from the
+    recording, it can no longer be graded against the recorded continuation.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0e156ba89ba8355e016b16889f79f487d098562bfb649d1d10
+  usage:
+    input_tokens: 19370
+    output_tokens: 2881
+    total_tokens: 22251

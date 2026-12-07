@@ -1,0 +1,83 @@
+binding: 160723dd75a70aaaf1a1e215b9e0fbbd40a868e31ef8b72c7c350c524e9159b8
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"We
+    apply DTR to autoregressive video diffusion post-training, focusing on\n\nvideo
+    world models and streaming generative rendering. Following the three-stage\n\nCausal
+    Forcing pipeline [37], we replace causal ODE\n\ninitialization in Stage 2 with
+    DTR (Figure 4). For video\n\nworld models, we follow SolarWM-H3 [48] and replace
+    its\n\nAnyFlow [9] trajectory initialization with DTR. For streaming\n\ngenerative
+    rendering, we follow SolarRenderer-H3 [49] and\n\nadopt the same dataset and training
+    recipe, replacing its trajectory\n\ninitialization with DTR. All other training
+    stages and recipes remain unchanged\n\nfor a fair comparison.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A42","quote":"Given
+    the first frame and recorded camera path, all methods predict future video frames
+    with 4 sampling steps.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"The
+    key idea of DTR is that trajectory and distribution supervision complement each
+    other when applied to the same on-policy student states. Specifically, we continuously
+    parameterize the student’s output trajectory within each large transition and
+    jointly apply trajectory and distribution supervision to the same intermediate
+    states along this trajectory. By narrowing the gap between student and teacher
+    state distributions, DTR enables more accurate teacher velocity feedback and yields
+    more stable generation than pure velocity regression.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"The
+    teacher-query state is detached, so this term updates the student through\n\nv_{\\theta}(q)
+    , as shown in Figure 2(b).","verdict":"supported"},{"evidence_id":"A27","quote":"The
+    distribution-matching term directly updates student query states using\n\nthe
+    teacher–student score difference [12, 13].","verdict":"supported"},{"evidence_id":"A27","quote":"Unlike
+    the detached teacher-query branch,\n\nthis term retains gradients through the
+    student query state\n\nx_{\\theta}(q) , as shown in Figure 2(c).","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"All
+    queries reuse the same predicted velocity bases without additional backbone\n\nevaluations,
+    providing differentiable states and velocities at shared\n\nsupervision locations
+    for DTR in Sec. 3.2.2.\n\nAt inference, the output projections can be fused into
+    a single output head\n\nper interval, preserving the base model’s per-step inference
+    cost.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A25","quote":"In
+    practice,\n\nvelocity regression alone does not necessarily benefit from this
+    added\n\nflexibility. As shown in Table 1, replacing the linear head\n\nwith a
+    curvature head increases MMD2 from 10.46 to 12.82, rather than\n\nimproving intermediate-state
+    distribution alignment.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"As
+    illustrated in Figure 3(a), first,\n\nextrapolating intermediate student states
+    to the clean endpoint\n\nusing predicted velocities ignores corrections from later
+    student steps.\n\nFull-range re-noising can propagate these errors into distributional
+    supervision.\n\nSecond, clean estimates extrapolated from different student steps
+    and query times\n\ninduce distinct distributions, which standard fake-score learning
+    mixes without\n\ndistinguishing their sources, compromising query-specific score
+    estimates.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A30","quote":"We
+    restrict the re-noising time to u\\in(r,t) , the noise range of the enclosing\n\nstudent
+    step, to limit the influence of extrapolation errors. Using the\n\ncontinuous
+    curvature head described in Sec. 3.2.1, the\n\nscore-evaluation time u conditions
+    the backbone feature encoding, while the\n\nsource extrapolation range (t,q) controls
+    the head readout, allowing the fake\n\nmodel to distinguish query-dependent distributions.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"Following
+    Causal Forcing [37], we adopt a three-stage\n\npost-training pipeline. The key
+    difference is in the second stage, where\n\nDTR replaces ODE initialization, using
+    the same data as causal teacher\n\ntraining instead of teacher-generated ODE pairs.","verdict":"supported"},{"evidence_id":"A32","quote":"Data-Driven
+    Trajectory Initialization for Causal Diffusion Models.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A43","quote":"We
+    post-train SolarWM-H3 [48] for autoregressive video world\n\nmodeling and compare
+    with Causal Forcing [37] and\n\nAnyFlow [9] under the same training setup. We
+    evaluate at\n\n4 NFEs using the SANA-WM [73] and Orbia [74]\n\nmetrics.","verdict":"supported"},{"evidence_id":"A43","quote":"As
+    shown in Table 9, AnyFlow 2.0 consistently improves causal student initialization
+    over Causal Forcing and AnyFlow, achieving an Orbia Overall score of 65.77 versus
+    62.75 and 63.55, respectively. These gains carry through subsequent bidirectional
+    refinement.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A43","quote":"As
+    shown in Figure 9, AnyFlow 2.0 better preserves\n\nthe recorded camera motion
+    and scene layout than Causal Forcing and AnyFlow.\n\nAs the rollout progresses,
+    the baselines deviate from the reference viewpoint,\n\nproducing views inconsistent
+    with the prescribed camera path. In contrast,\n\nAnyFlow 2.0 follows the camera
+    motion more closely and maintains more consistent\n\nspatial relationships between
+    foreground objects and background structures.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A45","quote":"We
+    retain the causal teacher, bidirectional\n\nteacher, and refinement recipe of
+    SolarRenderer-Causal, replacing its student\n\ninitialization with DTR from a
+    zero-initialized LoRA.","verdict":"supported"},{"evidence_id":"A45","quote":"As
+    shown in Table 10, AnyFlow 2.0 outperforms\n\ncausal SolarRenderer across all
+    reported Gemini Elo and automatic metrics,\n\nraising Overall Elo from 1312 to
+    1404.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"For
+    ablation studies, we use the same training configurations and report the\n\nfinal
+    checkpoints, whereas for comparisons with prior methods, we select checkpoints\n\nthrough
+    visual inspection, which may differ from those favored by benchmark\n\nscores.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A47","quote":"DTR
+    incurs higher training costs than pure velocity regression due to\n\nonline training
+    of an auxiliary fake-score model. Besides, our experiments primarily\n\nevaluate
+    4-NFE generation, and we have not systematically studied quality,\n\ndiversity,
+    and trajectory preservation at more restrictive budgets of\n\n1–2 NFEs.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0acbfd45ca413e7f016b16877343a087d09a83a8670ca2e7dd
+  usage:
+    input_tokens: 22410
+    output_tokens: 1673
+    total_tokens: 24083

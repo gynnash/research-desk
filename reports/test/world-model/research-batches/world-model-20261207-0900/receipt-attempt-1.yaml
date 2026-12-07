@@ -1,0 +1,2435 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+batch_id: world-model-20261207-0900
+status: partial
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-99487a646aa7
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: c7b1b3ca981ed2452f7096dbf68a5e0672fac8d07920eed43a1a960d1a91ac63
+    review_sha256: 79e4edd83806b07a85543804db2daf6738e9b9ad18da9303110947d7b5b107ee
+    claims:
+    - kind: author_claim
+      text: 作者将 SWM2 定位为真实城市中的智能体式世界模拟器：从自然语言查询出发，依据地形、建筑等地理记录推导情景约束，并选择适合该情景的相机路线和观察高度，而非让用户手工指定这些条件。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: To mitigate these limitations, we present Seoul World Model 2 (SWM2),
+          an agentic world simulator that makes these decisions from a natural-language
+          query and observes the city from street level to aerial views. Its agentic
+          workflow derives scenario constraints from terrain, building, and other
+          geospatial records, and plans a camera route at the altitude the scenario
+          calls for.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者认为，仅靠文本控制事件会受到正常状态参考图像的干扰；SWM2 因而引入“模拟草稿”，利用地理证据和物理推理编辑检索图像，在保留周围城市景观的同时显式呈现事件的位置、范围与进展。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: Controlling a scenario through the caption {\bm{c}} alone is limited,
+          because a modified caption may conflict with unmodified references {\bm{z}}_{\mathrm{ref}}
+          that depict normal conditions, and users must spell out how the events unfold.
+      - evidence_id: A13
+        quote: Its key idea is the simulation draft {\color[rgb]{0,0,1}\tilde{\bm{x}}_{\mathrm{ref}}}
+          , retrieved references that the agent edits, guided by geospatial evidence
+          and physical reasoning, to show the location, extent, and progression of
+          the change while preserving the surrounding cityscape.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 工作流的五个模块通过持久化、结构化的 SceneState 交换情景约束、检索证据、路线、参考图像和模拟草稿，并能够根据下游反馈复用或修订这些结果。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: The workflow comprises five modules that exchange results through a
+          persistent, structured SceneState containing scenario constraints, retrieved
+          evidence, routes, references, and simulation drafts (Sec. A.1). Modules
+          reuse or revise these results upon downstream feedback.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: SWM2 将图像 RAG 扩展为多模态 RAG，加入地形高程、建筑记录、道路网络和地图属性；智能体据此选择地点、规划路线并推导情景的物理约束。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: We therefore move from image retrieval-augmented generation (RAG) to
+          multimodal RAG, which adds terrain elevation, building records, road networks,
+          and map attributes (Tab. 5). The agent uses this evidence to select sites
+          and routes and to derive physical constraints for the scenario (Sec. A.3).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 相机规划会验证用户提供的路线，或搜索街景与航拍全景图构成的图结构，使事件保持可见且沿途具有附近参考图像覆盖；后续模块还可以重新调整路线时序。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: The agent validates a supplied route or searches the street-level or
+          aerial panorama graph for a camera trajectory that keeps the event visible
+          and stays covered by nearby references, which it selects for drafting and
+          generation (Sec. A.2). Later modules can retime the trajectory, e.g., to
+          stop upon witnessing accidents.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 模拟草稿的跨视角一致性来自共享的三维事件计划：它规定目标、空间范围和时间阶段，将物理计算所得受影响区域投影到各参考视图，再由图像编辑基础模型依照这些引导生成草稿。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: Using retrieved evidence and physical constraints, it constructs a
+          shared 3D event plan specifying targets, spatial extent, and temporal stages.
+          Physical calculations determine affected regions, which are projected into
+          each reference as simulation guides, such as flood-extent masks (Fig. 2).
+          The shared plan determines what each reference should show at its viewpoint,
+          keeping event location and progression consistent across references. An
+          image editing foundation model [26, 63] follows these guides and agent instructions
+          to produce the drafts.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者强调，草稿只规定离散时刻；智能体还生成描述事件演化的结构化 JSON 文本，按场景或重大变化划分时间段并描述时序、交互和转场。视频世界模型利用动态先验与
+        RAG 生成连续运动，而非仅把草稿当作关键帧插值。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: 'While drafts depict discrete moments, the intervening dynamics require
+          explicit temporal evolution. The agent therefore constructs a simulation
+          caption {\color[rgb]{0,0,1}\tilde{\bm{c}}_{\mathrm{ref}}} : a structured
+          JSON description of event evolution. The caption divides the video into
+          temporal segments defined by scenes or major changes, detailing the timing,
+          interactions, and transitions within each segment. Thus the video world
+          model combines its strong dynamic prior and RAG capability to generate continuous
+          motion and grounded interactions, not merely ‘interpolating’ reference drafts
+          as keyframes (Fig. 6d).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 真实城市训练数据包含覆盖首尔主要城区的 126 万张街景与地理配准航拍全景图，由当地地图服务商授权用于研究，并执行了包括去标识化在内的预处理。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: We collect 1.26M street-level and georeferenced aerial panoramas covering
+          major urban areas of Seoul, provided by a local map service provider with
+          permission for research purposes, and follow the preprocessing pipeline
+          of SWM1, including de-identification.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 为从稀疏航拍图像合成训练视频，作者构建几何条件插值器：输入中间帧相机位姿以及按深度重投影到该位姿的关键帧，将重投影对应关系注入注意力，并在视频潜变量序列中交错插入干净的关键帧潜变量。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: We therefore build a geometry-conditioned interpolator on Cosmos 3
+          that generates in-between frames along the planned camera path. It conditions
+          on the camera pose of each in-between frame and on the keyframes reprojected
+          into that pose with their depths. We inject these reprojection correspondences
+          into the generator’s attention and interleave clean keyframe latents into
+          the video latent sequence.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 数据构建将飞行路径与观察方向解耦：同一路径可生成向前看、侧向摇摄或向下俯视的视频，使模型分别学习旋转与平移。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: Because each keyframe is a 360∘ panorama, it can be rendered in any
+          viewing direction, so the camera path and the viewing direction can be chosen
+          independently. Along each path, we render clips that look forward, pan sideways,
+          or tilt downward (Fig. 3c), so the model learns rotation separately from
+          translation (Sec. B.2).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，高分辨率航拍照片的采集位置稀疏，限制了仅靠插值能够生成的相机运动，因此额外结合 CARLA-AIR 开源模拟与真实城市重建渲染来构造数据。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: High-resolution aerial photographs are captured at sparse locations,
+          which limits the camera motion that interpolation alone can produce. To
+          address this limitation, we combine (i) open-source simulation (CARLA-AIR
+          [95]) with (ii) renderings of reconstructed real cities (Fig. 3).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: SWM2 联合训练街景与航拍视频，并将两个域的相机运动归一化到共享尺度，以使相同相机控制适用于地面和空中视角。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: The world model is trained jointly on aerial and street-level videos,
+          with camera motion normalized to a shared scale so that the same camera
+          control applies at both altitudes.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在联合几何重投影中，作者不再沿用由最近参考图像近似目标相机姿态的做法，而是在采集元数据的真实世界坐标系中定义目标外参，并利用参考位置和旋转拟合
+        Sim(3) 变换，对齐 DA3 的联合估计且剔除离群参考图像。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: For demo trajectories without target videos, SWM1 derives the target
+          extrinsics from the references, with positions from GPS and pitch and roll
+          copied from the nearest reference. This ad hoc approximation suits street-level
+          driving but not the aerial training trajectories we derive in the same way.
+          Instead, we define the target extrinsics in the real-world frame of the
+          capture metadata and map the joint DA3 estimates into it with a Sim(3) transformation
+          [79] fitted to the reference positions and rotations, with outlying references
+          dropped (Sec. C.2).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 模型实现基于 Cosmos3-Nano 16B，在 24 张 H100 上以 AdamW、基础学习率 4.3×10⁻⁵ 微调；训练由 480p
+        街景生成推进到每块 77 帧的 720p 多域模型，并冻结推理塔。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: We fine-tune Cosmos3-Nano 16B [1] with AdamW [52] on 24 H100 GPUs at
+          a base learning rate of 4.3\times 10^{-5} . Training progresses from 480p
+          street generation to a 720p multi-domain model with 77-frame chunks, using
+          the data described in Sec. 3.3.1, with the frozen reasoning tower.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，经过教师强制、因果教师强制、一致性模型蒸馏和自强制 DMD 后，最终学生模型在单张 H100 上以 4 步生成一个 12 帧视频块，速度为
+        17 fps；该速度对应 Cosmos3-Nano 视频生成骨干，而不是完整智能体工作流的端到端时延。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: '(i) Bidirectional teacher forcing (TF) for 11K iterations with Resampling-Forcing
+          history degradation [28], (ii) Causal TF for 1.5K iterations with Helios
+          [94] frame-aware corruption, (iii) TF-dCM: a discrete consistency-model
+          distillation [73] of (ii), and (iv) Self-forcing (SF) DMD [35]. The final
+          student generates a 12-frame chunk in 4 steps at 17 fps for the Cosmos3-Nano
+          backbone on a single H100.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 评测覆盖 SWM1 的釜山与 Ann Arbor 街景基准、新建的 20 条不同高度和相机运动的航拍轨迹，以及含坍塌、滑坡、爆炸和环境变化的
+        66 个模拟情景；航拍参考图像主要来自训练未见过的全景图。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: For street generation, we use Busan-City-Bench and Ann-Arbor-City-Bench
+          from SWM1 [67]. We construct a new aerial benchmark with 20 trajectories
+          spanning different altitudes and camera motions, retrieving reference images
+          mainly from panoramas unseen during training. The simulation benchmark contains
+          66 scenarios, including progressive events such as collapses, landslides,
+          explosions, alongside environmental changes (Appendix E).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，相比 SWM1，SWM2 在教师强制设置下将街景 FVD 降低 27.3%、航拍相机误差降低 65.9%；在自强制设置下，对应降幅分别为
+        24.7% 和 72.0%。这些是对应基准和训练设置下的结果。
+      evidence_ids:
+      - A36
+      evidence:
+      - evidence_id: A36
+        quote: We test whether one model can preserve real city geometry while following
+          camera trajectories across street and aerial views. SWM2 improves most metrics
+          over SWM1 in both training settings. Street FVD decreases by 27.3% under
+          TF and 24.7% under SF, while aerial camera error decreases by 65.9% and
+          72.0%, respectively.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在 66 个城市场景中，作者报告模拟成功率从 SWM1 仅用文本条件时的 31.8% 提升到 SWM2 的 83.3%，并保持周边场景；作者同时说明世界模型没有使用模拟视频训练。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: On 66 urban scenarios, SWM2 raises scenario success from 31.8% (SWM1
+          with text-only scenario conditioning) to 83.3% while preserving the surrounding
+          scene, even though the world model is never trained on simulation videos.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 模拟评估同时考虑事件成功、场景保持、视觉质量与运动遵循，并使用 Gemma 4、DINOv2、CoTracker3 等基础模型作为评估器；因此这里的成功率应按论文的模型评估协议理解。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: Simulation evaluation covers simulation success, scene preservation,
+          visual quality, and motion following [41], using foundation-model critics,
+          e.g., Gemma 4 [78], DINOv2 [61], CoTracker3 [39].
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 草稿与文本条件的消融揭示了事件实现和原场景保持之间的权衡：两种条件都不提供时，模型最能保持原场景，但不会模拟目标变化；加入任一种条件会提高事件成功率，两者结合时成功率最高。
+      evidence_ids:
+      - A39
+      evidence:
+      - evidence_id: A39
+        quote: For both SWM1 and SWM2, either input raises success from near zero,
+          and their combination achieves the highest success. Without either, the
+          model best preserves the original scene but does not simulate the requested
+          change. Adding the draft or caption therefore trades some semantic preservation
+          for event realization; SWM2 achieves higher success or preservation than
+          SWM1 in each matched condition.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在航拍基准上、各变体按匹配设置训练 2000 次迭代的消融中，移除街景与航拍联合相机归一化后，FVD 从 312.0 升至 632.2，相机误差从
+        0.1576 升至 0.2416，支持这一归一化设计对跨尺度控制的作用。
+      evidence_ids:
+      - A40
+      evidence:
+      - evidence_id: A40
+        quote: We isolate the conditioning and data choices on the aerial benchmark,
+          training each variant for 2K iterations under matched settings. In Tab.
+          3, joint camera normalization improves both FVD and camera error, which
+          increase from 312.0 to 632.2 and from 0.1576 to 0.2416 when it is removed.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 几何重投影的收益具有设置依赖性：作者指出，在小数据、短视频块的早期收敛实验中，它对 SWM2 的增益有限，但在留出的长轨迹上仍然关键。
+      evidence_ids:
+      - A41
+      evidence:
+      - evidence_id: A41
+        quote: Warping appears to offer limited gains for SWM2 in this small-data,
+          short-chunk setting, but remains critical on held-out long trajectories
+          (Tabs. 3 and F).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 专有模型比较并非仅提供普通文本输入：为发挥这些基线的能力，作者还向它们提供了 SWM2 智能体构建的模拟草稿和详细文本描述。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: 'We further evaluate proprietary baselines with reference conditioning:
+          Gemini Omni 1.2 Flash [59], Luma Ray3.2 [54], and HappyHorse 1.1 R2V [6].
+          To compare them at full capability, they additionally receive our agent-constructed
+          drafts and detailed captions (setup in Sec. E.1).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      text: 我们的推断：这些实验主要支持“受地理证据约束的视频事件实现与场景保持”，不能仅凭所报告的模拟成功率进一步认定模型已具备经真实灾害数据验证的物理预测精度。依据是：方法由显式物理计算指导图像草稿，而模拟指标评估的是事件成功、场景、视觉与运动，并依赖基础模型评估器。
+      evidence_ids:
+      - A18
+      - A34
+      evidence:
+      - evidence_id: A18
+        quote: Physical calculations determine affected regions, which are projected
+          into each reference as simulation guides, such as flood-extent masks (Fig.
+          2).
+      - evidence_id: A34
+        quote: Simulation evaluation covers simulation success, scene preservation,
+          visual quality, and motion following [41], using foundation-model critics,
+          e.g., Gemma 4 [78], DINOv2 [61], CoTracker3 [39].
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-8843c3ec-8a67-480b-af29-d6437aae8f2b
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261207-0900/items/arxiv-99487a646aa7/report.md
+  report_sha256: 4ea3e51d22a84285bd80fdab5894e7c3d221fea5ec141e3373293c3514b739c6
+  finished_at: '2026-12-07T10:15:12.389547+00:00'
+  production_accepted: false
+- key: hackernews-73dfe3a87176
+  status: blocked
+  reason: unknown_request
+  request_diagnostic:
+    reservation_id: hackernews-73dfe3a87176:research:0
+    role: research
+    revision: 0
+    phase: inference
+    code: network_error
+  production_accepted: false
+- key: arxiv-717e2f707753
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 96ae0b6bc73e1a64c3b55965564899306bbea941fcb47ed6d11b7c605333bf0c
+    review_sha256: 12334c90f7a2dce8beb6d9daef7823369ab064c53a01245e95f34baaf2bff9c0
+    claims:
+    - kind: fact
+      text: 本文在世界模型中的应用是对 SolarWM-H3 进行自回归视频后训练：沿用三阶段 Causal Forcing 流程，用 DTR 替换第二阶段的轨迹初始化；其他训练阶段和配方保持不变。因此，这里的贡献是既有视频世界模型的后训练方法，而非另建世界模型架构。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: We apply DTR to autoregressive video diffusion post-training, focusing
+          on video world models and streaming generative rendering. Following the
+          three-stage Causal Forcing pipeline [37], we replace causal ODE initialization
+          in Stage 2 with DTR (Figure 4). For video world models, we follow SolarWM-H3
+          [48] and replace its AnyFlow [9] trajectory initialization with DTR. For
+          streaming generative rendering, we follow SolarRenderer-H3 [49] and adopt
+          the same dataset and training recipe, replacing its trajectory initialization
+          with DTR. All other training stages and recipes remain unchanged for a fair
+          comparison.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 世界模型实验中的具体预测任务是：给定首帧和记录的相机路径，以四个采样步预测未来视频帧。这限定了文中世界模型证据的任务条件。
+      evidence_ids:
+      - A42
+      evidence:
+      - evidence_id: A42
+        quote: Given the first frame and recorded camera path, all methods predict
+          future video frames with 4 sampling steps.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将 DTR 的关键机制概括为：在学生自身轨迹上的同一批中间状态，同时施加轨迹监督和分布监督；通过连续参数化每个大步内部的轨迹，让监督不再只约束步末端。作者认为，缩小师生状态分布差距可使教师速度反馈更准确，并提高相对纯速度回归的生成稳定性。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: The key idea of DTR is that trajectory and distribution supervision
+          complement each other when applied to the same on-policy student states.
+          Specifically, we continuously parameterize the student’s output trajectory
+          within each large transition and jointly apply trajectory and distribution
+          supervision to the same intermediate states along this trajectory. By narrowing
+          the gap between student and teacher state distributions, DTR enables more
+          accurate teacher velocity feedback and yields more stable generation than
+          pure velocity regression.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: DTR 的两条监督分支具有不同的梯度路径：速度回归在教师查询状态处停止梯度，经学生预测速度更新参数；分布匹配则通过教师与学生的 score
+        差异，直接更新学生查询状态。
+      evidence_ids:
+      - A26
+      - A27
+      evidence:
+      - evidence_id: A26
+        quote: The teacher-query state is detached, so this term updates the student
+          through v_{\theta}(q) , as shown in Figure 2(b).
+      - evidence_id: A27
+        quote: The distribution-matching term directly updates student query states
+          using the teacher–student score difference [12, 13].
+      - evidence_id: A27
+        quote: Unlike the detached teacher-query branch, this term retains gradients
+          through the student query state x_{\theta}(q) , as shown in Figure 2(c).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 连续曲率头让中间状态和速度查询复用同一次预测得到的速度基，不需要额外骨干网络评估；作者还说明，推理时可将输出投影融合为每个区间的单一输出头，保持基础模型的单步推理成本。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: All queries reuse the same predicted velocity bases without additional
+          backbone evaluations, providing differentiable states and velocities at
+          shared supervision locations for DTR in Sec. 3.2.2. At inference, the output
+          projections can be fused into a single output head per interval, preserving
+          the base model’s per-step inference cost.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者认为，仅增加轨迹表达能力并不足够：在表 1 的实验中，纯速度回归把线性头换成曲率头后，中间状态分布差异 MMD² 从 10.46 增至
+        12.82，反而未改善分布对齐。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: In practice, velocity regression alone does not necessarily benefit
+          from this added flexibility. As shown in Table 1, replacing the linear head
+          with a curvature head increases MMD2 from 10.46 to 12.82, rather than improving
+          intermediate-state distribution alignment.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，中间状态上的标准 fake-score 估计存在两类误差：用预测速度外推干净端点时忽略后续学生步的修正；不同学生步和查询时刻产生的外推分布又被混合学习，损害针对具体查询的
+        score 估计。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: As illustrated in Figure 3(a), first, extrapolating intermediate student
+          states to the clean endpoint using predicted velocities ignores corrections
+          from later student steps. Full-range re-noising can propagate these errors
+          into distributional supervision. Second, clean estimates extrapolated from
+          different student steps and query times induce distinct distributions, which
+          standard fake-score learning mixes without distinguishing their sources,
+          compromising query-specific score estimates.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 其修正方法是局部重加噪与参数化 fake score：重加噪时刻限制在当前学生步的噪声范围内，并让 score 评估时刻控制骨干特征编码、源外推区间控制头部读出，以区分不同查询产生的分布。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: We restrict the re-noising time to u\in(r,t) , the noise range of the
+          enclosing student step, to limit the influence of extrapolation errors.
+          Using the continuous curvature head described in Sec. 3.2.1, the score-evaluation
+          time u conditions the backbone feature encoding, while the source extrapolation
+          range (t,q) controls the head readout, allowing the fake model to distinguish
+          query-dependent distributions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 世界模型中的 DTR 初始化使用与因果教师训练相同的数据，而不是教师预生成的 ODE 配对数据；因此，不能把论文在双向扩散模型上的“无数据蒸馏”表述直接套用于该世界模型后训练设置。
+      evidence_ids:
+      - A26
+      - A32
+      evidence:
+      - evidence_id: A26
+        quote: Following Causal Forcing [37], we adopt a three-stage post-training
+          pipeline. The key difference is in the second stage, where DTR replaces
+          ODE initialization, using the same data as causal teacher training instead
+          of teacher-generated ODE pairs.
+      - evidence_id: A32
+        quote: Data-Driven Trajectory Initialization for Causal Diffusion Models.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在 SolarWM-H3 的相同训练设置下，以 4 NFE 使用 SANA-WM 和 Orbia 评估时，AnyFlow 2.0
+        的因果学生初始化 Orbia Overall 为 65.77，高于 Causal Forcing 的 62.75 和 AnyFlow 的 63.55；作者称收益也延续到后续双向精炼。
+      evidence_ids:
+      - A43
+      evidence:
+      - evidence_id: A43
+        quote: We post-train SolarWM-H3 [48] for autoregressive video world modeling
+          and compare with Causal Forcing [37] and AnyFlow [9] under the same training
+          setup. We evaluate at 4 NFEs using the SANA-WM [73] and Orbia [74] metrics.
+      - evidence_id: A43
+        quote: As shown in Table 9, AnyFlow 2.0 consistently improves causal student
+          initialization over Causal Forcing and AnyFlow, achieving an Orbia Overall
+          score of 65.77 versus 62.75 and 63.55, respectively. These gains carry through
+          subsequent bidirectional refinement.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在世界模型的定性比较中，作者认为 AnyFlow 2.0 比 Causal Forcing 和 AnyFlow 更好地保持记录的相机运动与场景布局；随着
+        rollout 推进，其视角更贴近给定路径，前景物体与背景结构的空间关系也更一致。这是作者对示例的观察，而不是独立复现结论。
+      evidence_ids:
+      - A43
+      evidence:
+      - evidence_id: A43
+        quote: As shown in Figure 9, AnyFlow 2.0 better preserves the recorded camera
+          motion and scene layout than Causal Forcing and AnyFlow. As the rollout
+          progresses, the baselines deviate from the reference viewpoint, producing
+          views inconsistent with the prescribed camera path. In contrast, AnyFlow
+          2.0 follows the camera motion more closely and maintains more consistent
+          spatial relationships between foreground objects and background structures.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在相邻的流式生成渲染应用中，作者保留 SolarRenderer-Causal 的教师和精炼配方，仅从零初始化 LoRA 开始用 DTR 替换学生初始化；报告其
+        Overall Elo 从 1312 提升至 1404，且所有报告的 Gemini Elo 和自动指标均优于因果 SolarRenderer。
+      evidence_ids:
+      - A45
+      evidence:
+      - evidence_id: A45
+        quote: We retain the causal teacher, bidirectional teacher, and refinement
+          recipe of SolarRenderer-Causal, replacing its student initialization with
+          DTR from a zero-initialized LoRA.
+      - evidence_id: A45
+        quote: As shown in Table 10, AnyFlow 2.0 outperforms causal SolarRenderer
+          across all reported Gemini Elo and automatic metrics, raising Overall Elo
+          from 1312 to 1404.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 检查点选择存在需要保留的实验条件：消融实验报告最终检查点，但与既有方法比较时，作者通过视觉检查选择检查点，所选结果可能不同于基准分数偏好的检查点。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: For ablation studies, we use the same training configurations and report
+          the final checkpoints, whereas for comparisons with prior methods, we select
+          checkpoints through visual inspection, which may differ from those favored
+          by benchmark scores.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: DTR 的效率边界是训练而非只有推理：由于需要在线训练辅助 fake-score 模型，其训练成本高于纯速度回归。实验主要评估 4 NFE，作者尚未系统研究
+        1–2 NFE 下的质量、多样性和轨迹保持能力。
+      evidence_ids:
+      - A47
+      evidence:
+      - evidence_id: A47
+        quote: DTR incurs higher training costs than pure velocity regression due
+          to online training of an auxiliary fake-score model. Besides, our experiments
+          primarily evaluate 4-NFE generation, and we have not systematically studied
+          quality, diversity, and trajectory preservation at more restrictive budgets
+          of 1–2 NFEs.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-e79ad713-4d0c-4516-abe5-e17df3332d7b
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261207-0900/items/arxiv-717e2f707753/report.md
+  report_sha256: 3effbcf003a47a4ac784fdd07f95094c102871672b6b0cb67905d6ce85d04793
+  finished_at: '2026-12-07T10:16:54.514637+00:00'
+  production_accepted: false
+- key: arxiv-4ddcc18b1193
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 6377d2adbd178ff383a0ef23aa26817fb18ba1c60f20a821ff89b7785f786178
+    review_sha256: 48281b34b464a692ddc9e92cae65eb5086162342b04ed675f7e191f8b4d59fd9
+    claims:
+    - kind: fact
+      text: WBench-Long 将交互式世界模型评测扩展到分钟至小时尺度：设有1、3、5、10、20、40、60分钟七档时长，每档120个会话，每个被测模型合计840个会话、278小时的指令视频。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: To evaluate interaction across diverse temporal scales, sessions are
+          structured into seven duration tiers, denoted L1 through L6 and H, spanning
+          1, 3, 5, 10, 20, 40, and 60 minutes. Each tier comprises 120 sessions, one
+          per scene, yielding a cumulative total of 840 sessions and 278 hours of
+          commanded video per evaluated model.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 评测任务是在线第一人称导航：模型接收初始图像、文本提示和因果导航指令流，逐块生成视频，不能访问未来输入；同一速度指令分别转换为位姿条件模型的6自由度相机位姿和动作条件模型的键鼠信号。
+      evidence_ids:
+      - A10
+      evidence:
+      - evidence_id: A10
+        quote: Given an initial image, a text prompt, and a causal stream of navigation
+          commands, each model generates video chunk by chunk without access to future
+          inputs. Each navigation script specifies a sequence of constant translational
+          and rotational velocities. These commands are converted into 6-DoF camera
+          poses for pose-conditioned models and discrete keyboard and mouse signals
+          for action-conditioned models, as detailed in Section 4.1.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 基准包含120个合成场景，覆盖10类环境及写实和八种风格化渲染；这些场景从250个候选场景中按初始帧路径清晰、深度线索强、地标鲜明等条件筛选。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: WBench-Long includes 120 synthesized scenes distributed across 10 categories,
+          covering natural landscapes, architectural interiors, and fantasy environments.
+          These scenes are rendered in a photorealistic style and eight stylized styles,
+          with one example of each shown in Figure 2(a). These environments are curated
+          from 250 candidate scenes based on initial frames with clear paths, strong
+          depth cues, and distinct landmarks.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 预定返回路径采用等时长逆动作脚本，以适配模型间不同的原生移动速度；轨迹闭合依赖正向与反向运动速率稳定这一条件，实际离开和恢复原视图则从生成视频中另行验证。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: To account for differences in native movement speeds across models,
+          scheduled return paths employ equal-duration inverse actions. Reversing
+          an action sequence naturally closes the spatial trajectory under steady
+          forward and reverse rates, enabling identical action scripts and synchronized
+          revisit timestamps across models. Camera departure and subsequent recovery
+          of the previously visited view are then verified directly from the generated
+          video, as described in Section 4.3.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 为限制长时间位姿估计漂移，评测使用Depth Anything 3在短窗口内按0.5秒步长估计相对相机运动，并在互不重叠的10秒片段内从指令起始位姿积分，而不是累计整小时的全局轨迹。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: Depth Anything 3 [37] estimates relative camera motion over 0.5 s steps
+          within short windows, and we integrate these estimates from the commanded
+          start pose within non-overlapping 10 s segments to limit estimator drift.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: Revisit Success 不直接把外观相似视为成功：离开门控结合测得旋转与DINOv2共视性验证相机确实离开，合法性门控以图块自相似性排除坍塌帧；两道门控通过且DreamSim距离不超过0.1才算成功。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: To prevent degenerate shortcuts, a departure gate combines measured
+          rotation with DINOv2 [38] covisibility to verify that the camera actually
+          left the original view, while a validity gate uses patch self-similarity
+          to reject collapsed frames. A pair is considered successful when both gates
+          pass and the DreamSim [39] distance between its two frames is at most 0.1,
+          as shown by t_{a} and t_{b} in Figure 3.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 为扣除同一场景不同视角的泛化外观相似性，Revisit Excess 给预定返回配置一个时间相距不超过30秒、指令视角至少偏离45度的离视对照，并以返回通过率减去离视对照通过率；主表按这一差值排名。
+      evidence_ids:
+      - A20
+      evidence:
+      - evidence_id: A20
+        quote: A revisit may also pass due to generic similarity between two views
+          of the same scene. To account for this, we pair each planned return (a,b)
+          with an off-view pair (a,o) , where frame o is within 30 s of b but corresponds
+          to a commanded viewpoint at least 45^{\circ} away. An off-view pair passes
+          only if its return passed the departure gate and both of its frames pass
+          the same validity and DreamSim gates. Revisit Excess is the session-averaged
+          pass rate of returns minus that of off-view pairs, as shown in Figure 3,
+          and the main tables rank models by this margin.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: Closed 指标进一步排除“忽略前进、只转回起始朝向”的捷径：两次访问之间的测得旋转须在20度以内，测得位移须低于行走距离的12%。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: Closed. A model that ignores forward walks may still match the first
+          view by turning back. Hence, Closed requires the measured rotation between
+          the 2 visits to be within 20^{\circ} and the measured displacement to remain
+          below 12% of the distance walked and thus counts only a measured return.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者用已知轨迹的渲染世界注入受控故障验证指标：省略全部前进动作时，外观重访成功率仍为62.86%，但Closed降至7.74%，而无故障参照的Closed为94.97%；这支持为外观匹配附加位姿闭合检查的必要性。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: Without forward walks a camera that turns back still faces the start
+          view, so Revisit Success stays at 62.86%, whereas Closed, which also requires
+          the measured pose to close between the 2 visits, falls to 7.74% while the
+          oracle keeps 94.97%, and it keeps the model ranking at a rank correlation
+          of 0.94.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者的人类验证显示指标可信度并不均衡：10名评审与多数指标在模型对比较上的一致率为82.86%至99.17%，但RRE为73.91%、RTE为87.18%、Geometry仅为59.48%；作者指出Geometry和RRE得到的验证最弱。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: In Table 14 in the appendix, 10 human raters agree with the metric
+          on 82.86% to 99.17% of model pairs for most metrics, and on 73.91% for RRE,
+          87.18% for RTE and 59.48% for Geometry, with Geometry and RRE the least
+          validated.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者强调，重访通过应解释为地点恢复，而不是精确视角或内容保持：即使最精确的模型，其通过样本中也只有约62%至73%被判为同一视角；在每30秒移动一半箱体的受控世界中，规则仍通过63.2%的样本对，但人工未将任何一对判为同一视角。
+      evidence_ids:
+      - A24
+      evidence:
+      - evidence_id: A24
+        quote: Even the most precise models, Lyra 2.0 at 73.21%, WorldPlay2 at 69.75%
+          and WorldCrafter, show the same view on only 62% to 73% of their passes,
+          so we read Revisit Success as recovery of the place rather than the exact
+          view and compare all models on Revisit Excess and the labeled view rate.
+      - evidence_id: A24
+        quote: When half of the boxes in a rendered world move every 30 s, the rule
+          still passes 63.2% of pairs and geometric verification supports 99.3% of
+          those passes, while raters call none of them the same view, as Table 17
+          in the appendix shows. A pass is thus evidence of the same place, weaker
+          evidence of the same view, and no evidence of preserved content.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 超过模型原生推理上限后，协议从最后生成帧重启并清空模型状态，保留全部预定重访；分析区分连续生成与重启维持的会话，动作条件和位姿条件模型也因控制信号不同而分组排名。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: When a session exceeds a model’s native inference limit, generation
+          restarts from the last generated frame with a cleared model state. All scheduled
+          revisits remain in the evaluation, and the temporal analysis separates continuous
+          hour-long rollouts from sessions sustained by restarts. Since their control
+          signals differ, action- and pose-conditioned models are ranked in separate
+          groups.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在作者采用的发布配置下，8个模型于150至512秒之间停止；跨越重启的52,492个已到达模型—样本对观测中，Lyra 2.0重访成功率最高也只有0.4%，其余模型低于0.1%。作者明确将其归于不保留早期视图的发布配置，而非架构的固有限制。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: As evaluated, 8 models stop between 150 s and 512 s. We continue them
+          from their last frame, and across the 52,492 reached model–pair observations
+          that span a restart, revisit success is at most 0.4% for Lyra 2.0 and below
+          0.1% for every other model, far below their within-segment rates in Table
+          8 in the appendix. A restart keeps no earlier view, so this result reflects
+          the released configurations rather than an inherent limit of the architectures.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者通过匹配相同指令运动的10秒片段，比较每个小时会话最初与最后10分钟：9个连续生成一小时的模型中，6个在Holm校正后测得RRE显著增加，换用VGGT估计位姿后这6个模型仍呈增加。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: Because duration tiers in Figure 4 use different scripts, Table 3 compares
+          the first and last 10 minutes of each hour session by matching 10 s segments
+          with identical commanded motion. Among the 9 continuous-hour models, 6 show
+          a significant increase in RRE after Holm correction, and the increase holds
+          for all 6 when poses are estimated with VGGT [42].
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 测得旋转误差增加不能一概归因于控制退化：作者发现，已知位姿渲染世界中的渐进模糊本身即可使匹配RRE增加2.85度，且清晰度变化解释了DreamX-World增加量中的4.59度。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: Image degradation alone can raise measured error. On a rendered world
+          with known poses, progressive blur raises matched RRE by 2.85^{\circ} .
+          On each model’s own frames, a known homography pan raises the error by at
+          most 0.44^{\circ} except for DreamX-World, and matching early sharpness
+          to late sharpness explains 4.59^{\circ} of its increase and at most 0.25^{\circ}
+          for the others.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 不依赖位姿估计的RAFT光流分析进一步支持三个模型存在晚期转向方向丢失：DreamX-World、SolarWM、HelixWorld分别下降21.56、10.47、7.23个百分点；ABot-World-0、Alaya-EVOKE和Echo-WM的增加则只出现在位姿误差中。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: RAFT optical flow, which needs no pose estimate, confirms a late loss
+          of turn direction for DreamX-World, SolarWM and HelixWorld, by 21.56, 10.47
+          and 7.23 points. For ABot-World-0, Alaya-EVOKE and Echo-WM, the increase
+          appears only in pose error.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告所有模型都随重访间隔增加而丢失大部分重访。WorldCrafter在0.5至2分钟、2至10分钟、超过10分钟间隔下的通过率分别为82.52%、40.08%、19.39%；超过10分钟时再要求位姿闭合，其通过率仅为5.58%，其他模型均低于1%。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: Every model loses most of its revisits as the gap grows in Table 41
+          in the appendix. WorldCrafter passes 82.52% of pairs at 0.5 to 2 minutes,
+          40.08% at 2 to 10 minutes and 19.39% [14.49,24.91] beyond 10 minutes, and
+          AlayaWorld and Alaya-EVOKE fall to 7.22% and 2.55% beyond 10 minutes. With
+          the measured pose also closed, WorldCrafter keeps 5.58% beyond 10 minutes
+          and every other model stays below 1%.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 长间隔Closed结果还受估计漂移限制：作者指出，已知轨迹的渲染参照在小时会话中也只有62.22%的返回满足闭合，因此这些Closed比例应视作下界。
+      evidence_ids:
+      - A36
+      evidence:
+      - evidence_id: A36
+        quote: Pose estimates drift over an hour, so even the rendered oracle closes
+          only 62.22% of its hour-session returns and these Closed rates are lower
+          bounds.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 恢复输入图像不等于恢复自己生成过的世界：作者报告AlayaWorld对输入视图的重访通过率为29.14%，对生成视图仅为1.53%；WorldCrafter两者则较接近，分别为61.92%和57.84%。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: The gap is largest for AlayaWorld, which passes 29.14% of revisits
+          at input views but only 1.53% at generated views, and Alaya-EVOKE falls
+          from 23.27% to 10.61%, whereas WorldCrafter keeps 57.84% at generated views
+          against 61.92% at input views, recovering its own views almost as well as
+          the input image.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 记忆检索消融提供了一个限定范围内的机制证据：在Matrix-Game 3.0原生上限内、最长5分钟的36个会话中，关闭检索使发布生成循环和2秒适配器的重访成功率分别从3.44%和5.31%降至0；离开率仍为99.83%，作者据此将损失归于检索关闭。
+      evidence_ids:
+      - A36
+      evidence:
+      - evidence_id: A36
+        quote: Table 44 in the appendix disables memory retrieval in Matrix-Game 3.0
+          [18] on 36 sessions up to 5 minutes, all within its native limit, which
+          lowers Revisit Success from 3.44% to 0.00% for the released loop and from
+          5.31% to 0.00% for the 2 s adapter. Its departure rate stays at 99.83%,
+          so the loss comes from retrieval itself.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 视觉质量不是空间记忆的可靠代理：作者报告Quality与Revisit Excess的相关性仅为0.29，Echo-WM的Quality排名第二，但Excess只有0.62；重复首帧的静态基线也能获得76.38的Quality，因此该指标必须结合控制和重访结果解读。
+      evidence_ids:
+      - A30
+      - A31
+      evidence:
+      - evidence_id: A30
+        quote: Quality is a poor proxy for memory, with a correlation of only 0.29
+          with Revisit Excess, as Echo-WM has the second highest Quality but an Excess
+          of only 0.62.
+      - evidence_id: A31
+        quote: The Static Baseline scores 76.38 on Quality by never changing its frame,
+          so Quality must be read with control and revisit.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在本文评测配置下，较强重访能力伴随较高计算成本：Excess超过5的五个模型，每生成1秒视频至少需要3.43秒计算和45 GB显存，其延迟为4.18至52.83秒，没有一个能在1秒内响应新指令。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: Revisit ability currently comes at a high compute cost, as all 5 models
+          with Excess above 5 need at least 3.43 s of compute per generated second
+          and 45 GB of GPU memory. Only Matrix-Game 2.0 runs faster than real time.
+          Latency correlates with Runtime at 0.84, and among these 5 models it ranges
+          from 4.18 s for WorldPlay2 to 52.83 s for Lyra 2.0, so none responds to
+          a new command within a second, as Section E.7 in the appendix details.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 小时尺度评测会改变短时排名：作者报告1分钟与1小时Revisit Success的整体相关性为0.89，但主要因为12个模型在1小时仍低于1%；在文中超过5%阈值的五个模型中，相关性降至0.60，10组两两排序有3组反转。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: Revisit Success at 1 minute and 1 hour has a correlation of 0.89, largely
+          because 12 models remain below 1% at 1 hour. Among the 5 models exceeding
+          5%, the correlation drops to 0.60, with 3 of 10 pairwise rankings reversed.
+          For example, Alaya-EVOKE leads AlayaWorld by 9.65 points at 1 minute but
+          trails by 13.14 at 1 hour.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: WBench-Long的适用范围限于合成静态场景中的相机导航，不包含动态环境或物体交互；作者同时承认，学习式视觉评审会引入额外不确定性。
+      evidence_ids:
+      - A39
+      evidence:
+      - evidence_id: A39
+        quote: Limitations. WBench-Long focuses on camera navigation in synthesized
+          static scenes, excluding dynamic environments and object interactions.
+      - evidence_id: A39
+        quote: Visual degradation can also affect measured control fidelity, while
+          learned visual judges introduce additional uncertainty.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-475c5749-82b1-4b37-a892-faeba7734d23
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261207-0900/items/arxiv-4ddcc18b1193/report.md
+  report_sha256: 0556c72bef166347264f1ff8a5f6bfca4ba2fe96683c758ab5eaf07f431cdfd1
+  finished_at: '2026-12-07T10:19:43.912463+00:00'
+  production_accepted: false
+- key: arxiv-92d3844d93e7
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 53b03aec2d387cc95922ac413a9321104f2243b5ab1f18ae10424e28c23b4245
+    review_sha256: 841a474047314b668821894e5b9da7396bbb20d77a9c6d37e16940c0a7c9c0bc
+    claims:
+    - kind: fact
+      text: 研究场景限定为《Pokémon Emerald》从新游戏到首枚道馆徽章的流程，平均游玩时长为2.25小时，包含16个由剧情进度触发的故事场景。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: We study Pokémon Emerald from the beginning of the game to the first
+          gym badge, as in the speedrunning track of the PokéAgent Challenge [26],
+          averaging 2.25 hours of play with sixteen story scenes, scripted events
+          triggered by story progress (Appendix A).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 专用数据集包含带程序状态标注的完整流程：训练使用61次脚本玩家流程和12次人类流程，共885万个tick；另留出9次流程用于评估，每种初始伙伴各3次。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: 'A second specialized dataset contains complete playthroughs annotated
+          with program state: 61 scripted and 12 human playthroughs for training (8.85M
+          ticks), plus nine playthroughs held out for evaluation, three per partner.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: PokéLogic把记忆评估定义为正确性而非视觉上的合理性：每项测试具有由游戏程序状态确定的正确结果，其条件可能来自数分钟至数小时前的游戏过程。
+      evidence_ids:
+      - A10
+      evidence:
+      - evidence_id: A10
+        quote: In contrast, PokéLogic tests memory for correctness rather than plausibility.
+          Each test has one right outcome, given by the game’s program state, that
+          depends on play from minutes to hours earlier.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 评估先用测试起点之前的全部录制画面和输入建立模型记忆，再生成闭环续接；因此它不是从空状态开始，也不是完全自主生成整段数小时流程的评估。
+      evidence_ids:
+      - A15
+      - A41
+      evidence:
+      - evidence_id: A15
+        quote: 'The model builds memory from all recorded frames x and inputs before
+          t_{0} , potentially hours of play, then generates a closed-loop rollout:'
+      - evidence_id: A41
+        quote: We study one game, from its start to the first gym badge, and initialize
+          each test from recorded history.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 持久性测试分别要求：遮挡结束后回到完全相同的地图和格子、伙伴再次出现时保持最初选择的身份，以及已完成事件在重访时不再触发。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: Place requires generating the player on the exact map and tile after
+          a battle, menu UI or screen fade, where the location is hidden for a certain
+          period. Partner requires generating the correct identity of the partner
+          Pokémon, chosen at an early stage, when it reappears. No replay requires
+          remembering that a certain event is completed, so that it remains inactive
+          when its location is revisited.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: History指标使用不同历史、相同触发前画面和相同后续输入的配对测试；只有两条生成续接都更接近各自历史对应的录制结果，而非另一条历史的结果，整对才算通过。测试还剔除能仅靠画面区分的配对。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: Each history pair consists of two independent sequences with different
+          pasts, but the same screen just before the trigger and identical subsequent
+          inputs, leading to different outcomes. A pair passes only when each generated
+          continuation is closer to the recorded outcome of its own history than to
+          that of the other history. We keep only the pairs that are not distinguishable
+          from screens alone, testing whether the model actually recalls the fact.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，继续采用标准训练可以改善控制和事件时机，却不能同样改善长历史记忆：GDN-2的有效按键及时响应率从37%升至97%，事件及时启动率从11%升至71%；但Place仅从18%升至51%，Partner仍为31%，接近33%的随机水平，History仍低于1%。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: 'For GDN-2, effective presses on time rise from 37% to 97% and events
+          on time from 11% to 71%. Memory does not improve in the same way: Place
+          rises only from 18% to 51%, Partner stays at chance (31% against 33%), and
+          History stays below 1% (results by gap length in Tab. S12).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将标准训练的一个问题归因于片段起始状态为空：每段最长102秒，如果伙伴上次出现早于片段起点，片段内就没有确定伙伴身份所需的信息。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: Each clip spans at most 102 s and starts with an empty state. If the
+          partner last appeared before the clip begins, the model must predict its
+          reappearances without knowing which Pokémon was chosen.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，真正需要记忆的监督非常稀疏：仅0.2%的训练tick重新显露已隐藏超过0.5秒的内容。在其训练后模型的诊断中，把历史从1秒增加到26秒，在这些tick上约降低30%的损失，而在均匀采样tick上仅降低5%。
+      evidence_ids:
+      - A24
+      evidence:
+      - evidence_id: A24
+        quote: Only 0.2% of training ticks reveal content hidden for more than 0.5
+          s, such as the partner entering battle or the overworld returning after
+          a menu. For our trained models, giving 26 s of history instead of one second
+          in this diagnosis reduces loss by about 30% at these ticks, but only 5%
+          over evenly sampled ticks (Tab. S7).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者认为，录制帧作为上下文还造成了事件启动的学习捷径：事件一旦出现在画面中，后续预测只需延续可见过程，只有第一帧需要根据历史判断是否启动，因此启动决策得到的训练信号很少。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: Under diffusion forcing, the model predicts each frame from the preceding
+          recorded frames. Once a story scene starts in the recording, those frames
+          already show it, such as a character walking toward the player, so the rest
+          of the scene can be predicted by continuing what is on screen. Only the
+          first frame requires deciding from history whether the scene should start,
+          so these onsets receive little training signal.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: PokéWorld采用三阶段训练，而不是新增游戏专用记忆机制：在同一个具有独立通道保留机制的GDN-2骨干上，依次进行标准预训练、有状态训练和配对展开训练；后两阶段分别训练恢复离屏事实，以及根据这些事实触发事件。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: We train PokéWorld in three stages, all on the same GDN-2 backbone
+          with independent channel retention (Fig. 3). We adopt the architecture of
+          a recurrent video world model and add no game-specific memory mechanism.
+          Pretraining is the standard training of Sec. 3.3. Stateful training then
+          trains recovery of facts that have left the screen on the 73 playthroughs,
+          combining carried state, hidden answers and supervised registers. Paired
+          rollout training practices story events that depend on those facts, with
+          paired histories and gradients through recurrent state.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 有状态训练让每个GDN-2头用固定大小的128×128矩阵汇总历史，将完整流程切成连续的1,536-tick窗口，窗口之间原样传递状态，但在边界截断梯度。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: 'The recurrent state is compact: each GDN-2 head summarizes the entire
+          history in a fixed-size 128\times 128 matrix (Eq. 5), whereas attention
+          would need a cache that grows with the history. We process each playthrough
+          in successive windows of 1,536 ticks and pass these matrices unchanged from
+          one window to the next, stopping gradients at each boundary (truncated BPTT
+          [60]).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者的窗口间状态消融表明，重置跨窗口记忆会使Partner从90%降至41%，History从17%降至2%；Place仅从90%降至85%，作者解释为其大部分遮挡间隔可落在单个窗口内。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: To verify this, an ablation that resets the state between windows reduces
+          Partner from 90% to 41% and History from 17% to 2% (Tab. 2a). Place changes
+          little (90% to 85%), since most of its gaps fit within a single window.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: “隐藏答案”训练对离屏事实重新显露的帧施加噪声限制，使其不能作为干净上下文直接泄露答案，但仍以干净版本作为预测目标。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: We therefore corrupt the frames at revealing ticks R , where a fact
+          hidden from view reappears on screen (Sec. 4.2). They enter memory only
+          at noise levels \sigma\geq\sigma_{\min} , while their clean versions remain
+          prediction targets.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，去掉“隐藏答案”训练这一组合设置，即取消额外权重、噪声下限和额外窗口后，Place从90%降至60%，Partner从90%降至36%；这不能单独归因于其中某一个组成项。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: As an ablation, removing hidden-answer training ( \lambda=1 , no noise
+          floor, no added windows) reduces Place from 90% to 60% and Partner from
+          90% to 36% (Tab. 2a).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 为让生成器读取已存事实，模型在每帧150个token后追加16个寄存器token；寄存器通过与画面token相同的扫描读写循环状态，画面token在四个深度读取前一tick的寄存器，并用88个程序状态字段对寄存器进行辅助监督。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: To give the generator direct access to stored facts, we append sixteen
+          register tokens [11] to each frame’s 150 tokens. They read and update recurrent
+          state through the same scan as frame tokens. At four depths, frame tokens
+          attend to the previous tick’s registers. We supervise these registers with
+          an auxiliary readout of 88 program-state fields, including location, story
+          progress and the team ( \mathcal{L}_{\text{read}} ).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，监督作用位置会影响记忆使用：将寄存器监督替换为直接对循环状态读出，Partner为52%，而监督生成器实际读取的寄存器时为90%；同时移除寄存器和读出监督后为41%。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: Replacing the registers with a readout directly on recurrent state
+          gives 52% on Partner, compared with 90% when the readout supervises registers
+          that the generator reads. Without the registers and the readout, Partner
+          falls to 41% (Tab. 2a).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 配对展开训练先回放录制历史到事件触发前，再让模型以自身生成的帧继续展开。训练还使用模拟器构造配对：保持接近触发点的位置、输入和随机抽样相同，只改变事件应当发生还是已经完成，使正确结果只能依赖历史。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: For each paired-rollout example, we first replay the recorded history
+          until just before the scene’s trigger. The model then continues from its
+          own generated frames (a self-rollout).
+      - evidence_id: A32
+        quote: We also construct history pairs by using the emulator to repeat the
+          approach to a trigger with the same position, inputs and random draws, once
+          with the scene due and once with it already over. Only the history distinguishes
+          the required outcomes.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，配对展开训练使事件及时启动率从55%升至96%，History从17%升至86%。如果只做自展开而没有历史配对，及时启动率仍达98%，但两个历史得到相同反应，History降至0.2%；保留配对而改用录制帧上下文，则分别为82%和68%。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: Paired rollout training raises on-time event generation from 55% to
+          96% and History from 17% to 86% (Tab. 2b). Without history pairs, self-rollout
+          training starts events on time just as often (98%) but responds identically
+          to the two pasts, and History falls to 0.2%. Keeping the pairs but using
+          recorded frames as context on the same windows reaches 82% on time and 68%
+          on History.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 自展开时，PokéWorld在状态更新前对生成帧停止梯度，使后续决策的跨tick梯度仅经过循环状态。作者报告，允许梯度通过生成帧时，练习过的训练配对准确率相近，但留出集History为71%，低于停止该路径梯度时的86%。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: Gradients from later decisions reach earlier ticks only through the
+          recurrent state, which trains the state to carry information to the trigger.
+          The generated frame is detached before the update (Eq. 4). The per-tick
+          flow loss still trains the generator. Allowing gradients through generated
+          frames gives similar accuracy on practiced training pairs (95% vs. 94%)
+          but lower held-out History (71% vs. 86%; Fig. S5).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在作者的录制历史初始化闭环测试中，相比同一骨干、相同数据和训练tick数的标准训练，完整方案将Partner从31%提高至91%，History从1%提高至86%；这一比较针对训练方案，不是不同规模或不同数据量模型之间的比较。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: In closed-loop tests initialized from recorded history, our recipe
+          improves partner recall from 31% to 91% and the history score from 1% to
+          86%, compared with standard training of the same backbone on the same data
+          and training ticks.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，伙伴离屏2—3分钟后，PokéWorld正确生成伙伴的比例为92%，标准训练为30%；离屏3—6分钟后分别为79%和40%。这些结果显示的是特定离屏间隔下的伙伴身份回忆，而非数小时完全不刷新的事实保留。
+      evidence_ids:
+      - A36
+      evidence:
+      - evidence_id: A36
+        quote: It recalls the correct partner in 92% of rollouts after 2–3 min out
+          of view and 79% after 3–6 min, compared with 30% and 40% for standard training
+          (Tab. S12).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者的状态移植与清零实验将结论限定在所研究的三类事实：对每类事实，移植单个头就能像移植整个状态一样可靠地改变生成结果；清零相应头会破坏该事实而保留其他事实。在用于干预的战斗中，清零伙伴头使正确生成率从97%降至35%。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: For each of the three studied facts, transplanting one head changes
+          the generated outcome as reliably as transplanting the whole state (Fig.
+          6). A single head is responsible for each fact. Transplanting other heads
+          has no such effect. Erasing each head also disrupts its fact while preserving
+          the others (Fig. S8). On the battles used for these interventions, erasing
+          the partner head reduces correct generation from 97% to 35% (Tab. S15).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者测得，有状态训练后，每个事实头中的一个通道形成较慢的保留动态：在排除擦除作用的地图行走tick上，保留半衰期从预训练时的1—3秒增长到7—11分钟，而多数其他通道仍在1秒内遗忘并继续处理当前画面。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: Channel half-lives on overworld ticks, excluding erasure.
+      - evidence_id: A38
+        quote: During stateful training, one channel in each fact head develops a
+          much longer retention half-life. On overworld ticks, the half-life grows
+          from 1–3 s in the pretrained model to 7–11 min in PokéWorld, whereas standard
+          training on the same data leaves it largely unchanged (Tabs. S16 and S17).
+          Most other channels forget within a second and keep processing the current
+          screen (Fig. 7).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者明确指出，小时级决策依赖游玩中的记忆刷新，而非所有事实都被一次写入后连续保存数小时：伙伴在每场战斗出现，97%的战斗距前一场不到6分钟；作者据此认为，分钟级保留可以在更新辅助下支持小时级决策。
+      evidence_ids:
+      - A39
+      evidence:
+      - evidence_id: A39
+        quote: 'These memories are refreshed during play: the partner appears in every
+          battle, and 97% of battles begin within 6 min of the previous one.'
+      - evidence_id: A39
+        quote: These updates let minute-scale retention support hour-scale decisions
+          (Sec. F.3).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者用探针与生成结果的差异说明“能解码事实”不等于“生成时会使用事实”：未采用隐藏答案训练的模型，伙伴身份可从第3层以83%的准确率解码，高于仅凭画面的28%，但生成正确率只有36%，且移植相应头不改变输出。
+      evidence_ids:
+      - A40
+      evidence:
+      - evidence_id: A40
+        quote: The model trained without hidden answers (Tab. 2a) develops the same
+          slow partner head as PokéWorld (Tab. S17). A probe decodes the partner from
+          layer 3 with 83% accuracy, compared with 28% from the screen alone, but
+          generation is correct in only 36% of tests. Transplanting the head also
+          leaves the output unchanged.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 程序状态只用于训练监督，不作为测试时输入；这一训练方式需要能被插桩以获取程序状态的游戏。测试时模型只接收画面和玩家输入。
+      evidence_ids:
+      - A41
+      evidence:
+      - evidence_id: A41
+        quote: Training uses program-state annotations, which require an instrumented
+          game. At test time the model receives only frames and inputs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 本文没有评估无限制自由游玩；作者指出，一旦长展开偏离录制轨迹，就无法再用录制续接作为评分依据。因此，当前基准成绩不能直接视为无限制长时间自主游玩的可靠性证明。
+      evidence_ids:
+      - A41
+      evidence:
+      - evidence_id: A41
+        quote: We do not grade unrestricted free play. Once a long rollout diverges
+          from the recording, it can no longer be graded against the recorded continuation.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-4cec4eee-448b-464f-a06d-aa9126edcfcd
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261207-0900/items/arxiv-92d3844d93e7/report.md
+  report_sha256: e268b7fbf96c0e9dbc0d4164c80df97da64ab4f33c1e27c254a9488487d60753
+  finished_at: '2026-12-07T10:22:18.636238+00:00'
+  production_accepted: false
+- key: hackernews-3d070ab3f91f
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 4b11479f7f5ab63683aa159e0d666c7ae8b60a3f0a4fb21e05f7a3b34b43f77e
+    review_sha256: cbe13111d2bea8efa7242248768c655e5d2806de3aa77f2cb1051de306526dd6
+    claims:
+    - kind: author_claim
+      text: 作者将 Cosmos 的职责分为模型开发与应用部署：Cosmos Framework 提供世界模型训练、多模态数据处理、优化和推理的技能与配方；Cosmos
+        NIM 则通过应用 API 提供 GPU 加速服务。
+      evidence_ids:
+      - A1
+      evidence:
+      - evidence_id: A1
+        quote: Cosmos Framework provides agent skills and recipes for world model
+          training, multimodal data processing, optimization and inference. Cosmos
+          NIM microservices supports GPU-accelerated serving through application APIs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者介绍，训练适配支持 LoRA 参数高效微调和更新全部参数的监督微调；数据可通过 JSONL、WebDataset、LeRobot 或自定义适配器加载，并支持跨
+        GPU 训练及保存检查点以恢复运行。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: Use LoRA for parameter-efficient adaptation, or full supervised fine-tuning
+          (SFT) to update all model parameters. Load data through JSONL, WebDataset,
+          LeRobot, or custom adapters and train across GPUs and save checkpoints to
+          resume runs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者列出的强化学习与蒸馏路径包括离线偏好优化 DPO、结合规则或模型奖励及 vLLM rollout 的 GRPO、带冻结参考模型和 critic
+        的 PPO、冻结教师模型的同策略蒸馏 OPD，以及用于扩散世界模型在线强化学习的 DiffusionNFT。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 'DPO: offline preference optimization. GRPO: online RL with a rule
+          or model reward and vLLM rollouts. PPO: actor-critic RL with frozen reference
+          and critic, including RL for embodied policies in simulation. OPD: on-policy
+          distillation from a frozen teacher. DiffusionNFT: online RL for diffusion
+          world models.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议将 agent 驱动的后训练限制为可审计、有预算的任务：固定版本、验证数据、分离训练与评估 episode，执行冒烟测试并保存配置，设置
+        GPU 小时上限；随后以三个随机种子在留出数据上比较基础模型，并在受支持的较低精度下记录质量、峰值显存和延迟。这是操作建议，而非文章已经完成的实验。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Pin all revisions, validate the dataset, and keep training and evaluation
+          episodes separate. Run the smoke test, save the configuration, and stop
+          at <N> GPU-hours. Export and compare against the base model on held-out
+          data using three seeds. Repeat evaluation at a supported lower precision;
+          record quality, peak memory, and latency.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者表示，Cosmos 3 Nano 仿真配方与示例检查点可用于评估示例模型，并适配自定义传感器、动作空间和数据域；这些检查点支持 PyTorch
+        和 vLLM-Omni，文中明确提及的测试硬件为 NVIDIA Hopper 与 Blackwell GPU。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: New Cosmos 3 Nano simulation recipes and example checkpoints enable
+          developers to use agent runnable skills to evaluate our example checkpoints
+          and adapt Cosmos 3 Nano to custom sensors, action space, and data domains.
+          These checkpoints support PyTorch and vLLM-Omni, tested on NVIDIA Hopper
+          and Blackwell GPUs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者介绍，两个自动驾驶检查点均以提示词和 World Scenario Map（WSM）为控制输入，WSM 表示车道、物体、道路标线、交通标志和道路边界；联合
+        RGB–LiDAR 生成还使用 HD-map rangemap 控制，并可选择输入初始 LiDAR 观测。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Both AV checkpoints take a prompt and World Scenario Map (WSM) controls
+          representing lanes, objects, road markings, traffic signs, and road boundaries.
+          Joint RGB–LiDAR generation additionally uses HD-map rangemap controls and
+          supports optional initial LiDAR observations.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者介绍，Cosmos3-Nano-Transfer-Auto 面向离线合成数据生成，采用双向生成一次性去噪整个多视角片段；支持 30 fps
+        输入与输出，在 480p 或 720p 下最多生成 400 帧，更长序列可通过自回归分块生成。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Cosmos3-Nano-Transfer-Auto uses bidirectional generation to denoise
+          an entire multi-view clip at once for offline synthetic data generation
+          . It supports 30 fps input and output video, with up to 400 frames at 480p
+          or 720p; longer sequences can be generated through autoregressive chunking.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者描述了一种受控场景变换用途：通过修改提示词，将白天驾驶转为雨夜，同时保持道路布局与车辆轨迹，用这些变体训练和评估不同天气、光照下的感知与驾驶模型。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Change the prompt to turn a daytime drive into a rainy night while
+          keeping the same road layout and vehicle trajectories. Use these variations
+          to train and evaluate perception and driving models across weather and lighting
+          conditions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告 Transfer-Auto 参考运行输出七路 720p 视频，每路为 30 FPS、297 帧，并输出 99 次 LiDAR 扫描；建议检查输出状态、距离与强度数值是否有限，以及
+        WSM 对齐和相机视角与 LiDAR 之间的一致性。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: The reference run produces seven 720p videos (297 frames at 30 FPS)
+          and 99 LiDAR sweeps. Check sample_outputs.json for success and lidar.safetensors
+          for finite range and intensity values, then verify WSM alignment and consistency
+          across camera views and LiDAR.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将 Cosmos3-Nano-Sim-Auto 定义为 Transfer-Auto 的因果、少步蒸馏变体，用于自回归流式生成；其闭环机制是由自动驾驶策略或人类驾驶输入通过
+        WSM renderer 更新场景，再将增量生成的相机和 LiDAR 观测返回策略。
+      evidence_ids:
+      - A5
+      - A6
+      evidence:
+      - evidence_id: A5
+        quote: Cosmos3-Nano-Sim-Auto is the causal, few-step-distilled variant of
+          Cosmos3-Nano-Transfer-Auto, enabling autoregressive streaming generation.
+      - evidence_id: A6
+        quote: It generates observations incrementally as an AV policy or human driving
+          input updates the scenario through a WSM renderer. Generated camera and
+          LiDAR observations return to the policy, enabling closed-loop evaluation
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者给出的 Sim-Auto 参考复现使用发布的示例检查点和预渲染 WSM 控制，自回归生成同步相机视频与 LiDAR 观测；该示例描述的是参考
+        rollout 的复现路径。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: For Sim-Auto, reproduce the reference rollout using the published Sim-Auto
+          sample checkpoint and pre-rendered WSM controls to generate synchronized
+          camera videos and LiDAR observations autoregressively.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者介绍，Cosmos3-Nano-Sim-Transfer 将深度视频与提示词转换为 RGB 视频，在保持几何和运动的同时改变光照、纹理和背景；用于机器人示范时，它改变第三人称画面，但保留动作、状态和腕部相机记录。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: Cosmos3-Nano-Sim-Transfer converts depth video and a prompt into RGB
+          video with varied lighting, textures, and backgrounds while preserving geometry
+          and motion. For robot demonstrations, it changes the third-person view while
+          retaining actions, states, and wrist-camera recordings.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者区分了两种机器人仿真机制：Sim-Transfer 根据物理仿真器更新后的状态生成视觉画面；Sim-Bimanual 直接根据场景和机器人动作生成下一观测。后者支持
+        YAM 与 AgiBot 双臂形态，由策略或人工操纵杆控制。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: Cosmos3-Nano-Sim-Bimanual generates the next visual observation from
+          the scene and robot actions. It supports interactive two-arm simulation
+          for YAM and AgiBot embodiments, controlled by a policy or human-operated
+          joysticks. Here, Sim-Transfer generates visuals from a physics simulator’s
+          updated state; Sim-Bimanual generates the next observation directly from
+          the scene and robot actions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将手术生成式仿真定位为经典仿真的补充：不显式建模场景几何、组织形变和物理交互，而是让世界基础模型直接从同步手术视频与机器人运动学中学习视觉动态。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: 'Generative simulation offers a complementary approach: rather than
+          explicitly modeling scene geometry, tissue deformation, and physical interactions,
+          world foundation models learn visual dynamics directly from synchronized
+          surgical video and robot kinematics.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者介绍，Cosmos3-H-Embodied-Nano 基于 Cosmos3、在 Open-H-Embodiment 上后训练，可由机器人动作生成手术视频、由视频预测动作，或联合生成二者；输入包含初始
+        RGB 帧、任务提示词、最近 16 个已执行动作以及后续机器人动作。
+      evidence_ids:
+      - A8
+      evidence:
+      - evidence_id: A8
+        quote: Cosmos3-H-Embodied-Nano , built on Cosmos3 and post-trained on Open-H-Embodiment,
+          generates surgical video from robot actions, predicts actions from video,
+          or generates both together. It takes an initial RGB frame, a task prompt,
+          the last 16 executed actions, and subsequent robot actions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称 Cosmos3-H-Dreams 由 Cosmos3-H-Embodied-Nano 蒸馏而来，是根据实时机器人运动学生成画面的因果少步模型，用于由人或学习策略控制的实时闭环仿真；作者将其用途定位为上实体硬件前探索手术操作和评估策略。
+      evidence_ids:
+      - A8
+      evidence:
+      - evidence_id: A8
+        quote: Distilled from Cosmos3-H-Embodied-Nano, this causal, few-step model
+          generates frames from live robot kinematics for real-time, closed-loop simulation
+          controlled by a human or learned policy. This gives developers an interactive
+          environment to explore surgical maneuvers and evaluate policies before testing
+          on physical hardware.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者列出的 Cosmos NIM 推理优化包括量化、推测解码、缓存、token 剪枝及 KV-cache 感知路由；文中报告推测解码在 H200
+        上的实测平均加速约为 2–3 倍，但该句未注明比较基线或具体负载，不能扩展为所有模型与硬件的性能保证。
+      evidence_ids:
+      - A8
+      evidence:
+      - evidence_id: A8
+        quote: Accelerate inference through quantization, speculative decoding, caching,
+          token pruning, and KV-cache-aware routing. Speculative decoding delivers
+          measured mean speedups of roughly 2–3× on H200.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者区分了 NIM 的两种服务配置：latency 优先缩短单个请求的完成时间，适合交互实验，受支持的多 GPU 配置共同处理一个请求；throughput
+        优先提高单位时间完成的请求数，适合数据集生成或并发用户，由独立副本并行处理请求。
+      evidence_ids:
+      - A10
+      evidence:
+      - evidence_id: A10
+        quote: 'latency (default) : Prioritizes finishing one request sooner. Choose
+          it for interactive experimentation; supported multi-GPU configurations use
+          GPUs together on a request. throughput : Prioritizes completing more requests
+          over time. Choose it for dataset generation or concurrent users; independent
+          replicas process requests in parallel.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者明确限定，以上性能配置适用于 Generator，吞吐模式的收益依赖并发请求；latency 支持 1、2、4 或 8 张 GPU，throughput
+        要求 2、4 或 8 张兼容 GPU，因此在单 GPU 示例中仅将 NIM_PERF_PROFILE 改为 throughput 会导致配置选择失败。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: These settings apply to Generator; throughput benefits require concurrent
+          requests. Latency supports 1, 2, 4, or 8 GPUs, while throughput requires
+          2, 4, or 8 compatible GPUs. Changing only NIM_PERF_PROFILE to throughput
+          in the single-GPU example will fail profile selection.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-4befdf16-1134-477c-b555-e26880a4b190
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261207-0900/items/hackernews-3d070ab3f91f/report.md
+  report_sha256: 9e8c8e3ffb3f3151d9ea27a869eec8fc80ccc05415add3ac2f0ea9f84e40f1d5
+  finished_at: '2026-12-07T10:23:57.354371+00:00'
+  production_accepted: false
+- key: huggingface-blog-42c14f7b5f11
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 49afb341061c7667fdd94ee1671cd0adab9baae74b760f33775a12205c4706fe
+    review_sha256: 6c543e6a36f5f9ad1fa0070fb8c04c233c5a9eb05c1a16187093f2d3326a1a12
+    claims:
+    - kind: author_claim
+      text: 作者介绍，四个新检查点均由 Cosmos 3 Nano 后训练而来，各有 160 亿个可训练参数；权重采用 OpenMDW1.1，商业与非商业使用均须遵守该许可条款。
+      evidence_ids:
+      - A1
+      evidence:
+      - evidence_id: A1
+        quote: All four models are post-trained examples of Cosmos 3 Nano and have
+          16B trainable parameters. The models use OpenMDW1.1, permitting commercial
+          and non-commercial use under its terms.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将 Transfer-Auto 定位为离线合成驾驶数据的双向模型：最多生成 11 路同步相机视频，支持鱼眼相机及 RGB–LiDAR 联合生成；逐相机
+        WSM 控制场景结构与交通运动，文本提示控制外观。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Cosmos3-Nano-Transfer-Auto is a bidirectional model for offline synthetic
+          driving data generation. It generates synchronized video across up to 11
+          camera views, including fisheyes, and supports joint RGB–LiDAR generation.
+          Per-camera World Scenario Map (WSM) controls specify scene structure and
+          traffic motion, while text prompts guide appearance.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Transfer-Auto 可通过改变环境条件扩展训练与评估场景，也可用初始 RGB 图像锚定场景外观；联合生成 LiDAR 时还需要对齐的
+        HD-map 距离图控制。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Developers can vary environmental conditions to expand training and
+          evaluation coverage, with optional initial RGB images to anchor scene appearance.
+          Joint LiDAR generation additionally uses aligned HD-map range-map controls.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者给出的驾驶域适配路径是先用自有数据后训练 Transfer-Auto，以适应相机布局、LiDAR 配置及目标环境；适配后既可直接离线生成数据，也可进一步通过因果训练与少步蒸馏转为流式模拟，这也是
+        Sim-Auto 的开发路径。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Start by post-training it on your data to accommodate your camera layout,
+          LiDAR configuration, and target environment. The adapted model can be used
+          directly for offline data generation or undergo causal training and few-step
+          distillation for fast streaming simulation—the development path used to
+          create Cosmos3-Nano-Sim-Auto.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Sim-Auto 被描述为 Transfer-Auto 经因果训练和蒸馏得到的流式变体：利用已生成历史与更新后的驾驶控制，以少量去噪步连续生成同步相机视频和
+        LiDAR 小片段，用于长时交互 rollout。
+      evidence_ids:
+      - A3
+      - A4
+      evidence:
+      - evidence_id: A3
+        quote: Cosmos3-Nano-Sim-Auto is the causally distilled streaming variant of
+          Transfer-Auto.
+      - evidence_id: A4
+        quote: It generates successive small chunks of synchronized camera video and
+          LiDAR in just a few denoising steps, using generated history and updated
+          driving controls to support fast streaming and long, interactive rollouts.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Sim-Auto 的闭环交互并非只靠模型完成：作者明确要求额外的仿真运行时和 WSM 渲染器，根据驾驶输入更新控制；迁移到新传感器配置或新域时，需要先适配
+        Transfer-Auto，再蒸馏为 Sim-Auto。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Closed-loop interaction requires a simulation runtime and WSM renderer
+          to update those controls from driving inputs. For a new sensor rig or domain,
+          adapt Transfer-Auto first, then distill it into Sim-Auto.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Sim-Transfer 的职责是将仿真器空间控制与文本提示转为策略可消费的彩色观测，而不是取代物理仿真：运动、接触、物理状态和真值仍由仿真器负责。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Your simulator computes motion, contacts, and physical state. Sim-Transfer
+          uses its spatial controls and a text prompt to render color observations
+          that a policy can consume.
+      - evidence_id: A4
+        quote: Text guides appearance; physics and ground-truth state stay with the
+          simulator.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Sim-Transfer 列出的空间控制包括深度、分割、边缘与模糊图，分别表达相机相对距离、区域及物体边界、场景轮廓、粗略外观与布局。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: 'Depth: relative distance from the camera. Segmentation: regions and
+          object boundaries. Edges: scene contours. Blur: coarse appearance and layout.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称 Sim-Bimanual 支持 YAM 和 AgiBot 具身形态的交互式双臂模拟，可由策略或人工操纵杆控制；从一张图像开始，模型根据机器人或相机运动生成后续观测，同一控制序列可切换视角变化与操作动作。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: It supports interactive two-arm simulation for YAM and AgiBot embodiments,
+          controlled by a policy or human-operated joysticks. Start with an image,
+          move the robot or camera, and generate the next observations. One control
+          sequence can switch between viewpoint changes and manipulation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Sim-Bimanual 的混合动作示例使用 59 个控制值，训练时填充至 64 个；动作模式明确规定坐标系、旋转、夹爪标定、有效性掩码及控制域，因此控制值需按这些约定解释。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: The mixed-action example uses 59 control values, padded to 64 during
+          training. Its schema defines coordinate frames, rotations, gripper calibration,
+          validity masks, and control domains. Follow those conventions so each value
+          describes the intended motion.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Sim-Bimanual 的数据对齐要求是 T 次状态转换对应 T+1 个观测；训练流程会把原始采集数据转为模型动作表示，而发布的推理动作已经归一化。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: 'Keep timing aligned: T transitions need T+1 observations. Training
+          transforms raw captures into the model’s action representation; released
+          inference actions are already normalized.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者明确区分了两种机器人世界模拟方式：Sim-Transfer 从物理仿真器更新后的状态生成视觉结果，Sim-Bimanual 则直接依据场景与机器人动作生成下一次观测。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: Here, Sim-Transfer generates visuals from a physics simulator’s updated
+          state; Sim-Bimanual generates the next observation directly from the scene
+          and robot actions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Cosmos 3 的 Mixture-of-Transformers 主干通过注意力连接独立的文本处理网络与视觉生成网络；流式生成器根据提示、可用控制和已生成历史预测短片段。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: Cosmos 3’s Mixture-of-Transformers backbone connects separate text-processing
+          and visual-generation networks through attention. The generator predicts
+          each short segment from the prompt, available controls, and generated history.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 流式生成在压缩视频表示上去噪；时间因果注意力允许读取已有历史与控制，但屏蔽未来目标观测，键值缓存则保留注意力信息供下一次预测使用。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: Denoising refines noisy, compressed video representations into a segment.
+          Temporal-causal attention lets it read available history and controls while
+          blocking future target observations. A key/value cache retains attention
+          information for the next prediction.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者说明，初始图像之后，每个 latent 时间步对应 4 帧 RGB；Transfer 每片段预测 1 个时间步，报告中的优化 Bimanual
+        配置预测 2 个。较小片段使新控制能更频繁地影响生成。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: After the initial image, each latent time step represents four RGB
+          frames. Transfer predicts one step per chunk; the optimized Bimanual setup
+          in the report predicts two. Smaller chunks let new controls affect generation
+          more often.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 四阶段训练的前两步分别是双向适配与教师强制：先从完整录制片段学习领域及控制到视频的关系，再根据较早的真实观测和可用控制预测各片段，同时屏蔽干净答案与未来目标。
+      evidence_ids:
+      - A6
+      - A7
+      evidence:
+      - evidence_id: A6
+        quote: 'Stage 0 — Bidirectional adaptation: learn the domain and its control-to-video
+          relationships from complete recorded clips.'
+      - evidence_id: A7
+        quote: 'Stage 1 — Teacher forcing: predict each chunk from earlier recorded
+          observations and available controls, with the clean answer and future targets
+          masked out.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 第三步是一致性蒸馏，用冻结教师训练学生以 4 次去噪生成每个片段；第四步为 self-forcing，在学生自身生成的历史上训练，并由冻结教师和辅助评分模型提供分布匹配信号。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: 'Stage 2 — Consistency distillation: use a frozen teacher to train
+          a student that generates each chunk in four denoising steps. Stage 3 — Self-forcing:
+          train on the student’s generated history. A frozen teacher and an auxiliary
+          score model supply the distribution-matching signal.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者给出 self-forcing 的动机是递归生成的误差累积：稍有偏差的物体预测会成为后续帧的上下文。该训练阶段让模型接触自己生成的历史；作者另称蒸馏与缓存可降低每次观测的生成成本。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: 'Why the final stage matters: a slightly mispredicted object becomes
+          context for later frames, so errors can compound. Self-forcing exposes training
+          to that generated history. Distillation and caching reduce the cost of producing
+          each observation.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 发布的后训练配方从 Cosmos3-Nano 或兼容基础权重出发，覆盖全部四个阶段；恢复训练需要保留完整检查点，因为导出的推理权重不含优化器等训练状态。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: The post-training recipes start from Cosmos3-Nano or compatible base
+          weights and cover all four stages. Keep full training checkpoints to resume;
+          exported inference weights omit optimizer and other training state.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 硬件证据的适用范围有限：作者仅称已发布的 vLLM-Omni 配置在单个 GB200 上测试过，并明确指出这不等于最低显存要求。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: The published vLLM-Omni setup was tested on one GB200; this is not
+          a minimum-memory specification.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者明确将模型是否能可靠支持策略学习和评估列为仍待测量的问题，而非已经完成的验证结论。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 'These problems remain hard: the work ahead is to measure where the
+          models faithfully support policy learning and evaluation, understand their
+          limits, and improve where they fall short.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议在留出的完整 episode 上评估质量，并强调短程训练成功只能验证流程能够执行，不能证明模型已经收敛。
+      evidence_ids:
+      - A8
+      evidence:
+      - evidence_id: A8
+        quote: 'Evaluate quality on held-out episodes: a successful short run verifies
+          execution, not convergence.'
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-1768c9bc-af8b-46e3-8f0d-c19f35fe0509
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261207-0900/items/huggingface-blog-42c14f7b5f11/report.md
+  report_sha256: 3634226ff956216b70ade2aab812343a51b967fdebe380dc2219872675f27840
+  finished_at: '2026-12-07T10:25:45.196542+00:00'
+  production_accepted: false
+- key: huggingface-blog-837fb7c1ede1
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 9a89122587a35d8b894c2a0c86e99a90675f3cf3763325ea49c9379d0895c246
+    review_sha256: 121375695d5920a19ee6060466cd2def0a21c37e88fbff056dbb4309782afcbb
+    claims:
+    - kind: fact
+      text: ToyBlocks 是围绕机械臂和桌面积木构建的开放仿真框架，可自动生成任务演示，无需人工遥操作；它为世界模型研究提供的是一个刻意简化的操作环境。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 'Our first foundation world is ToyBlocks : an open simulation framework
+          built around a robot arm and blocks on a tabletop. The setting is deliberately
+          simple, but the robot must still reason about how the blocks interact and
+          how to arrange them while pushing, flipping, and stacking. ToyBlocks automatically
+          generates demonstrations, which are recordings of a robot completing tasks
+          in simulation, without requiring time-consuming teleoperation, in which
+          a person remotely controls the robot.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将动作条件世界模型定义为预测场景如何随机器人动作变化的模型，并指出其能否替代传统模型式仿真器来训练和评估策略，取决于对物理交互的预测准确性。ToyBlocks
+        提供仿真场景真实状态，用于受控评估低层物体操作中的预测能力。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: Action-conditioned world models are trained to predict how a scene
+          changes in response to a robot’s actions. Using them as an alternative to
+          model-based simulators for training and evaluating robot policies is an
+          active area of research. How well they serve this purpose depends on how
+          accurately they predict physical interactions, which is hard to measure
+          without knowing the true state of the scene. ToyBlocks provides this ground
+          truth – the actual simulated scene state – enabling highly controlled tests
+          of how recently developed world models perform in low-level object manipulation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: ToyBlocks 用强化学习与运动规划生成短时程技能，再由任务与运动规划器选择、串联技能并规划衔接动作；执行这些计划可生成带任务或技能标签的演示数据。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: ToyBlocks uses reinforcement learning (RL) and motion planning, which
+          computes how the robot should move, to generate skills for short-horizon
+          tasks, which involve brief sequences of actions.
+      - evidence_id: A4
+        quote: To generate demonstration data, a task-and-motion planner (TAMP) automatically
+          selects and sequences the skills needed to solve a task and plans the robot’s
+          movements between them. Running each plan in simulation produces a dataset
+          of recorded demonstrations along with labels describing which task or skill
+          the robot performs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 世界模型实验涵盖抓取放置、翻转、旋转和混合任务四类技能，每类生成900条轨迹；其中成功与失败各占50%，失败来自空间配置的小幅变化，因此恒定预测成功的基线准确率仅为50%。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: To do so, we chose four different skills (pick-and-place, flip, rotate,
+          and a mixed task) and generated 900 trajectories – sequences of robot states
+          and actions over time – for each skill. 50% of these trajectories were successful
+          demonstrations of the skill, and 50% were unsuccessful because of small
+          changes to spatial configurations. With equal numbers of successful and
+          unsuccessful executions, a model that always predicts success would be correct
+          only half the time.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 这些世界模型在演示数据上微调，随后预测相同技能类别的动作序列结果；该实验设定并非对未见技能类别的泛化测试。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: The models were fine-tuned on these demonstrations and then tested
+          on their ability to predict the outcome of action sequences of the same
+          skills.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 比较对象包括50亿参数的视频预测模型 Wan 2.2、自行创建并按演示数据调校物理仿真器的智能体模型 Astra，以及潜在世界模型 LeWM。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: 'We tested three types of models: a video prediction model with 5 billion
+          parameters ( Wan 2.2 ), an agentic model that created its own physics simulator
+          tuned to match the demonstration data (Astra) , and a latent world model
+          (LeWM) .'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 测试时，三类模型都以初始图像和动作序列为条件，但预测表示不同：Wan 2.2 预测未来图像，Astra 预测仿真器状态，LeWM 预测潜在状态。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: 'We tested three types of models: a video prediction model with 5 billion
+          parameters ( Wan 2.2 ), an agentic model that created its own physics simulator
+          tuned to match the demonstration data (Astra) , and a latent world model
+          (LeWM) . During testing, each trained model has to predict future images,
+          simulator states, or latent states (learned internal representations), respectively,
+          based on an initial image and a sequence of actions.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 评估区分完整轨迹和单次交互片段：完整轨迹只提供起始图像及动作序列，用于观察长时程误差累积；单次抓取、放置、翻转或旋转则从该交互前的真实图像重新开始，用于隔离单次交互的预测误差。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: For full trajectories, models use the initial image as the only observed
+          image, along with the action sequence. For short interaction segments –
+          a single pick, place, flip, or rotate – models start from the real image
+          immediately before that interaction. Full trajectories show how errors accumulate
+          over long horizons, while interaction segments isolate a single interaction,
+          such as the gripper making contact with a block, and show how well the model
+          predicts it.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 为比较不同输出表示的模型，评估从预测中读出轨迹各时刻的积木与夹爪位置，以及任务结束时是否成功，而非只比较生成图像。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: To compare models fairly, we probe each model’s predictions, reading
+          out where it expects the blocks and gripper to be at different points in
+          the trajectory and whether it expects the task to succeed at the end.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在这组实验中，Wan 2.2 对积木运动和任务结果的预测最准确；Astra 能较好跟踪夹爪，但难以模拟接触；LeWM 速度快、短交互片段预测较准确，但在完整轨迹上发生漂移。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: We find that Wan 2.2 predicts block motion and task outcomes most accurately.
+          Astra tracks the gripper well but struggles to simulate contact. LeWM is
+          fast and more accurate over short interaction segments, though it drifts
+          over full trajectories.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，位姿与成功预测得分更高的模型也产生了更好的训练数据；在额外实验中，加入最佳视频生成模型产生的100条轨迹，使某策略在未见区域的成功率从19%升至78%。这项结果针对该策略的区域泛化实验。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: 'In additional experiments, we also showed that models that score higher
+          on pose and success prediction also produce better training data: adding
+          100 model-generated trajectories (rollouts) from the best video-generation
+          model raises a policy’s success in an unseen region from 19% to 78%.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者强调，ToyBlocks 的可控性依赖其狭窄任务范围：开放域需要建模大量对象和交互，难以同时满足真实物理与外观、规模化自动生成、推理与灵巧性结合、以及域内任务广覆盖四项要求。
+      evidence_ids:
+      - A2
+      - A3
+      evidence:
+      - evidence_id: A2
+        quote: 'As a FoundationWorld, ToyBlocks is designed around four requirements:
+          (1) realistic physics and appearance, (2) automatic generation of tasks
+          and demonstrations at scale, (3) challenges that combine reasoning with
+          dexterity, and (4) broad coverage of the tasks possible within a domain.'
+      - evidence_id: A3
+        quote: Open-ended domains require modeling a wide range of objects and interactions,
+          making it infeasible to fulfill all these requirements. ToyBlocks’ narrow
+          scope, on the other hand, makes it possible to fulfill them all.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 作者宣布发布仿真资产、程序化任务与演示生成器、自动生成的演示、基于 Molmo 2 和 ManiFlow 的两个训练模型，以及训练代码、评估代码和验证集；当前软件包尚不包含完全整合的强化学习训练能力。
+      evidence_ids:
+      - A18
+      - A19
+      evidence:
+      - evidence_id: A18
+        quote: We’re releasing simulation assets, procedural task and demonstration
+          generators, automatically generated demonstrations, two trained models showcasing
+          what the framework can do (one based on Molmo 2 and one based on ManiFlow
+          ), training code, and evaluation code and validation sets.
+      - evidence_id: A19
+        quote: We’ll also add fully integrated RL training capability that is not
+          contained in the current package.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-2fe8ca01-ad1d-47cc-81ef-66bf825ce776
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261207-0900/items/huggingface-blog-837fb7c1ede1/report.md
+  report_sha256: f1dd65923b003c0ee66202fb4f74dd0df36fd3580a6439c1097f814f360c31cc
+  finished_at: '2026-12-07T10:27:09.077010+00:00'
+  production_accepted: false
+- key: huggingface-blog-cbc1c4a9c4d8
+  status: blocked
+  reason: unknown_request
+  request_diagnostic:
+    reservation_id: huggingface-blog-cbc1c4a9c4d8:review:0
+    role: review
+    revision: 0
+    phase: inference
+    code: network_error
+  production_accepted: false
+- key: huggingface-blog-6605564b1e42
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 0f458e71266d96cab4a07cc3214caaa2b297581a6f6a32e2d1d6a1a6b0cec6a9
+    review_sha256: 72dcbf28b128db5bd8bce90963668df67a67526f53773b7d3c9f3e6e646afc28
+    claims:
+    - kind: author_claim
+      text: 作者将该系统描述为 GTA V 的交互式世界模型：输入一张起始图像并持续按 WASD，模型便逐帧生成游戏画面；底层没有游戏引擎，而是一个从零设计和训练的约
+        6.3 亿参数 Transformer。
+      evidence_ids:
+      - A1
+      evidence:
+      - evidence_id: A1
+        quote: I trained a world model of GTA V. You give it one start image and hold
+          WASD, and it generates the game one frame at a time while you play. There
+          is no game engine underneath, the whole thing is a neural network. It is
+          a 630M-parameter transformer that I designed and trained from scratch.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者认为，全分辨率历史缓存与可交互性之间存在计算成本冲突：在 384×672 分辨率下，每帧为 1,008 个 token；若完整保留历史窗口，每个新帧
+        token 在每次去噪的全部 28 个块中都要关注 26,208 个 key，而只保留少量帧又会丢失历史上下文。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: At 384x672 one frame is 1,008 tokens. If I keep the whole history window
+          at full resolution, every token of a new frame attends to 26,208 keys, in
+          all 28 blocks, on every denoising pass. That is too much work to stay playable.
+          If I keep only a few frames instead, the model has almost no past to work
+          with.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Summaryformer 的设计假设是：近期帧需要保留细节以连续生成运动，较久以前的帧则主要需要保留场景内容和大致位置。因此，每帧同时保存原始表示与较小的摘要表示。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 'My bet is that the two kinds of past are not needed equally. A frame
+          generated a moment ago matters in detail, because the next frame has to
+          continue its motion pixel for pixel. A frame generated many seconds ago
+          should matter only in outline: what was there, roughly where. So in Summaryformer
+          every frame is stored twice, at two sizes, and the model writes both itself.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 每帧记录由 1,008 个原始潜变量网格 token 和 96 个摘要 token 组成。摘要 token 从所有帧共享的可学习初始值出发，没有网格位置，并与原始
+        token 在同一次前向传播中经过相同的 28 个块；作者称，训练会推动摘要保存该帧的紧凑描述。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 'record(t) = [ raw(t) : 1,008 tokens ] ++ [ sum(t) : 96 tokens ] raw(t)
+          is the frame''s latent grid, one token per cell (24x42). sum(t) is 96 summary
+          tokens. They start from a learned init that is the same for every frame,
+          they have no position on the grid, and they go through the same 28 blocks
+          in the same forward pass as the raw tokens. The summary tokens are all that
+          later frames will get from this one, so training pushes them to hold a compact
+          description of the frame.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 摘要是生成当前帧的副产物，不需要独立摘要网络或额外前向传播。生成时，当前帧可关注自身的原始与摘要 token、前两帧的完整记录、24 帧窗口中更早帧的摘要，以及永不驱逐的起始图像完整记录。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: There is no separate summarizer network and no extra pass. The summary
+          is a by-product of generating the frame.
+      - evidence_id: A3
+        quote: 'While frame t is being generated, each of its tokens attends to: itself,
+          raw tokens and summary tokens; the last 2 frames as whole records, at full
+          resolution; the older frames in the window of 24, as their 96 summary tokens
+          only; the start image as a whole record. It is never evicted.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 缓存采用每个块一个预分配 KV 缓冲区的实现：起始图像独立保留，RAW 区循环保存当前帧和前两帧，SUM 区循环保存较早帧的摘要。帧退出 RAW
+        区时，仅将其 96 个摘要 token 的 key 和 value 复制到 SUM 区，原始行随后由新帧覆盖。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: 'All of that lives in one preallocated key/value buffer per block:
+          | Z0 : record(0) | RAW : 3 records, rotating | SUM : 22 x 96 summary rows,
+          rotating | read = buffer[0 : end] Z0 is the start image. RAW holds the frame
+          being generated and the 2 before it. SUM holds one 96-row summary for each
+          older frame in the window. When a frame falls out of the raw region, the
+          keys and values of its 96 summary tokens are copied into SUM , over the
+          oldest summary there, and its 1,008 raw rows are overwritten by the next
+          frame.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称，缓存中每个 key 的旋转位置都携带帧编号，因此槽位顺序不重要；注意力只需对已填充缓冲区做一次稠密读取，无须注意力掩码或拼接。在训练所用窗口下，该方案保存
+        6,528 个 key，同跨度全部保留完整帧则需要 26,208 个 key；这里报告的是 key 数量比较，而非实测加速比。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: 'The order of the slots does not matter, because every key carries
+          its own frame id in its rotary position. Attention is then one dense read
+          of the filled part of the buffer. There is no attention mask and nothing
+          is concatenated: what a frame may see is decided by what is in the buffer.
+          With the trained window the buffer holds 6,528 keys. The same span with
+          every frame kept whole would be 26,208.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 为区分同一时刻的原始 token 与摘要 token，作者没有添加 token 类型嵌入，而是将摘要 token 在两个最慢的时间 RoPE
+        平面上精确旋转四分之一圈。作者认为，这两个平面在窗口范围内几乎不携带可用位置信息，可用于让查询分别赋权于摘要和像素。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: The raw tokens and the summary tokens of a frame share the same position
+          in time, so rotary positions alone cannot tell them apart. I did not add
+          a token-type embedding. Each attention head has 12 temporal RoPE planes,
+          and the two slowest ones barely rotate over the distances that occur inside
+          the window, so they carry no usable position. Summary tokens get an exact
+          quarter turn on those two planes. A query can then weight "summary of frame
+          t" and "pixel of frame t" separately, using dimensions that were idle anyway.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 起始图像通过原地旋转缓存 key 跟随移动窗口：当它与内存中最早帧的间隔达到 5 时，系统将间隔恢复为 1；value 不变，也不重新计算起始图像表示。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: Whenever the gap between the start image and the oldest frame in memory
+          reaches 5, the start image's keys are rotated forward, in place, to bring
+          the gap back to 1. Values are untouched and nothing is recomputed.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 推理时，按键被编码为五维动作；新潜变量帧先在 t=999、878、669 三个时间步去噪，再对干净结果执行一次前向传播并重写缓存槽，使持久内存只保存干净帧。随后，一个潜变量帧被解码成四张
+        RGB 帧，以 H.264 编码后传到浏览器。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: The keys you are holding become a 5-number action. If the raw region
+          is full, the oldest frame in it is evicted to its summary. The new frame
+          is denoised in three passes (t = 999, 878, 669). Each pass writes the frame's
+          record into its slot and reads the buffer. One more pass runs on the clean
+          result and rewrites that slot, so the memory only ever holds clean frames.
+          The frame is committed and the autoencoder decodes that one latent frame
+          into 4 RGB frames. Those frames are encoded as H.264 and streamed to the
+          browser.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告模型共有 630,205,008 个参数，包含 28 个块、1,280 隐藏宽度、20 个维度为 64 的注意力头及 SwiGLU
+        前馈层。自有自编码器使用 48 通道、下采样倍率为 16 的潜变量网格；后续每个潜变量帧对应四张 RGB 帧，因此 24 个潜变量帧的窗口覆盖 96
+        张 RGB 帧。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: 630,205,008 parameters. 28 blocks, width 1280, 20 heads of 64, SwiGLU
+          feed-forward. Latents. 48 channels on a /16 grid, from my own autoencoder.
+          The start image is one latent frame, and every later latent frame is 4 RGB
+          frames, so a window of 24 covers 96 RGB frames.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 该 GTA 模型不接受文本条件，作者移除了文本交叉注意力。其条件注入方式是由去噪时间步调制每个块，再通过各自的可学习门控，将玩家动作、帧率和网格形状加入调制；扩散采用
+        v-prediction、余弦噪声日程和 log-SNR 偏移。
+      evidence_ids:
+      - A5
+      - A6
+      evidence:
+      - evidence_id: A5
+        quote: There is no text. I stripped the text cross-attention out for the GTA
+          model.
+      - evidence_id: A6
+        quote: In the GTA model, the denoising timestep modulates every block, and
+          the player's action, the frame rate and the grid shape are added to that
+          modulation, each through its own learned gate. Diffusion. v-prediction on
+          a cosine noise schedule with a log-SNR shift.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称，模型及自编码器全部从零训练，并非微调他人模型；预训练数据包括一亿张图像、四百万段视频和二十万段超长视频，随后使用自建 GG800 数据集训练，后者约含
+        800 小时、十万段带操作记录的 GTA V 游戏视频。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: Everything is trained from scratch, the autoencoder too. Nothing is
+          fine-tuned from someone else's model. The model was pretrained on 100 million
+          images, 4 million videos and 200,000 very long videos. It was then trained
+          on GG800, my own dataset of about 800 hours of GTA V gameplay (100,000 videos)
+          with recorded controls.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者对新颖性的主张是已有组件的组合，而不是发明 KV 缓存、旋转位置或额外可学习 token：其强调生成器自行产生摘要、旧帧仅保留摘要、近期帧保留完整记录，以及通过驱逐维护统一缓冲区并用一次无掩码注意力读取。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: 'I am not claiming the ingredients are new. KV caches, rotary positions
+          and extra learned tokens all existed before this. What I have not seen put
+          together is: summary tokens produced by the generator''s own forward pass
+          and kept as the only trace of older frames, with whole records kept for
+          the newest few; one key/value buffer with a raw region and a summary region,
+          fed by eviction and read with a single unmasked attention call; marking
+          the kind of a token with a fixed rotation on RoPE planes that carry no position;
+          rotating the cached keys of the anchor frame so it stays next to a moving
+          window.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 长期记忆能力仍未得到确证：作者明确说明，该检查点因预算原因未训练至收敛，尚不清楚它能否充分使用 24 个潜变量帧的窗口，而且当前仍不能长时间维持上下文。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: The architecture gives the model a window of 24 latent frames at a
+          low cost, but this checkpoint was not trained to convergence, for budget
+          reasons, so I don't know yet whether it can fully use that window. Right
+          now it can't hold context for long.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 运行存在明确边界：位置表仅容纳 4,096 个帧编号，会话到最后一个编号即停止；服务器默认还限制每次会话为 180 秒。系统需要 CUDA
+        GPU，且每个 GPU 进程同时只服务一名玩家。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: Sessions are finite. The position table holds 4096 frame ids and a
+          session stops at the last one. The server also has a time limit per session,
+          180 seconds by default. It needs a CUDA GPU, and one GPU process serves
+          one player at a time.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 开放范围是权重和推理代码，采用 Apache-2.0 许可；发布不包含训练代码，因此不能将其表述为开放了完整训练实现。
+      evidence_ids:
+      - A7
+      - A6
+      evidence:
+      - evidence_id: A7
+        quote: 'The weights and the inference code are on Hugging Face, under Apache-2.0:'
+      - evidence_id: A6
+        quote: The release is inference only. There is no training code in the repository.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-17a2333b-b4fe-450c-8569-10b1998dc0ab
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-20261207-0900/items/huggingface-blog-6605564b1e42/report.md
+  report_sha256: 0ef1158cac8249fdae0cda8b0ff9ef7c5effcc0f5ed359dca59ee49f631b0784
+  finished_at: '2026-12-07T10:30:26.958679+00:00'
+  production_accepted: false
+reserved_calls: 19
+completed_calls: 17
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 15540
+  output_tokens: 3966
+  total_tokens: 19506
+- input_tokens: 19573
+  output_tokens: 2581
+  total_tokens: 22154
+- input_tokens: 19860
+  output_tokens: 2884
+  total_tokens: 22744
+- input_tokens: 22410
+  output_tokens: 1673
+  total_tokens: 24083
+- input_tokens: 15675
+  output_tokens: 4938
+  total_tokens: 20613
+- input_tokens: 20168
+  output_tokens: 2861
+  total_tokens: 23029
+- input_tokens: 14809
+  output_tokens: 4464
+  total_tokens: 19273
+- input_tokens: 19370
+  output_tokens: 2881
+  total_tokens: 22251
+- input_tokens: 4238
+  output_tokens: 2871
+  total_tokens: 7109
+- input_tokens: 7145
+  output_tokens: 1654
+  total_tokens: 8799
+- input_tokens: 2888
+  output_tokens: 3229
+  total_tokens: 6117
+- input_tokens: 5676
+  output_tokens: 1665
+  total_tokens: 7341
+- input_tokens: 6248
+  output_tokens: 2367
+  total_tokens: 8615
+- input_tokens: 8311
+  output_tokens: 1388
+  total_tokens: 9699
+- input_tokens: 4766
+  output_tokens: 3534
+  total_tokens: 8300
+- input_tokens: 3339
+  output_tokens: 3575
+  total_tokens: 6914
+- input_tokens: 6537
+  output_tokens: 1990
+  total_tokens: 8527
+monthly_reserved_calls: 0
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/world-model/research-batches/world-model-20261207-0900/receipt-attempt-1.yaml
+finished_at: '2026-12-07T10:30:27.429520+00:00'
+weekly_budget:
+  slot: 20261207-0900
+  reserved_calls: 39
+  limit: 100
