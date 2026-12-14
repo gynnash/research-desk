@@ -1,0 +1,166 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: rss
+  id: huggingface-blog-a0e27986fb30
+  kind: blog
+  url: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  archive: true
+candidate:
+  key: huggingface-blog-a0e27986fb30
+  kind: blog
+  topic: world-model
+  metadata:
+    title: Lattice 4D Real-World Dataset
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+    authors: []
+    published_at: '2026-10-21'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+    source_version: null
+    content_hash: f3534adaa18391a008ad4b50dd75c78b95cda1cd7061f292a3986ba375cf7fdf
+    evidence_sha256: 1bb491e981b45964bfac7caf1b6ee54a5e9346723172059b720fedcfe1d478b9
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset; chars
+        1-1313
+      text_sha256: 0ad9706c3ced54d723b733b681ec24f6efb3c98e342f7d95ad76766b951069ef
+      quote: Back to Articles Lattice 4D Real-World Dataset Community Article Published
+        October 21, 2026 Upvote 8 +2 Lattice Admin LatticeAdmin Follow The Lattice
+        4D Dataset is
+    - id: A2
+      section_id: S1
+      location: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset; chars
+        1314-2672
+      text_sha256: 8b407a63e709a2030290dfb94fc338e20dff3cb00c413067ffb2359d984fa8a0
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+    sections:
+    - id: S1
+      title: Lattice 4D Real-World Dataset
+      location: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+      total_chars: 2672
+      selected_chars: 2672
+    total_chars: 2672
+    selected_chars: 2672
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+  source_id: blog-a2b6a40d-293e-4795-a80e-075218204e60
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: f3534adaa18391a008ad4b50dd75c78b95cda1cd7061f292a3986ba375cf7fdf
+  metadata_hash: 3fb87011f9d0617524ad4ffa8771949d1d7901245a9b7f7a303488da804163db
+  upstream_updated_at: null
+material: '[S1] Lattice 4D Real-World Dataset (https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset)
+
+  A1: Back to Articles Lattice 4D Real-World Dataset Community Article Published October
+  21, 2026 Upvote 8 +2 Lattice Admin LatticeAdmin Follow The Lattice 4D Dataset is
+  an early, publicly available collection of real-world human-object interactions,
+  showcasing how synchronized multiview captures can be transformed into temporally
+  aligned 3D/4D reconstructions and rich, structured representations of the physical
+  world. The dataset combines multiview RGB-D recordings, reconstructed geometry,
+  human motion, derived egocentric views, structured world states, and LeRobot-compatible
+  data to support robotics and physical AI research. Why 4D Data? Most AI models today
+  learn from 2D images and video. The goal is to understand the physical world, but
+  that requires more than recognizing what appears in a frame. Depth, occlusion, object
+  motion, and spatial relationships are fundamental to physical interactions, but
+  are lost or difficult to recover when a space is projected to a single 2D perspective.
+  We believe 4D data can provide richer supervision for the next generation of world
+  models and physical AI , allowing models to learn how the world moves and changes
+  through space and time. At Lattice, we''re building a way to capture this information
+  directly from real-world activity and make it available at scale.
+
+  A2:  What''s in the Dataset? The dataset captures people performing physical tasks,
+  including ball handling and shirt folding. Each recording provides multiple aligned
+  representations: Multiview RGB-D: Synchronized video, depth, and camera calibration.
+  4D Reconstruction: Dynamic 3D scene geometry across time. Human and Object Motion:
+  3D body and hand tracking, object states, and action annotations. Derived Egocentric
+  Views: Virtual first-person perspectives generated from multiview captures, without
+  head-mounted cameras. LeRobot Integration: LeRobot-compatible episodes for robotics
+  learning workflows. All representations are time-aligned so the same physical interaction
+  can be seen through multiple camera views, reconstructed 3D geometry, and derived
+  first-person perspectives. What''s Next? Our goal is to make real-world 4D data
+  available at scale. We''re preparing deployments in textile manufacturing environments
+  to capture complex human-object interactions involving deformable materials, from
+  folding and sewing to ironing and packaging. We hope to enable new research in world
+  models, robot learning, physical prediction, and simulation. We''re actively looking
+  to collaborate with researchers and physical AI teams to help shape future datasets,
+  representations, and collection efforts. Explore the Dataset | Interactive 4D Scene
+  — The Lattice Team'
+record:
+  kind: blog
+  metadata:
+    title: Lattice 4D Real-World Dataset
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+    authors: []
+    published_at: '2026-10-21'
+  body_text: 'Back to Articles Lattice 4D Real-World Dataset Community Article Published
+    October 21, 2026 Upvote 8 +2 Lattice Admin LatticeAdmin Follow The Lattice 4D
+    Dataset is an early, publicly available collection of real-world human-object
+    interactions, showcasing how synchronized multiview captures can be transformed
+    into temporally aligned 3D/4D reconstructions and rich, structured representations
+    of the physical world. The dataset combines multiview RGB-D recordings, reconstructed
+    geometry, human motion, derived egocentric views, structured world states, and
+    LeRobot-compatible data to support robotics and physical AI research. Why 4D Data?
+    Most AI models today learn from 2D images and video. The goal is to understand
+    the physical world, but that requires more than recognizing what appears in a
+    frame. Depth, occlusion, object motion, and spatial relationships are fundamental
+    to physical interactions, but are lost or difficult to recover when a space is
+    projected to a single 2D perspective. We believe 4D data can provide richer supervision
+    for the next generation of world models and physical AI , allowing models to learn
+    how the world moves and changes through space and time. At Lattice, we''re building
+    a way to capture this information directly from real-world activity and make it
+    available at scale. What''s in the Dataset? The dataset captures people performing
+    physical tasks, including ball handling and shirt folding. Each recording provides
+    multiple aligned representations: Multiview RGB-D: Synchronized video, depth,
+    and camera calibration. 4D Reconstruction: Dynamic 3D scene geometry across time.
+    Human and Object Motion: 3D body and hand tracking, object states, and action
+    annotations. Derived Egocentric Views: Virtual first-person perspectives generated
+    from multiview captures, without head-mounted cameras. LeRobot Integration: LeRobot-compatible
+    episodes for robotics learning workflows. All representations are time-aligned
+    so the same physical interaction can be seen through multiple camera views, reconstructed
+    3D geometry, and derived first-person perspectives. What''s Next? Our goal is
+    to make real-world 4D data available at scale. We''re preparing deployments in
+    textile manufacturing environments to capture complex human-object interactions
+    involving deformable materials, from folding and sewing to ironing and packaging.
+    We hope to enable new research in world models, robot learning, physical prediction,
+    and simulation. We''re actively looking to collaborate with researchers and physical
+    AI teams to help shape future datasets, representations, and collection efforts.
+    Explore the Dataset | Interactive 4D Scene — The Lattice Team'
+  coverage: fulltext
+  upstream_updated_at: null
+  content_hash: f3534adaa18391a008ad4b50dd75c78b95cda1cd7061f292a3986ba375cf7fdf
+  extraction:
+    kind: official_html
+    boundary: blog-content
+    url: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+  publication_date_basis: article
+document: null
+responses:
+- url: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+  requested_url: https://huggingface.co/blog/LatticeAdmin/sample-4d-dataset
+  content_type: text/html
+  fetched_at: '2026-12-14T16:01:35.337525+00:00'
+  status: 200
+  redirects: []
+  sha256: a6795fa8117fe5af59f55fe1b033ad3e6316f24b3d293bc1c107b8f0d8a109bc
+captured_at: '2026-12-14T16:10:14.723556+00:00'
