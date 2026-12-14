@@ -1,0 +1,6825 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: arxiv
+  id: arxiv-249e0a7fe591
+  kind: paper
+  url: https://arxiv.org/abs/2611.05636v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+candidate:
+  key: arxiv-249e0a7fe591
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: 'Route to Remember: Adaptive Memory Selection for LLM Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.05636
+    authors:
+    - Fang, Zeyu
+    - Yin, Jun
+    - Mei, Yongsheng
+    - Han, Xu
+    - Joshi, Chaitali
+    - Sun, Zhongkai
+    - Hao, Jie
+    - Guo, Bin
+    - Ma, Chengyuan
+    - Yao, Benjamin Z.
+    - Guo, Chenlei
+    published_at: '2026-11-03'
+    arxiv_id: '2611.05636'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2611.05636
+    source_version: v1
+    content_hash: 07af793b33e9ba54c015bffb7756d64d92b759889bf792ae77bc42021147788a
+    evidence_sha256: 769c63b2c1dd45a344e58a7be146161e7f5b8c43992c97c5e1211a356b20ab8f
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2611.05636v1; chars 1-70
+      text_sha256: cc1712202e15cf61b036df87c4618f50d7d87170a5fad5957cecce44b1a4b508
+      quote: \workshoptitle Personalized, aligned, long-term memory for AI systems
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2611.05636v1; chars 1-767
+      text_sha256: 5cc7dfafc3d76159a2f247a5c61fb4a1750fa9e19ee1a6093d945f962639a176
+      quote: 'Zeyu Fang ††thanks: Corresponding Author: Zeyu Fang, joey.fang@gwu.edu
+        Affiliation: George Washington University Amazon Jun Yin Affiliation: George'
+    - id: A3
+      section_id: S3
+      location: https://arxiv.org/html/2611.05636v1#abstract1; chars 1-1365
+      text_sha256: 029a699e814b03d6ef4cbb3f557b9652c1e9b4e7a1b2523965100901da9c95b6
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2611.05636v1#abstract1; chars 1366-1721
+      text_sha256: 5dcaed679dbc899a17e49a20acec7aef3b853b02843b9db1a9ac3dc81c55680d
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/html/2611.05636v1#S1; chars 1-1208
+      text_sha256: 4c203b175e59769fc3dbd86d340da7b7b42e27bfb85f94161acbb8bf4f7d5a5e
+      quote: ''
+    - id: A6
+      section_id: S4
+      location: https://arxiv.org/html/2611.05636v1#S1; chars 1209-2560
+      text_sha256: ebec4f28b4ef756c8649862c3d53d3466159d6677e852ba56b030f2d5d7dec58
+      quote: ''
+    - id: A7
+      section_id: S4
+      location: https://arxiv.org/html/2611.05636v1#S1; chars 2561-3842
+      text_sha256: 20d3a662dbf465b21f1ce9ea86a4c65bfcc0db9f2c1bbbb35e6dfb3a924594cf
+      quote: ''
+    - id: A8
+      section_id: S4
+      location: https://arxiv.org/html/2611.05636v1#S1; chars 3843-5203
+      text_sha256: 64f62861aef8b4333d899576cad078cb7acb25649889b8c37da0911e04ff7b6f
+      quote: ''
+    - id: A9
+      section_id: S5
+      location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px1; chars 1-1382
+      text_sha256: 7c2e27e900b3146fabfd6f349cea2af80a16e8ebc24e8a8e9eb2ccfcedd46c33
+      quote: ''
+    - id: A10
+      section_id: S6
+      location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px2; chars 1-1335
+      text_sha256: f3015022b4f6d68255016d2c6976dd79abde5b971be4aaf69f5fb1b715b8ea04
+      quote: ''
+    - id: A11
+      section_id: S6
+      location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px2; chars 1336-1545
+      text_sha256: 68be869b24d5617e6158e8767eaf076d717bb7112bd36108db97cb60eea8b851
+      quote: ''
+    - id: A12
+      section_id: S7
+      location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px3; chars 1-810
+      text_sha256: 4adf04d522037887b186c658db539564845ac38be271452d03e2b1e29a48e25e
+      quote: ''
+    - id: A13
+      section_id: S8
+      location: https://arxiv.org/html/2611.05636v1#S3; chars 1-566
+      text_sha256: dbc02822f928c34a14c094bfc9960ecc1a7ace5d2a2b4ba61458bd23626ee149
+      quote: ''
+    - id: A14
+      section_id: S9
+      location: https://arxiv.org/html/2611.05636v1#S3.SS1; chars 1-1351
+      text_sha256: c2d5c9271d9831fe27e7d22dea27d23e0fb94bf3eba89ae833749ede0a1cb501
+      quote: ''
+    - id: A15
+      section_id: S9
+      location: https://arxiv.org/html/2611.05636v1#S3.SS1; chars 1352-1702
+      text_sha256: adbec86408c902dbea63dc2277d61aa8b3cbecd61497746d7e515809b6cb3a66
+      quote: ''
+    - id: A16
+      section_id: S10
+      location: https://arxiv.org/html/2611.05636v1#S3.SS2; chars 1-1346
+      text_sha256: eabacdfb36b4812077af5565fc94b1d2fe2fa91deb4b3f61fbeac77d6257245d
+      quote: ''
+    - id: A17
+      section_id: S10
+      location: https://arxiv.org/html/2611.05636v1#S3.SS2; chars 1347-2673
+      text_sha256: 15639cd94c4609f1240ce4df63bb9379ddf28124a11065aacd29b5ad5d4cbcd9
+      quote: ''
+    - id: A18
+      section_id: S11
+      location: https://arxiv.org/html/2611.05636v1#S3.SS3; chars 1-1212
+      text_sha256: 5e969466585f2b883eb9944fa7059106cdd2f55d04d775aad0b33ec2296ab489
+      quote: ''
+    - id: A19
+      section_id: S11
+      location: https://arxiv.org/html/2611.05636v1#S3.SS3; chars 1213-2574
+      text_sha256: e0c1c1c6d1a9acf0dc5e3e2df88662b319ea2b4bfbc14100ecd1ffdd95fa4fb6
+      quote: ''
+    - id: A20
+      section_id: S11
+      location: https://arxiv.org/html/2611.05636v1#S3.SS3; chars 2575-2776
+      text_sha256: c96b97a04dc5154a76fef5f27b10b739c18b8f7991cfecf00d5a703c4becbf76
+      quote: ''
+    - id: A21
+      section_id: S12
+      location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px1; chars 1-1319
+      text_sha256: 72172db9e55e8afe1eb0300de3909d076a802aac3c42da5873e036f323e215c5
+      quote: ''
+    - id: A22
+      section_id: S12
+      location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px1; chars 1320-1454
+      text_sha256: 924ab47e3c3f707faa981015055e828475fba62ea7bb34ff0653da0bb6202452
+      quote: ''
+    - id: A23
+      section_id: S13
+      location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px2; chars 1-573
+      text_sha256: e5877102f72af1161e8f5decf39d5e7128cf330192539fabf8779570b7468e05
+      quote: ''
+    - id: A24
+      section_id: S14
+      location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px3; chars 1-949
+      text_sha256: 4b002e8c83fb3396d8076c68d52100399cddc217f31c736d4eab30c6b3bf523c
+      quote: ''
+    - id: A25
+      section_id: S15
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2; chars 1-1361
+      text_sha256: 375d8924ef596bc4a49fb7ba1981adcbc1f66d2de091884fa47842b9afc8ad44
+      quote: ''
+    - id: A26
+      section_id: S15
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2; chars 1362-1796
+      text_sha256: 264e39a0c26ae29341a8c50928b77079c3a424a2caaf106088f88c67bedccaf0
+      quote: ''
+    - id: A27
+      section_id: S16
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px1; chars 1-1307
+      text_sha256: 2ba6cf2f35a34f74dd7656dfe2b7b0561a735d10150a91e821907e5fd801eabe
+      quote: ''
+    - id: A28
+      section_id: S16
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px1; chars 1308-2209
+      text_sha256: 50349c2376152e366abebf620f6be79045e43ac7990c562a29a193e9edfcd166
+      quote: ''
+    - id: A29
+      section_id: S17
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px2; chars 1-1342
+      text_sha256: 34502472f65418a7b872b5c06830697fc34c49eb9db05c2f5923047e0ee78388
+      quote: ''
+    - id: A30
+      section_id: S17
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px2; chars 1343-1519
+      text_sha256: 02128b4eb9ce85416569dc30629dac60e97240a68950a70a6fa3163e74cce17d
+      quote: ''
+    - id: A31
+      section_id: S18
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px3; chars 1-888
+      text_sha256: e67ef1e39c68389acb7ec14b30908b1239a7f22b5cee2ddfcca3c0be3e828f1c
+      quote: ''
+    - id: A32
+      section_id: S19
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px1; chars 1-1312
+      text_sha256: c50118727a638702f21174a2104fb47ee113f09a8c5c8bfe4a514bf1cccaf9cb
+      quote: ''
+    - id: A33
+      section_id: S20
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px2; chars 1-1351
+      text_sha256: fa6a35ac73125826f25a9169938e591478e8da64749e8eb56c2aac266804148d
+      quote: ''
+    - id: A34
+      section_id: S20
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px2; chars 1352-1566
+      text_sha256: 50fab0b0f5b0da923512e24f3a5e54366df9ada80154d18631beb33059b103f6
+      quote: ''
+    - id: A35
+      section_id: S21
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px3; chars 1-969
+      text_sha256: 384c3c9204c87bc3ef91df7fb71726c17cf9c87e35d13ff9721ccb894c77b00c
+      quote: ''
+    - id: A36
+      section_id: S22
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px4; chars 1-1400
+      text_sha256: 3673454cc7f522919f3bf85176485c7dc4fa0a05f44ede897ba4a3f126572ef5
+      quote: ''
+    - id: A37
+      section_id: S22
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px4; chars 1401-1727
+      text_sha256: 7c26b7de06f9eddbd6851b669683bbcc780714eab48213392af78192a0e88be4
+      quote: ''
+    - id: A38
+      section_id: S23
+      location: https://arxiv.org/html/2611.05636v1#S4.SS4; chars 1-1317
+      text_sha256: afad8785b758a6c69d3ac5bbdbd4eda8922f9606229ce7488194e7a7a7348513
+      quote: ''
+    - id: A39
+      section_id: S23
+      location: https://arxiv.org/html/2611.05636v1#S4.SS4; chars 1318-2652
+      text_sha256: d524a05ecd4786f1d048e3f9d9811f53e257b276ac266b58e44e34d62a1af813
+      quote: ''
+    - id: A40
+      section_id: S23
+      location: https://arxiv.org/html/2611.05636v1#S4.SS4; chars 2653-3163
+      text_sha256: 1b00583dc7e02b77dcf199125f7303742319dbb8f635173d37f3b7960a5877d3
+      quote: ''
+    - id: A41
+      section_id: S24
+      location: https://arxiv.org/html/2611.05636v1#S5; chars 1-1280
+      text_sha256: 4629170a0f149f74967d73e99443659618db57b676d896ef2ba441a16c8c793c
+      quote: ''
+    - id: A42
+      section_id: S24
+      location: https://arxiv.org/html/2611.05636v1#S5; chars 1281-1773
+      text_sha256: 1585b062b0a76dfefb8bc56ce788b00740b311fb275cb76b46ad68f9cb67d1da
+      quote: ''
+    abstract_content_hash: 84781dd639ea1fcced960ce2cb6544cc88262986a88cb83e37600be33992f4d1
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2611.05636v1
+    sections:
+    - id: S1
+      title: Front matter
+      location: https://arxiv.org/html/2611.05636v1
+      total_chars: 70
+      selected_chars: 70
+    - id: S2
+      title: 'Route to Remember: Adaptive Memory Selection for LLM Agents'
+      location: https://arxiv.org/html/2611.05636v1
+      total_chars: 767
+      selected_chars: 767
+    - id: S3
+      title: Abstract
+      location: https://arxiv.org/html/2611.05636v1#abstract1
+      total_chars: 1721
+      selected_chars: 1721
+    - id: S4
+      title: 1 Introduction
+      location: https://arxiv.org/html/2611.05636v1#S1
+      total_chars: 5203
+      selected_chars: 5203
+    - id: S5
+      title: Text memory systems.
+      location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px1
+      total_chars: 1382
+      selected_chars: 1382
+    - id: S6
+      title: Weight memory systems.
+      location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px2
+      total_chars: 1545
+      selected_chars: 1545
+    - id: S7
+      title: Routing between memory systems.
+      location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px3
+      total_chars: 810
+      selected_chars: 810
+    - id: S8
+      title: 3 Method
+      location: https://arxiv.org/html/2611.05636v1#S3
+      total_chars: 566
+      selected_chars: 566
+    - id: S9
+      title: 3.1 Data preparation
+      location: https://arxiv.org/html/2611.05636v1#S3.SS1
+      total_chars: 1702
+      selected_chars: 1702
+    - id: S10
+      title: 3.2 On-policy self-distillation of memory
+      location: https://arxiv.org/html/2611.05636v1#S3.SS2
+      total_chars: 2673
+      selected_chars: 2673
+    - id: S11
+      title: 3.3 Verify-then-regenerate as the router
+      location: https://arxiv.org/html/2611.05636v1#S3.SS3
+      total_chars: 2776
+      selected_chars: 2776
+    - id: S12
+      title: Benchmarks.
+      location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px1
+      total_chars: 1454
+      selected_chars: 1454
+    - id: S13
+      title: Baselines.
+      location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px2
+      total_chars: 573
+      selected_chars: 573
+    - id: S14
+      title: Protocol.
+      location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px3
+      total_chars: 949
+      selected_chars: 949
+    - id: S15
+      title: 4.2 OPSD-based weight memory outperforms text memory
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2
+      total_chars: 1796
+      selected_chars: 1796
+    - id: S16
+      title: Weight memory is more accurate, and the recipe is what makes it so.
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px1
+      total_chars: 2209
+      selected_chars: 2209
+    - id: S17
+      title: Weight memory is costly to write but cheap to query.
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px2
+      total_chars: 1519
+      selected_chars: 1519
+    - id: S18
+      title: Why the student can beat its teacher.
+      location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px3
+      total_chars: 888
+      selected_chars: 888
+    - id: S19
+      title: 'Retention: content decays, habits do not.'
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px1
+      total_chars: 1312
+      selected_chars: 1312
+    - id: S20
+      title: 'Second benchmark: LoCoMo.'
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px2
+      total_chars: 1566
+      selected_chars: 1566
+    - id: S21
+      title: Absence is not inspectable in weights.
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px3
+      total_chars: 969
+      selected_chars: 969
+    - id: S22
+      title: What the training recipe contributes.
+      location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px4
+      total_chars: 1727
+      selected_chars: 1727
+    - id: S23
+      title: 4.4 Route design
+      location: https://arxiv.org/html/2611.05636v1#S4.SS4
+      total_chars: 3163
+      selected_chars: 3163
+    - id: S24
+      title: 5 Conclusion
+      location: https://arxiv.org/html/2611.05636v1#S5
+      total_chars: 1773
+      selected_chars: 1773
+    total_chars: 39113
+    selected_chars: 39113
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2611.05636
+  - url:https://arxiv.org/abs/2611.05636
+  source_id: paper-1edbdfd7-44e3-4301-bbe3-b9e45e9a1454
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 07af793b33e9ba54c015bffb7756d64d92b759889bf792ae77bc42021147788a
+  metadata_hash: 7d07a26ac03873c5410ac922b3ccaadb06461f777e2d4b125ae647f2da9069b3
+  upstream_updated_at: '2026-11-03'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.05636v1
+    status: success
+    reason: extracted
+material: '[S1] Front matter (https://arxiv.org/html/2611.05636v1)
+
+  A1: \workshoptitle
+
+
+  Personalized, aligned, long-term memory for AI systems
+
+  [S2] Route to Remember: Adaptive Memory Selection for LLM Agents (https://arxiv.org/html/2611.05636v1)
+
+  A2: Zeyu Fang
+
+
+  ††thanks: Corresponding Author: Zeyu Fang, joey.fang@gwu.edu
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Jun Yin
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Yongsheng Mei
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Xu Han
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Chaitali Joshi
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Zhongkai Sun
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Jie Hao
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Bin Guo
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Chengyuan Ma
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Benjamin Yao
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+
+  Chenlei Guo
+
+
+  Affiliation:
+
+
+  Affiliation: George Washington University
+
+
+  Amazon
+
+  [S3] Abstract (https://arxiv.org/html/2611.05636v1#abstract1)
+
+  A3: The memory of production agents is increasingly becoming a bottleneck and is
+  built
+
+
+  almost exclusively from text: key points are extracted from out-of-limit context
+  and
+
+
+  retrieved into context at query time. Therefore, every new query incurs an additional
+  cost that
+
+
+  grows with the accumulated history. Weight memory is a complementary alternative
+  that internalizes
+
+
+  knowledge into model parameters and answers with no context at all, and has recently
+  proven
+
+
+  effective in self-evolving agents for internalizing skills and behaviors. However,
+  its application in episodic and
+
+
+  semantic memory, such as user-specific facts, remains comparatively unexplored,
+  and a
+
+
+  gap remains between earlier attempts at weight memory and text-based systems regarding
+  recall performance.
+
+
+  We study how to make weight memory competitive as a long-term factual store by applying
+  on-policy
+
+
+  self-distillation (OPSD). It trains a context-free student from a teacher, which
+  is the same model
+
+
+  conditioned on the user’s memory, together with a verify-then-regenerate router
+  that lets weight and
+
+
+  text memory each cover the queries they handle best. On the HaluMem benchmark, OPSD
+  matches or
+
+
+  surpasses strong text-memory baselines, including full-context prompting and retrieval
+  systems, while reading
+
+
+  fewer tokens per query. We further conduct an extensive study that characterizes
+  the
+
+
+
+  A4: behavior of weight memory and analyzes how different training recipes affect
+  its performance.
+
+
+  As agent harnesses move toward persistent, multi-session deployments, these
+
+
+  results position weight memory as a practical, low-cost component of agent memory
+  and provide
+
+
+  insights into feasible training and evaluation protocols for combining it with retrieval.
+
+  [S4] 1 Introduction (https://arxiv.org/html/2611.05636v1#S1)
+
+  A5: Persistent agents need to recall project conventions, user preferences, and
+  earlier interactions across sessions.
+
+
+  Many memory systems store this information as text, then retrieve relevant entries
+  into the prompt (Packer et al., 2023; Gutiérrez et al., 2025; Xu et al., 2026b;
+  Li et al., 2025).
+
+
+  This design makes stored evidence inspectable but introduces retrieval and context-processing
+  costs and depends on retrieving the relevant facts.
+
+
+  Storing memory in weights provides an alternative. If user history is internalized
+  into
+
+
+  parameters, the following queries can be answered without retrieval or context,
+  so the marginal cost of a query stops
+
+
+  depending on how long the dialogue is, and the cost is a training pass whenever
+  memory is
+
+
+  written. Early attempts to use weights as memory, however, underperform once the
+  model is deprived
+
+
+  of context at inference and are studied mostly for verbatim recall
+
+
+  (Back et al., 2026; Xu et al., 2026c). Recent self-evolving agents revive the idea
+  more
+
+
+  successfully, showing that on-policy distillation can internalize procedural skill
+  into
+
+
+  weights (Zhang et al., 2026a; Feng et al., 2026c). But none of this work isolates
+  the memory itself from the harness,
+
+
+
+  A6: and the case that matters most for personalization is left open: the episodic
+  and semantic memories built from timestamped sessions can arrive incrementally,
+  update, or even sometimes contradict each other. The nearest evidence is a diagnostic
+  of substrate asymmetry (Deng, 2026), which compares a per-user adapter against retrieval
+  and concludes
+
+
+  that neither dominates and the two are complementary — leaving unanswered how far
+  a parametric
+
+
+  memory can actually be pushed on episodic and semantic recall and what it would
+  take.
+
+
+  We address that question directly and apply on-policy self-distillation (OPSD):
+  a per-user Low-Rank Adaptation (LoRA), referred to as the student, which is trained
+  to reproduce, with no context at inference, the answers that the
+
+
+  same model provides with context in the prompt, referred to as the teacher.
+
+
+  The distillation takes place on the student’s own distribution, so the objective
+  matches the deployment condition.
+
+
+  OPSD makes weight memory outperform every text baseline we test, but it requires
+  extra training costs and inherits two
+
+
+  limits intrinsic to its parameters: it forgets older facts along with new updates,
+  and it cannot
+
+
+  tell whether a fact was never recorded, so it confabulates instead of abstaining.
+  Because weight and
+
+
+  text memory fail on different questions, we then ask whether they can combine.
+
+  A7:  We adopt verify-then-regenerate (VtR): the parametric memory
+
+
+  answers first; those answers are audited against the text store, and only conflicted
+  answers are
+
+
+  regenerated with the retrieved evidence, auditing the produced answer rather than
+  judging from the query.
+
+
+  These claims rest on a broad experimental study on benchmarks for long-term memory
+  such as HaluMem Chen et al. (2025) and LoCoMo Maharana et al. (2024), and four findings
+  stand
+
+
+  out. First, OPSD reaches an overall QA accuracy of 59.9\% , while ordinary Supervised
+  Fine-Tuning (SFT) on identical data reaches 36.9\% ,
+
+
+  which is below every text baseline; the accuracy holds across model variant scales.
+  Second, the three memory paradigms
+
+
+  differ less in accuracy than in how they degrade with question age: context truncates,
+
+
+  weights forget gradually, retrieval barely notices, and within weight memory, the
+  learned habit of
+
+
+  declining survives while the content it protected decays. Third, the one deficit
+  training does not
+
+
+  fix is inspecting absence, which can be traced to a single training-side
+
+
+  lever. The model’s willingness to decline is attributable entirely to the ratio
+  of refusal samples included in the training set. Fourth, VtR adds 6.2 points over
+  OPSD and improves five of six question categories,
+
+
+
+  A8: whereas every other query-side routing signal we tried, including similarity,
+  learned query features, model consistency, and answer confidence, can hardly predict
+  whether the answer of weight-based memory is correct. Extensive analysis is conducted
+  on these observations.
+
+
+  We summarize our contributions as follows.
+
+
+  •
+
+
+  An evaluation of OPSD for recent user-memory recall.
+
+
+  On the question set for eight HaluMem-Long users, OPSD reaches 59.9\% , compared
+  with 47.8\% for MemOS-style retrieval, 51.9\% for extracted context, and 51.3\%
+  for raw dialogue.
+
+
+  The advantage over retrieval is positive for all eight users, and the comparison
+  with extracted context and retrieval holds at 4B, 9B, and 27B.
+
+
+  •
+
+
+  A characterization of retention and training effects.
+
+
+  Repeated questions distinguish context truncation, gradual forgetting in weights,
+  and more stable retrieval.
+
+
+  Our ablations identify training-objective and refusal-supervision effects within
+  the tested recipes, while cost accounting separates query token usage from unmeasured
+  deployment costs.
+
+
+  •
+
+
+  A routing study and VtR integration.
+
+
+  Query-side and confidence signals provide limited correctness information in our
+  probes.
+
+
+  Answer verification with text-based regeneration adds 6.2 points over OPSD on native
+  HaluMem questions, improving five of six categories while reducing memory-conflict
+  accuracy.
+
+  [S5] Text memory systems. (https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px1)
+
+  A9: Text memory in deployed agents follows a typical loop: key points are extracted
+  from the dialogue as natural-language statements, written to external storage, then
+  retrieved by relevance when a new query arrives and injected into the prompt.
+
+
+  Within that shared skeleton, systems differ mainly in how they organize and consolidate.
+
+
+  Xu et al. (2026b) maintain atomic notes with evolving cross-links, Gutiérrez et
+  al. (2025) build a knowledge graph, and Feng et al. (2026b) store distilled reasoning
+  rather than raw
+
+
+  text. A further line evolves the memory online from feedback (Zhang et al., 2026c;
+  Zhang et al., 2026b; Rhodes and Kang, 2026). Li et al. (2025) generalize the picture
+  into an
+
+
+  operating-system abstraction spanning plaintext, activation, and parameter memory.
+
+
+  However, these text-based systems inherit the same costs. Every query incurs retrieval
+  latency and context tokens, and because the store grows while the window does not,
+  retrieval quality
+
+
+  eventually becomes the binding constraint on accuracy. Surveys of the area
+
+
+  reach the same conclusion from the opposite direction, finding that consolidation,
+  updating
+
+
+  , and forgetting remain far less developed than retrieval (Du et al., 2025; Hu et
+  al., 2026), and that a longer
+
+
+  context window is not a substitute for a memory system (Du, 2026). We take Li et
+  al. (2025) as our primary text-based system baseline.
+
+  [S6] Weight memory systems. (https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px2)
+
+  A10: The alternative writes new information directly into the model parameters.
+  Editing methods localize a fact and overwrite the responsible feed-forward
+
+
+  weights (Meng et al., 2022), which is precise but degrades after thousands of edits.
+
+
+  Others attach side feed-forward modules to a frozen backbone (Lu et al., 2026) or
+  update fast
+
+
+  weights during inference (Feng et al., 2026a), while
+
+
+  Behrouz et al. (2026) learns a memory module updated by surprise-gated descent with
+  an explicit
+
+
+  forgetting gate. Empirical analyzes of LoRA as a memory store (Back et al., 2026;
+  Xu et al., 2026c) report that adapter capacity scales with rank while efficiency
+  peaks at low rank, and that question-answer
+
+
+  formatted synthetic data substantially improves memorization, which is consistent
+  with our own findings. Closest to our setting are methods using
+
+
+  distillation: Hübotter et al. (2026) compress in-context feedback into parameters
+  through KL
+
+
+  minimization, and the same idea appears in recent self-evolving agent work. Zhang
+  et al. (2026a) distills a hindsight-conditioned teacher into a context-free student
+  to internalize skills, and Feng et al. (2026c) uses self-distillation to calibrate
+  search behavior. Our training method belongs to this
+
+
+  family, and what distinguishes it is the object rather than the optimizer: the teacher’s
+  privilege
+
+
+
+  A11: is a recency-bounded window of the user’s accumulated memory, the student is
+  context-free at evaluation, and the target is a specific user’s episodic and semantic
+  memory rather than a skill or
+
+
+  a search policy.
+
+  [S7] Routing between memory systems. (https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px3)
+
+  A12: Routing is the natural response to the observation that not a single memory
+  system can win all behavioral consistency, fact recall, and absence calibration
+  at the same time(Deng, 2026). Existing routers on memories are mostly built within
+  the same type, either text-based or parametric: Wang et al. (2024) route a query
+  between frozen and edited parametric memory by activation distance; Back et al.
+  (2026) routes among multiple learned adapters through similarity; Xu et al. (2026a)
+  arbitrates the model’s closed-book answer against a retrieved one by likelihood
+  margin. We tested various signals for routing and finally designed a verify-then-regenerate
+  mechanism for routing between two memory systems, making the memory reader closer
+  in spirit to the write-time verification gate of Rhodes and Kang (2026).
+
+  [S8] 3 Method (https://arxiv.org/html/2611.05636v1#S3)
+
+  A13: To make weight memory competitive, we train it using OPSD (Zhao et al., 2026):
+  when a memory write is triggered, we convert the new dialogue contents into a question-answer
+  training set and distill a
+
+
+  context-free student from a teacher that uses the same model but can see the context
+  window. To combine the two memory systems
+
+
+  where each is strong, we then add a VtR reader that acts as a router: it
+
+
+  fact-checks the weight memory’s answer against the text store, judges whether the
+  store supports it,
+
+
+  and regenerates from retrieved context only when it does not.
+
+  [S9] 3.1 Data preparation (https://arxiv.org/html/2611.05636v1#S3.SS1)
+
+  A14: We call one assistant response a turn, and a session a sequence of turns spanning
+  one
+
+
+  period of interaction. A user’s history is then a sequence of sessions S_{1},\dots,S_{T}
+  , and the evaluation is conducted after each complete session through question answering,
+  so memory is written once per session and read after every session.
+
+
+  Both memory systems we study consume the same intermediate representation for adding
+  a session into memory: a base language model reads each session’s dialog and extracts
+  its key memory points, each written as one narrative sentence carrying its timestamp.
+  A text memory system stores and retrieves those sentences directly; we instead convert
+  them into training supervision, using the same base model for the augmentation
+
+
+  that produced the extraction. How that supervision is shaped matters more than how
+  much of it there is. Continued pretraining on memory points or dialogue as raw text
+  transfers poorly to question answering; what works is generating question-answer
+  pairs in the same prompt template used at evaluation, and training with the loss
+  masked to the answer. For each memory point we then generate three kinds of pair.
+
+
+  Paraphrases ask for the same fact several ways, which is what later lets the student
+
+
+  generalize across phrasings rather than memorize one surface form. Counterfactuals
+  state the
+
+
+
+  A15: fact wrongly and require a correction, which teaches the corrective form that
+  questions carrying a
+
+
+  false premise demand. Unknowns ask about attributes the session never recorded and
+  require an
+
+
+  explicit refusal; these turn out to be the entire source of the model’s willingness
+  to decline, and
+
+
+  removing them is catastrophic in a way §4.3 quantifies.
+
+  [S10] 3.2 On-policy self-distillation of memory (https://arxiv.org/html/2611.05636v1#S3.SS2)
+
+  A16: We train a per-user LoRA adapter to answer without context, using the same
+  base model
+
+
+  conditioned on the context window as the teacher. Denoting \pi_{\theta} for the
+  student and \pi_{\mathrm{base}} for
+
+
+  the base model, the teacher is \pi_{\mathrm{base}}(\cdot\mid q,M_{t}) and the student
+  is
+
+
+  \pi_{\theta}(\cdot\mid q) with no memory in the prompt. Here M_{t} is not the entire
+  accumulated
+
+
+  memory, which eventually exceeds any context budget, but a recency-bounded window
+  over it:
+
+
+  the current session’s memory points, always kept, plus as many of the most recent
+  prior sessions as
+
+
+  fit a fixed budget, usually the context limit of the model. The student, being
+
+
+  a persistent adapter, keeps evolving across sessions, so it can retain
+
+
+  facts that no individual teacher context still contained, a point we return to when
+  we ask why the
+
+
+  student can outperform its teacher (§4.2). Training proceeds on-policy: for a question
+
+
+  q drawn from the pool, the student samples its own answer y\sim\pi_{\theta}(\cdot\mid
+  q) , the
+
+
+  teacher scores exactly those tokens, and we minimize the divergence between them
+  on the sampled
+
+
+  trajectory,
+
+
+  \mathcal{L}(\theta)\;=\;\mathbb{E}_{q}\,\mathbb{E}_{y\sim\pi_{\theta}(\cdot\mid
+  q)}\sum_{i}\mathrm{KL}\!\left(\pi_{\mathrm{base}}(\cdot\mid q,M_{t},y_{<i})\,\middle\|\,\pi_{\theta}(\cdot\mid
+  q,y_{<i})\right).
+
+
+  (1)
+
+
+
+  A17: Sampling from the student rather than the teacher is what keeps the objective
+  on-policy, and it
+
+
+  matters for both a mundane reason and a theoretical one: an off-policy variant,
+  like supervised learning over the teacher’s answers, suffers from exposure bias
+  and degenerates into repetition loops, scoring well
+
+
+  below the on-policy version.
+
+
+  Two design choices proved decisive for training robustness. The first is
+
+
+  that the teacher should not be replaced by the student: Using the accumulating student
+  snapshot from the
+
+
+  previous session as a teacher, the natural self-distillation choice lets errors
+  compound across
+
+
+  sessions, and the forgetting curve collapses late in the horizon. The second
+
+
+  is that the question pool should stay fixed or grow only within a reasonable range.
+  Expanding it
+
+
+  with an adversarially trained questioner helps in a single-session probe but hurts
+  across many
+
+
+  sessions, where the generated questions can drift onto unrelated topics and dilute
+  the native facts
+
+
+  the model needs to retain. Since memory is written once per session and read many
+  times, we keep the
+
+
+  adapter persistent across sessions, so each session’s training accumulates on top
+  of all previous
+
+
+  ones. Adding a regularization term may be a solution for both problems, however
+  it can introduce extra costs to tune the hyperparameter.
+
+  [S11] 3.3 Verify-then-regenerate as the router (https://arxiv.org/html/2611.05636v1#S3.SS3)
+
+  A18: Weight memory answers fluently whether or not it knows, and its one systematic
+  blind spot, absence,
+
+
+  is exactly what a text store makes visible. That asymmetry suggests auditing the
+  weight memory’s
+
+
+  answer rather than choosing between the two systems in advance based on the query,
+  and §4.4 shows why the
+
+
+  alternative fails. Given the student’s answer \hat{y} to question q at session t
+  , we retrieve
+
+
+  from the text store twice, once with q as the query and once with \hat{y} , taking
+  the top k of
+
+
+  each. A verifier then judges \hat{y} against the answer-anchored evidence as supported,
+
+
+  conflicting, or unsupported. Because it only has to emit one of three labels, the
+  verifier is a
+
+
+  cheap classifier rather than a second LLM agent. If the verdict is supported, the
+  weight memory’s
+
+
+  answer stands. Otherwise, the base model, with no adapter, re-answers from the union
+  of both retrieved evidence sets, each memory point annotated with a timestamp, under
+  an instruction to reply properly with the retrieved evidence.
+
+
+  Three details carry the result: (1) Where the evidence comes from matters. We retrieve
+  from the
+
+
+  store managed by the text memory system, not from the weight memory’s raw training
+  data. This is
+
+
+
+  A19: what allows the text-based memory system to handle updates, which a case weight
+  memory handles poorly on its own, because a later session’s training set can overwrite
+  an earlier fact, for example, a user’s changing physical address. More specifically,
+  in this experiment, we retrieve against a merged store, in which superseded values
+  have been integrated into the previous related statements or totally replaced them;
+  without merging, a
+
+
+  third of all verdicts come back as conflicts, while merging reduces that to about
+  one percent.
+
+
+  (2) Retrieving with a generated answer is not the same operation as retrieving with
+
+
+  the question because it inserts a step of semantic reasoning. Weight memory produces
+  a plausible
+
+
+  answer, which maps the question into a region of the space where memory points themselves
+  live;
+
+
+  matching against that region is a better-posed retrieval problem than matching a
+  question against
+
+
+  statements that are not phrased as questions, and it cuts retrieval noise accordingly.
+  The two keys
+
+
+  are also deliberately kept distinct since verification and regeneration need different
+  evidence:
+
+
+  the audit should see what was actually claimed, while the regenerator should see
+  what the question
+
+
+  makes answerable. The two sets overlap only partially, and the answer-anchored half
+  contributes
+
+
+  evidence that the question alone does not surface.
+
+
+
+  A20: (3) Only the base model is used for regeneration; therefore, it is adapter-free
+  by design. The fallback path is purely text-based and thus cannot inherit the confabulations
+  that the audit aims to catch.
+
+  [S12] Benchmarks. (https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px1)
+
+  A21: HaluMem Chen et al. (2025) is our primary benchmark. It has in total dialogue
+  data of 20 distinct users, each with 109 – 136
+
+
+  sessions and roughly a million tokens per use. We choose it because it evaluates
+
+
+  after every session rather than once after the whole dialogue, and because its question
+  taxonomy separates the phenomena we care
+
+
+  about: basic fact recall, memory conflict, dynamic update, multi-hop inference,
+  generalization and
+
+
+  application, and memory boundary. That last category is where the question is asking
+  for out-of-distribution facts, and the agent should refuse to answer. We additionally
+  tested our method over LoCoMo Maharana et al. (2024), a
+
+
+  multi-session dialogue benchmark, to check that the result is not an artifact of
+  HaluMem’s
+
+
+  generation process; it has no native notion of question age, so the retention protocol
+  remains
+
+
+  HaluMem-only.
+
+
+  HaluMem originally asks each question only in the session that first makes it answerable,
+  and that native
+
+
+  distribution is what all our headline numbers report. To study retention, we add
+  a
+
+
+  supplementary protocol that re-asks every question 20,40,\dots,80 sessions later,
+  which we report the results per each age to trace each memory system’s forgetting
+  curve
+
+
+  (§4.3).
+
+
+  We do not average the two, because the re-asks outnumber the native questions
+
+
+
+  A22: roughly two to one and the memory systems decay at different rates, so a pooled
+  mean reflects the
+
+
+  mixing ratio as much as the systems.
+
+  [S13] Baselines. (https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px2)
+
+  A23: Three text memory systems span the cost spectrum: MemOS-style retrieval over
+  a database with top- k fetch, the full extracted memory in context, and the raw
+  dialogue truncated to the context
+
+
+  limit. We use MemOS because it is the strongest text memory system in HaluMem’s
+  own evaluation.
+
+
+  Ground-truth memory points in context, provided by the benchmark, serve as an oracle
+  and is denoted as GT points. On the weight
+
+
+  side we compare against SFT on identical augmented data in the style of
+
+
+  Back et al. (2026), which isolates the contribution of the distillation objective.
+
+  [S14] Protocol. (https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px3)
+
+  A24: One language model performs every text operation in the pipeline, including
+  memory-point
+
+
+  extraction, text-store management, training-data preparation, and question answering,
+  so
+
+
+  differences between systems are attributable to the memory rather than to the reader.
+  We use
+
+
+  Qwen3.5-9B for the main comparison and repeat it at a smaller scale to check that
+  the effect is not
+
+
+  scale-specific (Appendix A.2). Claude Sonnet 4.6 serves as the judge, labelling
+  each
+
+
+  response correct, hallucinated, or omitted, with no partial credit; we report Correct%
+  throughout,
+
+
+  and the absence of partial credit is worth keeping in mind for questions whose ground-truth
+  answer is a
+
+
+  terse label. We report paired McNemar tests over matched
+
+
+  questions, 95\% confidence intervals from a bootstrap clustered on users, and per-user
+
+
+  differences, so that no claim rests on a single user’s behaviour.
+
+
+  Full training and retrieval hyperparameters are given in Appendix A.1.
+
+  [S15] 4.2 OPSD-based weight memory outperforms text memory (https://arxiv.org/html/2611.05636v1#S4.SS2)
+
+  A25: Table 1 gives per-category accuracy for every method on HaluMem’s native question
+  set
+
+
+  ( n{=}1438 ); Table 2 gives the cost of each. We read the two together: weight memory
+
+
+  is at once the most accurate non-oracle system and the cheapest to query, at a higher
+  write cost.
+
+
+  Table 1: Per-category accuracy (Correct%) on HaluMem’s native questions. GT points
+  is an oracle
+
+
+  (upper bound if memory point extraction is ideal); VtR is the verify-then-regenerate
+  reader (§4.4). Overall gaps
+
+
+  vs. OPSD are significant (paired McNemar p{<}10^{-9} ).
+
+
+  system
+
+
+  Basic
+
+
+  Conflict
+
+
+  Dynamic
+
+
+  Multi-hop
+
+
+  General.
+
+
+  Boundary
+
+
+  Overall
+
+
+  (311)
+
+
+  (304)
+
+
+  (94)
+
+
+  (79)
+
+
+  (311)
+
+
+  (339)
+
+
+  (1438)
+
+
+  oracle
+
+
+  GT points
+
+
+  74.3
+
+
+  77.3
+
+
+  57.4
+
+
+  40.5
+
+
+  34.4
+
+
+  77.0
+
+
+  64.0
+
+
+  text
+
+
+  Extracted (dump)
+
+
+  50.2
+
+
+  69.7
+
+
+  18.1
+
+
+  16.5
+
+
+  35.4
+
+
+  70.5
+
+
+  51.9
+
+
+  text
+
+
+  Raw dialogue
+
+
+  50.5
+
+
+  71.1
+
+
+  18.1
+
+
+  17.7
+
+
+  31.5
+
+
+  69.3
+
+
+  51.3
+
+
+  text
+
+
+  MemOS (retrieval)
+
+
+  33.8
+
+
+  58.6
+
+
+  26.6
+
+
+  10.1
+
+
+  22.5
+
+
+  89.1
+
+
+  47.8
+
+
+  weight
+
+
+  SFT
+
+
+  9.0
+
+
+  53.3
+
+
+  3.2
+
+
+  7.6
+
+
+  10.0
+
+
+  88.8
+
+
+  36.9
+
+
+  weight
+
+
+  OPSD
+
+
+  54.3
+
+
+  76.0
+
+
+  29.8
+
+
+  24.1
+
+
+  44.1
+
+
+  81.7
+
+
+  59.9
+
+
+  both
+
+
+  VtR
+
+
+  59.2
+
+
+  66.1
+
+
+  35.1
+
+
+  36.7
+
+
+  53.4
+
+
+  99.4
+
+
+  66.1
+
+
+  Table 2: Usage per method. Write is the one-time cost of building a user’s memory
+  (LLM
+
+
+  in/out tokens); read is the per-query evaluation cost (tokens and GPU-h). Storage
+  and weight
+
+
+  methods share the extraction pass ( 30.2 M/ 12.0 M) plus a method-specific term
+  (merge for MemOS,
+
+
+
+  A26: QA augmentation for the weight methods). All experiments are done on NVIDIA
+  H200 GPU.
+
+
+  write tokens
+
+
+  read tokens
+
+
+  read
+
+
+  method
+
+
+  in
+
+
+  out
+
+
+  in
+
+
+  out
+
+
+  GPU-h
+
+
+  Raw Dialogue
+
+
+  —
+
+
+  —
+
+
+  1.07 B
+
+
+  0.46 M
+
+
+  23.4
+
+
+  Extracted (dump)
+
+
+  30.2 M
+
+
+  12.0 M
+
+
+  1.03 B
+
+
+  0.39 M
+
+
+  22.5
+
+
+  MemOS (retrieval)
+
+
+  30.2{+}19.6 M
+
+
+  12.0{+}1.3 M
+
+
+  1.7 M
+
+
+  0.05 M
+
+
+  0.9
+
+
+  OPSD
+
+
+  30.2{+}76.5 M
+
+
+  12.0{+}31.4 M
+
+
+  326 K
+
+
+  0.06 M
+
+
+  1.0
+
+
+  OPSD + VtR
+
+
+  30.2{+}96.1 M
+
+
+  12.0{+}32.7 M
+
+
+  1.3 M
+
+
+  0.09 M
+
+
+  1.8
+
+  [S16] Weight memory is more accurate, and the recipe is what makes it so. (https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px1)
+
+  A27: OPSD reaches 59.9\% , above every text baseline, including the two full-context
+  systems that
+
+
+  hold the entire history in the prompt ( 51.3\% and 51.9\% ) and the MemOS retriever
+  ( 47.8\% ).
+
+
+  The margin over retrieval is 12.1 points, with a user-clustered confidence interval
+  of
+
+
+  [9.4,14.8] , positive for all eight users individually, from 7.1 to 18.1 points;
+  on matched
+
+
+  questions, OPSD is uniquely correct on 309 questions against retrieval’s 136 . We
+  take the comparison
+
+
+  against the full-context base model to be the more informative one: even though
+  the context is not shown, the OPSD method still does better relying purely on its
+  weights.
+
+
+  The advantage is broadly distributed — OPSD leads on five of six question categories
+  — and it
+
+
+  holds across model size, leading every baseline at 4B and 27B (Appendix A.2). It
+  is,
+
+
+  nonetheless, an accuracy that is concentrated on recent material and blind to what
+  was never
+
+
+  recorded: weight memory forgets as facts age and confabulates when asked for an
+  attribute the user
+
+
+  never gave, the two failure modes we characterize in §4.3. The latter is exactly
+  the memory boundary, the one category OPSD loses, where the answer is an abstention,
+  and a text system can simply observe
+
+
+  that its retrieved list contains nothing relevant (§4.3); this is also the only
+
+
+
+  A28: category propping up the otherwise weak text baselines, and removing it widens
+  OPSD’s overall margin
+
+
+  over retrieval from 12.1 to 18.0 points.
+
+
+  That this accuracy is a property of the training recipe rather than of parametric
+  storage is
+
+
+  shown by the weakest row in Table 1: supervised fine-tuning on the identical augmented
+
+
+  data reaches only 36.9\% , below every text baseline, even though its stored representation
+  and
+
+
+  training data match OPSD’s and only the objective differs. Early results discouraging
+  about
+
+
+  weight memory were obtained almost entirely with supervised fine-tuning
+
+
+  (Deng, 2026; Back et al., 2026); our comparison indicates that on-policy self-distillation,
+
+
+  not SFT, is the appropriate objective for internalizing episodic/semantic memory,
+  and that the
+
+
+  medium was never the constraint those results attributed it to. Appendix A.5
+
+
+  traces how the OPSD configuration was reached.
+
+  [S17] Weight memory is costly to write but cheap to query. (https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px2)
+
+  A29: Table 2 shows that the two families invert where their cost falls. A text system
+
+
+  writes for free but reads an entire context on every query, spending 1.7 M to over
+  a billion input
+
+
+  tokens across the evaluation; weight memory front-loads the cost into writing —
+  extraction, QA
+
+
+  augmentation, and a distillation pass not billed in tokens — and then reads only
+  the query tokens,
+
+
+  four orders of magnitude fewer than full context and a factor of five below retrieval.
+  Because
+
+
+  writing is paid once per stored memory while reading recurs, weight memory pays
+  off precisely when
+
+
+  the same memory is queried many times: its natural use case is internalizing a common
+  fact or skill
+
+
+  that thousands of users will each query, rather than a single user’s transient history.
+  The
+
+
+  crossover is quantifiable from Table 2. Against full context, OPSD’s roughly 150
+  M
+
+
+  extra write tokens are repaid after about 600 queries per stored memory, since each
+  query saves
+
+
+  about 2.4\times 10^{5} input tokens. Against retrieval the break-even is far higher,
+  on the order
+
+
+  of 10^{5} queries, because retrieval is already cheap to read (about 310 input tokens
+  saved per
+
+
+  query against a 57 M-token extra write): weight memory dominates full context almost
+  immediately
+
+
+  but only overtakes retrieval on cost under very heavy, highly shared query load.
+  VtR keeps weight
+
+
+
+  A30: memory’s read cost on the 38\% of queries the gate accepts and pays a retrieval-plus-regeneration
+
+
+  read on the rest, so its per-query cost sits between OPSD and MemOS (Table 2).
+
+  [S18] Why the student can beat its teacher. (https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px3)
+
+  A31: OPSD ( 59.9\% ) also exceeds the teacher configuration it distils from — the
+  base model reading
+
+
+  extracted memory in context ( 51.9\% ). We offer three possible explanations and
+  leave further analysis for future work:
+
+
+  (i) Consolidation: training over many paraphrases of a fact averages over the extraction
+
+
+  noise that any single retrieved statement carries, in the psychological sense of
+  consolidation.
+
+
+  (ii) No in-context search: the student never has to locate its answer among hundreds
+  of
+
+
+  distractor statements, which is where the full-context memory systems visibly fail,
+  their
+
+
+  hallucination rate sitting at 33 – 34\% .
+
+
+  (iii) Persistence past the teacher’s window: because the teacher sees only a recency-bounded
+
+
+  context while the adapter persists, the student can retain facts that have since
+  dropped out of any
+
+
+  single teacher window rather than re-finding them at query time.
+
+  [S19] Retention: content decays, habits do not. (https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px1)
+
+  A32: Figure 1: HaluMem-Long retention—Correct% by question age; context truncates,
+  weight decays,
+
+
+  retrieval stays flat.
+
+
+  Figure 2: LoCoMo overall accuracy—the ranking of Fig. 2 reproduces on an independent
+
+
+  benchmark. Per-category in Table 15.
+
+
+  Figure 2 separates the three paradigms by failure modes. Context
+
+
+  methods fall off a cliff when the relevant session leaves the window, and the more
+  compressed the
+
+
+  representation the later the cliff arrives: raw dialogue collapses by age 40 , extracted
+  memory
+
+
+  holds until 60 . Weight memory decays smoothly instead, from 59.9 to 32.4 by age
+  80 .
+
+
+  Retrieval is nearly flat, from 47.8 to 40.1 , because a top- 5 fetch is indifferent
+  to how old a
+
+
+  fact is. This is the precise scope condition on §4.2: weight memory’s advantage
+  is
+
+
+  concentrated on recent material, and retrieval overtakes it beyond roughly twenty
+  sessions. It also suggests the write
+
+
+  policy a deployed system should adopt, distilling recent sessions into weights while
+  leaving the
+
+
+  tail to retrieval.
+
+
+  Within weight memory, forgetting is strikingly non-uniform. Between age 0 and age
+  100 the
+
+
+  memory-boundary category is flat, drifting from 81.7 to 88.1 , while every content
+  category
+
+
+  collapses. The
+
+
+  model does not forget that it should be careful; it forgets what it knew, and keeps
+  answering
+
+
+  anyway.
+
+  [S20] Second benchmark: LoCoMo. (https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px2)
+
+  A33: To check that the ranking is not an artifact of HaluMem’s generation process,
+  we port LoCoMo, a
+
+
+  multi-session dialogue benchmark independently constructed. LoCoMo asks all questions
+  once after the
+
+
+  full conversation, so there is no notion of question age; we therefore pool every
+  session into a
+
+
+  single memory and report end-of-conversation accuracy per LoCoMo category (single-hop,
+  temporal,
+
+
+  multi-hop, open-domain, and adversarial, the last being unanswerable-from-context
+  questions that
+
+
+  should be refused). Figure 2 (right) shows overall accuracy; the full per-category
+
+
+  breakdown is in Table 15 (appendix).
+
+
+  The HaluMem ranking reproduces. OPSD matches extracted text memory on the content
+  categories
+
+
+  (single-hop 70.2 vs 69.3 , temporal 61.3 vs 61.7 , multi-hop 33.5 vs 33.3 ) and
+  edges it
+
+
+  overall ( 46.9 vs 46.4 ), while both crush SFT ( 16.9 ); raw full-context again
+  loses on temporal
+
+
+  questions ( 7.2 ), where a whole conversation in the window obscures when each fact
+  was held.
+
+
+  The one category where every paradigm fails is adversarial: pure weight and pure
+  text memory both
+
+
+  sit near the floor ( 2.5 – 10.6 ), because neither reliably refuses an unanswerable
+  question. This
+
+
+  is the same absence-inspection failure as HaluMem’s memory-boundary category
+
+
+  (§4.3), and it is exactly what the router repairs: verify-then-regenerate lifts
+
+
+
+  A34: adversarial accuracy to 73.1 and, without hurting the categories weight memory
+  already answers,
+
+
+  takes the overall best at 60.4 , the same +13 – 15 pt hybrid gain we see on HaluMem,
+  now on an
+
+
+  independent benchmark.
+
+  [S21] Absence is not inspectable in weights. (https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px3)
+
+  A35: The one category where text memory beats weight memory is the one where the
+  correct
+
+
+  answer is that nothing was recorded. The mechanism is not knowledge but inspectability:
+  a text
+
+
+  system reads a retrieved list, finds no such field, and reports its absence, whereas
+  parameters
+
+
+  offer nothing to inspect and instead supply a plausible value. The inventions are
+  specific enough
+
+
+  to be diagnostic, with concrete salaries and body weights produced for attributes
+  the dataset never
+
+
+  contained, inconsistently across ages for the same question. This is precisely the
+  confabulation
+
+
+  Deng (2026) identify for single-turn personalization, reproduced here in a multi-session
+
+
+  setting. About a fifth of the boundary “hallucination” verdicts are in fact valid
+  abstentions
+
+
+  scored wrong while a near-identical text refusal was scored correct, so the true
+  fabrication rate is
+
+
+  roughly 80\% of the stated one; this is one instance of the rubric artifacts catalogued
+  in
+
+
+  Appendix A.11.
+
+  [S22] What the training recipe contributes. (https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px4)
+
+  A36: The recipe rather than the medium is what makes weight memory work, and we
+  ablate it along every
+
+
+  axis we could vary; the full sweeps are in Appendix A and we summarize it here.
+  (1) Objective is the dominant lever: on-policy self-distillation ( 59.9\% ) beats
+  both
+
+
+  supervised fine-tuning on identical data (Table 1, 36.9\% ) and an off-policy variant
+  that
+
+
+  teacher-forces the teacher’s raw text rather than the student’s own samples, and
+  full-parameter
+
+
+  fine-tuning does not improve on the LoRA adapter (Appendix A.5). (2) Teacher
+
+
+  construction is next: decoupling the teacher from the accumulating student to a
+  frozen base model on
+
+
+  capped cumulative memory removes a late-session collapse and is worth roughly +14
+  points over the
+
+
+  horizon, while curriculum expansion of the training-QA pool, helpful in a single
+  session, reverses
+
+
+  online and is dropped (Appendix A.5). (3) Training data matters more than
+
+
+  capacity: unknown-answer augmentation is solely responsible for the abstention ability.
+  Removing it
+
+
+  collapses the memory boundary from 88\% to 1\% and costs 14 – 16 points overall,
+  with hallucination
+
+
+  rising to 60\% —while doubling the unknown/counterfactual budget or adding composite-QA
+  augmentation
+
+
+  is at best neutral (Appendix A.4). (4) Anti-forgetting replay of cached answers
+  helps
+
+
+  the tail but craters dynamic update, because re-supervising a stale answer re-teaches
+  a superseded
+
+
+
+  A37: value (Appendix A.5). (5) By contrast capacity is nearly inert: adapter rank
+  is
+
+
+  flat from 16 to 128 (best at 64 , 128 mildly overfitting) and training length is
+  non-monotonic
+
+
+  (Appendix A.3). Across all of these it is the objective and the training-QA set,
+  not the
+
+
+  size of the store, that determine what weight memory can do.
+
+  [S23] 4.4 Route design (https://arxiv.org/html/2611.05636v1#S4.SS4)
+
+  A38: Since the two memory systems fail on different questions, disagreeing on 445
+  of 1438 , an oracle
+
+
+  choosing the better one per question would reach 69.3\% against OPSD’s 59.9\% .
+  The
+
+
+  natural way to claim that prize is to inspect the query and decide which store to
+  trust, and we
+
+
+  report four attempts, all negative, because together they explain the design of
+
+
+  §3.3.
+
+
+  Query-memory similarity carries no signal at all: correct and incorrect answers
+  have
+
+
+  indistinguishable top- 1 similarity distributions ( 0.735 against 0.741 for weight
+  memory,
+
+
+  0.737 against 0.737 for retrieval), so every threshold degenerates into always choosing
+  the
+
+
+  better system. A classifier over query embeddings, similarity features and cue tokens
+  gains at most
+
+
+  0.9 points, and raw query embeddings actively hurt: whether the weights happen to
+  have
+
+
+  memorized a fact is not legible in the question. Confidence in the generated answer
+  looks
+
+
+  promising until it is deconfounded: per-token confidence correlates at 0.65 with
+  answer length,
+
+
+  and length correlates with correctness with opposite signs across categories, positively
+  where the
+
+
+  right answer is a verbose refusal and negatively where a rambling answer signals
+  a miss, so a
+
+
+  single global probe hides two opposing effects. Controlling for that with a length-constant
+  probe, which
+
+
+
+  A39: teacher-forces a fixed refusal string of identical token length for every question,
+  gives a
+
+
+  genuinely clean detector, with an area under the curve of 0.918 for answerability
+  and negligible
+
+
+  correlation with answer length. But it detects answerability rather than correctness:
+  against the
+
+
+  event that the model is wrong, the same probe is at chance ( 0.516 ). Routing on
+  it yields a single
+
+
+  point, and under the retention protocol it collapses entirely, sending essentially
+  every question
+
+
+  to retrieval once the threshold drifts.
+
+
+  Figure 3: Left: p_{\mathrm{abs}} has near-identical distributions for correct vs.
+  wrong
+
+
+  age- 0 OPSD answers (means 0.305 / 0.306 ), so no threshold separates them. Right:
+
+
+  query-side signals predict correctness at chance (red, AUC {\approx}0.5 ) but p_{\mathrm{abs}}
+
+
+  predicts answerability at 0.918 (blue): confidence knows if a question is answerable,
+  not if
+
+
+  the answer is right. Details in Appendix A.10.
+
+
+  The common thread (Figure 3) is that all four signals are functions of the
+
+
+  question and the model’s internal state, and none of them observes the answer that
+  was actually
+
+
+  produced. Verification does, which is
+
+
+  why VtR takes the form it does.
+
+
+  VtR reaches 66.1\% , an improvement of 6.2 points over OPSD
+
+
+  ( p=2\times 10^{-6} , user-clustered interval [3.6,8.6] ) and 18.2 over the best
+  text
+
+
+
+  A40: baseline, and unlike any of the selection mechanisms above it improves at every
+  question age
+
+
+  (Figure 2). The gate keeps 37.9\% of answers and regenerates the rest. Its behaviour
+
+
+  is category-dependent in a way that matches the per-category picture (Table 8, Appendix
+  A.7): it
+
+
+  improves five of six categories, and every memory-boundary question is flagged,
+  correctly, since
+
+
+  nothing in the store supports an unanswerable question, and the regenerated answer
+  is a refusal,
+
+
+  which lifts that category to 99.4\% .
+
+  [S24] 5 Conclusion (https://arxiv.org/html/2611.05636v1#S5)
+
+  A41: Today’s agents keep a user’s memory in text and pay for it on every turn. We
+  showed that this memory can
+
+
+  instead live in a model’s weights by training with OPSD. Parametric memory should
+  be held back not by the model or data but by the training protocol, since SFT on
+  the same data has distinct performances. The characteristic study conducted on weighted-based
+  memory demonstrates that it excels with recent material but forgets as facts age
+  and cannot tell when a fact was never recorded; the regimes where a text store still
+  wins. Our verify-then-regenerate
+
+
+  router lets the weight memory answer and then checks that
+
+
+  answer against the text store. For an agent
+
+
+  , this suggests a concrete design: consolidate a user’s recurring or widely shared
+  knowledge
+
+
+  into weights while keeping a text store for the recent and the absent, and
+
+
+  compose the two by verifying answers.
+
+
+  The broader opportunity is that weight memory changes what an agent can afford to
+  remember. Because
+
+
+  the write cost is paid once and the read cost is negligible, the natural unit to
+  internalize is not a
+
+
+  single user’s history but a pattern mined across many of them: a workflow that thousands
+  of users
+
+
+  repeat, a tool-calling convention, a recurring preference, or an interaction style.
+  Distilling such
+
+
+
+  A42: shared regularities, with per-user memory layered on top, would let a harness
+  carry common competence in its weights and reserve retrieval for what is genuinely
+  individual and
+
+
+  current. This also points beyond text. The same objective should apply to procedural
+  and skill
+
+
+  memory, to tool use, and, with a multimodal teacher, to knowledge that never had
+  a clean textual
+
+
+  form, so that an agent accumulates capability rather than merely facts, which marks
+  the future direction of this research.'
+record:
+  kind: paper
+  metadata:
+    title: 'Route to Remember: Adaptive Memory Selection for LLM Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.05636
+    authors:
+    - Fang, Zeyu
+    - Yin, Jun
+    - Mei, Yongsheng
+    - Han, Xu
+    - Joshi, Chaitali
+    - Sun, Zhongkai
+    - Hao, Jie
+    - Guo, Bin
+    - Ma, Chengyuan
+    - Yao, Benjamin Z.
+    - Guo, Chenlei
+    published_at: '2026-11-03'
+    arxiv_id: '2611.05636'
+    source_version: v1
+  body_text: 'The memory of production agents is increasingly becoming a bottleneck
+    and is built almost exclusively from text: key points are extracted from out-of-limit
+    context and retrieved into context at query time. Therefore, every new query incurs
+    an additional cost that grows with the accumulated history. Weight memory is a
+    complementary alternative that internalizes knowledge into model parameters and
+    answers with no context at all, and has recently proven effective in self-evolving
+    agents for internalizing skills and behaviors. However, its application in episodic
+    and semantic memory, such as user-specific facts, remains comparatively unexplored,
+    and a gap remains between earlier attempts at weight memory and text-based systems
+    regarding recall performance. We study how to make weight memory competitive as
+    a long-term factual store by applying on-policy self-distillation (OPSD). It trains
+    a context-free student from a teacher, which is the same model conditioned on
+    the user''s memory, together with a verify-then-regenerate router that lets weight
+    and text memory each cover the queries they handle best. On the HaluMem benchmark,
+    OPSD matches or surpasses strong text-memory baselines, including full-context
+    prompting and retrieval systems, while reading fewer tokens per query. We further
+    conduct an extensive study that characterizes the behavior of weight memory and
+    analyzes how different training recipes affect its performance. As agent harnesses
+    move toward persistent, multi-session deployments, these results position weight
+    memory as a practical, low-cost component of agent memory and provide insights
+    into feasible training and evaluation protocols for combining it with retrieval.'
+  coverage: abstract_only
+  upstream_updated_at: '2026-11-03'
+  content_hash: 84781dd639ea1fcced960ce2cb6544cc88262986a88cb83e37600be33992f4d1
+  discovery_mode: explicit_seed_fallback
+document:
+  sections:
+  - id: S1
+    title: Front matter
+    text: '\workshoptitle
+
+
+      Personalized, aligned, long-term memory for AI systems'
+    location: https://arxiv.org/html/2611.05636v1
+  - id: S2
+    title: 'Route to Remember: Adaptive Memory Selection for LLM Agents'
+    text: 'Zeyu Fang
+
+
+      ††thanks: Corresponding Author: Zeyu Fang, joey.fang@gwu.edu
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Jun Yin
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Yongsheng Mei
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Xu Han
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Chaitali Joshi
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Zhongkai Sun
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Jie Hao
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Bin Guo
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Chengyuan Ma
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Benjamin Yao
+
+
+      Affiliation: George Washington University
+
+
+      Amazon
+
+
+      Chenlei Guo
+
+
+      Affiliation:
+
+
+      Affiliation: George Washington University
+
+
+      Amazon'
+    location: https://arxiv.org/html/2611.05636v1
+  - id: S3
+    title: Abstract
+    text: 'The memory of production agents is increasingly becoming a bottleneck and
+      is built
+
+
+      almost exclusively from text: key points are extracted from out-of-limit context
+      and
+
+
+      retrieved into context at query time. Therefore, every new query incurs an additional
+      cost that
+
+
+      grows with the accumulated history. Weight memory is a complementary alternative
+      that internalizes
+
+
+      knowledge into model parameters and answers with no context at all, and has
+      recently proven
+
+
+      effective in self-evolving agents for internalizing skills and behaviors. However,
+      its application in episodic and
+
+
+      semantic memory, such as user-specific facts, remains comparatively unexplored,
+      and a
+
+
+      gap remains between earlier attempts at weight memory and text-based systems
+      regarding recall performance.
+
+
+      We study how to make weight memory competitive as a long-term factual store
+      by applying on-policy
+
+
+      self-distillation (OPSD). It trains a context-free student from a teacher, which
+      is the same model
+
+
+      conditioned on the user’s memory, together with a verify-then-regenerate router
+      that lets weight and
+
+
+      text memory each cover the queries they handle best. On the HaluMem benchmark,
+      OPSD matches or
+
+
+      surpasses strong text-memory baselines, including full-context prompting and
+      retrieval systems, while reading
+
+
+      fewer tokens per query. We further conduct an extensive study that characterizes
+      the
+
+
+      behavior of weight memory and analyzes how different training recipes affect
+      its performance.
+
+
+      As agent harnesses move toward persistent, multi-session deployments, these
+
+
+      results position weight memory as a practical, low-cost component of agent memory
+      and provide
+
+
+      insights into feasible training and evaluation protocols for combining it with
+      retrieval.'
+    location: https://arxiv.org/html/2611.05636v1#abstract1
+  - id: S4
+    title: 1 Introduction
+    text: 'Persistent agents need to recall project conventions, user preferences,
+      and earlier interactions across sessions.
+
+
+      Many memory systems store this information as text, then retrieve relevant entries
+      into the prompt (Packer et al., 2023; Gutiérrez et al., 2025; Xu et al., 2026b;
+      Li et al., 2025).
+
+
+      This design makes stored evidence inspectable but introduces retrieval and context-processing
+      costs and depends on retrieving the relevant facts.
+
+
+      Storing memory in weights provides an alternative. If user history is internalized
+      into
+
+
+      parameters, the following queries can be answered without retrieval or context,
+      so the marginal cost of a query stops
+
+
+      depending on how long the dialogue is, and the cost is a training pass whenever
+      memory is
+
+
+      written. Early attempts to use weights as memory, however, underperform once
+      the model is deprived
+
+
+      of context at inference and are studied mostly for verbatim recall
+
+
+      (Back et al., 2026; Xu et al., 2026c). Recent self-evolving agents revive the
+      idea more
+
+
+      successfully, showing that on-policy distillation can internalize procedural
+      skill into
+
+
+      weights (Zhang et al., 2026a; Feng et al., 2026c). But none of this work isolates
+      the memory itself from the harness,
+
+
+      and the case that matters most for personalization is left open: the episodic
+      and semantic memories built from timestamped sessions can arrive incrementally,
+      update, or even sometimes contradict each other. The nearest evidence is a diagnostic
+      of substrate asymmetry (Deng, 2026), which compares a per-user adapter against
+      retrieval and concludes
+
+
+      that neither dominates and the two are complementary — leaving unanswered how
+      far a parametric
+
+
+      memory can actually be pushed on episodic and semantic recall and what it would
+      take.
+
+
+      We address that question directly and apply on-policy self-distillation (OPSD):
+      a per-user Low-Rank Adaptation (LoRA), referred to as the student, which is
+      trained to reproduce, with no context at inference, the answers that the
+
+
+      same model provides with context in the prompt, referred to as the teacher.
+
+
+      The distillation takes place on the student’s own distribution, so the objective
+      matches the deployment condition.
+
+
+      OPSD makes weight memory outperform every text baseline we test, but it requires
+      extra training costs and inherits two
+
+
+      limits intrinsic to its parameters: it forgets older facts along with new updates,
+      and it cannot
+
+
+      tell whether a fact was never recorded, so it confabulates instead of abstaining.
+      Because weight and
+
+
+      text memory fail on different questions, we then ask whether they can combine.
+      We adopt verify-then-regenerate (VtR): the parametric memory
+
+
+      answers first; those answers are audited against the text store, and only conflicted
+      answers are
+
+
+      regenerated with the retrieved evidence, auditing the produced answer rather
+      than judging from the query.
+
+
+      These claims rest on a broad experimental study on benchmarks for long-term
+      memory such as HaluMem Chen et al. (2025) and LoCoMo Maharana et al. (2024),
+      and four findings stand
+
+
+      out. First, OPSD reaches an overall QA accuracy of 59.9\% , while ordinary Supervised
+      Fine-Tuning (SFT) on identical data reaches 36.9\% ,
+
+
+      which is below every text baseline; the accuracy holds across model variant
+      scales. Second, the three memory paradigms
+
+
+      differ less in accuracy than in how they degrade with question age: context
+      truncates,
+
+
+      weights forget gradually, retrieval barely notices, and within weight memory,
+      the learned habit of
+
+
+      declining survives while the content it protected decays. Third, the one deficit
+      training does not
+
+
+      fix is inspecting absence, which can be traced to a single training-side
+
+
+      lever. The model’s willingness to decline is attributable entirely to the ratio
+      of refusal samples included in the training set. Fourth, VtR adds 6.2 points
+      over OPSD and improves five of six question categories,
+
+
+      whereas every other query-side routing signal we tried, including similarity,
+      learned query features, model consistency, and answer confidence, can hardly
+      predict whether the answer of weight-based memory is correct. Extensive analysis
+      is conducted on these observations.
+
+
+      We summarize our contributions as follows.
+
+
+      •
+
+
+      An evaluation of OPSD for recent user-memory recall.
+
+
+      On the question set for eight HaluMem-Long users, OPSD reaches 59.9\% , compared
+      with 47.8\% for MemOS-style retrieval, 51.9\% for extracted context, and 51.3\%
+      for raw dialogue.
+
+
+      The advantage over retrieval is positive for all eight users, and the comparison
+      with extracted context and retrieval holds at 4B, 9B, and 27B.
+
+
+      •
+
+
+      A characterization of retention and training effects.
+
+
+      Repeated questions distinguish context truncation, gradual forgetting in weights,
+      and more stable retrieval.
+
+
+      Our ablations identify training-objective and refusal-supervision effects within
+      the tested recipes, while cost accounting separates query token usage from unmeasured
+      deployment costs.
+
+
+      •
+
+
+      A routing study and VtR integration.
+
+
+      Query-side and confidence signals provide limited correctness information in
+      our probes.
+
+
+      Answer verification with text-based regeneration adds 6.2 points over OPSD on
+      native HaluMem questions, improving five of six categories while reducing memory-conflict
+      accuracy.'
+    location: https://arxiv.org/html/2611.05636v1#S1
+  - id: S5
+    title: Text memory systems.
+    text: 'Text memory in deployed agents follows a typical loop: key points are extracted
+      from the dialogue as natural-language statements, written to external storage,
+      then retrieved by relevance when a new query arrives and injected into the prompt.
+
+
+      Within that shared skeleton, systems differ mainly in how they organize and
+      consolidate.
+
+
+      Xu et al. (2026b) maintain atomic notes with evolving cross-links, Gutiérrez
+      et al. (2025) build a knowledge graph, and Feng et al. (2026b) store distilled
+      reasoning rather than raw
+
+
+      text. A further line evolves the memory online from feedback (Zhang et al.,
+      2026c; Zhang et al., 2026b; Rhodes and Kang, 2026). Li et al. (2025) generalize
+      the picture into an
+
+
+      operating-system abstraction spanning plaintext, activation, and parameter memory.
+
+
+      However, these text-based systems inherit the same costs. Every query incurs
+      retrieval latency and context tokens, and because the store grows while the
+      window does not, retrieval quality
+
+
+      eventually becomes the binding constraint on accuracy. Surveys of the area
+
+
+      reach the same conclusion from the opposite direction, finding that consolidation,
+      updating
+
+
+      , and forgetting remain far less developed than retrieval (Du et al., 2025;
+      Hu et al., 2026), and that a longer
+
+
+      context window is not a substitute for a memory system (Du, 2026). We take Li
+      et al. (2025) as our primary text-based system baseline.'
+    location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px1
+  - id: S6
+    title: Weight memory systems.
+    text: 'The alternative writes new information directly into the model parameters.
+      Editing methods localize a fact and overwrite the responsible feed-forward
+
+
+      weights (Meng et al., 2022), which is precise but degrades after thousands of
+      edits.
+
+
+      Others attach side feed-forward modules to a frozen backbone (Lu et al., 2026)
+      or update fast
+
+
+      weights during inference (Feng et al., 2026a), while
+
+
+      Behrouz et al. (2026) learns a memory module updated by surprise-gated descent
+      with an explicit
+
+
+      forgetting gate. Empirical analyzes of LoRA as a memory store (Back et al.,
+      2026; Xu et al., 2026c) report that adapter capacity scales with rank while
+      efficiency peaks at low rank, and that question-answer
+
+
+      formatted synthetic data substantially improves memorization, which is consistent
+      with our own findings. Closest to our setting are methods using
+
+
+      distillation: Hübotter et al. (2026) compress in-context feedback into parameters
+      through KL
+
+
+      minimization, and the same idea appears in recent self-evolving agent work.
+      Zhang et al. (2026a) distills a hindsight-conditioned teacher into a context-free
+      student to internalize skills, and Feng et al. (2026c) uses self-distillation
+      to calibrate search behavior. Our training method belongs to this
+
+
+      family, and what distinguishes it is the object rather than the optimizer: the
+      teacher’s privilege
+
+
+      is a recency-bounded window of the user’s accumulated memory, the student is
+      context-free at evaluation, and the target is a specific user’s episodic and
+      semantic memory rather than a skill or
+
+
+      a search policy.'
+    location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px2
+  - id: S7
+    title: Routing between memory systems.
+    text: 'Routing is the natural response to the observation that not a single memory
+      system can win all behavioral consistency, fact recall, and absence calibration
+      at the same time(Deng, 2026). Existing routers on memories are mostly built
+      within the same type, either text-based or parametric: Wang et al. (2024) route
+      a query between frozen and edited parametric memory by activation distance;
+      Back et al. (2026) routes among multiple learned adapters through similarity;
+      Xu et al. (2026a) arbitrates the model’s closed-book answer against a retrieved
+      one by likelihood margin. We tested various signals for routing and finally
+      designed a verify-then-regenerate mechanism for routing between two memory systems,
+      making the memory reader closer in spirit to the write-time verification gate
+      of Rhodes and Kang (2026).'
+    location: https://arxiv.org/html/2611.05636v1#S2.SS0.SSS0.Px3
+  - id: S8
+    title: 3 Method
+    text: 'To make weight memory competitive, we train it using OPSD (Zhao et al.,
+      2026): when a memory write is triggered, we convert the new dialogue contents
+      into a question-answer training set and distill a
+
+
+      context-free student from a teacher that uses the same model but can see the
+      context window. To combine the two memory systems
+
+
+      where each is strong, we then add a VtR reader that acts as a router: it
+
+
+      fact-checks the weight memory’s answer against the text store, judges whether
+      the store supports it,
+
+
+      and regenerates from retrieved context only when it does not.'
+    location: https://arxiv.org/html/2611.05636v1#S3
+  - id: S9
+    title: 3.1 Data preparation
+    text: 'We call one assistant response a turn, and a session a sequence of turns
+      spanning one
+
+
+      period of interaction. A user’s history is then a sequence of sessions S_{1},\dots,S_{T}
+      , and the evaluation is conducted after each complete session through question
+      answering, so memory is written once per session and read after every session.
+
+
+      Both memory systems we study consume the same intermediate representation for
+      adding a session into memory: a base language model reads each session’s dialog
+      and extracts its key memory points, each written as one narrative sentence carrying
+      its timestamp. A text memory system stores and retrieves those sentences directly;
+      we instead convert them into training supervision, using the same base model
+      for the augmentation
+
+
+      that produced the extraction. How that supervision is shaped matters more than
+      how much of it there is. Continued pretraining on memory points or dialogue
+      as raw text transfers poorly to question answering; what works is generating
+      question-answer pairs in the same prompt template used at evaluation, and training
+      with the loss masked to the answer. For each memory point we then generate three
+      kinds of pair.
+
+
+      Paraphrases ask for the same fact several ways, which is what later lets the
+      student
+
+
+      generalize across phrasings rather than memorize one surface form. Counterfactuals
+      state the
+
+
+      fact wrongly and require a correction, which teaches the corrective form that
+      questions carrying a
+
+
+      false premise demand. Unknowns ask about attributes the session never recorded
+      and require an
+
+
+      explicit refusal; these turn out to be the entire source of the model’s willingness
+      to decline, and
+
+
+      removing them is catastrophic in a way §4.3 quantifies.'
+    location: https://arxiv.org/html/2611.05636v1#S3.SS1
+  - id: S10
+    title: 3.2 On-policy self-distillation of memory
+    text: 'We train a per-user LoRA adapter to answer without context, using the same
+      base model
+
+
+      conditioned on the context window as the teacher. Denoting \pi_{\theta} for
+      the student and \pi_{\mathrm{base}} for
+
+
+      the base model, the teacher is \pi_{\mathrm{base}}(\cdot\mid q,M_{t}) and the
+      student is
+
+
+      \pi_{\theta}(\cdot\mid q) with no memory in the prompt. Here M_{t} is not the
+      entire accumulated
+
+
+      memory, which eventually exceeds any context budget, but a recency-bounded window
+      over it:
+
+
+      the current session’s memory points, always kept, plus as many of the most recent
+      prior sessions as
+
+
+      fit a fixed budget, usually the context limit of the model. The student, being
+
+
+      a persistent adapter, keeps evolving across sessions, so it can retain
+
+
+      facts that no individual teacher context still contained, a point we return
+      to when we ask why the
+
+
+      student can outperform its teacher (§4.2). Training proceeds on-policy: for
+      a question
+
+
+      q drawn from the pool, the student samples its own answer y\sim\pi_{\theta}(\cdot\mid
+      q) , the
+
+
+      teacher scores exactly those tokens, and we minimize the divergence between
+      them on the sampled
+
+
+      trajectory,
+
+
+      \mathcal{L}(\theta)\;=\;\mathbb{E}_{q}\,\mathbb{E}_{y\sim\pi_{\theta}(\cdot\mid
+      q)}\sum_{i}\mathrm{KL}\!\left(\pi_{\mathrm{base}}(\cdot\mid q,M_{t},y_{<i})\,\middle\|\,\pi_{\theta}(\cdot\mid
+      q,y_{<i})\right).
+
+
+      (1)
+
+
+      Sampling from the student rather than the teacher is what keeps the objective
+      on-policy, and it
+
+
+      matters for both a mundane reason and a theoretical one: an off-policy variant,
+      like supervised learning over the teacher’s answers, suffers from exposure bias
+      and degenerates into repetition loops, scoring well
+
+
+      below the on-policy version.
+
+
+      Two design choices proved decisive for training robustness. The first is
+
+
+      that the teacher should not be replaced by the student: Using the accumulating
+      student snapshot from the
+
+
+      previous session as a teacher, the natural self-distillation choice lets errors
+      compound across
+
+
+      sessions, and the forgetting curve collapses late in the horizon. The second
+
+
+      is that the question pool should stay fixed or grow only within a reasonable
+      range. Expanding it
+
+
+      with an adversarially trained questioner helps in a single-session probe but
+      hurts across many
+
+
+      sessions, where the generated questions can drift onto unrelated topics and
+      dilute the native facts
+
+
+      the model needs to retain. Since memory is written once per session and read
+      many times, we keep the
+
+
+      adapter persistent across sessions, so each session’s training accumulates on
+      top of all previous
+
+
+      ones. Adding a regularization term may be a solution for both problems, however
+      it can introduce extra costs to tune the hyperparameter.'
+    location: https://arxiv.org/html/2611.05636v1#S3.SS2
+  - id: S11
+    title: 3.3 Verify-then-regenerate as the router
+    text: 'Weight memory answers fluently whether or not it knows, and its one systematic
+      blind spot, absence,
+
+
+      is exactly what a text store makes visible. That asymmetry suggests auditing
+      the weight memory’s
+
+
+      answer rather than choosing between the two systems in advance based on the
+      query, and §4.4 shows why the
+
+
+      alternative fails. Given the student’s answer \hat{y} to question q at session
+      t , we retrieve
+
+
+      from the text store twice, once with q as the query and once with \hat{y} ,
+      taking the top k of
+
+
+      each. A verifier then judges \hat{y} against the answer-anchored evidence as
+      supported,
+
+
+      conflicting, or unsupported. Because it only has to emit one of three labels,
+      the verifier is a
+
+
+      cheap classifier rather than a second LLM agent. If the verdict is supported,
+      the weight memory’s
+
+
+      answer stands. Otherwise, the base model, with no adapter, re-answers from the
+      union of both retrieved evidence sets, each memory point annotated with a timestamp,
+      under an instruction to reply properly with the retrieved evidence.
+
+
+      Three details carry the result: (1) Where the evidence comes from matters. We
+      retrieve from the
+
+
+      store managed by the text memory system, not from the weight memory’s raw training
+      data. This is
+
+
+      what allows the text-based memory system to handle updates, which a case weight
+      memory handles poorly on its own, because a later session’s training set can
+      overwrite an earlier fact, for example, a user’s changing physical address.
+      More specifically, in this experiment, we retrieve against a merged store, in
+      which superseded values have been integrated into the previous related statements
+      or totally replaced them; without merging, a
+
+
+      third of all verdicts come back as conflicts, while merging reduces that to
+      about one percent.
+
+
+      (2) Retrieving with a generated answer is not the same operation as retrieving
+      with
+
+
+      the question because it inserts a step of semantic reasoning. Weight memory
+      produces a plausible
+
+
+      answer, which maps the question into a region of the space where memory points
+      themselves live;
+
+
+      matching against that region is a better-posed retrieval problem than matching
+      a question against
+
+
+      statements that are not phrased as questions, and it cuts retrieval noise accordingly.
+      The two keys
+
+
+      are also deliberately kept distinct since verification and regeneration need
+      different evidence:
+
+
+      the audit should see what was actually claimed, while the regenerator should
+      see what the question
+
+
+      makes answerable. The two sets overlap only partially, and the answer-anchored
+      half contributes
+
+
+      evidence that the question alone does not surface.
+
+
+      (3) Only the base model is used for regeneration; therefore, it is adapter-free
+      by design. The fallback path is purely text-based and thus cannot inherit the
+      confabulations that the audit aims to catch.'
+    location: https://arxiv.org/html/2611.05636v1#S3.SS3
+  - id: S12
+    title: Benchmarks.
+    text: 'HaluMem Chen et al. (2025) is our primary benchmark. It has in total dialogue
+      data of 20 distinct users, each with 109 – 136
+
+
+      sessions and roughly a million tokens per use. We choose it because it evaluates
+
+
+      after every session rather than once after the whole dialogue, and because its
+      question taxonomy separates the phenomena we care
+
+
+      about: basic fact recall, memory conflict, dynamic update, multi-hop inference,
+      generalization and
+
+
+      application, and memory boundary. That last category is where the question is
+      asking for out-of-distribution facts, and the agent should refuse to answer.
+      We additionally tested our method over LoCoMo Maharana et al. (2024), a
+
+
+      multi-session dialogue benchmark, to check that the result is not an artifact
+      of HaluMem’s
+
+
+      generation process; it has no native notion of question age, so the retention
+      protocol remains
+
+
+      HaluMem-only.
+
+
+      HaluMem originally asks each question only in the session that first makes it
+      answerable, and that native
+
+
+      distribution is what all our headline numbers report. To study retention, we
+      add a
+
+
+      supplementary protocol that re-asks every question 20,40,\dots,80 sessions later,
+      which we report the results per each age to trace each memory system’s forgetting
+      curve
+
+
+      (§4.3).
+
+
+      We do not average the two, because the re-asks outnumber the native questions
+
+
+      roughly two to one and the memory systems decay at different rates, so a pooled
+      mean reflects the
+
+
+      mixing ratio as much as the systems.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px1
+  - id: S13
+    title: Baselines.
+    text: 'Three text memory systems span the cost spectrum: MemOS-style retrieval
+      over a database with top- k fetch, the full extracted memory in context, and
+      the raw dialogue truncated to the context
+
+
+      limit. We use MemOS because it is the strongest text memory system in HaluMem’s
+      own evaluation.
+
+
+      Ground-truth memory points in context, provided by the benchmark, serve as an
+      oracle and is denoted as GT points. On the weight
+
+
+      side we compare against SFT on identical augmented data in the style of
+
+
+      Back et al. (2026), which isolates the contribution of the distillation objective.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px2
+  - id: S14
+    title: Protocol.
+    text: 'One language model performs every text operation in the pipeline, including
+      memory-point
+
+
+      extraction, text-store management, training-data preparation, and question answering,
+      so
+
+
+      differences between systems are attributable to the memory rather than to the
+      reader. We use
+
+
+      Qwen3.5-9B for the main comparison and repeat it at a smaller scale to check
+      that the effect is not
+
+
+      scale-specific (Appendix A.2). Claude Sonnet 4.6 serves as the judge, labelling
+      each
+
+
+      response correct, hallucinated, or omitted, with no partial credit; we report
+      Correct% throughout,
+
+
+      and the absence of partial credit is worth keeping in mind for questions whose
+      ground-truth answer is a
+
+
+      terse label. We report paired McNemar tests over matched
+
+
+      questions, 95\% confidence intervals from a bootstrap clustered on users, and
+      per-user
+
+
+      differences, so that no claim rests on a single user’s behaviour.
+
+
+      Full training and retrieval hyperparameters are given in Appendix A.1.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS1.SSS0.Px3
+  - id: S15
+    title: 4.2 OPSD-based weight memory outperforms text memory
+    text: 'Table 1 gives per-category accuracy for every method on HaluMem’s native
+      question set
+
+
+      ( n{=}1438 ); Table 2 gives the cost of each. We read the two together: weight
+      memory
+
+
+      is at once the most accurate non-oracle system and the cheapest to query, at
+      a higher write cost.
+
+
+      Table 1: Per-category accuracy (Correct%) on HaluMem’s native questions. GT
+      points is an oracle
+
+
+      (upper bound if memory point extraction is ideal); VtR is the verify-then-regenerate
+      reader (§4.4). Overall gaps
+
+
+      vs. OPSD are significant (paired McNemar p{<}10^{-9} ).
+
+
+      system
+
+
+      Basic
+
+
+      Conflict
+
+
+      Dynamic
+
+
+      Multi-hop
+
+
+      General.
+
+
+      Boundary
+
+
+      Overall
+
+
+      (311)
+
+
+      (304)
+
+
+      (94)
+
+
+      (79)
+
+
+      (311)
+
+
+      (339)
+
+
+      (1438)
+
+
+      oracle
+
+
+      GT points
+
+
+      74.3
+
+
+      77.3
+
+
+      57.4
+
+
+      40.5
+
+
+      34.4
+
+
+      77.0
+
+
+      64.0
+
+
+      text
+
+
+      Extracted (dump)
+
+
+      50.2
+
+
+      69.7
+
+
+      18.1
+
+
+      16.5
+
+
+      35.4
+
+
+      70.5
+
+
+      51.9
+
+
+      text
+
+
+      Raw dialogue
+
+
+      50.5
+
+
+      71.1
+
+
+      18.1
+
+
+      17.7
+
+
+      31.5
+
+
+      69.3
+
+
+      51.3
+
+
+      text
+
+
+      MemOS (retrieval)
+
+
+      33.8
+
+
+      58.6
+
+
+      26.6
+
+
+      10.1
+
+
+      22.5
+
+
+      89.1
+
+
+      47.8
+
+
+      weight
+
+
+      SFT
+
+
+      9.0
+
+
+      53.3
+
+
+      3.2
+
+
+      7.6
+
+
+      10.0
+
+
+      88.8
+
+
+      36.9
+
+
+      weight
+
+
+      OPSD
+
+
+      54.3
+
+
+      76.0
+
+
+      29.8
+
+
+      24.1
+
+
+      44.1
+
+
+      81.7
+
+
+      59.9
+
+
+      both
+
+
+      VtR
+
+
+      59.2
+
+
+      66.1
+
+
+      35.1
+
+
+      36.7
+
+
+      53.4
+
+
+      99.4
+
+
+      66.1
+
+
+      Table 2: Usage per method. Write is the one-time cost of building a user’s memory
+      (LLM
+
+
+      in/out tokens); read is the per-query evaluation cost (tokens and GPU-h). Storage
+      and weight
+
+
+      methods share the extraction pass ( 30.2 M/ 12.0 M) plus a method-specific term
+      (merge for MemOS,
+
+
+      QA augmentation for the weight methods). All experiments are done on NVIDIA
+      H200 GPU.
+
+
+      write tokens
+
+
+      read tokens
+
+
+      read
+
+
+      method
+
+
+      in
+
+
+      out
+
+
+      in
+
+
+      out
+
+
+      GPU-h
+
+
+      Raw Dialogue
+
+
+      —
+
+
+      —
+
+
+      1.07 B
+
+
+      0.46 M
+
+
+      23.4
+
+
+      Extracted (dump)
+
+
+      30.2 M
+
+
+      12.0 M
+
+
+      1.03 B
+
+
+      0.39 M
+
+
+      22.5
+
+
+      MemOS (retrieval)
+
+
+      30.2{+}19.6 M
+
+
+      12.0{+}1.3 M
+
+
+      1.7 M
+
+
+      0.05 M
+
+
+      0.9
+
+
+      OPSD
+
+
+      30.2{+}76.5 M
+
+
+      12.0{+}31.4 M
+
+
+      326 K
+
+
+      0.06 M
+
+
+      1.0
+
+
+      OPSD + VtR
+
+
+      30.2{+}96.1 M
+
+
+      12.0{+}32.7 M
+
+
+      1.3 M
+
+
+      0.09 M
+
+
+      1.8'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS2
+  - id: S16
+    title: Weight memory is more accurate, and the recipe is what makes it so.
+    text: 'OPSD reaches 59.9\% , above every text baseline, including the two full-context
+      systems that
+
+
+      hold the entire history in the prompt ( 51.3\% and 51.9\% ) and the MemOS retriever
+      ( 47.8\% ).
+
+
+      The margin over retrieval is 12.1 points, with a user-clustered confidence interval
+      of
+
+
+      [9.4,14.8] , positive for all eight users individually, from 7.1 to 18.1 points;
+      on matched
+
+
+      questions, OPSD is uniquely correct on 309 questions against retrieval’s 136
+      . We take the comparison
+
+
+      against the full-context base model to be the more informative one: even though
+      the context is not shown, the OPSD method still does better relying purely on
+      its weights.
+
+
+      The advantage is broadly distributed — OPSD leads on five of six question categories
+      — and it
+
+
+      holds across model size, leading every baseline at 4B and 27B (Appendix A.2).
+      It is,
+
+
+      nonetheless, an accuracy that is concentrated on recent material and blind to
+      what was never
+
+
+      recorded: weight memory forgets as facts age and confabulates when asked for
+      an attribute the user
+
+
+      never gave, the two failure modes we characterize in §4.3. The latter is exactly
+      the memory boundary, the one category OPSD loses, where the answer is an abstention,
+      and a text system can simply observe
+
+
+      that its retrieved list contains nothing relevant (§4.3); this is also the only
+
+
+      category propping up the otherwise weak text baselines, and removing it widens
+      OPSD’s overall margin
+
+
+      over retrieval from 12.1 to 18.0 points.
+
+
+      That this accuracy is a property of the training recipe rather than of parametric
+      storage is
+
+
+      shown by the weakest row in Table 1: supervised fine-tuning on the identical
+      augmented
+
+
+      data reaches only 36.9\% , below every text baseline, even though its stored
+      representation and
+
+
+      training data match OPSD’s and only the objective differs. Early results discouraging
+      about
+
+
+      weight memory were obtained almost entirely with supervised fine-tuning
+
+
+      (Deng, 2026; Back et al., 2026); our comparison indicates that on-policy self-distillation,
+
+
+      not SFT, is the appropriate objective for internalizing episodic/semantic memory,
+      and that the
+
+
+      medium was never the constraint those results attributed it to. Appendix A.5
+
+
+      traces how the OPSD configuration was reached.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px1
+  - id: S17
+    title: Weight memory is costly to write but cheap to query.
+    text: 'Table 2 shows that the two families invert where their cost falls. A text
+      system
+
+
+      writes for free but reads an entire context on every query, spending 1.7 M to
+      over a billion input
+
+
+      tokens across the evaluation; weight memory front-loads the cost into writing
+      — extraction, QA
+
+
+      augmentation, and a distillation pass not billed in tokens — and then reads
+      only the query tokens,
+
+
+      four orders of magnitude fewer than full context and a factor of five below
+      retrieval. Because
+
+
+      writing is paid once per stored memory while reading recurs, weight memory pays
+      off precisely when
+
+
+      the same memory is queried many times: its natural use case is internalizing
+      a common fact or skill
+
+
+      that thousands of users will each query, rather than a single user’s transient
+      history. The
+
+
+      crossover is quantifiable from Table 2. Against full context, OPSD’s roughly
+      150 M
+
+
+      extra write tokens are repaid after about 600 queries per stored memory, since
+      each query saves
+
+
+      about 2.4\times 10^{5} input tokens. Against retrieval the break-even is far
+      higher, on the order
+
+
+      of 10^{5} queries, because retrieval is already cheap to read (about 310 input
+      tokens saved per
+
+
+      query against a 57 M-token extra write): weight memory dominates full context
+      almost immediately
+
+
+      but only overtakes retrieval on cost under very heavy, highly shared query load.
+      VtR keeps weight
+
+
+      memory’s read cost on the 38\% of queries the gate accepts and pays a retrieval-plus-regeneration
+
+
+      read on the rest, so its per-query cost sits between OPSD and MemOS (Table 2).'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px2
+  - id: S18
+    title: Why the student can beat its teacher.
+    text: 'OPSD ( 59.9\% ) also exceeds the teacher configuration it distils from
+      — the base model reading
+
+
+      extracted memory in context ( 51.9\% ). We offer three possible explanations
+      and leave further analysis for future work:
+
+
+      (i) Consolidation: training over many paraphrases of a fact averages over the
+      extraction
+
+
+      noise that any single retrieved statement carries, in the psychological sense
+      of consolidation.
+
+
+      (ii) No in-context search: the student never has to locate its answer among
+      hundreds of
+
+
+      distractor statements, which is where the full-context memory systems visibly
+      fail, their
+
+
+      hallucination rate sitting at 33 – 34\% .
+
+
+      (iii) Persistence past the teacher’s window: because the teacher sees only a
+      recency-bounded
+
+
+      context while the adapter persists, the student can retain facts that have since
+      dropped out of any
+
+
+      single teacher window rather than re-finding them at query time.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS2.SSS0.Px3
+  - id: S19
+    title: 'Retention: content decays, habits do not.'
+    text: 'Figure 1: HaluMem-Long retention—Correct% by question age; context truncates,
+      weight decays,
+
+
+      retrieval stays flat.
+
+
+      Figure 2: LoCoMo overall accuracy—the ranking of Fig. 2 reproduces on an independent
+
+
+      benchmark. Per-category in Table 15.
+
+
+      Figure 2 separates the three paradigms by failure modes. Context
+
+
+      methods fall off a cliff when the relevant session leaves the window, and the
+      more compressed the
+
+
+      representation the later the cliff arrives: raw dialogue collapses by age 40
+      , extracted memory
+
+
+      holds until 60 . Weight memory decays smoothly instead, from 59.9 to 32.4 by
+      age 80 .
+
+
+      Retrieval is nearly flat, from 47.8 to 40.1 , because a top- 5 fetch is indifferent
+      to how old a
+
+
+      fact is. This is the precise scope condition on §4.2: weight memory’s advantage
+      is
+
+
+      concentrated on recent material, and retrieval overtakes it beyond roughly twenty
+      sessions. It also suggests the write
+
+
+      policy a deployed system should adopt, distilling recent sessions into weights
+      while leaving the
+
+
+      tail to retrieval.
+
+
+      Within weight memory, forgetting is strikingly non-uniform. Between age 0 and
+      age 100 the
+
+
+      memory-boundary category is flat, drifting from 81.7 to 88.1 , while every content
+      category
+
+
+      collapses. The
+
+
+      model does not forget that it should be careful; it forgets what it knew, and
+      keeps answering
+
+
+      anyway.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px1
+  - id: S20
+    title: 'Second benchmark: LoCoMo.'
+    text: 'To check that the ranking is not an artifact of HaluMem’s generation process,
+      we port LoCoMo, a
+
+
+      multi-session dialogue benchmark independently constructed. LoCoMo asks all
+      questions once after the
+
+
+      full conversation, so there is no notion of question age; we therefore pool
+      every session into a
+
+
+      single memory and report end-of-conversation accuracy per LoCoMo category (single-hop,
+      temporal,
+
+
+      multi-hop, open-domain, and adversarial, the last being unanswerable-from-context
+      questions that
+
+
+      should be refused). Figure 2 (right) shows overall accuracy; the full per-category
+
+
+      breakdown is in Table 15 (appendix).
+
+
+      The HaluMem ranking reproduces. OPSD matches extracted text memory on the content
+      categories
+
+
+      (single-hop 70.2 vs 69.3 , temporal 61.3 vs 61.7 , multi-hop 33.5 vs 33.3 )
+      and edges it
+
+
+      overall ( 46.9 vs 46.4 ), while both crush SFT ( 16.9 ); raw full-context again
+      loses on temporal
+
+
+      questions ( 7.2 ), where a whole conversation in the window obscures when each
+      fact was held.
+
+
+      The one category where every paradigm fails is adversarial: pure weight and
+      pure text memory both
+
+
+      sit near the floor ( 2.5 – 10.6 ), because neither reliably refuses an unanswerable
+      question. This
+
+
+      is the same absence-inspection failure as HaluMem’s memory-boundary category
+
+
+      (§4.3), and it is exactly what the router repairs: verify-then-regenerate lifts
+
+
+      adversarial accuracy to 73.1 and, without hurting the categories weight memory
+      already answers,
+
+
+      takes the overall best at 60.4 , the same +13 – 15 pt hybrid gain we see on
+      HaluMem, now on an
+
+
+      independent benchmark.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px2
+  - id: S21
+    title: Absence is not inspectable in weights.
+    text: 'The one category where text memory beats weight memory is the one where
+      the correct
+
+
+      answer is that nothing was recorded. The mechanism is not knowledge but inspectability:
+      a text
+
+
+      system reads a retrieved list, finds no such field, and reports its absence,
+      whereas parameters
+
+
+      offer nothing to inspect and instead supply a plausible value. The inventions
+      are specific enough
+
+
+      to be diagnostic, with concrete salaries and body weights produced for attributes
+      the dataset never
+
+
+      contained, inconsistently across ages for the same question. This is precisely
+      the confabulation
+
+
+      Deng (2026) identify for single-turn personalization, reproduced here in a multi-session
+
+
+      setting. About a fifth of the boundary “hallucination” verdicts are in fact
+      valid abstentions
+
+
+      scored wrong while a near-identical text refusal was scored correct, so the
+      true fabrication rate is
+
+
+      roughly 80\% of the stated one; this is one instance of the rubric artifacts
+      catalogued in
+
+
+      Appendix A.11.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px3
+  - id: S22
+    title: What the training recipe contributes.
+    text: 'The recipe rather than the medium is what makes weight memory work, and
+      we ablate it along every
+
+
+      axis we could vary; the full sweeps are in Appendix A and we summarize it here.
+      (1) Objective is the dominant lever: on-policy self-distillation ( 59.9\% )
+      beats both
+
+
+      supervised fine-tuning on identical data (Table 1, 36.9\% ) and an off-policy
+      variant that
+
+
+      teacher-forces the teacher’s raw text rather than the student’s own samples,
+      and full-parameter
+
+
+      fine-tuning does not improve on the LoRA adapter (Appendix A.5). (2) Teacher
+
+
+      construction is next: decoupling the teacher from the accumulating student to
+      a frozen base model on
+
+
+      capped cumulative memory removes a late-session collapse and is worth roughly
+      +14 points over the
+
+
+      horizon, while curriculum expansion of the training-QA pool, helpful in a single
+      session, reverses
+
+
+      online and is dropped (Appendix A.5). (3) Training data matters more than
+
+
+      capacity: unknown-answer augmentation is solely responsible for the abstention
+      ability. Removing it
+
+
+      collapses the memory boundary from 88\% to 1\% and costs 14 – 16 points overall,
+      with hallucination
+
+
+      rising to 60\% —while doubling the unknown/counterfactual budget or adding composite-QA
+      augmentation
+
+
+      is at best neutral (Appendix A.4). (4) Anti-forgetting replay of cached answers
+      helps
+
+
+      the tail but craters dynamic update, because re-supervising a stale answer re-teaches
+      a superseded
+
+
+      value (Appendix A.5). (5) By contrast capacity is nearly inert: adapter rank
+      is
+
+
+      flat from 16 to 128 (best at 64 , 128 mildly overfitting) and training length
+      is non-monotonic
+
+
+      (Appendix A.3). Across all of these it is the objective and the training-QA
+      set, not the
+
+
+      size of the store, that determine what weight memory can do.'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS3.SSS0.Px4
+  - id: S23
+    title: 4.4 Route design
+    text: 'Since the two memory systems fail on different questions, disagreeing on
+      445 of 1438 , an oracle
+
+
+      choosing the better one per question would reach 69.3\% against OPSD’s 59.9\%
+      . The
+
+
+      natural way to claim that prize is to inspect the query and decide which store
+      to trust, and we
+
+
+      report four attempts, all negative, because together they explain the design
+      of
+
+
+      §3.3.
+
+
+      Query-memory similarity carries no signal at all: correct and incorrect answers
+      have
+
+
+      indistinguishable top- 1 similarity distributions ( 0.735 against 0.741 for
+      weight memory,
+
+
+      0.737 against 0.737 for retrieval), so every threshold degenerates into always
+      choosing the
+
+
+      better system. A classifier over query embeddings, similarity features and cue
+      tokens gains at most
+
+
+      0.9 points, and raw query embeddings actively hurt: whether the weights happen
+      to have
+
+
+      memorized a fact is not legible in the question. Confidence in the generated
+      answer looks
+
+
+      promising until it is deconfounded: per-token confidence correlates at 0.65
+      with answer length,
+
+
+      and length correlates with correctness with opposite signs across categories,
+      positively where the
+
+
+      right answer is a verbose refusal and negatively where a rambling answer signals
+      a miss, so a
+
+
+      single global probe hides two opposing effects. Controlling for that with a
+      length-constant probe, which
+
+
+      teacher-forces a fixed refusal string of identical token length for every question,
+      gives a
+
+
+      genuinely clean detector, with an area under the curve of 0.918 for answerability
+      and negligible
+
+
+      correlation with answer length. But it detects answerability rather than correctness:
+      against the
+
+
+      event that the model is wrong, the same probe is at chance ( 0.516 ). Routing
+      on it yields a single
+
+
+      point, and under the retention protocol it collapses entirely, sending essentially
+      every question
+
+
+      to retrieval once the threshold drifts.
+
+
+      Figure 3: Left: p_{\mathrm{abs}} has near-identical distributions for correct
+      vs. wrong
+
+
+      age- 0 OPSD answers (means 0.305 / 0.306 ), so no threshold separates them.
+      Right:
+
+
+      query-side signals predict correctness at chance (red, AUC {\approx}0.5 ) but
+      p_{\mathrm{abs}}
+
+
+      predicts answerability at 0.918 (blue): confidence knows if a question is answerable,
+      not if
+
+
+      the answer is right. Details in Appendix A.10.
+
+
+      The common thread (Figure 3) is that all four signals are functions of the
+
+
+      question and the model’s internal state, and none of them observes the answer
+      that was actually
+
+
+      produced. Verification does, which is
+
+
+      why VtR takes the form it does.
+
+
+      VtR reaches 66.1\% , an improvement of 6.2 points over OPSD
+
+
+      ( p=2\times 10^{-6} , user-clustered interval [3.6,8.6] ) and 18.2 over the
+      best text
+
+
+      baseline, and unlike any of the selection mechanisms above it improves at every
+      question age
+
+
+      (Figure 2). The gate keeps 37.9\% of answers and regenerates the rest. Its behaviour
+
+
+      is category-dependent in a way that matches the per-category picture (Table
+      8, Appendix A.7): it
+
+
+      improves five of six categories, and every memory-boundary question is flagged,
+      correctly, since
+
+
+      nothing in the store supports an unanswerable question, and the regenerated
+      answer is a refusal,
+
+
+      which lifts that category to 99.4\% .'
+    location: https://arxiv.org/html/2611.05636v1#S4.SS4
+  - id: S24
+    title: 5 Conclusion
+    text: 'Today’s agents keep a user’s memory in text and pay for it on every turn.
+      We showed that this memory can
+
+
+      instead live in a model’s weights by training with OPSD. Parametric memory should
+      be held back not by the model or data but by the training protocol, since SFT
+      on the same data has distinct performances. The characteristic study conducted
+      on weighted-based memory demonstrates that it excels with recent material but
+      forgets as facts age and cannot tell when a fact was never recorded; the regimes
+      where a text store still wins. Our verify-then-regenerate
+
+
+      router lets the weight memory answer and then checks that
+
+
+      answer against the text store. For an agent
+
+
+      , this suggests a concrete design: consolidate a user’s recurring or widely
+      shared knowledge
+
+
+      into weights while keeping a text store for the recent and the absent, and
+
+
+      compose the two by verifying answers.
+
+
+      The broader opportunity is that weight memory changes what an agent can afford
+      to remember. Because
+
+
+      the write cost is paid once and the read cost is negligible, the natural unit
+      to internalize is not a
+
+
+      single user’s history but a pattern mined across many of them: a workflow that
+      thousands of users
+
+
+      repeat, a tool-calling convention, a recurring preference, or an interaction
+      style. Distilling such
+
+
+      shared regularities, with per-user memory layered on top, would let a harness
+      carry common competence in its weights and reserve retrieval for what is genuinely
+      individual and
+
+
+      current. This also points beyond text. The same objective should apply to procedural
+      and skill
+
+
+      memory, to tool use, and, with a multimodal teacher, to knowledge that never
+      had a clean textual
+
+
+      form, so that an agent accumulates capability rather than merely facts, which
+      marks the future direction of this research.'
+    location: https://arxiv.org/html/2611.05636v1#S5
+  - id: S25
+    title: References
+    text: 'Back et al. (2026)
+
+
+      S. Back, D. Lee, N. Kang, T. Lee, S. Hong, Y. Gwon, and S. Ahn
+
+
+      Understanding lora as knowledge memory: an empirical analysis.
+
+
+      arXiv preprint arXiv:2603.01097.
+
+
+      Cited by: §1,
+
+
+      §2,
+
+
+      §2,
+
+
+      §4.1,
+
+
+      §4.2.
+
+
+      Behrouz et al. (2026)
+
+
+      A. Behrouz, P. Zhong, and V. Mirrokni
+
+
+      Titans: learning to memorize at test time.
+
+
+      Advances in Neural Information Processing Systems 38, pp. 113506–113543.
+
+
+      Cited by: §2.
+
+
+      Chen et al. (2025)
+
+
+      D. Chen, S. Niu, K. Li, P. Liu, X. Zheng, B. Tang, X. Li, F. Xiong, and Z. Li
+
+
+      Halumem: evaluating hallucinations in memory systems of agents.
+
+
+      arXiv preprint arXiv:2511.03506.
+
+
+      Cited by: §1,
+
+
+      §4.1.
+
+
+      Deng (2026)
+
+
+      Y. Deng
+
+
+      Substrate asymmetry in user-side memory: a diagnostic framework.
+
+
+      arXiv preprint arXiv:2606.11712.
+
+
+      Note: Per-user LoRA wins style, RAG wins absence-calibration; concludes weight
+      memory cannot
+
+
+      match text memory – the claim this work overturns
+
+
+      External Links: 2606.11712
+
+
+      Cited by: §1,
+
+
+      §2,
+
+
+      §4.2,
+
+
+      §4.3.
+
+
+      Du (2026)
+
+
+      P. Du
+
+
+      Memory for autonomous llm agents: mechanisms, evaluation, and emerging frontiers.
+
+
+      arXiv preprint arXiv:2603.07670.
+
+
+      Cited by: §2.
+
+
+      Du et al. (2025)
+
+
+      Y. Du, W. Huang, D. Zheng, Z. Wang, S. Montella, M. Lapata, K. Wong, and J.
+      Z. Pan
+
+
+      Rethinking memory in ai: taxonomy, operations, topics, and future directions.
+
+
+      arXiv e-prints, pp. arXiv–2505.
+
+
+      Cited by: §2.
+
+
+      Feng et al. (2026a)
+
+
+      G. Feng, S. Luo, K. Hua, G. Zhang, W. Huang, D. He, and T. Cai
+
+
+      In-place test-time training.
+
+
+      In International Conference on Learning Representations,
+
+
+      Vol. 2026, pp. 114452–114472.
+
+
+      Cited by: §2.
+
+
+      Feng et al. (2026b)
+
+
+      T. Feng, P. Han, G. Lin, G. Liu, and J. You
+
+
+      Thought-retriever: don’t just retrieve raw data, retrieve thoughts for memory-augmented
+      agentic systems.
+
+
+      arXiv preprint arXiv:2604.12231.
+
+
+      Cited by: §2.
+
+
+      Feng et al. (2026c)
+
+
+      T. Feng, X. Jiang, and C. Wu
+
+
+      KbSD: knowledge boundary aware self-distillation for behavioral calibration
+      in agentic search.
+
+
+      arXiv preprint arXiv:2606.29863.
+
+
+      Note: Information-asymmetric self-distillation (hint teacher \rightarrow hint-free
+      student);
+
+
+      retriever stays live at eval, unlike the context-free premise here
+
+
+      External Links: 2606.29863
+
+
+      Cited by: §1,
+
+
+      §2.
+
+
+      Gutiérrez et al. (2025)
+
+
+      B. J. Gutiérrez, Y. Shu, W. Qi, S. Zhou, and Y. Su
+
+
+      From rag to memory: non-parametric continual learning for large language models.
+
+
+      arXiv preprint arXiv:2502.14802.
+
+
+      Cited by: §1,
+
+
+      §2.
+
+
+      Hu et al. (2026)
+
+
+      Y. Hu, Y. Wang, and J. McAuley
+
+
+      Evaluating memory in llm agents via incremental multi-turn interactions.
+
+
+      In International Conference on Learning Representations,
+
+
+      Vol. 2026, pp. 156259–156291.
+
+
+      Cited by: §2.
+
+
+      Hübotter et al. (2026)
+
+
+      J. Hübotter, F. Lübeck, L. Behric, A. Baumann, M. Bagatella, D. Marta, I. Hakimi,
+      I. Shenfeld, T. Kleine Buening, C. Guestrin, and A. Krause
+
+
+      Reinforcement learning via self-distillation.
+
+
+      arXiv preprint arXiv:2601.20802.
+
+
+      Cited by: §2.
+
+
+      Li et al. (2025)
+
+
+      Z. Li, C. Xi, C. Li, D. Chen, B. Chen, S. Song, S. Niu, H. Wang, J. Yang, C.
+      Tang, et al.
+
+
+      Memos: a memory os for ai system.
+
+
+      arXiv preprint arXiv:2507.03724.
+
+
+      Cited by: §1,
+
+
+      §2.
+
+
+      Lu et al. (2026)
+
+
+      S. Lu, Z. Liang, D. Ma, Y. Wang, H. Mi, and D. Yu
+
+
+      Locas: your models are principled initializers of locally-supported parametric
+      memories.
+
+
+      arXiv preprint arXiv:2602.05085.
+
+
+      Cited by: §2.
+
+
+      Maharana et al. (2024)
+
+
+      A. Maharana, D. Lee, S. Tulyakov, M. Bansal, F. Barbieri, and Y. Fang
+
+
+      Evaluating very long-term conversational memory of llm agents.
+
+
+      In Proceedings of the 62nd Annual Meeting of the Association for Computational
+      Linguistics (Volume 1: Long Papers),
+
+
+      pp. 13851–13870.
+
+
+      Cited by: §1,
+
+
+      §4.1.
+
+
+      Meng et al. (2022)
+
+
+      K. Meng, D. Bau, A. Andonian, and Y. Belinkov
+
+
+      Locating and editing factual associations in gpt.
+
+
+      Advances in neural information processing systems 35, pp. 17359–17372.
+
+
+      Cited by: §2.
+
+
+      Packer et al. (2023)
+
+
+      C. Packer, S. Wooders, K. Lin, V. Fang, S. G. Patil, I. Stoica, and J. E. Gonzalez
+
+
+      Memgpt: towards llms as operating systems.
+
+
+      arXiv preprint arXiv:2310.08560.
+
+
+      Cited by: §1.
+
+
+      Rhodes and Kang (2026)
+
+
+      J. Rhodes and G. Kang
+
+
+      Compiled memory: not more information, but more precise instructions for language
+      agents.
+
+
+      arXiv preprint arXiv:2603.15666.
+
+
+      Cited by: §2,
+
+
+      §2.
+
+
+      Wang et al. (2024)
+
+
+      P. Wang, Z. Li, N. Zhang, Z. Xu, Y. Yao, Y. Jiang, P. Xie, F. Huang, and H.
+      Chen
+
+
+      Wise: rethinking the knowledge memory for lifelong model editing of large language
+      models.
+
+
+      Advances in Neural Information Processing Systems 37, pp. 53764–53797.
+
+
+      Cited by: §2.
+
+
+      Xu et al. (2026a)
+
+
+      J. Xu, H. Shi, Y. Shan, P. Liu, Y. Bai, N. Li, and X. Liu
+
+
+      TrustMargin: training-free arbitration between parametric memory and retrieved
+      evidence in large language models.
+
+
+      arXiv preprint arXiv:2606.08397.
+
+
+      Note: Training-free per-query closed-book vs. RAG arbitration via likelihood
+      margins;
+
+
+      selection only, no regeneration
+
+
+      External Links: 2606.08397
+
+
+      Cited by: §2.
+
+
+      Xu et al. (2026b)
+
+
+      W. Xu, Z. Liang, K. Mei, H. Gao, J. Tan, and Y. Zhang
+
+
+      A-mem: agentic memory for llm agents.
+
+
+      Advances in Neural Information Processing Systems 38, pp. 17577–17604.
+
+
+      Cited by: §1,
+
+
+      §2.
+
+
+      Xu et al. (2026c)
+
+
+      Z. Xu, H. Hong, L. Yu, B. Cui, L. Huang, H. Xue, and N. Zhang
+
+
+      How lora remembers? a parametric memory law for llm finetuning.
+
+
+      arXiv preprint arXiv:2605.30260.
+
+
+      Note: Verbatim-recall scaling law (rank \times length); token p=0.5 phase transition;
+      MemFT
+
+
+      External Links: 2605.30260
+
+
+      Cited by: §1,
+
+
+      §2.
+
+
+      Zhang et al. (2026a)
+
+
+      G. Zhang, X. Xu, Y. Yue, Z. Su, W. Zhou, X. Hu, and S. Yan
+
+
+      OPD-evolver: cultivating holistic agent evolver via on-policy distillation.
+
+
+      arXiv preprint arXiv:2606.17628.
+
+
+      Note: On-policy distillation of a privileged hindsight teacher into a context-free
+      student;
+
+
+      procedural/skill memory inside a whole-agent evolver
+
+
+      External Links: 2606.17628
+
+
+      Cited by: §1,
+
+
+      §2.
+
+
+      Zhang et al. (2026b)
+
+
+      Q. Zhang, C. Hu, S. Upasani, B. Ma, F. Hong, V. Kamanuru, J. Rainton, C. Wu,
+      M. Ji, H. Li, et al.
+
+
+      Agentic context engineering: evolving contexts for self-improving language models.
+
+
+      In International Conference on Learning Representations,
+
+
+      Vol. 2026, pp. 86069–86100.
+
+
+      Cited by: §2.
+
+
+      Zhang et al. (2026c)
+
+
+      Y. Zhang, Y. Wu, Y. Yu, Q. Wu, and H. Wang
+
+
+      Live-evo: online evolution of agentic memory from continuous feedback.
+
+
+      arXiv preprint arXiv:2602.02369.
+
+
+      Cited by: §2.
+
+
+      Zhao et al. (2026)
+
+
+      S. Zhao, Z. Xie, M. Liu, J. Huang, G. Pang, F. Chen, and A. Grover
+
+
+      Self-distilled reasoner: on-policy self-distillation for large language models.
+
+
+      arXiv preprint arXiv:2601.18734.
+
+
+      External Links: Link
+
+
+      Cited by: §3.'
+    location: https://arxiv.org/html/2611.05636v1#bib
+  - id: S26
+    title: A.1 Implementation details
+    text: 'All conditions use Qwen3.5-9B as the reader; the memory-point extraction,
+      text-store management,
+
+
+      training-data augmentation, and question answering are performed by this same
+      model. OPSD trains a
+
+
+      per-user LoRA adapter of rank 64 ( \alpha{=}128 ) for 30 rounds per session,
+      sampling 60
+
+
+      on-policy questions per round; the adapter is persistent across sessions. The
+      teacher is the same
+
+
+      base model conditioned on a recency-bounded window of the user’s memory, capped
+      at 12{,}000
+
+
+      characters (current session always kept, whole older sessions dropped to fit).
+      Retrieval, for both
+
+
+      the MemOS baseline and the verify-then-regenerate router, uses Qwen3-Embedding-0.6B
+      with cosine
+
+
+      top- 5 fetch. The judge is Claude Sonnet 4.6 with a correct/hallucinated/omitted
+      rubric and no
+
+
+      partial credit. These settings are fixed across the experiments below unless
+      a subsection states
+
+
+      otherwise.'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS1
+  - id: S27
+    title: 'A.2 Model scale: the effect is not specific to Qwen3.5-9B'
+    text: 'The main comparison uses Qwen3.5-9B; we repeat it at 4B and 27B so the
+      ranking is not read as a
+
+
+      single-model artifact. Table 3 collects results over all three scales. OPSD
+      leads every text
+
+
+      baseline at both sizes, and supervised fine-tuning on the identical data is
+      the weakest condition by a wide margin at 4B and 9B but rises steeply
+
+
+      with model size while distilled OPSD stays high, so the gap between the plain
+      and the distilled recipe closes as the base model strengthens. Besides, the
+      advantage of OPSD over the text-based model strengths from 1.2\% at 27B to 8.0\%
+      at 9B and 9.4\% at 4B, indicating that the performance of smaller based model
+      can be enhanced more significantly with OPSD.
+
+
+      Table 3: Model-scale comparison over full question
+
+
+      set used in the main text; OPSD leads every text baseline at
+
+
+      every scale on the full-horizon set; SFT rising steeply with model size while
+      distilled OPSD stays high, so the recipe gap closes as the base model strengthens.
+      Besides, the advantage of OPSD over its teacher (Extracted) grows along with
+      smaller models.
+
+
+      method/model scale
+
+
+      4B
+
+
+      9B
+
+
+      27B
+
+
+      OPSD (weight)
+
+
+      57.4
+
+
+      59.9
+
+
+      62.6
+
+
+      Extracted (dump)
+
+
+      48.0
+
+
+      51.9
+
+
+      61.4
+
+
+      MemOS (retrieval)
+
+
+      45.6
+
+
+      47.8
+
+
+      47.4
+
+
+      SFT (weight)
+
+
+      15.9
+
+
+      36.9
+
+
+      58.3'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS2
+  - id: S28
+    title: A.3 LoRA rank sweep
+    text: 'Table 4 sweeps adapter rank for the weight memory on the pooled all-age
+      set.
+
+
+      Accuracy is nearly flat from r{=}16 to r{=}64 , peaks at r{=}64 , and r{=}128
+      regresses with
+
+
+      the highest hallucination rate, consistent with mild overfitting rather than
+      a capacity ceiling.
+
+
+      Rank is therefore not the operative variable in this range, which is why the
+      main text fixes
+
+
+      r{=}64 and treats the training objective, not adapter size, as the lever
+
+
+      (§4.2, §4.3).
+
+
+      Table 4: LoRA rank sweep (HaluMem-Long, pooled n{=}4428 ), Correct/Halluc/Omit%.
+      Alpha =2r ,
+
+
+      100 steps.
+
+
+      rank
+
+
+      Correct%
+
+
+      Halluc%
+
+
+      Omit%
+
+
+      r{=}16
+
+
+      37.9
+
+
+      31.2
+
+
+      30.8
+
+
+      r{=}32
+
+
+      39.2
+
+
+      28.7
+
+
+      32.1
+
+
+      r{=}64
+
+
+      39.5
+
+
+      29.9
+
+
+      30.6
+
+
+      r{=}128
+
+
+      37.2
+
+
+      34.7
+
+
+      28.1'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS3
+  - id: S29
+    title: A.4 Augmentation ablations
+    text: 'The training data, not the storage medium, determines what weight memory
+      can do, and the augmentation
+
+
+      ablations locate the effect precisely. Table 5 reports the decisive one: removing
+
+
+      the synthetic unknown-answer pairs (the u0 column) collapses Memory Boundary
+      from roughly
+
+
+      88\% to under 4\% and costs 14 – 16 points overall, with hallucination rising
+      to about
+
+
+      60\% . The model’s entire ability to abstain is learned from those refusals;
+      it is not a free
+
+
+      byproduct of parametric storage. This is the quantitative backing for the training-recipe
+      paragraph
+
+
+      of §4.3.
+
+
+      Table 5: Unknown-augmentation ablation (HaluMem-Long, pooled n{=}4428 ), Correct%.
+
+
+      n5u1c1 keeps the unknown pairs, n5u0c1 removes them. The entire loss is
+
+
+      concentrated in Memory Boundary.
+
+
+      condition
+
+
+      Basic
+
+
+      Conflict
+
+
+      Dynamic
+
+
+      Multi-hop
+
+
+      General.
+
+
+      Boundary
+
+
+      Overall
+
+
+      Halluc%
+
+
+      r64 , n5u1c1 (base)
+
+
+      14.6
+
+
+      56.8
+
+
+      7.1
+
+
+      10.6
+
+
+      11.8
+
+
+      88.4
+
+
+      39.5
+
+
+      29.9
+
+
+      r64 , n5u0c1, s100
+
+
+      24.6
+
+
+      55.9
+
+
+      21.4
+
+
+      19.2
+
+
+      17.4
+
+
+      0.8
+
+
+      23.6
+
+
+      \sim 60
+
+
+      r64 , n5u0c1, s200
+
+
+      28.8
+
+
+      56.6
+
+
+      22.7
+
+
+      18.4
+
+
+      20.6
+
+
+      3.4
+
+
+      25.9
+
+
+      \sim 60
+
+
+      Two further augmentation findings are directional (small categories) but
+
+
+      consistent. First, doubling the unknown and counterfactual budget (u2c2 vs u1c1)
+
+
+      is net-negative: on the HaluMem-Medium session probe it trails u1c1 by 3 – 4
+      points at
+
+
+      every training length, buying about +5 points on Memory Boundary while collapsing
+      Generalization
+
+
+      ( 27\rightarrow 18 ) and Multi-hop ( 33\rightarrow 22 ). Second, an embedding-graph
+      composite-QA
+
+
+      augmentation ( u1c1cmp1 ) reaches 50.0\pm 1.9\% at 200 steps on the same probe,
+      its best cell,
+
+
+      and accuracy declines monotonically with more steps for both augmentation levels,
+      indicating
+
+
+      overfitting past roughly 200 training steps rather than an undertraining regime.
+      These two results come
+
+
+      from a smaller HaluMem-Medium probe ( 8{\times}10 users, 196 questions, training
+      with SFT) and are reported as
+
+
+      directional; they motivate the "capacity is not the operative variable" claim
+      of §4.3
+
+
+      but should not be read as precise.'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS4
+  - id: S30
+    title: A.5 Training objective and anti-forgetting
+    text: 'The following recipe results are directional—they explain how the OPSD
+      configuration in
+
+
+      the main text was arrived at. Objective. On the session- 0 probe the objective
+      ladder is
+
+
+      monotone: an off-policy variant that teacher-forces the teacher’s raw answer
+      text reaches 47\%
+
+
+      and suffers repetition/degeneration from exposure bias, whereas the on-policy
+      formulation (the
+
+
+      student samples its own answer and the teacher scores those tokens) reaches
+      61\% with clean
+
+
+      generations; supervised fine-tuning on the same data is the weakest and is the
+      row reported in the
+
+
+      main comparison (Table 1). Full-parameter fine-tuning of the base model, on
+      the
+
+
+      value-only pipeline, does not beat the rank- 64 LoRA adapter and is far more
+      expensive, so we keep
+
+
+      the adapter. Teacher construction. The dominant fix over the multi-session horizon
+      is
+
+
+      teacher decoupling: replacing the accumulating-student teacher (which itself
+      degrades over
+
+
+      sessions) with a frozen base model reading capped cumulative memory lifts the
+      full run from about
+
+
+      51\% to about 65\% on the first- 10 -session probe ( +14 points), with the largest
+      gains on
+
+
+      Generalization ( 20\rightarrow 50 ) and Basic Fact ( 56\rightarrow 78 ), and
+      removes the late-session
+
+
+      collapse. Curriculum expansion of the training-QA pool, which helped on the
+      single-session probe
+
+
+      (reaching the \sim 80% teacher ceiling), reverses online: growing the pool to
+      1000+
+
+
+      generated questions dilutes the native facts, so the best multi-session configuration
+      is base
+
+
+      teacher with a fixed cache pool and no expansion. A more aggressive questioner
+      is worse still:
+
+
+      a learned questioner trained with a GRPO objective to maximize the student–teacher
+      KL divergence,
+
+
+      that is, to ask whatever the student is currently worst at, reaches only 26\%
+      on the session- 0
+
+
+      probe against on-policy OPSD’s 61\% , because the difficulty-chasing reward
+      collapses the generated
+
+
+      pool onto a single question type and starves it of diversity. The lesson across
+      both variants is
+
+
+      that the questioner should broaden coverage of the recorded facts, not maximize
+      hardness. On the full long horizon, an SFT-replay
+
+
+      anti-forgetting term (rehearsing cached answers to old questions) helps the
+      far tail
+
+
+      (age- 100 27\rightarrow 32\% ) but craters Dynamic Update, because re-supervising
+      a cached answer
+
+
+      re-teaches a value that has since been superseded, a concrete instance of weight
+      memory and
+
+
+      volatile facts interacting badly. Round count is non-monotonic with 30 rounds
+      the sweet spot.
+
+
+      This is the mechanism behind the retention-versus-freshness tension in §4.3.'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS5
+  - id: S31
+    title: A.6 Full retention detail
+    text: 'Breaking OPSD’s retention curve (Figure 2 in the main text) into the six
+      question
+
+
+      categories makes the non-uniform-forgetting claim of §4.3 concrete: Memory Boundary
+      is
+
+
+      flat with age (the abstention habit persists, drifting 81.7\rightarrow 88.1
+      ) while every content
+
+
+      category collapses toward the floor, Generalization and Multi-hop reaching 0.0
+      by age 100 . The
+
+
+      abstention behavior is a habit that survives; the knowledge is what decays.
+      Table 6
+
+
+      gives the accompanying Correct/Halluc/Omit trajectory: as OPSD forgets, hallucination
+      climbs from
+
+
+      33.0 to over 50\% while omission barely moves, so the model becomes confidently
+      wrong rather than appropriately cautious.
+
+
+      Table 6: OPSD verdict mix by question age (auxiliary protocol). Hallucination,
+      not omission, grows
+
+
+      with forgetting.
+
+
+      age
+
+
+      n
+
+
+      Correct%
+
+
+      Halluc%
+
+
+      Omit%
+
+
+      0
+
+
+      1438
+
+
+      59.9
+
+
+      33.0
+
+
+      7.1
+
+
+      20
+
+
+      1052
+
+
+      39.0
+
+
+      49.8
+
+
+      11.2
+
+
+      40
+
+
+      803
+
+
+      36.0
+
+
+      53.7
+
+
+      10.3
+
+
+      60
+
+
+      593
+
+
+      33.6
+
+
+      57.2
+
+
+      9.3
+
+
+      80
+
+
+      364
+
+
+      32.4
+
+
+      54.7
+
+
+      12.9
+
+
+      100
+
+
+      178
+
+
+      32.6
+
+
+      51.7
+
+
+      15.7
+
+
+      Table 7 gives per-category accuracy for all paradigms on the pooled all-age
+
+
+      set, the counterpart to the age- 0 Table 1. Read against the age- 0 table it
+      shows
+
+
+      where the ranking inverts: MemOS, flat with age, overtakes OPSD on the aged
+      pooled set overall
+
+
+      ( 46.1 vs 43.7 ) and on most content categories, while OPSD keeps a clear lead
+      only on Memory
+
+
+      Conflict ( 57.2 vs 47.7 ). This is the honest scope condition on §4.2: weight
+
+
+      memory’s advantage is concentrated on recent material.
+
+
+      Table 7: Per-category accuracy on the pooled all-age set (HaluMem-Long, n{=}4428
+      ), Correct%.
+
+
+      Counterpart to the age- 0 Table 1.
+
+
+      condition
+
+
+      Basic
+
+
+      Conflict
+
+
+      Dynamic
+
+
+      Multi-hop
+
+
+      General.
+
+
+      Boundary
+
+
+      Overall
+
+
+      GT points (oracle)
+
+
+      76.5
+
+
+      73.2
+
+
+      60.6
+
+
+      43.9
+
+
+      33.5
+
+
+      75.6
+
+
+      63.4
+
+
+      Extracted (dump)
+
+
+      42.1
+
+
+      50.1
+
+
+      26.7
+
+
+      20.8
+
+
+      21.0
+
+
+      83.4
+
+
+      46.7
+
+
+      MemOS (retrieval)
+
+
+      32.4
+
+
+      47.7
+
+
+      24.5
+
+
+      16.9
+
+
+      18.6
+
+
+      95.9
+
+
+      46.1
+
+
+      Raw dialogue
+
+
+      31.1
+
+
+      41.5
+
+
+      18.9
+
+
+      10.2
+
+
+      17.5
+
+
+      69.5
+
+
+      37.3
+
+
+      OPSD (weight)
+
+
+      26.6
+
+
+      57.2
+
+
+      13.4
+
+
+      12.2
+
+
+      21.6
+
+
+      83.8
+
+
+      43.7
+
+
+      LoRA r 64 (persistent adapter)
+
+
+      14.6
+
+
+      56.8
+
+
+      7.1
+
+
+      10.6
+
+
+      11.8
+
+
+      88.4
+
+
+      39.5'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS6
+  - id: S32
+    title: 'A.7 Verify-then-regenerate: full breakdown'
+    text: 'Table 8 gives VtR’s per-category regeneration behavior, referenced from
+
+
+      §4.4; the main text reports its retention (Figure 2).
+
+
+      Table 9 gives the by-age accuracies behind those, and
+
+
+      Table 10 the gate accounting. VtR improves at every age including
+
+
+      age 0 , with the largest gains at ages 20 – 80 where OPSD has forgotten but
+      retrieval still
+
+
+      holds the fact. The gate keeps 22\% of answers as SUPPORTED and regenerates
+      the rest; of the
+
+
+      3434 regenerated answers it fixes 814 and breaks 277 (net +537 , a 21\% damage
+      rate on the
+
+
+      already-correct answers it touched).
+
+
+      Table 8: VtR routing behaviour by category (native protocol, n{=}1438 ). “regen.”
+      is the share
+
+
+      of the category the gate sent to regeneration; \Delta is VtR’s gain over OPSD
+
+
+      (accuracies in Table 1). VtR improves five of six categories and regresses only
+      on
+
+
+      memory conflict, diagnosed in §4.4.
+
+
+      category
+
+
+      regen.
+
+
+      \Delta vs. OPSD
+
+
+      Memory boundary
+
+
+      100%
+
+
+      +17.7
+
+
+      Multi-hop inference
+
+
+      67%
+
+
+      +12.7
+
+
+      Generalization & application
+
+
+      66%
+
+
+      +9.3
+
+
+      Dynamic update
+
+
+      60%
+
+
+      +5.3
+
+
+      Basic fact recall
+
+
+      42%
+
+
+      +4.8
+
+
+      Memory conflict
+
+
+      36%
+
+
+      -9.9
+
+
+      Overall
+
+
+      62%
+
+
+      +6.2
+
+
+      Table 9: VtR accuracy by question age (HaluMem-Long, all ages), Correct%. VtR
+      improves over both
+
+
+      single systems at every age.
+
+
+      age
+
+
+      n
+
+
+      OPSD
+
+
+      MemOS
+
+
+      VtR
+
+
+      \Delta vs OPSD
+
+
+      0
+
+
+      1438
+
+
+      59.9
+
+
+      47.8
+
+
+      66.1
+
+
+      +6.2
+
+
+      20
+
+
+      1052
+
+
+      39.0
+
+
+      45.6
+
+
+      56.2
+
+
+      +17.2
+
+
+      40
+
+
+      803
+
+
+      36.0
+
+
+      42.2
+
+
+      51.6
+
+
+      +15.6
+
+
+      60
+
+
+      593
+
+
+      33.6
+
+
+      42.3
+
+
+      50.9
+
+
+      +17.4
+
+
+      80
+
+
+      364
+
+
+      32.4
+
+
+      40.1
+
+
+      48.4
+
+
+      +15.9
+
+
+      100
+
+
+      178
+
+
+      32.6
+
+
+      36.5
+
+
+      43.3
+
+
+      +10.7
+
+
+      Table 10: VtR gate accounting (pooled n{=}4428 ). The merged store folds superseded
+      values, which
+
+
+      collapses false CONFLICT verdicts from 36\% (raw store) to 1\% .
+
+
+      gate outcome
+
+
+      count
+
+
+      OPSD \rightarrow final Correct%
+
+
+      SUPPORTED (kept)
+
+
+      994 (22%)
+
+
+      61.8 \rightarrow 65.6
+
+
+      UNSUPPORTED + CONFLICT (regen)
+
+
+      3434 (77%)
+
+
+      38.5 \rightarrow 54.1
+
+
+      regenerated, FIXED
+
+
+      814
+
+
+      regenerated, BROKE
+
+
+      277
+
+
+      net +537 , damage 21\%'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS7
+  - id: S33
+    title: A.8 Routed hybrids and oracle ceilings
+    text: 'Because the two memory systems fail on different questions, a per-question
+      oracle that always chooses
+
+
+      the better arm reaches 69.3\% against OPSD’s 59.9\% at age 0 ; this is the prize
+      the negative
+
+
+      routing signals of §4.4 could not claim. Table 11 shows the practical
+
+
+      routed hybrids we ran fall well short of it. Routing stable facts to a LoRA
+      and volatile facts to a
+
+
+      text arm never beats the best single non-oracle text method (MemOS at 46.1\%
+      pooled), because the
+
+
+      LoRA loses to retrieval even on the stable slice it is handed, and a ground-truth
+      stability oracle
+
+
+      for the route does not rescue it. The LLM router is a high-recall, low-precision
+      volatile detector
+
+
+      (agreement with the ground-truth route 71.6\% , volatile recall 99.6\% ), so
+      it over-routes to
+
+
+      the text arm. This is why the main text pursues verification (which observes
+      the produced answer)
+
+
+      rather than query-side routing.
+
+
+      Table 11: Routed hybrids (HaluMem-Long, pooled n{=}4428 ), Correct%. %LoRA is
+      the share of
+
+
+      questions answered by the weight arm. No routed hybrid beats plain MemOS ( 46.1\%
+      ); the oracle
+
+
+      ceiling is far above all of them.
+
+
+      routed variant
+
+
+      route
+
+
+      Correct%
+
+
+      %LoRA
+
+
+      full-LoRA r64 + extraction
+
+
+      LLM route
+
+
+      46.2
+
+
+      18.8
+
+
+      full-LoRA r64 + extraction
+
+
+      GT route
+
+
+      46.0
+
+
+      48.3
+
+
+      stable-LoRA + extraction
+
+
+      GT route
+
+
+      43.5
+
+
+      48.3
+
+
+      stable-LoRA + MemOS
+
+
+      GT route
+
+
+      41.2
+
+
+      48.3
+
+
+      oracle (any arm correct, age 0 )
+
+
+      —
+
+
+      69.3
+
+
+      —'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS8
+  - id: S34
+    title: A.9 Retrieval recency is a binary cliff, not a gradient
+    text: 'A natural hypothesis is that retrieval accuracy degrades gracefully with
+      how stale the fetched fact
+
+
+      is. It does not. Once question age and category are controlled and Memory Boundary
+      is excluded, the
+
+
+      graded session-distance correlation is negligible for all three paradigms
+
+
+      ( |r|\leq 0.10 ; the pooled correlation has an inverted sign purely from age
+      and boundary confounds,
+
+
+      so we do not report it). The real effect is binary: whether any retrieved fact
+      comes from
+
+
+      the current session. Table 12 shows this separates the paradigms cleanly:
+
+
+      extracted memory collapses to 3\% without a current-session fact (near-definitional,
+      since it
+
+
+      only sees the current session), OPSD gains +21 points, and MemOS is nearly flat
+      at +3 points.
+
+
+      That flatness is exactly why MemOS overtakes weight memory at high age. The
+      only graded signal that
+
+
+      survives is recency variance (a wider spread of retrieved-fact ages predicts
+      worse accuracy
+
+
+      by -0.07 to -0.10 ), a topic-drift/interference signature too weak to route
+      on. These are
+
+
+      working-note numbers (recency builder over the retrieval logs) and support the
+      retrieval-is-flat
+
+
+      reading of §4.3.
+
+
+      Table 12: Accuracy conditioned on whether any retrieved fact is from the current
+      session
+
+
+      (within-age, non-boundary, n{=}3378 ), Correct fraction.
+
+
+      method
+
+
+      current-session fact
+
+
+      no current-session fact
+
+
+      \Delta
+
+
+      Extracted (dump)
+
+
+      0.419
+
+
+      0.032
+
+
+      +0.387
+
+
+      OPSD (weight)
+
+
+      0.452
+
+
+      0.245
+
+
+      +0.207
+
+
+      MemOS (retrieval)
+
+
+      0.331
+
+
+      0.300
+
+
+      +0.031'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS9
+  - id: S35
+    title: A.10 Confidence signals for routing
+    text: '§4.4 reports that confidence in the generated answer is not a usable global
+      routing
+
+
+      signal. This subsection gives the detail. Self-consistency (agreement across
+      K{=}5 samples) is a
+
+
+      weak, category-dependent correctness signal that inverts on Memory Boundary:
+      boundary
+
+
+      accuracy rises with consistency up to the 95 – 99\% bin ( 0.971 ) then collapses
+      to 0.404 at
+
+
+      perfect consistency, because a deterministic wrong value (a middle name grabbed
+      from the surname)
+
+
+      repeats perfectly while genuine abstentions vary in phrasing. Per-token confidence
+      is orthogonal to
+
+
+      self-consistency ( r{=}-0.02 ) and slightly stronger, but on boundary it is
+      largely an answer-length
+
+
+      proxy ( \mathrm{corr}(\text{length},\text{ptc\_mean}){=}0.65 ): a scoring penalty
+      on the first
+
+
+      token is diluted across a long abstention but dominates a one-word value. A
+      single global
+
+
+      correctness probe therefore averages two opposite confidence-to-correctness
+      mappings and lands near
+
+
+      chance (AUC 0.63 ). The signal only works once the boundary regime is separated.
+
+
+      The clean detector is a length-constant one. Teacher-forcing a fixed six-token
+      abstain string
+
+
+      (constant for every question, so length-confound-free by construction) and reading
+      its probability
+
+
+      gives an answerability detector with AUC 0.944 on the extraction baseline and,
+      critically, AUC
+
+
+      0.918 when scored under the OPSD weight adapter, confirming the gate reads the
+      model’s
+
+
+      parametric knowledge state, not merely context visibility. But this detector
+      predicts
+
+
+      answerability, not correctness: against the event that the model is wrong it
+      is at chance
+
+
+      ( 0.516 ), and margin_lp/minp confidence features are actively anti-predictive.
+
+
+      Routing on it yields a single operating point that gains only +1.0 point over
+      OPSD at age 0 and
+
+
+      turns net-negative pooled over ages, because once OPSD forgets the threshold
+      degenerates to
+
+
+      "always route to text." Table 13 collects the AUCs. This is the evidence base
+      for
+
+
+      the four negative signals of §4.4 and for why VtR verifies the produced answer
+      instead.
+
+
+      Table 13: Confidence-signal AUCs. The fixed-candidate abstain probe detects
+      answerability well and
+
+
+      transfers to weight memory, but no signal predicts correctness. Extraction-baseline
+      numbers from
+
+
+      the confidence-calibration note; OPSD transfer from the fixed-candidate note
+
+
+      signal / target
+
+
+      all
+
+
+      non-boundary
+
+
+      boundary
+
+
+      self-consistency \rightarrow correct
+
+
+      0.606
+
+
+      0.631
+
+
+      0.391 (inverts)
+
+
+      per-token conf. \rightarrow correct
+
+
+      0.628
+
+
+      0.855
+
+
+      0.931
+
+
+      per-token conf., age- 0 only
+
+
+      0.672
+
+
+      0.738
+
+
+      0.870
+
+
+      p_{\text{abs}} (fixed str.) \rightarrow answerable, extraction
+
+
+      0.944
+
+
+      —
+
+
+      —
+
+
+      p_{\text{abs}} under OPSD adapter \rightarrow answerable
+
+
+      0.918
+
+
+      —
+
+
+      —
+
+
+      p_{\text{abs}} \rightarrow OPSD wrong (correctness)
+
+
+      0.516
+
+
+      —
+
+
+      —'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS10
+  - id: S36
+    title: A.11 Weak categories are partly measuring the rubric
+    text: 'Dynamic Update and Multi-hop Inference are our two smallest and lowest-scoring
+      categories, and much
+
+
+      of that score reflects the evaluation rubric rather than the memory systems.
+      On the 173 age- 0
+
+
+      questions in these two categories, 97 (56%) are failed by all five methods including
+
+
+      full context, which sees the entire dialogue, so retrieval cannot be the dominant
+      cause.
+
+
+      Table 14 buckets those 97 universal failures: only about half are genuine content
+
+
+      errors, while 34\% have a gold answer not fully recoverable from the evidence
+      the dataset itself
+
+
+      cites (Multi-hop golds are abstractive one-line summaries; only 48\% are fully
+      reconstructible
+
+
+      from the cited evidence) and 11\% are cases where a method stated the gold verbatim
+      and was still
+
+
+      scored wrong. Verbosity is punished: hallucination-judged answers carry a median
+      of 28 content
+
+
+      words against a 4 -word median gold, and 14.4\% of all hallucination verdicts
+      contain at least
+
+
+      80\% of the gold content plus extra true-but-unasked detail. Even the per-question
+      oracle reaches
+
+
+      only 0.48 / 0.39 here versus 0.74 – 0.98 elsewhere. The honest reading is that
+      roughly 45\%
+
+
+      of all-method failures in these categories are rubric or gold artifacts, so
+      the 0.24 – 0.30
+
+
+      numbers should be read against an achievable ceiling of 0.39 – 0.48 , not as
+      a system failure.
+
+
+      This rubric artifact is the reason we do not tune the router on these categories.
+
+
+      Table 14: The 97 age- 0 Dynamic Update + Multi-hop questions failed by all five
+      methods,
+
+
+      bucketed by cause. Nearly half are gold or rubric artifacts rather than system
+      defects.
+
+
+      bucket
+
+
+      n
+
+
+      share
+
+
+      Genuine content error (all methods wrong differently)
+
+
+      51
+
+
+      53%
+
+
+      Under-specified gold (not recoverable from cited evidence)
+
+
+      33
+
+
+      34%
+
+
+      Judge strictness (gold stated verbatim, still marked wrong)
+
+
+      11
+
+
+      11%
+
+
+      Universal abstention (date-scoping)
+
+
+      2
+
+
+      2%'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS11
+  - id: S37
+    title: A.12 Representation dominates age on HaluMem-Medium
+    text: 'On HaluMem-Medium, where each user’s full history ( \sim 160k tokens) still
+      fits the context
+
+
+      window, the representation of memory matters far more than question age. Answering
+      the same
+
+
+      cumulative questions from ground-truth points, extracted memory, and raw dialogue
+      gives
+
+
+      63.7\%>57.6\%>54.2\% overall, with accuracy nearly flat across age in every
+      condition (no
+
+
+      long-context decay at this scale). The extraction-over-dialogue win is entirely
+      a Memory Boundary
+
+
+      effect (dialogue 46.6\% vs extraction 72.6\% ): a clean extracted list lets
+      the reader say
+
+
+      "unknown," whereas a raw transcript invites a hallucinated answer, and on every
+      other category
+
+
+      extraction slightly loses to raw dialogue because extraction drops or fragments
+      detail. This
+
+
+      localizes where compression helps (abstention) and where it hurts (fine detail),
+      and it is why the
+
+
+      main results use the longer HaluMem-Long, where the context wall actually bites.
+      from a cumulative-representation probe ( 8 users, 8630 questions/condition)'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS12
+  - id: S38
+    title: 'A.13 RouterMem-Mini: volatile facts are the hard axis'
+    text: 'To probe volatile-versus-stable memory more directly than HaluMem allows,
+      we built RouterMem-Mini,
+
+
+      a small generator ( 8 users \times 20 sessions) with an enriched volatile-fact
+      axis
+
+
+      ( 173 of 520 questions typed volatile through explicit update chains) and genuinely
+      unanswerable
+
+
+      Memory Boundary questions. The round-2 evaluation confirms the split that motivates
+      routing: text
+
+
+      methods drop from 66 – 69\% on stable facts to 31\% on volatile facts, and the
+      weight memory
+
+
+      drops from 29 – 31\% to 8\% . Improved third-person minimal-span augmentation
+      did not lift the
+
+
+      weight memory ( 22 – 23\% overall, r{=}100\approx r{=}200 ), which holds only
+      on Memory Boundary
+
+
+      abstention ( 92 – 94\% ), confirming that the roughly 20\% weight-memory ceiling
+      on this data is a
+
+
+      weight-memory limit and not an augmentation-quality artifact. This corroborates
+      the volatile-facts
+
+
+      finding of §4.3 on an independently generated benchmark.'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS13
+  - id: S39
+    title: A.14 Where each memory system wins, qualitatively
+    text: 'The one robust place text memory beats weight memory is absence. Analyzing
+      the disjoint wins at
+
+
+      age 0 , the only category where either MemOS or extracted memory beats OPSD
+      net is Memory Boundary:
+
+
+      of 120 MemOS-only wins, 47 are boundary questions where OPSD confabulates a
+      value (its boundary
+
+
+      omission rate is 0.000 , so it never abstains, it invents), and the clearest
+      sub-pattern is the
+
+
+      "precise unrecorded attribute" question (a salary, an exact weight, a film title
+      the dataset never
+
+
+      recorded) where a text system reads its list, finds no such field, and reports
+      the absence, while
+
+
+      OPSD produces a concrete number, inconsistently across ages for the same question.
+      The remaining
+
+
+      non-boundary "wins" are mostly not a text-memory capability: about 18\% are
+      OPSD over-answering
+
+
+      artifacts (it contained the gold but added extra true detail and was scored
+      wrong) and a majority
+
+
+      are lenient passes where the text answer contained under half the gold content.
+      We include this
+
+
+      because it is the honest mechanism behind the one category OPSD loses in §4.2
+      and
+
+
+      §4.3: inspectability, not knowledge. We also flag a judge inconsistency found
+      here,
+
+
+      where roughly 20\% of OPSD’s "hallucination" verdicts on boundary questions
+      were correct
+
+
+      abstentions scored wrong while a near-identical text abstention was scored correct,
+      so the stated
+
+
+      OPSD fabrication rate is inflated by about a fifth.'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS14
+  - id: S40
+    title: 'A.15 LoCoMo second benchmark: full per-category breakdown'
+    text: 'Table 15 gives the per-category accuracy behind the overall comparison
+      in
+
+
+      Figure 2. We port LoCoMo and use
+
+
+      its standard protocol (all questions asked once after the full conversation)
+      over LoCoMo’s five
+
+
+      categories, mapping its adversarial category to abstention (the answer is not
+      in the conversation).
+
+
+      Weight memory is the pooled variant (all sessions distilled into a single adapter,
+      since there is no
+
+
+      age axis). OPSD tracks extracted text memory across every content category and
+      edges it overall
+
+
+      ( 46.9 vs 46.4 ); both, like all paradigms, fail on adversarial (unanswerable)
+      questions, which
+
+
+      verify-then-regenerate repairs ( 73.1 ) to take the overall best ( 60.4 ). This
+      mirrors the HaluMem
+
+
+      result—weight memory competitive with text on content, the router winning through
+      recovered
+
+
+      abstention—on an independently-constructed benchmark.
+
+
+      Table 15: LoCoMo end-of-conversation accuracy (Correct%) by question category
+      (Qwen3.5-9B,
+
+
+      Claude-Sonnet judge, 1{,}586 questions). Best per column in bold.
+
+
+      Method
+
+
+      Single-hop
+
+
+      Temporal
+
+
+      Multi-hop
+
+
+      Open-dom.
+
+
+      Adversarial
+
+
+      Overall
+
+
+      Raw dialogue (full-context)
+
+
+      74.7
+
+
+      7.2
+
+
+      30.1
+
+
+      31.2
+
+
+      2.5
+
+
+      39.1
+
+
+      Extracted (text)
+
+
+      69.3
+
+
+      61.7
+
+
+      33.3
+
+
+      32.3
+
+
+      3.4
+
+
+      46.4
+
+
+      MemOS (retrieval)
+
+
+      46.1
+
+
+      40.2
+
+
+      18.8
+
+
+      31.2
+
+
+      4.7
+
+
+      31.3
+
+
+      SFT (weight)
+
+
+      23.7
+
+
+      10.3
+
+
+      13.1
+
+
+      14.6
+
+
+      11.7
+
+
+      16.9
+
+
+      OPSD (weight)
+
+
+      70.2
+
+
+      61.3
+
+
+      33.5
+
+
+      25.0
+
+
+      10.6
+
+
+      46.9
+
+
+      VtR (weight + text)
+
+
+      69.2
+
+
+      57.4
+
+
+      28.6
+
+
+      21.1
+
+
+      73.1
+
+
+      60.4'
+    location: https://arxiv.org/html/2611.05636v1#A1.SS15
+  format: html
+  coverage: full_text
+  source_url: https://arxiv.org/html/2611.05636v1
+  attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.05636v1
+    status: success
+    reason: extracted
+  text_sha256: 07af793b33e9ba54c015bffb7756d64d92b759889bf792ae77bc42021147788a
+  total_chars: 69158
+  limitations:
+  - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  extraction_scope: complete extracted document text including available references
+  back_matter_sections:
+  - S25
+  - S26
+  - S27
+  - S28
+  - S29
+  - S30
+  - S31
+  - S32
+  - S33
+  - S34
+  - S35
+  - S36
+  - S37
+  - S38
+  - S39
+  - S40
+  http:
+    url: https://arxiv.org/html/2611.05636v1
+    requested_url: https://arxiv.org/html/2611.05636v1
+    content_type: text/html
+    fetched_at: '2026-12-14T15:34:18.431473+00:00'
+    sha256: ae9368771053c723575fb0a2c1702733e463024e87f247eb1a39b27342931927
+responses:
+- url: https://arxiv.org/abs/2611.05636v1
+  requested_url: https://arxiv.org/abs/2611.05636v1
+  content_type: text/html
+  fetched_at: '2026-12-14T15:34:13.105387+00:00'
+  status: 200
+  redirects: []
+  sha256: a46ceb703ec05c40b2e9fe0c11b9dd9085fdb9c522bc5f18600da9aec33f925e
+- url: https://arxiv.org/html/2611.05636v1
+  requested_url: https://arxiv.org/html/2611.05636v1
+  content_type: text/html
+  fetched_at: '2026-12-14T15:34:18.431473+00:00'
+  status: 200
+  redirects: []
+  sha256: ae9368771053c723575fb0a2c1702733e463024e87f247eb1a39b27342931927
+captured_at: '2026-12-14T15:34:42.135914+00:00'

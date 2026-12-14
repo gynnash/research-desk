@@ -1,0 +1,137 @@
+binding: 084003daf126f507be256a1caf6220e9717ecab9157e543bff1d51114382a45b
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"We
+    call this information decision-critical when changing its value changes the correct
+    next action while the task and current observation remain fixed.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"DC-Bench
+    contains 800 trajectory pairs from 420 tasks across eight domains spanning web,
+    desktop, mobile, and tool-use settings.\n\nWithin each pair, the two trajectories
+    differ only in one earlier observation or action outcome; they have the same task,
+    current observation, and available actions, but require different next actions.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"To
+    evaluate retention of task-relevant information, the instruction must give the
+    agent a reason to remember the information when it encounters it.","verdict":"supported"},{"evidence_id":"A19","quote":"To
+    test memory retention, we require the decision-critical information to be available
+    in earlier parts of the trajectory but absent from the current observation.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"A
+    program tracks facts such as the selected color and whether an offer code has
+    been applied. We compute the correct next-action label for each trajectory using
+    these recorded facts, the task requirements, and the programmed action rules.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Information
+    recoverability (L1) tests whether a fixed reader can recover the decision-critical
+    information from the method’s memory.\n\nDecision use (L2) tests whether this
+    memory supports correct action selection by a fixed policy.\n\nAt each level,
+    we report paired accuracy: a pair receives credit only when both responses are
+    correct, so the agent that always clicks “Payment” receives no L2 credit for the
+    kettle pair.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A27","quote":"Each
+    method builds its memory from the same recorded histories, without seeing the
+    L1 question. We use Qwen3.8-27B (Qwen Team, 2026) whenever a method needs an LLM
+    to create or update memory. The same model chooses the next action. At L1, a fixed
+    reader, Qwen3.5-9B (Qwen Team, 2026), receives the task and memory and answers
+    the recall question. At L2, the agent receives the task, rules, memory, and current
+    observation, without the L1 question or answer. Both evaluations use the same
+    saved memory.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"We
+    compare DC-Ledger with 12 approaches to managing history: five rule-based history
+    retention methods, following Agent-S3 (Gonzalez-Pumariega et al., 2025), WebVoyager
+    (He et al., 2024), SteP (Sodhi et al., 2024), MindAct (Deng et al., 2023), and
+    the WebArena baseline (Zhou et al., 2023); three in-context memory methods, ReSum
+    (Wu et al., 2026b), ACON (Kang et al., 2026), and Magentic-One’s task ledger (Fourney
+    et al., 2024); and four external memory methods, BM25 retrieval (Robertson and
+    Zaragoza, 2009), dense retrieval (Reimers and Gurevych, 2019), an adapted MemGPT
+    configuration (Packer et al., 2024), and Mem0 (Chhikara et al., 2025).","verdict":"supported"},{"evidence_id":"A28","quote":"For
+    each pair, the agent writes a search query from the task and current observation,
+    without seeing either history or the L1 question. All four external-memory methods
+    use this query for both histories (Appendix D).","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A25","quote":"We
+    introduce the Decision-Critical Ledger (DC-Ledger), a training-free, in-context
+    memory compression method designed to preserve decision-critical information.","verdict":"supported"},{"evidence_id":"A25","quote":"DC-Ledger
+    maintains a ledger: a table of task information kept in the agent’s context.\n\nEach
+    row tracks a field, such as the selected product color or whether a discount was
+    applied.\n\nGiven the task, DC-Ledger reasons about how a field’s value could
+    affect a current or later decision.\n\nIt identifies the field as decision-critical
+    and retains it when it judges that changing the value would change the correct
+    action.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A25","quote":"Each
+    row records what the task requires, what has been observed, and how the observed
+    value affects the required action.\n\nDuring an update, DC-Ledger fills or revises
+    observed values and adds or refines fields when it identifies additional decision-critical
+    information.\n\nIf a decision-critical value has not been observed or the evidence
+    is ambiguous, the ledger records it as unresolved.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"In
+    addition to the ledger, DC-Ledger keeps a short event log and a raw tail.\n\nThe
+    event log records the action history behind ledger values, such as why a discount
+    application failed.\n\nThe raw tail preserves recent actions and their following
+    observations verbatim, retaining eight steps after each rewrite.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"Under
+    paired scoring, DC-Ledger reaches 64.6% at L1 and 37.5% at L2 (Table 2), exceeding
+    the strongest existing methods: MemGPT at L1 (57.5%) and Magentic-One at L2 (27.9%).
+    Full history remains higher overall (76.0% L1 and 41.7% L2). At L2, our method
+    leads the existing approaches on web, desktop, and mobile, but trails Magentic-One
+    on tool use (27.0% versus 32.0%).","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A31","quote":"At
+    L2, SteP answers 46.4% of histories correctly, compared with 66.4% for our method,
+    but their paired accuracies are 4.1% and 37.5%. In 79.2% of all pairs, SteP chooses
+    the same action for both histories and gets exactly one correct. Even with full
+    history, this occurs in 44.1% of pairs.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"We
+    therefore examine pairs where the reader answers both L1 questions correctly.
+    Among these pairs, the agent chooses at least one wrong action in 52.8% of cases
+    with full history and 59.4% with DC-Ledger. Information that the reader can recover
+    does not always lead to correct decisions. Because L1 and L2 use different models
+    and prompts, these outcomes do not isolate the cause of each error.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"A
+    task requires applying an offer code, but two attempts fail in history B. Our
+    memory records the failures, and the reader correctly answers that no code is
+    applied. At the later gift screen, the agent nevertheless proceeds to payment
+    in both histories instead of returning to the basket in B to apply the required
+    code.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A34","quote":"DC-Ledger
+    reaches 37.5% L2 accuracy with a median decision prompt of 5.7k tokens (Figure
+    2). Keeping recent raw steps reaches 18.9% at 6.6k tokens and needs about three
+    times as many tokens to achieve similar accuracy (38.1% at 17.6k).","verdict":"supported"},{"evidence_id":"A34","quote":"These
+    counts cover the decision prompt, excluding the cost of writing or searching memory.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A35","quote":"Beyond
+    20 steps, Agent-S3 retention and ReSum each reach only 2.9% L2 accuracy, and recent
+    steps within 6k tokens reach 0.6% (Figure 3). Full history and DC-Ledger maintain
+    34.3% and 33.7%, and Magentic-One and MemGPT degrade less, keeping 27.4% and 21.1%.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A37","quote":"To
+    examine which design choices contribute to these results, we evaluate variants
+    on 300 pairs from Railplan, Deskflow, and RetailDesk (Table 4). Rewriting memory
+    when it exceeds 4k tokens rather than after every step raises L2 accuracy from
+    11.7% to 27.7%. Raising the threshold to 6k and keeping eight raw steps raises
+    it to 35.0%; this comparison changes both settings, so it does not isolate their
+    effects.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A38","quote":"Adding
+    the event log raises L1 accuracy from 51.0% to 67.7%, while L2 changes from 35.0%
+    to 36.0%. Its main observed benefit is improved information recovery, reinforcing
+    Finding 2: better recovery need not produce a comparable improvement in decisions.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A39","quote":"Without
+    history, L2 paired accuracy is 0.0% across all 800 pairs, as expected when identical
+    current observations require different actions. Reducing each decision to five
+    options changes full-history accuracy from 41.7% to 41.0%, suggesting that the
+    number of available actions is not the main source of difficulty.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A40","quote":"To
+    assess usefulness during complete tasks, we also evaluate AppWorld (Trivedi et
+    al., 2024), using the same agent and a 4,000-token history budget for each method.
+    On the 142 tasks with completed evaluation runs for all methods, DC-Ledger achieves
+    66% task goal completion, compared with 67% for ReSum, 68% for MemGPT, and 59%
+    for truncated history.","verdict":"supported"},{"evidence_id":"A40","quote":"The
+    method is competitive on complete tasks, but this does not establish that DC-Bench
+    rankings predict task completion.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A47","quote":"The
+    AppWorld comparison covers 142 tasks for which all five methods finished their
+    evaluation runs; tasks with missing runs due to technical failures are excluded.
+    These exclusions may affect the reported comparison.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A42","quote":"DC-Bench
+    uses synthetic environments so that history differences can be controlled and
+    correct actions computed. Real applications have changing interfaces, noisy observations,
+    and tasks with less explicit requirements. The desktop, mobile, and tool-use domains
+    also follow staged workflows rather than unrestricted application use. Matching
+    the observation formats of established benchmarks does not reproduce their full
+    interaction complexity.","verdict":"supported"}]},{"claim_index":22,"verdict":"supported","evidence":[{"evidence_id":"A43","quote":"We
+    evaluate decisions after supplied histories rather than trajectories generated
+    by the evaluated agent. This makes comparisons between memory methods consistent,
+    but does not measure how memory affects exploration, subsequent observations,
+    or the accumulation of errors over a complete task.","verdict":"supported"}]},{"claim_index":23,"verdict":"supported","evidence":[{"evidence_id":"A44","quote":"All
+    memory-writing and action-selection results use one agent model. Other models
+    may preserve or use information differently, changing the method rankings. L1
+    also uses one reader model: information that this reader cannot recover may still
+    be present in memory. Because L1 and L2 use different models and tasks, their
+    score difference does not directly count failures to use remembered information.","verdict":"supported"}]},{"claim_index":24,"verdict":"supported","evidence":[{"evidence_id":"A45","quote":"Methods
+    process textual histories rather than interacting directly with browsers, operating
+    systems, or mobile applications. Tool calls and results are serialized as text
+    rather than supplied as native multi-turn API messages. Desktop and mobile histories
+    include element names alongside their screen-specific indices, which may make
+    earlier actions easier to interpret.","verdict":"supported"}]},{"claim_index":25,"verdict":"supported","evidence":[{"evidence_id":"A46","quote":"Correct
+    actions depend on disclosed environment conventions, including completing outstanding
+    requirements in order and taking the shortest route. These conventions make answers
+    unique, but another reasonable action can be marked incorrect if it violates them.
+    Automated checks, independent model reviews, and author inspection reduce label
+    and construction errors without ruling out every error.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0e3aeb7fbb956732016b200e29079087d0b8bac6f450f62465
+  usage:
+    input_tokens: 20230
+    output_tokens: 2963
+    total_tokens: 23193

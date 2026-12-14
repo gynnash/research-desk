@@ -1,0 +1,48 @@
+binding: 2ca47f0928336e58a3e0d569f06bf2357cb39fbf69e2ca852cb476fb70547b0f
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"A
+    larger context window gives an agent more material to read. The application still
+    needs to decide what to retain, who can reuse it, and how to handle updates.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"MemOS
+    Cloud organizes memory by type so these records can serve different purposes.
+    Event memories retain details such as when something happened; skills capture
+    reusable task steps. Facts and preferences provide context about the user.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"Through
+    Add Message , MemOS Cloud extracts memories from conversations, checks for duplicated
+    or conflicting information, and updates existing records when needed. You can
+    attach custom metadata, such as the source and environment, using info .","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"Search
+    Memory combines keyword and vector retrieval, ranks memories by relevance, and
+    removes duplicate results. Filters narrow the results by tags, time, Agent, or
+    custom metadata. Memory-type selection lets you include skills, while a result
+    limit controls how many memories are returned.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"If
+    you know which record needs changing, Update Memory lets you edit it by ID. With
+    natural-language feedback , a user can describe the new procedure, and MemOS locates
+    and updates the relevant memories.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"For
+    changing facts and preferences, our time-awareness mechanism maintains historical
+    versions and uses time cues in a query to distinguish current information from
+    earlier states.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"An
+    outdated procedure can be archived through the update API. Delete Memory supports
+    removing specific memories or clearing a user’s memories within the API key’s
+    project. Include any copies kept in application caches or summaries in your deletion
+    workflow.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"MemOS
+    Cloud’s isolation controls separate memory by project and user. Agent filters
+    narrow a user’s records to a particular Agent; enabling independent Agent memory
+    gives that Agent its own long-term memory across users and conversations.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Map
+    user_id values to authenticated users in your backend. A conversation_id influences
+    retrieval context and does not enforce access control.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"For
+    shared setup guides, our knowledge bases turn uploaded documents into searchable
+    memory that can be retrieved alongside user memory. A task can then combine the
+    team’s documented procedure with context from earlier interactions.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"In
+    supported agent hosts, MemOS Local Plugin stores memory in a local SQLite database
+    and connects capture and retrieval to the host’s task lifecycle.","verdict":"supported"},{"evidence_id":"A4","quote":"It
+    records conversations, tool calls, and feedback after a task, then supplies relevant
+    context before the next one.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"To
+    check this in your application, use three sessions: establish the procedure, have
+    an authorized agent apply it, then change it and ask again. Repeat the request
+    from a different project and after deletion. Inspect the retrieved memories and
+    the context passed to the model, alongside its answer, to spot stale instructions
+    or scope errors.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0cf922f3b3954ecd016b20112b785487d0bc3beec95a25cf78
+  usage:
+    input_tokens: 3194
+    output_tokens: 881
+    total_tokens: 4075

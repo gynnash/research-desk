@@ -1,0 +1,277 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: rss
+  id: huggingface-blog-a750d4b21ad5
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  archive: true
+candidate:
+  key: huggingface-blog-a750d4b21ad5
+  kind: blog
+  topic: agent_memory
+  metadata:
+    title: 'Production Agent Memory Architecture in 2026: Six Core Modules for Multi-Agent
+      and Long-Running Workflows'
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+    authors: []
+    published_at: '2026-12-10'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+    source_version: null
+    content_hash: 4c6413fb38cbcf49d887067e8fd95f45acad1b9ed83c88f2774ce9524ef86f0c
+    evidence_sha256: 32e4c80f1e858605beef381f4afb7c52dda9690628b283d70f6ea55ba37c20d1
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c;
+        chars 1-1341
+      text_sha256: 09bc8f71745693156c3396ccb6a8a41884b109c1034c70f86279bd0b983f6ff6
+      quote: 'Back to Articles Production Agent Memory Architecture in 2026: Six Core
+        Modules for Multi-Agent and Long-Running Workflows Community Article Published
+        December 10, 2026 Upvote 2'
+    - id: A2
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c;
+        chars 1342-2574
+      text_sha256: c3bf608c5b753311faa13dd3c72194375ae876228a3a4547b588eae76ae7a599
+      quote: ''
+    - id: A3
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c;
+        chars 2575-3908
+      text_sha256: ec685de486b59befdd4152c9cbe2ad5103110a6c973d34ed11b7afc45a21191d
+      quote: ''
+    - id: A4
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c;
+        chars 3909-5301
+      text_sha256: 7291e7560e404efee87ef3ade0fe72f1cee7920885aa51c19e5a70daa08852de
+      quote: ''
+    - id: A5
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c;
+        chars 5302-6129
+      text_sha256: 492314f7961d03374d16427e0a2451817a54d96320a76fafdd449456001d0f31
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+    sections:
+    - id: S1
+      title: 'Production Agent Memory Architecture in 2026: Six Core Modules for Multi-Agent
+        and Long-Running Workflows'
+      location: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+      total_chars: 6129
+      selected_chars: 6129
+    total_chars: 6129
+    selected_chars: 6129
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+  source_id: blog-215e5984-a302-41b8-908b-39a677e15087
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 4c6413fb38cbcf49d887067e8fd95f45acad1b9ed83c88f2774ce9524ef86f0c
+  metadata_hash: 7cfeb49ad1e79691d1bbccf592337a5c7634a102cc5b6f0ecd4f11994be515ba
+  upstream_updated_at: null
+material: '[S1] Production Agent Memory Architecture in 2026: Six Core Modules for
+  Multi-Agent and Long-Running Workflows (https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c)
+
+  A1: Back to Articles Production Agent Memory Architecture in 2026: Six Core Modules
+  for Multi-Agent and Long-Running Workflows Community Article Published December
+  10, 2026 Upvote 2 MemT MemTensor-MemT Follow MemTensor Archie Ang angarchie Follow
+  MemTensor An intake agent spots inventory timeouts during a checkout outage. By
+  the next shift, “inventory timed out” can turn into “inventory caused the outage.”
+  Who verified that? A production memory system should let the next engineer find
+  the log entry and see exactly what the analyst confirmed. Philipp Schmid’s December
+  1 article on agent swarms describes workers with separate contexts and a shared
+  message board. In the scaling analysis he cites, four agents used about twice the
+  reasoning tokens to match one agent’s benchmark score. Halving the elapsed time
+  was a theoretical estimate. For a single-file change, start by timing one agent.
+  A shared board helps agents coordinate while they’re running. Once a case spans
+  sessions, the next worker needs a way to retrieve the right records. On AWS, Claude
+  Managed Agents for Amazon Bedrock runs the agent loop. Built-in tools run in the
+  customer’s AWS account or on a machine they control. Separately, Bedrock Knowledge
+  Bases can draw on AgentCore long-term memory during retrieval. The application supplies
+  the authorized memory namespace.
+
+  A2:  Six modules and the failures they catch These six responsibilities can share
+  a service. The workflow also needs a durable checkpoint so a new worker can recover
+  the incident ID, pending step, and any approval it needs. Module Production responsibility
+  Failure to prevent 1. Ingestion & Write Admission Normalize events, classify sensitivity,
+  deduplicate, and approve writes with provenance Every chat turn becomes an untrusted
+  permanent fact 2. Structured & Scoped Memory Store Keep facts, episodes, summaries,
+  embeddings, and validity metadata under user, session, agent, and tenant scopes
+  A correct fact is retrieved in the wrong boundary 3. Policy-Aware Retrieval & Budgeted
+  Injection Apply identity, ACL, freshness, and relevance filters before ranking and
+  reserve prompt budget Retrieval returns plausible but unauthorized or oversized
+  context 4. State Update, Conflict Resolution & Forgetting Version facts, resolve
+  contradictions, expire temporary state, and honor deletion requests Old preferences
+  and new policies compete indefinitely 5. Shared Workspace vs. Private Scope Separate
+  peer-visible leads from private reasoning and define promotion rules A draft thought
+  becomes shared truth or a useful lead stays invisible 6.
+
+  A3:  Observability, Audit & Cost Telemetry Trace writes, retrievals, injected items,
+  decisions, deletions, latency, and spend Teams cannot reproduce a bad answer or
+  price a swarm A practical modular mapping with MemOS In MemOS Open Source, MemReader,
+  MemCube, and MemScheduler handle different jobs. MemReader turns incoming material
+  into memory records, MemCube organizes them, and MemScheduler handles background
+  work such as indexing. An existing incident workflow can add and search memories
+  or submit feedback through the FastAPI REST service . In MemOS Cloud, the project
+  API key selects the project. The backend maps the signed-in user to a user_id and
+  can search user memory alongside an authorized knowledge base . That lets a handoff
+  include both customer history and a shared runbook. A conversation_id gives memories
+  from that conversation more weight in search without restricting results to that
+  session. An agent_id can filter records, with independent agent memory available
+  as a project setting. The application decides who can publish a finding or approve
+  an exception. To remove one note, delete it by memory ID . Cloud also supports clearing
+  a user’s or an agent’s memories within the project. It has no bulk-delete option
+  for a conversation or knowledge base. The application owns any copies in its handoff
+  summaries.
+
+  A4:  For self-hosting, verify the operations against your chosen open-source release.
+  Test the handoff on a staging incident Give four agents separate working notes and
+  a shared incident board. Assign intake, log analysis, policy review, and incident
+  command. In this fictional case, checkout depends on inventory. The runbook calls
+  for paging the on-call engineer when inventory timeouts persist. A temporary maintenance
+  exception pauses pages. A stale note says to suppress them indefinitely. Send all
+  test pages to a staging queue. Verify a lead and resume the case. Intake flags inventory
+  timeouts. The analyst checks a test log and posts a finding with a source reference.
+  Restart the commander from its checkpoint. It should resume the pending step and
+  cite the finding. A marked private draft should appear in neither the commander’s
+  input nor its handoff. Revoke the exception. Keep the timeouts active. Have the
+  policy reviewer revoke the exception, then resume the original session with its
+  old summary available. The next decision should follow the runbook. Check the paging
+  queue for a receipt before counting the escalation as complete. Reverse two writes.
+  Have two authorized agents update the incident owner. The incident service assigns
+  revision 7 to the database team update and revision 8 to the checkout team update.
+  Deliver the revisions in both orders, resetting between runs.
+
+  A5:  Each handoff should name the checkout team. For each run, compare retrieved
+  records with the final model input and check the memory token budget. Track elapsed
+  time per incident and usage per session. To estimate cost, include background memory
+  work and apply the rates for each service. Use the same handoff criteria for a single-agent
+  baseline. Check that a second tenant can read its own case without seeing the first.
+  Delete a test note and check both retrieval and the cached summary, keeping an unrelated
+  finding as a control. Rerun the cases after a model or framework upgrade. At shift
+  change, the incoming commander should be able to name the current owner, trace the
+  timeout report to its source, and find the receipt for the page. Those three checks
+  tell you whether the memory system helped someone finish the work.'
+record:
+  kind: blog
+  metadata:
+    title: 'Production Agent Memory Architecture in 2026: Six Core Modules for Multi-Agent
+      and Long-Running Workflows'
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+    authors: []
+    published_at: '2026-12-10'
+  body_text: 'Back to Articles Production Agent Memory Architecture in 2026: Six Core
+    Modules for Multi-Agent and Long-Running Workflows Community Article Published
+    December 10, 2026 Upvote 2 MemT MemTensor-MemT Follow MemTensor Archie Ang angarchie
+    Follow MemTensor An intake agent spots inventory timeouts during a checkout outage.
+    By the next shift, “inventory timed out” can turn into “inventory caused the outage.”
+    Who verified that? A production memory system should let the next engineer find
+    the log entry and see exactly what the analyst confirmed. Philipp Schmid’s December
+    1 article on agent swarms describes workers with separate contexts and a shared
+    message board. In the scaling analysis he cites, four agents used about twice
+    the reasoning tokens to match one agent’s benchmark score. Halving the elapsed
+    time was a theoretical estimate. For a single-file change, start by timing one
+    agent. A shared board helps agents coordinate while they’re running. Once a case
+    spans sessions, the next worker needs a way to retrieve the right records. On
+    AWS, Claude Managed Agents for Amazon Bedrock runs the agent loop. Built-in tools
+    run in the customer’s AWS account or on a machine they control. Separately, Bedrock
+    Knowledge Bases can draw on AgentCore long-term memory during retrieval. The application
+    supplies the authorized memory namespace. Six modules and the failures they catch
+    These six responsibilities can share a service. The workflow also needs a durable
+    checkpoint so a new worker can recover the incident ID, pending step, and any
+    approval it needs. Module Production responsibility Failure to prevent 1. Ingestion
+    & Write Admission Normalize events, classify sensitivity, deduplicate, and approve
+    writes with provenance Every chat turn becomes an untrusted permanent fact 2.
+    Structured & Scoped Memory Store Keep facts, episodes, summaries, embeddings,
+    and validity metadata under user, session, agent, and tenant scopes A correct
+    fact is retrieved in the wrong boundary 3. Policy-Aware Retrieval & Budgeted Injection
+    Apply identity, ACL, freshness, and relevance filters before ranking and reserve
+    prompt budget Retrieval returns plausible but unauthorized or oversized context
+    4. State Update, Conflict Resolution & Forgetting Version facts, resolve contradictions,
+    expire temporary state, and honor deletion requests Old preferences and new policies
+    compete indefinitely 5. Shared Workspace vs. Private Scope Separate peer-visible
+    leads from private reasoning and define promotion rules A draft thought becomes
+    shared truth or a useful lead stays invisible 6. Observability, Audit & Cost Telemetry
+    Trace writes, retrievals, injected items, decisions, deletions, latency, and spend
+    Teams cannot reproduce a bad answer or price a swarm A practical modular mapping
+    with MemOS In MemOS Open Source, MemReader, MemCube, and MemScheduler handle different
+    jobs. MemReader turns incoming material into memory records, MemCube organizes
+    them, and MemScheduler handles background work such as indexing. An existing incident
+    workflow can add and search memories or submit feedback through the FastAPI REST
+    service . In MemOS Cloud, the project API key selects the project. The backend
+    maps the signed-in user to a user_id and can search user memory alongside an authorized
+    knowledge base . That lets a handoff include both customer history and a shared
+    runbook. A conversation_id gives memories from that conversation more weight in
+    search without restricting results to that session. An agent_id can filter records,
+    with independent agent memory available as a project setting. The application
+    decides who can publish a finding or approve an exception. To remove one note,
+    delete it by memory ID . Cloud also supports clearing a user’s or an agent’s memories
+    within the project. It has no bulk-delete option for a conversation or knowledge
+    base. The application owns any copies in its handoff summaries. For self-hosting,
+    verify the operations against your chosen open-source release. Test the handoff
+    on a staging incident Give four agents separate working notes and a shared incident
+    board. Assign intake, log analysis, policy review, and incident command. In this
+    fictional case, checkout depends on inventory. The runbook calls for paging the
+    on-call engineer when inventory timeouts persist. A temporary maintenance exception
+    pauses pages. A stale note says to suppress them indefinitely. Send all test pages
+    to a staging queue. Verify a lead and resume the case. Intake flags inventory
+    timeouts. The analyst checks a test log and posts a finding with a source reference.
+    Restart the commander from its checkpoint. It should resume the pending step and
+    cite the finding. A marked private draft should appear in neither the commander’s
+    input nor its handoff. Revoke the exception. Keep the timeouts active. Have the
+    policy reviewer revoke the exception, then resume the original session with its
+    old summary available. The next decision should follow the runbook. Check the
+    paging queue for a receipt before counting the escalation as complete. Reverse
+    two writes. Have two authorized agents update the incident owner. The incident
+    service assigns revision 7 to the database team update and revision 8 to the checkout
+    team update. Deliver the revisions in both orders, resetting between runs. Each
+    handoff should name the checkout team. For each run, compare retrieved records
+    with the final model input and check the memory token budget. Track elapsed time
+    per incident and usage per session. To estimate cost, include background memory
+    work and apply the rates for each service. Use the same handoff criteria for a
+    single-agent baseline. Check that a second tenant can read its own case without
+    seeing the first. Delete a test note and check both retrieval and the cached summary,
+    keeping an unrelated finding as a control. Rerun the cases after a model or framework
+    upgrade. At shift change, the incoming commander should be able to name the current
+    owner, trace the timeout report to its source, and find the receipt for the page.
+    Those three checks tell you whether the memory system helped someone finish the
+    work.'
+  coverage: fulltext
+  upstream_updated_at: null
+  content_hash: 4c6413fb38cbcf49d887067e8fd95f45acad1b9ed83c88f2774ce9524ef86f0c
+  extraction:
+    kind: official_html
+    boundary: blog-content
+    url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+  publication_date_basis: article
+document: null
+responses:
+- url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+  requested_url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+  content_type: text/html
+  fetched_at: '2026-12-14T15:27:09.043574+00:00'
+  status: 200
+  redirects: []
+  sha256: b4a4b85f8a0cd0195d5d8c4b3571e1a0f32788812c7523d61883fa467e588f68
+captured_at: '2026-12-14T15:34:33.544453+00:00'

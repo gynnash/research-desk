@@ -1,0 +1,2855 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: agent_memory
+batch_id: agent_memory-20261214-0900
+status: partial
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-7f57e3575913
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: c85743222c2402a3020848b17ff1d1e1e8c3a15ba92204b82a4a4da8f8ae37a2
+    review_sha256: c6a1d60b706d7295b2d640c1b469ae5faf06e234dee07dde9362888fc67ec8f5
+    claims:
+    - kind: fact
+      text: EffiMem 采用离线训练与校准、在线规划与执行的流程：离线适配压缩表示并校准替换损失和服务成本模型，在线在记忆与上下文预算内联合选择历史表示及改写边界；历史观察槽位和周边交互保持完整，当前观察始终保留完整保真度。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: The framework follows an offline-to-online workflow. Offline, visual
+          adaptation prepares representations for different compression levels, after
+          which a fixed reader is used to calibrate replacement-loss and serving-cost
+          models. Online, these models jointly guide the selection of historical representations
+          and their rewrite boundary under memory and context budgets. Finally, an
+          in-place executor applies the selected modifications while preserving reusable
+          cached prefixes and sharing suffix reconstruction. Throughout this process,
+          historical observation slots and their surrounding interactions remain intact,
+          and the current observation is retained at full fidelity.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 历史观察的表示层级包括完整视觉加源文本（Full+T）、紧凑视觉特征加相同源文本（VISk+T）、纯源文本（Text）和来源占位符（PH）。各视觉层级共享源文本，以区分视觉保真度与文本可用性的影响；占位符仅保留来源身份，不保留观察载荷。
+      evidence_ids:
+      - A12
+      evidence:
+      - evidence_id: A12
+        quote: Each historical observation o_{i} , i<t , retains its original slot
+          and source identity, with representations ranging from full visual evidence
+          and source text (Full+T) to compact visual features with the same text (VISk+T),
+          source text alone (Text), and provenance placeholders (PH). Here, T_{i}
+          denotes available source-derived information, such as GUI text or extracted
+          document text. Sharing the same T_{i} across visual levels isolates visual
+          fidelity from text availability, while placeholders preserve source identity
+          without retaining the observation payload.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 压缩条件视觉适配在视觉编码器后部引入轻量 LoRA，冻结原始视觉权重、原生 merger 和语言解码器；训练时通过固定的因果分配器，在不同历史预算下混合采样完整图像、紧凑视觉特征、源文本及占位符，并加入完整历史样本。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: We introduce lightweight LoRA parameters \phi into late vision blocks,
+          while the original vision weights, native merger, and language decoder remain
+          frozen [9].
+      - evidence_id: A13
+        quote: A fixed causal allocator samples historical representation assignments
+          s across different memory budgets, combining full images, compact visual
+          features, source text, and placeholders. Full-history samples are also included
+          to maintain exposure to uncompressed observations.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: Qwen3-VL-8B 的适配配置为视觉块 23–26 上的 rank-16 LoRA，训练历史预算为 4K、8K、16K token，完整历史采样概率为
+        0.25。适配完成后，reader 检查点及表示接口固定，再校准损失预测器和服务成本模型，不进行在线参数更新。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: For Qwen3-VL-8B, we use rank-16 LoRA in vision blocks 23–26 and train
+          with history budgets of 4K, 8K, and 16K tokens, with a full-history sampling
+          probability of 0.25 .
+      - evidence_id: A14
+        quote: After adaptation, the reader checkpoint and representation interface
+          are fixed before calibrating replacement-loss predictors and serving-cost
+          profiles. This ensures that subsequent memory decisions are evaluated using
+          the same reader and representation interface, without online parameter updates.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者认为，表示压缩与更新时机不能分开优化：改写较早的观察可能使较长的缓存后缀失效，而一旦需要重建后缀，该范围内的其他改写可以共享重建成本。因此，保留更少历史
+        token 不必然意味着更低推理成本。
+      evidence_ids:
+      - A15
+      - A17
+      evidence:
+      - evidence_id: A15
+        quote: Selecting which observations to compress cannot be separated from deciding
+          when to update memory. Replacing an early observation may reduce retained
+          context but invalidate a long cached suffix, whereas changing later observations
+          may preserve more reusable context. Once a rewrite is necessary, however,
+          additional modifications within the affected suffix can share reconstruction.
+          EffiMem therefore evaluates memory fidelity and rewrite scope jointly.
+      - evidence_id: A17
+        quote: Retaining fewer historical tokens does not necessarily reduce inference
+          cost, since memory edits may invalidate cached context.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 规划区分两个硬预算：历史预算 B 包含占位符；完整输入上限 Lmax 还涵盖指令、受保护交互和当前完整观察，并预留生成容量。最早改写观察的位置只是潜在受影响槽位的起点，实际缓存复用边界仍取决于渲染后前缀的身份是否一致。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: where B bounds managed history, including placeholders, and L_{\max}
+          bounds the complete input, including instructions, protected interactions,
+          and the full current observation, with generation capacity reserved.
+      - evidence_id: A15
+        quote: This determines the first potentially affected history slot, while
+          the actual cache-reuse boundary depends on rendered prefix identities.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 替换损失通过固定 reader 上的离线干预获得：保持其余历史与参考轨迹不变，比较替换前后的参考输出损失。标签涉及当前决策及采样的后续参考决策，允许有符号损失差，因此既能表达信息丢失，也能表达移除冗余或干扰证据后的损失下降；未来参考信息仅用于离线监督。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: 'We estimate the downstream effect of changing a historical representation
+          through offline interventions on a fixed reader v . For slot i and candidate
+          r , we compare reference-output losses before and after replacement, holding
+          the remaining history and reference trajectory fixed:'
+      - evidence_id: A16
+        quote: where \mathcal{U}_{t} contains the affected current decision and sampled
+          later reference decisions, \ell_{v} is token-normalized reference loss,
+          and w_{t,u}\geq 0 with \sum_{u}w_{t,u}=1 . The signed difference captures
+          both detrimental and beneficial replacements, allowing compression to reduce
+          loss when redundant or distracting evidence is removed. Future reference
+          information is used only for offline supervision.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 替换损失预测器以已观察上下文、当前表示分配、候选特征及成本为条件，而非为每条观察赋予固定重要性。完整计划还可启用交互残差，以拟合多个条目同时替换时超出单项损失之和的联合影响；未启用时该项为零。
+      evidence_ids:
+      - A16
+      - A17
+      evidence:
+      - evidence_id: A16
+        quote: Because the value of an observation depends on evidence retained elsewhere,
+          a predictor \widehat{d}_{\psi} conditions on the observed context x_{t}
+          , current assignment S_{t} , and candidate features and costs.
+      - evidence_id: A17
+        quote: where the optional interaction residual \widehat{J}_{\omega} captures
+          joint effects beyond the sum of individual replacements. It is learned from
+          multi-entry intervention labels when enabled and set to zero otherwise,
+          with \widehat{D}_{t}(S_{t})=0 .
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 完整计划的服务成本不仅包含保留上下文的读取成本，还计入尚未支付的表示准备、传输、控制器开销，以及新增输入和共享后缀重建的 prefill。输出负载由此前调用估计，不使用未来任务信息；即使不改写历史，当前调用仍有处理和管理成本。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: where \widehat{C}_{t}^{\rm aux} accounts for unpaid representation
+          preparation, transfers, and controller overhead. The prefill term covers
+          newly appended input and shared suffix reconstruction, while the read term
+          approximates context-dependent decoding over K reference reads. The output-load
+          estimate \widehat{o}_{t} uses previous calls, and no future task information
+          enters online cost estimation. Even a feasible no-op incurs current-call
+          processing and management costs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 联合规划使用有界搜索：枚举候选最早改写位置，固定此前槽位，在可编辑后缀内以成本多样化 beam search 探索表示分配；最终候选通过实际处理器渲染，验证记忆约束和缓存身份。只要满足硬约束，不改写方案始终可选，质量—效率权重
+        λ 在开发数据上选择。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: where \lambda controls the quality–efficiency trade-off and is selected
+          on development data.
+      - evidence_id: A18
+        quote: The bounded solver enumerates candidate earliest rewrite positions
+          and searches over representation assignments within each editable suffix.
+          For a candidate boundary, earlier slots remain unchanged, and a cost-diversified
+          beam search explores feasible replacements. A feasible no-op, a low-cost
+          completion, and the prepared serial proposal are protected from ordinary
+          pruning. Finalists are rendered through the actual processor to verify memory
+          constraints and cache identities before selection. No-op remains available
+          whenever it satisfies the hard constraints.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 执行器在原历史槽位中一次性应用全部替换，保留观察顺序、过去动作、反馈和当前完整观察；复用首次缓存身份变化之前的前缀，仅重建一次受影响后缀。后续交互继续追加到已保留的表示分配上，且不改变
+        reader 原生 KV 格式。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: Once a memory plan is selected, EffiMem applies all replacements together
+          in their original history slots. The observation order, past actions, feedback,
+          and current full-fidelity observation remain unchanged. Rather than independently
+          reconstructing each modified entry, the executor preserves the prefix preceding
+          the first changed cache identity and rebuilds the affected suffix once.
+          Unchanged observations within this suffix share the same reconstruction.
+          The resulting memory assignment is retained, and subsequent interactions
+          are appended until another update is selected, without changing the reader’s
+          native KV format.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 作者将规划预测与实测效率分开：实际缓存复用还受前缀身份、块对齐、驻留和驱逐影响；运行时间包含表示准备、传输、控制器、工具和 reader 调用，包括不改写请求。缓存复用减少
+        prefill，并不消除依赖上下文的解码成本。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: Actual cache reuse depends on prefix identities, block alignment, residency,
+          and eviction, which may differ from the planner’s estimates.
+      - evidence_id: A19
+        quote: Reusing cached prefixes reduces prefill computation, but context-dependent
+          decoding costs remain [11].
+      - evidence_id: A19
+        quote: We separately report resident KV-cache occupancy, uncached input, and
+          complete task runtime under the specified stopping rule. Runtime includes
+          representation preparation, transfers, controller operations, tools, and
+          reader calls, including no-op requests.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 实验的跨任务评估每个基准使用 200 个开发样本。广泛的跨 reader 结果来自未适配 reader 的固定批次控制器 EffiMem-FB，而学习型控制器和视觉适配结果另行评估，不能将这些结果视为同一完整配置的联合收益。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: Cross-task evaluations use 200 development items per benchmark.
+      - evidence_id: A21
+        quote: The broad cross-reader evaluation uses EffiMem-FB, our unadapted-reader
+          fixed-batch controller; learned-controller and visual-adaptation results
+          are evaluated separately under their stated configurations.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: GUI 评测使用 AndroTMem-Bench 录制屏幕回放，以 first-finish 为主要完成指标，不是实时闭环评测。因此，回放中的行为差异只能说明记忆管理行为，不能直接证明真实交互环境中的因果成功。
+      evidence_ids:
+      - A21
+      - A32
+      evidence:
+      - evidence_id: A21
+        quote: AndroTMem-Bench uses recorded-screen replay, with first-finish as the
+          primary completion metric; it is not a live closed-loop evaluation.
+      - evidence_id: A32
+        quote: Because the benchmark replays recorded screens, these observations
+          characterize memory-management behavior rather than causal success in a
+          live environment.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，在 Qwen3-VL-8B 上，EffiMem-FB 将 AndroTMem-Bench 的 first-finish 完成率从完整历史的
+        7.5% 提高到 9.0%，未缓存计算量和执行时间分别降至 0.14 倍、0.13 倍；在 MMLongBench-Doc 上，准确率从 39.0%
+        变为 39.5%，驻留 KV 和执行时间分别为 0.73 倍、0.39 倍。表 2 的条件是每组 200 个开发样本、8K 文本表示阶梯，对照为仅图像完整历史，而非
+        Full+T。
+      evidence_ids:
+      - A25
+      - A22
+      evidence:
+      - evidence_id: A25
+        quote: As shown in Tab. 2, on AndroTMem-Bench with Qwen3-VL-8B, EffiMem-FB
+          achieves 9.0\% first-finish completion compared with 7.5\% for full history,
+          while reducing uncached computation to 0.14\times and execution time to
+          0.13\times that of full history. On MMLongBench-Doc, accuracy changes from
+          39.0\% to 39.5\% , with 0.73\times resident KV and 0.39\times execution
+          time.
+      - evidence_id: A22
+        quote: Each arm uses 200 development items and an 8K text ladder against image-only
+          full history (not Full+T).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 效率指标的口径需要区分：跨 reader 表中的 KV 是服务端缓存池实测驻留峰值，不是活跃 KV 或解析估计的提示词 KV；质量—记忆对比表中的
+        Mem 是每次调用的历史载荷 token 数，不是 KV 字节数。
+      evidence_ids:
+      - A23
+      - A24
+      evidence:
+      - evidence_id: A23
+        quote: KV is measured resident server-pool peak rather than active-KV or analytic
+          prompt-KV.
+      - evidence_id: A24
+        quote: Mem denotes historical payload tokens/call, not KV bytes.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，固定 Qwen3-VL-8B reader 时，引入池化视觉层级并未改善 GUI 完成率：AndroTMem-Bench 上从 8K
+        文本控制器的 9.0% 变为 8.5%。驻留 KV 相对完整历史从 0.97 倍降至 0.71 倍，但执行时间从 0.13 倍升至 0.30 倍，体现了表示处理的额外成本。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: We first compare historical representation levels under a fixed Qwen3-VL-8B
+          reader. On AndroTMem-Bench, the 8K text-based controller achieves 9.0\%
+          first-finish completion, while introducing pooled visual levels yields 8.5\%
+          . The pooled setting reduces resident KV from 0.97\times to 0.71\times full
+          history, but increases execution time from 0.13\times to 0.30\times , reflecting
+          additional representation-processing costs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在匹配的压缩历史条件下，混合历史视觉适配将参考动作 NLL 从原 reader 的 0.437 降至 0.277，但没有提高 GUI 完成率。因此，该实验中的参考损失改善不能直接等同于任务成功率改善。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: We further examine compression-conditioned vision adaptation under
+          matched compressed histories. Mixed-history adaptation reduces reference-action
+          NLL from 0.437 for the original reader to 0.277 , but does not improve GUI
+          completion. These results distinguish the quality of compressed representations
+          from their downstream task utility and serving cost.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在 AndroTMem-Bench 的匹配、未适配 reader 对照中，Learned Joint 相比串行规划，将每次调用的历史 token
+        从 4,740 降至 2,387，每任务未缓存计算从 57.2K 降至 37.8K token；两者 first-finish 完成率均为 8.5%。作者将额外效率归因于联合搜索表示分配与改写边界，而不是先固定表示再决定更新。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: Under the matched unadapted-reader comparison on AndroTMem-Bench, Learned
+          Joint reduces historical tokens from 4{,}740 to 2{,}387 per call and uncached
+          work from 57.2 K to 37.8 K tokens per task relative to serial planning.
+          Both achieve 8.5\% first-finish completion. This comparison isolates the
+          additional efficiency achieved by searching over fidelity assignments and
+          rewrite boundaries together, rather than fixing the representation assignment
+          before the final update decision.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者的启发式对照不支持 EffiMem-FB 在质量—记忆上全面占优：AndroTMem-Bench 上 FIFO 为 10.0% 完成率、每调用
+        5,020 token，EffiMem-FB 为 9.0%、4,795 token；MMLongBench-Doc 上，相关性淘汰策略为 40.1%、2,652
+        token，EffiMem-FB 为 39.5%、2,989 token。作者据此认为，没有单一启发式始终占优。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: For example, on AndroTMem-Bench, FIFO achieves 10.0\% completion with
+          5{,}020 memory tokens per call, compared with 9.0\% and 4{,}795 for EffiMem-FB.
+          On MMLongBench-Doc, relevance-based retirement achieves 40.1\% with 2{,}652
+          tokens, compared with 39.5\% and 2{,}989 for EffiMem-FB. These differences
+          indicate that no single heuristic consistently dominates, motivating the
+          use of context-dependent replacement-loss estimates when constructing complete
+          memory plans.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 历史压缩收益可能伴随额外重建成本：作者报告 LongDocURL 的 8K 控制器将历史记忆减少 29.6%，但未缓存输入工作量增至完整历史的
+        1.23 倍。此外，4K/16K 与 8K 实验在不同作业中运行，作者明确不将其运行时间和驻留 KV 比值解释为受控的跨预算性能前沿。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: On LongDocURL, for example, the 8K controller reduces historical memory
+          by 29.6\% but requires 1.23\times uncached input work relative to full history.
+          This illustrates why execution-aware memory management must account for
+          cache reconstruction rather than retained tokens alone. The 4K/16K and 8K
+          budget experiments were executed in different jobs, so their measured runtime
+          and resident-KV ratios are not interpreted as a controlled cross-budget
+          performance frontier.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 补充的紧凑视觉记忆实验冻结 reader，为每个退役页面的 16 个池化 token 训练残差压缩器 k16R，并在查询时恢复一个原生页面。在
+        SlideVQA 上，ColQwen2-plus-k16R 的精确匹配率为 59.9%，完整视觉历史为 53.1%；驻留 KV 降至 0.30 倍，但端到端时间升至
+        1.26 倍，因此 KV 节省并未转化为加速。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: With the reader frozen, we additionally train a residual compressor
+          (k16R) for the 16 pooled tokens of each retired page and restore one retired
+          page at query time (Fig. 3(b), Tabs. S4 and S5).
+      - evidence_id: A29
+        quote: On SlideVQA [24], the ColQwen2-plus-k16R configuration achieves 59.9\%
+          exact match versus 53.1\% for full visual history, using 0.30\times resident
+          KV but 1.26\times end-to-end time.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      text: 从所述机制看，EffiMem 的核心是原交互序列内的多模态历史压缩、表示分配与缓存感知上下文改写，而不是将历史移入独立检索库再召回。其记忆保留方式强调原槽位、交互顺序和可复用前缀；这一判断仅针对文中描述的核心执行路径。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: Once a memory plan is selected, EffiMem applies all replacements together
+          in their original history slots. The observation order, past actions, feedback,
+          and current full-fidelity observation remain unchanged. Rather than independently
+          reconstructing each modified entry, the executor preserves the prefix preceding
+          the first changed cache identity and rebuilds the affected suffix once.
+          Unchanged observations within this suffix share the same reconstruction.
+          The resulting memory assignment is retained, and subsequent interactions
+          are appended until another update is selected, without changing the reader’s
+          native KV format.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-6405a720-92b3-4cdc-8b29-b33583cc0906
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/arxiv-7f57e3575913/report.md
+  report_sha256: a7beddb36a55246e64eecd80614965961a21b0366ea8c2d1f7bdde8956b07532
+  finished_at: '2026-12-14T15:38:02.894082+00:00'
+  production_accepted: false
+- key: langchain-d1c642d093a0
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 09aeb3266d110d663f17609fdbe4469fb22a94bafadd57a61c087662a5e4ea2b
+    review_sha256: d08c783db004bb23f711f08b85c8b698e4946a47f7f54fc7c1546c44384c3998
+    claims:
+    - kind: author_claim
+      text: 作者把智能体记忆定义为随时间获得的信息，其核心作用是将一个会话中学到的内容保存下来，在后续会话中使用。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: 'Memory for agents actually works a lot like memory for humans: it''s
+          just information learned over time. In the same way that people learn from
+          experience and draw on it the next time something similar comes up, an agent
+          can save what it learns in one session and use it in the next.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者认为，记忆管理的难点不在于存储，而在于随着记忆增长，决定保留什么，并清理过时或相互矛盾的条目；文件被推荐为一种便于模型读写、人类审阅与审计的载体。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: Storing memory is the easy part, since the data structure is usually
+          as simple as a file. Files are great because models are very effective at
+          reading and editing files, and the format is easy for humans to review and
+          audit. The hard part is keeping memory useful as it grows, which means deciding
+          what's worth keeping and cleaning up entries that go stale or contradict
+          each other.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将 dreaming 描述为一种定时后台维护机制：读取智能体近期执行轨迹，在下一次运行前更新记忆。文中的 GTM Agent 每周运行一次作业，压缩每位销售代表的写作风格笔记。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: One way to manage this is dreaming , a scheduled background run that
+          reads the agent's recent traces and updates its memory before the next run.
+          GTM Agent's version of this is a weekly job that compacts each rep's style
+          notes.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者描述，Deep Agents 将记忆保存为虚拟文件系统中的文件，智能体在工作过程中读取和编辑这些文件。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: In Deep Agents, memory is stored as files in a virtual filesystem that
+          the agent reads and edits as it works.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: Deep Agents 的记忆按作用域区分：用户级记忆保存个人偏好并与其他用户隔离；智能体级记忆跨用户共享；组织级记忆可在智能体之间共享，且通常只读。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: User-scoped memory holds an individual's preferences, like how they
+          want a report formatted, and stays isolated to them. Agent-scoped memory
+          is shared across every user, so the agent builds up knowledge about its
+          own work with each conversation. Organization-scoped memory , such as company
+          policies, is typically read-only and can be shared across agents.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者描述，Deep Agents 支持两种记忆加载路径：预先放入系统提示，或通过虚拟文件系统按需渐进加载。
+      evidence_ids:
+      - A20
+      evidence:
+      - evidence_id: A20
+        quote: Deep Agents treats memory as first-class and supports loading memory
+          up front in the system prompt, or via progressive disclosure through the
+          virtual filesystem .
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在上下文管理方面，Deep Agents 在线程接近上下文上限时进行摘要，并把大型工具输入、输出卸载到文件系统，供智能体按需读回。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: 'Deep Agents manages this with two strategies : Summarization when
+          a thread approaches the context limit Context offloading of large tool inputs/outputs
+          to the filesystem, which the agent can read back on demand'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      text: 我们的区分是：本文的线程摘要与工具结果卸载主要解决当前上下文的容量问题，而记忆解决跨会话复用已学信息的问题；二者可以共同使用文件系统，但不应仅因存储载体相同就视为同一机制。
+      evidence_ids:
+      - A18
+      - A11
+      - A19
+      evidence:
+      - evidence_id: A18
+        quote: 'Deep Agents manages this with two strategies : Summarization when
+          a thread approaches the context limit Context offloading of large tool inputs/outputs
+          to the filesystem, which the agent can read back on demand'
+      - evidence_id: A11
+        quote: In the same way that people learn from experience and draw on it the
+          next time something similar comes up, an agent can save what it learns in
+          one session and use it in the next.
+      - evidence_id: A19
+        quote: In Deep Agents, memory is stored as files in a virtual filesystem that
+          the agent reads and edits as it works.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者描述的渐进披露并非启动时装入所有资源：技能先暴露名称和描述，任务匹配后才读取完整流程；工具则先隐藏完整 schema，待模型搜索所需工具后再提供。文件系统支持按需列举、搜索和读取技能及卸载的工具结果。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: The agent reads each skill's name and description at startup, then
+          reads the full workflow only when a task matches it. Tool search does the
+          same for tools, holding back tool schemas until the model searches for the
+          one it needs. The filesystem scales this approach, since skills and offloaded
+          tool results live as files the agent can list, search, and read on demand.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者描述，Managed Agents 根据每次运行的调用者身份，提供由 Context Hub 支撑的持久记忆，并将团队共享的智能体记忆与个人用户记忆分成两个独立层。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: 'Because the runtime knows who is calling on every run, Managed Agents
+          lets you opt into durable, Context Hub -backed memory across two independent
+          layers: Agent memory for team-wide conventions everyone benefits from User
+          memory scoped to each user so personal preferences never bleed across teammates'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者提出，可把用户记忆与每晚定时任务结合，针对每个人近期的执行轨迹运行 dreaming，从既往交互中学习；这里描述的是一种可配置的维护方式。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: Pair user memory with a nightly schedule and your agent can run dreaming
+          over each person's recent traces to learn from previous interactions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 跨界面的连续工作依赖于界面之外的持久状态：作者要求状态与客户端独立，使活动能够在一个界面开始、在另一个界面继续。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: So the agent's state needs to live outside all of these surfaces to
+          enable an activity to begin in one place and continue in another. This presents
+          architectural challenges (keeping the persistent state completely independent
+          from the client), which we address in the infrastructure section below.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者描述，Agent Server 将运行进度与待审批事项保存到进程之外；机器故障后可从最后保存的步骤恢复，而不是从头执行，并为持续失败的运行限制重试次数。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: It saves the agent's progress and any pending approvals outside the
+          running process, so work survives crashes and redeploys. If the machine
+          running the agent goes down, another one picks up the work from the last
+          saved step instead of starting over, and retries are capped so a run that
+          keeps failing does not loop forever.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，持久智能体的评测不能只检查最终回复：看似合格的答案可能掩盖多余工具调用或高风险捷径，因此需要评估中间步骤与多轮执行路径；此外，记忆和技能的更新会使同一请求在代码未变时也产生不同行为。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: 'First, checking only the final reply misses most of what an agent
+          does: an agent can still produce an acceptable answer after burning through
+          unnecessary tool calls or taking a risky shortcut, so you need to evaluate
+          the path it took across intermediate steps and multiple turns. Second, because
+          a persistent agent updates its memory and skills over time, the same request
+          can produce different behavior even without new code changes.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议结合离线回归与在线评估：将生产轨迹、尤其失败轨迹保存为可复用测试集，在提示、技能或代码变化后重跑；在线则持续评价实际轨迹和多轮对话，并按用户、界面或环境分析质量、成本与漂移。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: Offline evals (before you ship). Save production traces, especially
+          failures, as reusable test cases in a dataset . Whenever you change prompts,
+          skills, or code, run the agent against that dataset to verify the fix works
+          and did not break anything that used to pass. Online evals (in production).
+          Automated evaluators continuously score live traces and multi-turn conversations
+          as they happen, with metadata tags letting you slice quality and cost by
+          user, surface, or environment so you catch drift as soon as it starts.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将延迟结果关联到执行轨迹作为观察闭环的一部分：用户反馈、编辑后的邮件草稿、合并的拉取请求即使数日后才出现，也可以附加到相关轨迹上。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: LangSmith traces every run across the agent and its subagents, and
+          lets you attach delayed outcomes, like user feedback, an edited email draft,
+          or a merged pull request, even when they arrive days later.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-1e7e2436-55d4-4a29-b353-e06ff9a01258
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/langchain-d1c642d093a0/report.md
+  report_sha256: 05cb9e4f2463817ca30ae13c2f20d989de3acf5d7a425e4685b342ca15e78f19
+  finished_at: '2026-12-14T15:39:34.132990+00:00'
+  production_accepted: false
+- key: arxiv-ff342c373dca
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 038057de49f4f6566471d4dcafd8e50a2f28ef54a72c3839a2a03a80aaca9775
+    review_sha256: 6aa03919379b6f8312d44dd5c0eff8423d7c22fd595b93d8d4c844904d200f70
+    claims:
+    - kind: fact
+      text: DC-Bench 将“决策关键信息”定义为：在任务和当前观察不变时，改变其取值会改变正确下一步动作的历史信息。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: We call this information decision-critical when changing its value
+          changes the correct next action while the task and current observation remain
+          fixed.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: DC-Bench 包含来自 420 个任务、覆盖网页、桌面、移动端和工具使用八个领域的 800 对轨迹；每对仅在更早的一次观察或动作结果上不同，任务、当前观察和可用动作相同，但正确下一步动作不同。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: DC-Bench contains 800 trajectory pairs from 420 tasks across eight
+          domains spanning web, desktop, mobile, and tool-use settings. Within each
+          pair, the two trajectories differ only in one earlier observation or action
+          outcome; they have the same task, current observation, and available actions,
+          but require different next actions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 构造轨迹时，作者要求任务指令在信息出现时就提供记住它的理由，并要求该信息在早先轨迹中可见、在当前观察中不可见，从而检验任务相关信息的保留。
+      evidence_ids:
+      - A18
+      - A19
+      evidence:
+      - evidence_id: A18
+        quote: To evaluate retention of task-relevant information, the instruction
+          must give the agent a reason to remember the information when it encounters
+          it.
+      - evidence_id: A19
+        quote: To test memory retention, we require the decision-critical information
+          to be available in earlier parts of the trajectory but absent from the current
+          observation.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 正确动作标签不是仅由模型判断：程序跟踪所选颜色、优惠码是否已应用等事实，再结合任务要求和预设动作规则计算标签。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: A program tracks facts such as the selected color and whether an offer
+          code has been applied. We compute the correct next-action label for each
+          trajectory using these recorded facts, the task requirements, and the programmed
+          action rules.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 评测将信息可恢复性 L1 与决策使用 L2 分开：L1 用固定读取器恢复关键信息，L2 用固定策略选择动作。两层都报告成对准确率，只有同一对中的两个回答均正确才计分，因此只在一条历史上奏效的默认动作不能得分。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: 'Information recoverability (L1) tests whether a fixed reader can recover
+          the decision-critical information from the method’s memory. Decision use
+          (L2) tests whether this memory supports correct action selection by a fixed
+          policy. At each level, we report paired accuracy: a pair receives credit
+          only when both responses are correct, so the agent that always clicks “Payment”
+          receives no L2 credit for the kettle pair.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 各方法在未看到 L1 问题时，从相同的已记录历史构建记忆；记忆写入和动作选择使用 Qwen3.8-27B，L1 固定读取器使用 Qwen3.5-9B。L1、L2
+        使用同一份已保存记忆，L2 不接收 L1 问题或答案。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: Each method builds its memory from the same recorded histories, without
+          seeing the L1 question. We use Qwen3.8-27B (Qwen Team, 2026) whenever a
+          method needs an LLM to create or update memory. The same model chooses the
+          next action. At L1, a fixed reader, Qwen3.5-9B (Qwen Team, 2026), receives
+          the task and memory and answers the recall question. At L2, the agent receives
+          the task, rules, memory, and current observation, without the L1 question
+          or answer. Both evaluations use the same saved memory.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 比较包含 12 种历史管理基线：五种规则式保留、三种上下文内记忆和四种外部记忆。外部记忆基线中，智能体仅根据任务和当前观察生成搜索查询，不看历史或
+        L1 问题；四种方法对一对历史使用同一查询。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: 'We compare DC-Ledger with 12 approaches to managing history: five
+          rule-based history retention methods, following Agent-S3 (Gonzalez-Pumariega
+          et al., 2025), WebVoyager (He et al., 2024), SteP (Sodhi et al., 2024),
+          MindAct (Deng et al., 2023), and the WebArena baseline (Zhou et al., 2023);
+          three in-context memory methods, ReSum (Wu et al., 2026b), ACON (Kang et
+          al., 2026), and Magentic-One’s task ledger (Fourney et al., 2024); and four
+          external memory methods, BM25 retrieval (Robertson and Zaragoza, 2009),
+          dense retrieval (Reimers and Gurevych, 2019), an adapted MemGPT configuration
+          (Packer et al., 2024), and Mem0 (Chhikara et al., 2025).'
+      - evidence_id: A28
+        quote: For each pair, the agent writes a search query from the task and current
+          observation, without seeing either history or the L1 question. All four
+          external-memory methods use this query for both histories (Appendix D).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: DC-Ledger 是无需训练的上下文内记忆压缩方法：它维护任务字段表，根据字段取值是否可能改变当前或后续正确动作来选择保留字段，而不是仅按历史内容做一般性摘要。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: We introduce the Decision-Critical Ledger (DC-Ledger), a training-free,
+          in-context memory compression method designed to preserve decision-critical
+          information.
+      - evidence_id: A25
+        quote: 'DC-Ledger maintains a ledger: a table of task information kept in
+          the agent’s context. Each row tracks a field, such as the selected product
+          color or whether a discount was applied. Given the task, DC-Ledger reasons
+          about how a field’s value could affect a current or later decision. It identifies
+          the field as decision-critical and retains it when it judges that changing
+          the value would change the correct action.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: DC-Ledger 的每行记录任务要求、已观察内容及其动作含义；新证据到来时修订取值、增加或细化字段，未观察到或证据含糊的关键值记为 unresolved，而不直接视作已知事实。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: Each row records what the task requires, what has been observed, and
+          how the observed value affects the required action. During an update, DC-Ledger
+          fills or revises observed values and adds or refines fields when it identifies
+          additional decision-critical information. If a decision-critical value has
+          not been observed or the evidence is ambiguous, the ledger records it as
+          unresolved.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 除字段表外，DC-Ledger 还保留简短事件日志和原始历史尾部：日志保存字段值背后的动作经过，例如优惠应用失败的原因；每次重写后，原始尾部逐字保留最近八步动作及其后续观察。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: In addition to the ledger, DC-Ledger keeps a short event log and a
+          raw tail. The event log records the action history behind ledger values,
+          such as why a discount application failed. The raw tail preserves recent
+          actions and their following observations verbatim, retaining eight steps
+          after each rewrite.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，DC-Ledger 的 L1/L2 成对准确率为 64.6%/37.5%，高于现有方法各层最优的 MemGPT 57.5% 和 Magentic-One
+        27.9%，但低于完整历史的总体结果 76.0%/41.7%；其工具使用 L2 为 27.0%，也低于 Magentic-One 的 32.0%，因此优势并非覆盖所有领域。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: 'Under paired scoring, DC-Ledger reaches 64.6% at L1 and 37.5% at L2
+          (Table 2), exceeding the strongest existing methods: MemGPT at L1 (57.5%)
+          and Magentic-One at L2 (27.9%). Full history remains higher overall (76.0%
+          L1 and 41.7% L2). At L2, our method leads the existing approaches on web,
+          desktop, and mobile, but trails Magentic-One on tool use (27.0% versus 32.0%).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者用 SteP 展示单条历史计分的掩盖效应：其 L2 单历史准确率为 46.4%，成对准确率却仅 4.1%；在全部轨迹对的 79.2% 中，它对两条历史选择同一动作且仅答对一条。即使提供完整历史，这种情况仍占
+        44.1%。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: At L2, SteP answers 46.4% of histories correctly, compared with 66.4%
+          for our method, but their paired accuracies are 4.1% and 37.5%. In 79.2%
+          of all pairs, SteP chooses the same action for both histories and gets exactly
+          one correct. Even with full history, this occurs in 44.1% of pairs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者发现，信息可恢复不保证动作正确：在两个 L1 问题均答对的轨迹对中，完整历史仍有 52.8% 至少选错一个动作，DC-Ledger 为
+        59.4%。但由于 L1、L2 的模型和提示不同，这些结果不能确定每次错误的原因。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: We therefore examine pairs where the reader answers both L1 questions
+          correctly. Among these pairs, the agent chooses at least one wrong action
+          in 52.8% of cases with full history and 59.4% with DC-Ledger. Information
+          that the reader can recover does not always lead to correct decisions. Because
+          L1 and L2 use different models and prompts, these outcomes do not isolate
+          the cause of each error.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 一个失败案例中，任务要求应用优惠码，历史 B 的两次尝试均失败；记忆保留了失败记录，读取器也正确回答优惠码未应用，但动作策略仍在两条历史中都前往付款，没有在
+        B 中返回购物篮补做要求。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: A task requires applying an offer code, but two attempts fail in history
+          B. Our memory records the failures, and the reader correctly answers that
+          no code is applied. At the later gift screen, the agent nevertheless proceeds
+          to payment in both histories instead of returning to the basket in B to
+          apply the required code.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，DC-Ledger 以中位数 5.7k token 的决策提示达到 37.5% L2；保留最近原始步骤在 6.6k token 时为
+        18.9%，到 17.6k token 时才达到相近的 38.1%。这些 token 数只覆盖决策提示，不包含记忆写入或搜索成本，不能直接解释为端到端总成本节省。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: DC-Ledger reaches 37.5% L2 accuracy with a median decision prompt of
+          5.7k tokens (Figure 2). Keeping recent raw steps reaches 18.9% at 6.6k tokens
+          and needs about three times as many tokens to achieve similar accuracy (38.1%
+          at 17.6k).
+      - evidence_id: A34
+        quote: These counts cover the decision prompt, excluding the cost of writing
+          or searching memory.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在历史信息距决策超过 20 步的样本中，作者报告完整历史和 DC-Ledger 的 L2 分别为 34.3% 和 33.7%；Agent-S3
+        与 ReSum 均为 2.9%，6k token 最近步骤为 0.6%，Magentic-One 和 MemGPT 分别为 27.4% 和 21.1%。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: Beyond 20 steps, Agent-S3 retention and ReSum each reach only 2.9%
+          L2 accuracy, and recent steps within 6k tokens reach 0.6% (Figure 3). Full
+          history and DC-Ledger maintain 34.3% and 33.7%, and Magentic-One and MemGPT
+          degrade less, keeping 27.4% and 21.1%.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在 Railplan、Deskflow、RetailDesk 的 300 对消融样本上，将每步重写改为超过 4k token 才重写，L2
+        从 11.7% 提升至 27.7%；将阈值再提高到 6k 并保留八步原文后达到 35.0%。作者明确指出，后一比较同时改变两个设置，不能隔离各自贡献。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: To examine which design choices contribute to these results, we evaluate
+          variants on 300 pairs from Railplan, Deskflow, and RetailDesk (Table 4).
+          Rewriting memory when it exceeds 4k tokens rather than after every step
+          raises L2 accuracy from 11.7% to 27.7%. Raising the threshold to 6k and
+          keeping eight raw steps raises it to 35.0%; this comparison changes both
+          settings, so it does not isolate their effects.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 事件日志消融中，加入日志使 L1 从 51.0% 提高到 67.7%，L2 仅从 35.0% 变为 36.0%；作者据此认为，其主要观察收益是改善信息恢复，而非同比例改善决策。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: 'Adding the event log raises L1 accuracy from 51.0% to 67.7%, while
+          L2 changes from 35.0% to 36.0%. Its main observed benefit is improved information
+          recovery, reinforcing Finding 2: better recovery need not produce a comparable
+          improvement in decisions.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 基准检查中，不提供历史时，全部 800 对的 L2 成对准确率为 0.0%；将每次决策缩减至五个选项后，完整历史结果从 41.7% 变为 41.0%。作者认为，动作选项数量不是主要难度来源。
+      evidence_ids:
+      - A39
+      evidence:
+      - evidence_id: A39
+        quote: Without history, L2 paired accuracy is 0.0% across all 800 pairs, as
+          expected when identical current observations require different actions.
+          Reducing each decision to five options changes full-history accuracy from
+          41.7% to 41.0%, suggesting that the number of available actions is not the
+          main source of difficulty.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在 AppWorld 端到端补充实验中，各方法使用同一智能体和 4,000 token 历史预算；所有方法均完成评测的 142 个任务上，DC-Ledger
+        的目标完成率为 66%，ReSum 为 67%、MemGPT 为 68%、截断历史为 59%。作者强调，这不证明 DC-Bench 排名可以预测任务完成率。
+      evidence_ids:
+      - A40
+      evidence:
+      - evidence_id: A40
+        quote: To assess usefulness during complete tasks, we also evaluate AppWorld
+          (Trivedi et al., 2024), using the same agent and a 4,000-token history budget
+          for each method. On the 142 tasks with completed evaluation runs for all
+          methods, DC-Ledger achieves 66% task goal completion, compared with 67%
+          for ReSum, 68% for MemGPT, and 59% for truncated history.
+      - evidence_id: A40
+        quote: The method is competitive on complete tasks, but this does not establish
+          that DC-Bench rankings predict task completion.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: AppWorld 比较排除了因技术故障而缺失运行结果的任务；作者承认，这些排除可能影响所报告的比较。
+      evidence_ids:
+      - A47
+      evidence:
+      - evidence_id: A47
+        quote: The AppWorld comparison covers 142 tasks for which all five methods
+          finished their evaluation runs; tasks with missing runs due to technical
+          failures are excluded. These exclusions may affect the reported comparison.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: DC-Bench 使用合成受控环境；桌面、移动和工具领域采用阶段式流程，而非自由应用操作。作者指出，沿用既有基准的观察格式并不意味着复现其完整交互复杂度。
+      evidence_ids:
+      - A42
+      evidence:
+      - evidence_id: A42
+        quote: DC-Bench uses synthetic environments so that history differences can
+          be controlled and correct actions computed. Real applications have changing
+          interfaces, noisy observations, and tasks with less explicit requirements.
+          The desktop, mobile, and tool-use domains also follow staged workflows rather
+          than unrestricted application use. Matching the observation formats of established
+          benchmarks does not reproduce their full interaction complexity.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主评测是在给定历史之后选择动作，而非让被测智能体生成完整轨迹；因此它不能测量记忆如何影响探索、后续观察及完整任务中的错误累积。
+      evidence_ids:
+      - A43
+      evidence:
+      - evidence_id: A43
+        quote: We evaluate decisions after supplied histories rather than trajectories
+          generated by the evaluated agent. This makes comparisons between memory
+          methods consistent, but does not measure how memory affects exploration,
+          subsequent observations, or the accumulation of errors over a complete task.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 结果依赖单一记忆写入及动作模型、单一 L1 读取器；更换模型可能改变方法排名，读取器恢复失败也不等于信息一定不存在。作者特别指出，L1 与
+        L2 的分数差不能直接当作“记住但未使用”的失败数量。
+      evidence_ids:
+      - A44
+      evidence:
+      - evidence_id: A44
+        quote: 'All memory-writing and action-selection results use one agent model.
+          Other models may preserve or use information differently, changing the method
+          rankings. L1 also uses one reader model: information that this reader cannot
+          recover may still be present in memory. Because L1 and L2 use different
+          models and tasks, their score difference does not directly count failures
+          to use remembered information.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 输入是文本化历史，不是直接浏览器或操作系统交互；工具调用及结果被序列化为文本，桌面和移动历史还同时包含元素名及屏幕索引，可能使历史动作更容易解释。
+      evidence_ids:
+      - A45
+      evidence:
+      - evidence_id: A45
+        quote: Methods process textual histories rather than interacting directly
+          with browsers, operating systems, or mobile applications. Tool calls and
+          results are serialized as text rather than supplied as native multi-turn
+          API messages. Desktop and mobile histories include element names alongside
+          their screen-specific indices, which may make earlier actions easier to
+          interpret.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 动作正确性依赖公开的环境约定，包括按顺序完成未满足要求和采用最短路径；这些约定使答案唯一，但也可能将其他合理动作判错。自动检查、独立模型审查和作者检查不能排除全部标签或构造错误。
+      evidence_ids:
+      - A46
+      evidence:
+      - evidence_id: A46
+        quote: Correct actions depend on disclosed environment conventions, including
+          completing outstanding requirements in order and taking the shortest route.
+          These conventions make answers unique, but another reasonable action can
+          be marked incorrect if it violates them. Automated checks, independent model
+          reviews, and author inspection reduce label and construction errors without
+          ruling out every error.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-91711ebb-3be4-4893-a1d9-63010c6470c4
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/arxiv-ff342c373dca/report.md
+  report_sha256: f9931d1fc5540144b32484d6301c6745cc5795852142c506e40a52b5ceca9be0
+  finished_at: '2026-12-14T15:42:31.259819+00:00'
+  production_accepted: false
+- key: arxiv-049c527547e3
+  status: blocked
+  reason: unknown_request
+  request_diagnostic:
+    reservation_id: arxiv-049c527547e3:research:0
+    role: research
+    revision: 0
+    phase: inference
+    code: network_error
+  production_accepted: false
+- key: huggingface-blog-a750d4b21ad5
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 736def3cc11fdd0036ff651c518534b68120fc036dace5931f637a3e2d11becd
+    review_sha256: 3d664a22616c4988c0c8e8203fccb1c06aca66536b881bac5e0d316be2c22152
+    claims:
+    - kind: author_claim
+      text: 作者区分运行期协作与跨会话记忆：共享看板帮助正在运行的智能体协调；当任务跨越会话时，后续工作者还需要检索相关记录的机制。
+      evidence_ids:
+      - A1
+      evidence:
+      - evidence_id: A1
+        quote: A shared board helps agents coordinate while they’re running. Once
+          a case spans sessions, the next worker needs a way to retrieve the right
+          records.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议在记忆模块之外设置持久化检查点，使接替的工作者能够恢复事件 ID、待处理步骤及所需审批；六类记忆职责可以共用一个服务。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: These six responsibilities can share a service. The workflow also needs
+          a durable checkpoint so a new worker can recover the incident ID, pending
+          step, and any approval it needs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将写入准入定义为事件规范化、敏感性分类、去重以及带来源信息的写入审批，以避免每轮聊天都变成不可信的永久事实。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 1. Ingestion & Write Admission Normalize events, classify sensitivity,
+          deduplicate, and approve writes with provenance Every chat turn becomes
+          an untrusted permanent fact
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议记忆存储同时管理事实、情景、摘要、嵌入和有效性元数据，并按用户、会话、智能体及租户划分作用域，以防正确事实被检索到错误的边界内。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 2. Structured & Scoped Memory Store Keep facts, episodes, summaries,
+          embeddings, and validity metadata under user, session, agent, and tenant
+          scopes A correct fact is retrieved in the wrong boundary
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议在排序之前执行身份、访问控制列表、时效性及相关性过滤，并为注入内容预留提示词预算，以防检索结果看似合理却未经授权或超出上下文预算。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 3. Policy-Aware Retrieval & Budgeted Injection Apply identity, ACL,
+          freshness, and relevance filters before ranking and reserve prompt budget
+          Retrieval returns plausible but unauthorized or oversized context
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将事实版本管理、矛盾解决、临时状态过期和删除请求处理归入同一更新与遗忘模块，目标是避免旧偏好和新政策长期竞争。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 4. State Update, Conflict Resolution & Forgetting Version facts, resolve
+          contradictions, expire temporary state, and honor deletion requests Old
+          preferences and new policies compete indefinitely
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者主张分离同伴可见的线索与私有推理，并明确内容晋升为共享信息的规则，以避免草稿被当成共享事实，或有用线索始终不可见。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 5. Shared Workspace vs. Private Scope Separate peer-visible leads from
+          private reasoning and define promotion rules A draft thought becomes shared
+          truth or a useful lead stays invisible
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者要求可观测性覆盖写入、检索、实际注入项、决策、删除、延迟和开销，用于追溯错误回答及核算多智能体系统成本。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Observability, Audit & Cost Telemetry Trace writes, retrievals, injected
+          items, decisions, deletions, latency, and spend Teams cannot reproduce a
+          bad answer or price a swarm
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者介绍，MemOS 开源实现中，MemReader 将输入材料转换成记忆记录，MemCube 负责组织记录，MemScheduler 处理索引等后台工作；既有事件工作流可通过
+        FastAPI REST 服务添加、搜索记忆或提交反馈。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: MemReader turns incoming material into memory records, MemCube organizes
+          them, and MemScheduler handles background work such as indexing. An existing
+          incident workflow can add and search memories or submit feedback through
+          the FastAPI REST service .
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者介绍，MemOS Cloud 使用项目 API 密钥选择项目，由后端将登录用户映射到 user_id，并可同时搜索用户记忆和获授权的知识库，使交接同时包含客户历史与共享运行手册。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: In MemOS Cloud, the project API key selects the project. The backend
+          maps the signed-in user to a user_id and can search user memory alongside
+          an authorized knowledge base . That lets a handoff include both customer
+          history and a shared runbook.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者介绍，MemOS Cloud 的 conversation_id 提高同一会话记忆的搜索权重，但不把结果限制在该会话；agent_id
+        可用于过滤记录，独立智能体记忆则是项目级设置。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: A conversation_id gives memories from that conversation more weight
+          in search without restricting results to that session. An agent_id can filter
+          records, with independent agent memory available as a project setting.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，发布发现及批准例外的权限由应用决定；MemOS Cloud 支持按记忆 ID 删除单条记录，以及清空项目内某用户或智能体的记忆，但不支持按会话或知识库批量删除。交接摘要中的副本由应用负责。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: The application decides who can publish a finding or approve an exception.
+          To remove one note, delete it by memory ID . Cloud also supports clearing
+          a user’s or an agent’s memories within the project. It has no bulk-delete
+          option for a conversation or knowledge base. The application owns any copies
+          in its handoff summaries.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者对自托管实现明确要求按选定的开源版本核验操作，不能直接将文中的能力描述视为所有开源版本均已支持。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: For self-hosting, verify the operations against your chosen open-source
+          release.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 文中的四智能体事件交接案例是用于预发布环境的虚构测试方案，而非已报告的生产实验：四个角色分别负责接收、日志分析、政策审查和事件指挥，并拥有独立工作笔记及共享事件看板。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Test the handoff on a staging incident Give four agents separate working
+          notes and a shared incident board. Assign intake, log analysis, policy review,
+          and incident command. In this fictional case, checkout depends on inventory.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者提出的恢复测试要求：分析者根据测试日志发布带来源引用的发现；指挥者从检查点重启后，应恢复待处理步骤并引用该发现；标记为私有的草稿不得进入指挥者输入或交接内容。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Intake flags inventory timeouts. The analyst checks a test log and
+          posts a finding with a source reference. Restart the commander from its
+          checkpoint. It should resume the pending step and cite the finding. A marked
+          private draft should appear in neither the commander’s input nor its handoff.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者提出的陈旧记忆测试是：保持超时故障，撤销临时例外，再恢复仍带有旧摘要的原会话；下一步决策应遵循运行手册，并在确认收到呼叫队列回执后，才将升级处理算作完成。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Revoke the exception. Keep the timeouts active. Have the policy reviewer
+          revoke the exception, then resume the original session with its old summary
+          available. The next decision should follow the runbook. Check the paging
+          queue for a receipt before counting the escalation as complete.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者用乱序写入测试冲突处理：两个获授权智能体更新事件负责人，数据库团队更新被赋予修订号 7，结账团队更新被赋予修订号 8；分别按两种顺序投递并在运行间重置，预期每次交接都将结账团队列为负责人。
+      evidence_ids:
+      - A4
+      - A5
+      evidence:
+      - evidence_id: A4
+        quote: Have two authorized agents update the incident owner. The incident
+          service assigns revision 7 to the database team update and revision 8 to
+          the checkout team update. Deliver the revisions in both orders, resetting
+          between runs.
+      - evidence_id: A5
+        quote: Each handoff should name the checkout team.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议逐次比较检索记录与最终模型输入，检查记忆 token 预算，按事件记录耗时、按会话记录用量；成本估计还应计入后台记忆工作并应用各项服务费率，同时让单智能体基线接受相同的交接验收标准。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: For each run, compare retrieved records with the final model input
+          and check the memory token budget. Track elapsed time per incident and usage
+          per session. To estimate cost, include background memory work and apply
+          the rates for each service. Use the same handoff criteria for a single-agent
+          baseline.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议将租户隔离、删除传播和升级回归纳入测试：第二个租户只能看到自己的事件；删除测试笔记后，同时检查检索结果与缓存摘要，并保留一条无关发现作为对照；模型或框架升级后重新运行这些案例。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: Check that a second tenant can read its own case without seeing the
+          first. Delete a test note and check both retrieval and the cached summary,
+          keeping an unrelated finding as a control. Rerun the cases after a model
+          or framework upgrade.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将交接是否有用落实为三项任务检查：接班指挥者能否指出当前负责人、将超时报告追溯到来源，以及找到呼叫回执，而不只是能否检索到相关文本。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: At shift change, the incoming commander should be able to name the
+          current owner, trace the timeout report to its source, and find the receipt
+          for the page. Those three checks tell you whether the memory system helped
+          someone finish the work.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-215e5984-a302-41b8-908b-39a677e15087
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/huggingface-blog-a750d4b21ad5/report.md
+  report_sha256: 45d66cf6bab5402f7295e7c8fee2862c2880995732a5a22f89d75e036a7386e7
+  finished_at: '2026-12-14T15:44:03.067411+00:00'
+  production_accepted: false
+- key: huggingface-blog-5b3121fe04c1
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 366a0d1dca90ab8bb785d4e34d86580091c3186722a9366a475d74f32c1a6c08
+    review_sha256: a7d188f7d893469dfeece464ac7d880d502e5ae5dea45b89c9247cdd344ab8bb
+    claims:
+    - kind: author_claim
+      text: 作者主张以事实发生变化后的可维护性评估智能体记忆框架，而不只检验能否记住事实；核心是确认标准政策存放位置、客户例外的检索方式，以及撤销例外时需要修改的环节。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: By the end, the team should know where the standard policy lives, how
+          the customer’s exception is retrieved, and what needs to change when that
+          exception is withdrawn. That is a more useful basis for choosing a memory
+          framework than a demo that only shows the assistant remembering a fact.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议在记忆建模时区分共享政策与客户专属信息，并保存每条事实的来源和适用范围。
+      evidence_ids:
+      - A1
+      evidence:
+      - evidence_id: A1
+        quote: Keep shared policy separate from customer-specific information, and
+          preserve the source and scope of each fact.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将不同需求对应到不同记忆层：已有持久化工作流状态的应用可能只需补充可搜索存储；需要追踪关系变化的应用可能适合时态图；需要处理、检索和纠正多种记忆的团队可能需要专门的记忆层。这些是选型建议，而非性能比较结果。
+      evidence_ids:
+      - A1
+      - A2
+      evidence:
+      - evidence_id: A1
+        quote: A workflow with durable state may need a searchable store.
+      - evidence_id: A2
+        quote: An application that follows changing relationships may benefit from
+          a temporal graph. A team that needs to process, retrieve, and correct several
+          kinds of memory may want a dedicated memory layer.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者介绍，MemOS 开源框架允许团队在自身环境中配置和扩展组件，MemOS Cloud 则通过 API 提供托管记忆服务；选择取决于团队希望自行管理多少基础设施和定制工作。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: The open-source framework lets teams configure and extend the components
+          in their own environment. MemOS Cloud provides a managed service for adding
+          memory through APIs. Both give applications a way to carry information into
+          later interactions. The choice depends on how much of the infrastructure
+          and customization the team wants to manage.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 在退货示例中，作者建议让助手负责检索和解释协议，由订单服务执行当前退货权益规则，从而为合同变更提供明确的规则更新位置。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: In the returns example, the assistant can retrieve the relevant agreement
+          and explain it. The order service applies the current return entitlement.
+          That gives the product a clear place to update the rule when a contract
+          changes.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者要求先通过已认证会话确定客户身份，再选择其有权使用的信息；模型基于应用提供的信息理解问题，而不是自行决定客户身份和访问范围。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Resolve the customer through the authenticated session, then select
+          the information that customer is allowed to use. The model can interpret
+          the question using the information the application provides.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者介绍，MemOS Cloud 可将标准退货政策作为知识库中的共享信息，将客户专属信息放在相应的用户和项目范围内；应用确定身份和权限后，才将两类信息带入同一次请求。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: In MemOS Cloud, the standard return policy can be stored as shared
+          information in a knowledge base , while customer-specific information can
+          be organized within the appropriate user and project scope . The application
+          can bring both into the same request after it has determined which customer
+          is asking and what they are allowed to access.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者介绍，自托管 MemOS 通过组件分工组织记忆流程：MemReader 将对话或文档处理为记忆项，MemCube 按用户和应用场景组织记忆，SearchHandler
+        检索记忆，FeedbackHandler 处理纠正。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: MemReader processes conversations or documents into memory items. MemCube
+          organizes memory for users and application scenarios. SearchHandler retrieves
+          relevant memories, while FeedbackHandler handles corrections.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者给出的故障定位方式区分了写入、检索和更新问题：若遗漏 60 天条款，检查协议处理过程；若条款已保存却未出现在该客户的结果中，检查检索和范围；若条款过期，则提交纠正并验证结果。
+      evidence_ids:
+      - A3
+      - A4
+      evidence:
+      - evidence_id: A3
+        quote: If the 60-day term was missed, inspect how the agreement was processed.
+      - evidence_id: A4
+        quote: If the term is saved but doesn’t appear for the customer, check retrieval
+          and scope. If the saved term is outdated, send a correction and verify the
+          result.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者强调记忆处理必须保留“客户提出请求”与“协议已获批准”的区别；提高未获批准请求的可检索性，并不能使其成为有效协议。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Suppose a conversation includes a request for a longer return period
+          that has not been approved. The application needs to preserve that distinction
+          when it processes the request. Making the request easier to retrieve won’t
+          turn it into an approved agreement.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者提出一个政策变更评测流程：分别询问普通客户、具有特殊合同的客户和旧政策下的订单，再撤销例外并重复当前问题，检查回答是否反映更新后的协议。这是建议的测试流程，而非已报告的实验结果。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Build a short evaluation around policy change. Ask about an ordinary
+          customer, the customer with a special contract, and an order placed under
+          the previous policy. Then withdraw the exception and repeat the current
+          question. The answer should reflect the updated agreement.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，更新当前条款不一定意味着删除历史协议：对于 60 天例外生效期间下单的订单，是否仍需适用旧条款取决于公司的退货规则，因此应保留历史协议或订单记录以区分历史条件与当前政策。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Now ask about an order placed while the 60-day exception was still
+          active. The application may need the terms that applied to that order, depending
+          on the company’s return rules. Keep that historical agreement or order record
+          available so the assistant can distinguish it from the current policy.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议把输入、检索信息和结果保存在一起，以便回答错误时区分协议处理错误、范围选择错误和证据解释错误。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Keep the input, retrieved information, and results together. If the
+          answer is wrong, the team can check whether the agreement was processed
+          incorrectly, the wrong scope was selected, or the evidence was interpreted
+          incorrectly.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议改变已保存事实时显式提交纠正，不把普通对话消息自动等同于记忆修改。据其介绍，MemOS Cloud 支持在已知目标记录时直接更新，也支持由应用提交带对话上下文的自然语言反馈，后者的示例条件是变更由授权用户在对话中说明。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: Use an explicit correction when you intend to change a saved fact.
+          An ordinary conversation message and a correction to an existing memory
+          can serve different purposes.
+      - evidence_id: A5
+        quote: For teams using MemOS Cloud, there are two ways to submit a correction.
+          If the application knows which record contains the 60-day exception, it
+          can update that memory directly . If an authorized user explains the change
+          in a conversation, the application can submit natural-language feedback
+          with the conversation context.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议更新后再次搜索，确认正确客户能检索到当前协议，同时保留历史订单测试；还应引入同一协议的第二个来源，测试应用能否保留来源并识别最新获批条款。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: After the update, search again to check that the current agreement
+          is returned for the right customer. Keep the historical order case in the
+          test as well. Finally, introduce a second source for the same agreement.
+          Check whether your application can preserve its origin and identify the
+          latest approved terms.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议记录每项扩展位于应用代码、配置、已文档化的处理器还是框架分支中，并将政策案例维护为小型回归集；框架、模型或检索配置变更时重新运行，同时保存其依赖信息的可读导出。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: 'For each extension, record where it lives: application code, configuration,
+          a documented handler, or a framework fork.'
+      - evidence_id: A5
+        quote: Keep the policy cases as a small regression set. Run them when the
+          framework, model, or retrieval configuration changes, and keep a readable
+          export of the information they depend on.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-f8883397-74d9-4e71-99d0-737ab8834648
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/huggingface-blog-5b3121fe04c1/report.md
+  report_sha256: 37686eb1a550313b7a7dd0b73ffd75046ec2a1053cb44f896d69d68649d3a935
+  finished_at: '2026-12-14T15:45:18.597958+00:00'
+  production_accepted: false
+- key: huggingface-blog-70255392cf56
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: de5a8375b36bdb6941773fb717e684c23fd4f8923ecf2b81523f4878abb45dff
+    review_sha256: 5f36f43d8f6af4a466624791ac6f62fd31b116ecd2471083e0a6dd1483637053
+    claims:
+    - kind: author_claim
+      text: 作者将持久偏好与单次任务指令分开处理：应用把检索出的偏好与当前请求结合，并自行执行默认值与例外规则；单次邮件发送请求应留在当前任务上下文中，不应保存为新的默认偏好。
+      evidence_ids:
+      - A2
+      - A4
+      evidence:
+      - evidence_id: A2
+        quote: Your application can combine a retrieved preference with the current
+          request and apply its own rules for defaults and exceptions.
+      - evidence_id: A4
+        quote: Keep the one-report email request in the current task context, and
+          make sure it is not saved as a new default.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者介绍的 MemOS v2.0 开源架构将记忆处理拆分为多个组件：MemReader 将输入处理为可存储的记忆项，MemCube 承载记忆模块，MemScheduler
+        协调后台存储和索引，MemChat 协调检索、生成与新记忆存储，MemFeedback 处理自然语言修正、添加和替换。文章明确区分了这些开源组件与后续示例使用的
+        Cloud API。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: 'The MemOS v2.0 open-source architecture separates memory processing
+          into components coordinated by handlers: Component Role in the open-source
+          architecture MemReader Processes inputs into memory items that can be stored.
+          MemCube Holds memory modules for users and application scenarios. MemScheduler
+          Coordinates background processing, including storage and indexing. MemChat
+          Coordinates memory retrieval, response generation, and storage of new memories.
+          MemFeedback Processes natural-language corrections, additions, and replacements.'
+      - evidence_id: A2
+        quote: The components above belong to the open-source framework; the reporting
+          workflow below uses Cloud APIs.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者描述的写入流程通过 Add Message API 提交消息，典型请求包含 user_id、conversation_id，以及带角色和内容的
+        messages 数组；系统从中提取事实、偏好等记忆，并检查新信息与已有记忆的重复或冲突。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Send the user’s messages to the Add Message API . A typical request
+          includes a user_id , a conversation_id , and a messages array containing
+          each message’s role and content. MemOS extracts memories, including facts
+          and preferences, and checks new information for duplication or conflicts
+          with existing memories.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者描述的跨会话读取流程是在新会话中使用相同 user_id，按任务查询 Search Memory API，再将相关记忆与当前请求一起传给模型；检索结合语义、关键词、排序和过滤，默认包含事实与偏好记忆。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: When the user starts another conversation, call the Search Memory API
+          with the same user_id and a query about the task. For a weekly report, the
+          application can search for the user’s current delivery preference and pass
+          the relevant result to the model alongside the current request. Search combines
+          semantic and keyword retrieval with ranking and filters. Fact and preference
+          memories are included by default, so the assistant can retrieve a delivery
+          preference without reconstructing it from earlier conversations.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者要求跨会话保持用户 ID 稳定，同时为每次交互使用独立的会话 ID；搜索中提供 conversation_id 会提高该会话记忆的权重，但不会排除用户历史记忆。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Keep the user ID stable across conversations, with a separate conversation
+          ID for each interaction. When you include conversation_id in a search, MemOS
+          gives memories from that conversation greater weight while still allowing
+          the user’s historical memories to be retrieved.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将多用户记忆隔离的一部分责任放在应用后端：用户和智能体的记忆边界帮助确定检索范围，而后端应从已认证账户确定 user_id，并执行应用所需的权限控制。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: For applications serving multiple users, user and agent memory boundaries
+          help determine whose information is retrieved. Your backend should select
+          the user ID from the authenticated account and enforce the permissions appropriate
+          to your application.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称，新增消息可以触发对冲突记忆的更新；当应用已知目标记录时，也可以通过 Update Memory 和 memory_id 直接修改已有记忆的内容或标题。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: When the user says, “Use Slack for future weekly reports,” MemOS can
+          process the new information as messages are added and update conflicting
+          memories.
+      - evidence_id: A4
+        quote: If your application knows which record needs editing, use Update Memory
+          with its memory_id . You can change the content or title of an existing
+          memory, including a preference.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 对于会话中的修正，作者描述了无需用户查找记忆 ID 的反馈路径：提交 user_id、conversation_id 和 feedback_content，由
+        MemOS 结合反馈与会话上下文定位相关记忆并应用修正。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: For a correction made in conversation, submit natural-language feedback
+          with user_id , conversation_id , and feedback_content . MemOS uses the feedback
+          and conversation context to locate relevant memories and apply the correction,
+          so the user does not need to find a memory ID.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称 MemOS Cloud 的时间感知机制会保留变化信息的历史版本，并在检索时使用时间线索，以区分当前偏好与过去的默认值；导入历史会话时可提供
+        chat_time 保留原始时间。
+      evidence_ids:
+      - A4
+      - A5
+      evidence:
+      - evidence_id: A4
+        quote: MemOS Cloud’s time awareness keeps historical versions of information
+          that changes and uses time clues during retrieval. “Where should this week’s
+          report go?” calls for the current preference; “What was my previous default?”
+          calls for an earlier one.
+      - evidence_id: A5
+        quote: When importing historical conversations, you can provide chat_time
+          to preserve the original timing.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者说明 MemOS Cloud 默认异步处理新增消息：初始阶段让近期消息可检索，后续细化在后台继续，并可通过 task_id 查询处理状态。因此，如果用户改完偏好立即开始下一任务，应用应在处理期间把最新指令保留在当前上下文；需要等待处理结束的工作流也可采用同步写入模式。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: MemOS Cloud processes added messages asynchronously by default . An
+          initial processing stage makes recent messages available for retrieval,
+          while further refinement continues in the background. You can use the returned
+          task_id with the task-status API to follow processing through completion.
+          If a user changes a preference and starts another task right away, keep
+          the latest instruction in the current context while memory processing continues.
+          For workflows that need to wait for message processing to finish, you can
+          also use synchronous mode when adding messages.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者区分了删除指定记忆和清空用户记忆：Delete Memory 接收 memory_ids 时删除选定记录，接收 user_id 时清空当前项目内该用户的记忆；仅遗忘报告投递偏好应定位并删除相关记录，随后再次搜索检查结果。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: Use Delete Memory with memory_ids to remove selected memories, or with
+          user_id to clear a user’s memories within the current project. To forget
+          only the report-delivery preference, identify and delete the relevant memories.
+          Clearing all memories for the user is a separate operation. After deletion,
+          search again to check the result.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，遗忘操作还需覆盖应用保留的摘要或源会话，并按用户请求的范围处理这些记录，否则后续导入可能重新创建已删除的偏好。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: If your application also retains summaries or source conversations,
+          handle those records according to the request’s scope so a later import
+          does not recreate the deleted preference.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者的研究框架区分三类记忆：模型外、可检索和更新的明文记忆；KV cache 等运行时状态构成的激活记忆；模型权重中的参数记忆。对于用户可能修改或删除的偏好，作者建议以外部记忆作为起点，因为修改保存的信息不需要重新训练模型。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: 'Our research framework describes three forms of memory: Plaintext
+          memory stores information outside the model, where it can be retrieved and
+          updated. Activation memory holds runtime states, such as KV caches. Parametric
+          memory holds knowledge in model weights.'
+      - evidence_id: A6
+        quote: 'For a preference that users may change or delete, external memory
+          is a practical starting point: your application can update the saved information
+          without retraining the model.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者还描述了不同于偏好记录检索的缓存复用能力：MemCube 将记忆内容与元数据组织在一起，而开源 KV-cache 模块支持在推理期间复用缓存上下文。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: MemCube brings memory content and metadata together so memory can be
+          organized and managed. The open-source KV-cache module supports reuse of
+          cached context during inference.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者提出的端到端检查覆盖跨会话保存与读取、默认偏好更新、单次例外不污染后续默认值、跨用户隐私隔离，以及删除后不再检索到记录；这些在原文中是建议执行的测试步骤，而非已报告的实验结果。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: 'You can try the reporting scenario across several conversations with
+          the same user: Save email as the default, then retrieve it in a new conversation.
+          Change the default to Slack and check the retrieved preference and assistant
+          response. Request email for one report, then check that a later report still
+          uses Slack. Search as a different user and confirm the first user’s private
+          preference is not returned. Delete the preference, start a new conversation,
+          and check that it is no longer retrieved.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者建议按处理链路定位失败：保存的偏好错误时检查输入处理，偏好正确但助手遗漏时检查检索结果和模型上下文；具体调查时对照原始指令、处理状态、检索到的记忆和实际发送给模型的上下文。
+      evidence_ids:
+      - A2
+      - A6
+      evidence:
+      - evidence_id: A2
+        quote: If a saved preference is wrong, you can inspect how the input was processed.
+          If the preference is correct but the assistant misses it, check retrieval
+          and the context passed to the model.
+      - evidence_id: A6
+        quote: When a result needs investigation, compare the original instruction
+          with the processing status, retrieved memory, and context sent to the model.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-32a2b322-c7f1-4c92-b4e9-a8f6dd3e6f69
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/huggingface-blog-70255392cf56/report.md
+  report_sha256: 38207b957d9a9c1b9522881c8ab389df9ed214af3add82f8440bfc857d2e4867
+  finished_at: '2026-12-14T15:46:49.091166+00:00'
+  production_accepted: false
+- key: arxiv-2b1d8043acf5
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 4fe278709422a31f5969767cb8c9fb584ef7b23465193355d0629c1dbeb0541e
+    review_sha256: ac2e7b12d72ac78261ddae6d4aa8bdf0f8b519b29af829dcf146b1b09e116217
+    claims:
+    - kind: fact
+      text: 本文评测的是单次调用的事实回忆：记忆来自网页智能体轨迹中的页面访问，读取模型不在环境中执行动作；作者明确不将结果推广到程序性记忆、行动型智能体或训练后的保留策略。
+      evidence_ids:
+      - A7
+      evidence:
+      - evidence_id: A7
+        quote: 'Our empirical evidence comes from single-call factual-recall evaluation:
+          the memories are page visits from web-agent trajectories, the future evaluation
+          tasks are questions with deterministically scored answers, and a reader
+          answers each question in one call without acting in an environment. We make
+          no claim about procedural memory, acting agents, or a trained retention
+          policy.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 作者将记忆效用定义为条件化的配对奖励差：固定填充上下文、插入位置和种子，比较加入该记忆与不加入时的奖励。零差值仅表示未测到奖励变化，不代表回答相同或记忆没有有用信息。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: 'For a memory m and a later, distinct future task t , the conditional
+          utility of m for t is the change in reward that adding m causes, given the
+          context filler F , the position p at which m is inserted, and the seed s
+          : (1) \Delta U(m,t\mid F,p,s)=R(t\mid F\cup_{p}m;s)-R(t\mid F;s). A positive
+          value means the memory helped and a negative value that it hurt; a zero
+          difference indicates no measured change in reward, not identical answers
+          or absence of useful information.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 配对实验的无目标记忆分支并非空上下文：两侧共享四个填充记忆单元，每个为1,500—5,000 tokens；记忆库在任务配对前写入、冻结并计算内容哈希，实验期间不写入、更新或删除记忆。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: Both arms place the same controlled filler in the reader’s context,
+          and the with arm adds m . The filler is 4 memory units of 1{,}500 – 5{,}000
+          tokens each, drawn from 50 trajectories disjoint from every trajectory that
+          hosts a bearing memory, so it never contains another unit that bears on
+          the task. The without arm is therefore not an empty-context arm.
+      - evidence_id: A17
+        quote: The memory set is written once, frozen and content-hashed before any
+          pairing exists, and no arm writes, updates or deletes a memory.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 记忆写入器只能接收历史片段，不能接收未来任务；作者通过函数输入限制、封闭输出字段、元数据拒绝列表和提示词唯一插值点四道结构约束，并为每道约束配置植入缺陷的负对照。
+      evidence_ids:
+      - A52
+      evidence:
+      - evidence_id: A52
+        quote: 'We enforce this with four structural barriers rather than by convention.
+          (1) Arity: the writer function takes a segment and nothing else. (2) A closed
+          field set: the writer emits only the fields of its schema. (3) A metadata
+          denylist: the weakest barrier, present to make a plumbing mistake fail loudly.
+          (4) A single interpolation point: the prompt has one placeholder, the segment
+          text. Each barrier carries a negative control that plants the defect and
+          requires the check to fire.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 三种表示来自同一记忆单元：Raw直接保留片段且不调用模型；Summary调用一次写入器；Structured调用一次写入器，输出记忆类型、触发条件、动作、结果、经验和适用范围等字段。结构不合格时记录失败而不修复，失败写入仍计入形成成本。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: 'Raw is deterministic and uses no model: the memory is the segment
+          itself. Summary is one writer call per segment at pinned decoding and prompt
+          version. Structured is one writer call that emits a validated schema (memory
+          type, trigger, action, outcome, lesson, scope). A malformed structure is
+          recorded as a failure and never repaired.'
+      - evidence_id: A21
+        quote: Formation cost belongs to the representation. Raw makes zero writer
+          calls; Summary and Structured make one each per segment. Omitting that cost
+          flatters the model-written representations, so we charge each its own, including
+          writes that failed after consuming a call.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主基准为LongMemEval-V2的small层级。作者按连续相同URL的页面访问切分轨迹，得到1,889个记忆单元，中位长度7,261
+        tokens；这种切分保留了295道确定性评分问题中278道的可回答性，即94.2%。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: Our primary benchmark is the small tier of LongMemEval-V2 (Wu et al.,
+          2026), where each domain has exactly one haystack, so every memory is available
+          to every question in its domain.
+      - evidence_id: A25
+        quote: We segment at the page visit, the maximal run of consecutive states
+          that share one URL, a boundary drawn by the past agent’s own navigation.
+          This yields 1,889 memory units with a median of 7,261 tokens. Removing one
+          unit removes a median 3.33% of its trajectory and 0.058% of the domain haystack,
+          and segmentation preserves answerability for 278 of 295 deterministically
+          scored questions (94.2%).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 答案承载筛选器读取记忆文本、标准答案和评测规范，不读取问题、奖励或模型输出；只有当基准评分器将记忆文本判为正确，且同一任务在领域池中最多命中八个单元时，才标为答案承载配对。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: 'For each pair it reads three inputs: the memory’s text, the task’s
+          gold answer, and the task’s evaluation specification. It never reads the
+          question, a reward, or any model output, so the strata it defines are not
+          selected on the outcome. A pair is answer-bearing (bearing) when the benchmark’s
+          own scorer would mark the memory text correct against the gold answer and
+          the test singles this memory out of its domain pool, firing on at most eight
+          of the 865–1,024 units available to that task.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者强调，答案承载标签只是基于答案包含关系的筛选标签，不等于实测正效用。筛选器使用标准答案，因此不可部署为检索器；检索评测采用的也只是这些筛选标签，而非所有有用记忆的完备真值。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: 'Answer-bearing is a screening label based on answer containment, not
+          a measured positive-utility label: paired evaluation measures the effect,
+          and screen-selected pairs can still fail while pairs outside the screen
+          can still help.'
+      - evidence_id: A19
+        quote: Because it consumes the gold answer, the screen cannot be deployed,
+          and we do not propose it as a retriever. Its role is to define, with the
+          gold answer, the answer-bearing pairs; these screen-defined labels, not
+          exhaustive ground truth for useful memories, are what we evaluate retrieval
+          against (Section 5.3).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 筛选后的主实验包含同样的60条记忆，分别与答案承载任务、同任务家族但筛选未命中的匹配对照、以及随机任务配对，总计1,157个单元；比较是在同一记忆内部进行，而非使用另一组对照记忆。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: 'Each memory is paired with three strata of future evaluation tasks:
+          answer-bearing task pairs (bearing); matched-control task pairs, tasks of
+          the same family as a bearing task (static environment, dynamic environment
+          or procedure) on which the screen does not fire for that memory; and the
+          random-task stratum (random), unscreened tasks drawn at random, over 218
+          tasks in all. All three strata contain the identical 60 memories, so contrasts
+          are paired within memory rather than against a different set of control
+          memories. The design has 1{,}157 cells (Table 1).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主实验中，先对每条记忆计算答案承载任务与匹配对照任务的平均配对奖励增益之差，再对60条记忆取平均，得到+0.33，报告区间为[+0.21,+0.46]；按来源episode聚类的区间为[+0.20,+0.47]。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: For each memory, we compare its mean paired reward gain on answer-bearing
+          task pairs with its mean gain on matched-control task pairs. Averaged over
+          the 60 memories, this contrast is +0.33 [+0.21,+0.46] (episode-clustered
+          [+0.20,+0.47] ; two-way over memories and tasks [$+0.1675$,$+0.4683$] ;
+          Figure 3a).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 即使筛选确认上下文中包含答案，读取模型仍在54%的答案承载配对上失败。作者认为，植入代码测试降低了“完全无法访问长上下文”这一解释的可能性，但仍不能排除定位或利用自然证据的困难。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: With the answer in context, the reader still fails on 54\% of bearing
+          cells. The planted-code test makes a simple inability to access the context
+          less likely, while failures to localize or use natural evidence remain possible.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 在全部三种表示均完成评测的277个配对上，记忆内的答案承载减对照效应为：Raw +0.3174，Summary +0.0613，Structured
+        −0.0498，只有Raw的95%区间排除零；三者每配对平均暴露长度分别为9,228、323和238 tokens。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: On the 277 cells evaluated under all three representations, the paired
+          bearing - control effect is +0.3174 for Raw (95% CI [$+0.192$,$+0.448$]
+          ). For Summary it is +0.0613 ( [$-0.042$,$+0.164$] ), and for Structured
+          it is -0.0498 ( [$-0.143$,$+0.038$] ) (Figure d in the supplement). Only
+          Raw excludes zero. Per cell, Summary exposes a mean 323 tokens, Structured
+          238 and Raw 9{,}228 .
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将压缩后的增益降低解释为与答案承载内容丢失相一致，而不是已经证明内容保留是因果驱动因素：预算扫描同时改变了长度和内容。该结论仅涉及所测试的任务盲写入策略。
+      evidence_ids:
+      - A39
+      - A40
+      evidence:
+      - evidence_id: A39
+        quote: Under the evaluated task-blind writing strategies, compressed representations
+          often omit answer-bearing text and show smaller reward gains than Raw; because
+          the sweep changes content and length together, it is consistent with, rather
+          than proof of, retention of answer-bearing content driving the gains.
+      - evidence_id: A40
+        quote: The result describes one task-blind writer and prompt, whose structured
+          schema targets procedural lessons; a writer told to keep values and identifiers
+          might keep more bearing content.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 在固定总上下文长度的补充实验中，各压缩分支和无记忆分支通过额外的非答案承载填充文本补齐到Raw分支长度，并保持记忆位置。答案承载配对上的增益仍为Raw
+        +0.35、Summary +0.04、Structured +0.01；相对Raw，后两者分别低0.31和0.34。
+      evidence_ids:
+      - A40
+      evidence:
+      - evidence_id: A40
+        quote: 'We re-ran the 277 representation cells with every arm of a cell given
+          the same token count: the compressed arms and the no-memory arm were padded
+          with further bearing-disjoint filler (median 8{,}065 tokens) up to the Raw
+          arm’s total, the memory kept at its original position. On bearing cells
+          Raw gains +0.35 [+0.23,+0.49] , while Summary gains +0.04 and Structured
+          +0.01 ; against Raw on the same cells they lose -0.31 [-0.44,-0.18] and
+          -0.34 [-0.47,-0.21] .'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 固定总上下文实验存在无记忆分支缓存键缺陷，可能让填充文本不同的请求共享响应；作者从主要数字中剔除了所有63个受影响配对，剩77个答案承载配对，并报告纳入受影响配对不改变结论。
+      evidence_ids:
+      - A111
+      evidence:
+      - evidence_id: A111
+        quote: 'Disclosed defect: the no-memory cache key was (trajectory, task, replicate),
+          so two memories from one trajectory paired with one task could share a no-memory
+          response although their padding differs. The headline numbers exclude all
+          63 such cells ( n=77 bearing cells); including them ( n=135 ) changes no
+          conclusion:'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 在该领域池检索设置下，SFR-Embedding-Mistral按512-token分块检索的答案承载单元Recall@10为0.40，[0.31,0.50]；仅嵌入前2,000
+        tokens时为0.35，BM25为0.21，随机机会约为0.01。该指标衡量的是筛选标签的召回，不是完整检索系统的回答准确率。
+      evidence_ids:
+      - A37
+      - A36
+      evidence:
+      - evidence_id: A37
+        quote: Ranking the whole pool of 865 or 1{,}024 units by the question, dense
+          retrieval with SFR-Embedding-Mistral ranks, on average, 0.40 [0.31,0.50]
+          of a task’s bearing units in its top ten (recall@10) when units are split
+          into 512-token chunks, and 0.35 when only a 2,000-token prefix is embedded,
+          against about 0.01 by chance. The lexical ranker BM25 reaches 0.21 , with
+          an area under the ROC curve (AUROC) of 0.86 .
+      - evidence_id: A36
+        quote: Recall@10 measures recovery of these units, not of every helpful memory
+          or the accuracy of a complete retrieval system.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者只主张所测试的嵌入配置不能很好追踪效用，而不主张嵌入相似度普遍无效：96.6%的相似度来自截断前缀，往往未覆盖关键内容；此外，84.8%的配对效用为零，使Spearman相关受到大量并列值影响。
+      evidence_ids:
+      - A72
+      evidence:
+      - evidence_id: A72
+        quote: 'First, 96.6% of the similarities are computed from a truncated prefix
+          of the memory, and bearing content sits mostly near the end of a segment:
+          the first N tokens retain it in 0.7% of cells against 28.9% for the last
+          N (main paper, Section ).'
+      - evidence_id: A72
+        quote: Second, Spearman \rho over an outcome that is exactly zero in 84.8\%
+          of cells is depressed by ties and is not what a retriever needs, which is
+          to rank the bearing memory first. We therefore claim only that this embedding
+          configuration does not track utility, not that embedding similarity cannot.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主效应方向跨条件保持为正，但单配对标签并不稳定：在新会话中重新随机记忆位置后，答案承载减对照效应为+0.50，[+0.37,+0.63]；位置变化使10%的标签发生变化，并解释了效用方差的11%。
+      evidence_ids:
+      - A110
+      evidence:
+      - evidence_id: A110
+        quote: 'Bearing minus control, paired within memory: +0.50 [+0.37,+0.63] over
+          60 memories; episode-clustered [+0.34,+0.67] ( 35 episodes); two-way (memory
+          \times task) +0.40 [+0.26,+0.55] . Across the three positions of a cell,
+          the label changes in 28 of 284 cells ( 10\% ), and in 28 of the 81 cells
+          that move at least once ( 35\% ); position accounts for 11\% of the variance
+          of \Delta U .'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 同会话第二读取模型比较中，275个匹配Raw配对上的记忆内答案承载减对照效应，从第一读取模型的+0.3462变为第二读取模型的+0.6002。作者指出，增益的一部分来自第二模型无记忆表现更弱，而不代表记忆本身更好。
+      evidence_ids:
+      - A83
+      evidence:
+      - evidence_id: A83
+        quote: Both readers ran in one session. Over 275 matched Raw cells on 123
+          tasks ( 550 replicate rows; these three counts are different units), mean
+          \Delta U is +0.2182 under the first reader and +0.3164 under the second,
+          a paired change of +0.0982 [+0.0247,+0.1730] .
+      - evidence_id: A83
+        quote: The within-memory bearing - control contrast is +0.3462 [+0.2210,+0.4761]
+          under the first reader and +0.6002 [+0.4787,+0.7144] under the second (
+          59 memories). The no-memory arm moves by -0.0688 , so part of the gain is
+          a weaker reader rather than a better memory.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 本文没有使用等长无关内容的安慰剂分支，因此单配对标签可能包含单纯插入文本造成的扰动；作者使用分层配对对比来降低此影响，但明确不声称已完全隔离内容无关效应。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: We ran no placebo arm of length-matched irrelevant content, so per-cell
+          labels include such perturbations.
+      - evidence_id: A23
+        quote: We therefore report effects as paired contrasts between strata, which
+          reduce sensitivity to content-independent perturbation when its mean effect
+          is comparable across the contrasted strata, and never as counts of labeled
+          cells; without a placebo arm we do not claim to isolate every such effect.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者指出，“同一记忆帮助某任务、伤害另一任务”的符号翻转率不能单独证明记忆与任务存在交互；在不含交互的纯加性模拟中，翻转率也可达53.5%—92.0%，且翻转率会随每条记忆的评测任务数增长。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: 'A flip rate is descriptive, not evidence of memory \times task interaction:
+          under a purely additive model \Delta U=\mu+a_{m}+b_{t} , simulated over
+          20 trials of 200 memories \times 8 tasks, flip rates range from 53.5% to
+          92.0% with no interaction present (Supplement ). A flip rate also grows
+          with the number of cells per memory, so it can only be compared across groups
+          at matched cell counts.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 未检测到额外伤害不能解释为不存在伤害：答案承载组只有16个无记忆时答对、因而有机会被伤害的配对；相对随机组14.5%的伤害率，该设计在80%功效下只能检测到44%或更高的答案承载组伤害率。
+      evidence_ids:
+      - A114
+      evidence:
+      - evidence_id: A114
+        quote: With 16 bearing cells able to show harm, against the random stratum’s
+          rate of 14.5\% , the screened design detects (80% power, two-sided \alpha=0.05
+          ) only a bearing harm rate of 44\% or more; the null on harm is therefore
+          weak evidence.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 将形成成本计入后，压缩的效率优势取决于每次写入后的复用次数。按点估计，Summary只有在复用次数约超过5.5次时才优于Raw，但其效用区间始终跨零，因此该交点并不精确；部署中应统计每次写入后的实际暴露次数，而非实验配对数。
+      evidence_ids:
+      - A80
+      evidence:
+      - evidence_id: A80
+        quote: On point estimates Summary overtakes Raw only for r\gtrsim 5.5 , but
+          its utility interval spans zero at every r , so the crossing point is not
+          estimated with any precision.
+      - evidence_id: A80
+        quote: The relevant factor in deployment is exposures per write, not cells
+          per memory.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将结果用于说明保留与暴露决策需要什么测量，而没有实现这两类策略：保留决策还需结合未来任务分布和记忆成本，本文测量的是既定评测任务集上的效用，并非部署智能体的未来回报。
+      evidence_ids:
+      - A45
+      evidence:
+      - evidence_id: A45
+        quote: 'Our measurements inform two memory-manager decisions without implementing
+          either: what to keep after an episode and what to show at each later step.
+          Retention would require combining task-conditioned utility profiles with
+          an anticipated future-task distribution and memory costs; our measurements
+          characterize a defined evaluation task set, not a deployed agent’s future
+          return.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 单记忆插入实验无法观察记忆单元间的冗余或互补；填充文本也不含竞争性答案证据。作者认为，真实检索会出现竞争证据，因此本文答案承载效应可能大于部署系统中的效应。
+      evidence_ids:
+      - A48
+      evidence:
+      - evidence_id: A48
+        quote: Single-item insertion cannot see redundancy or complementarity between
+          units, which Shapley-style attribution could (Yang et al., 2026). Our filler
+          comes from trajectories that host no bearing memory, so it never contains
+          competing evidence; realistic retrieval would, which likely makes our bearing
+          effect larger than a deployed system would see.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 事实回忆上的正结果未延伸到测试的编码基准：Raw在SciCode上的效用为−0.01，区间[−0.05,+0.02]，在SWE-bench上的效用为−0.05，区间[−0.17,+0.07]。作者认为，当Raw本身没有可测效应时，这些基准不能判断哪种表示更能保留记忆效用。
+      evidence_ids:
+      - A88
+      evidence:
+      - evidence_id: A88
+        quote: Raw’s own \Delta U is -0.01 [-0.05,+0.02] on SciCode, where 122 of
+          127 cells are unchanged, and -0.05 [-0.17,+0.07] on SWE-bench. With no Raw
+          effect to preserve or lose, a representation contrast there is uninformative
+          about representation; these benchmarks bound where memory matters for this
+          reader, not how it should be written (Section S6).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 公开的v0.6-length-control快照含16,816条记录，记录配对结果和成本，但不涵盖所有后续分析，尤其不包含固定总上下文实验；公开包提供schema和验证代码，而非完整实验、分析和提示词包。作者明确要求将效用标签视为特定评测条件下的观察，不作为无条件训练目标。
+      evidence_ids:
+      - A49
+      - A98
+      evidence:
+      - evidence_id: A49
+        quote: The frozen v0.6-length-control snapshot contains 16,816 evaluation
+          records, with paired outcomes, costs and available text, plus schema and
+          validation code.
+      - evidence_id: A98
+        quote: This snapshot was built on 2 October 2026 and does not contain every
+          later manuscript analysis; in particular, its condition inventory does not
+          include the fixed-total-context experiment. The public Hub package contains
+          schema and validation code, not the complete experiment, analysis and prompt
+          bundle.
+      - evidence_id: A98
+        quote: Per-pair utility labels describe the recorded evaluation conditions,
+          rather than unconditional training targets.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-87ba1c47-ce6d-455b-a179-192f3a394e84
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/arxiv-2b1d8043acf5/report.md
+  report_sha256: 59e5239554cbd51b4e9360c16033dc90ed023d61f673cd0ff91579529264096c
+  finished_at: '2026-12-14T15:50:32.977974+00:00'
+  production_accepted: false
+- key: arxiv-249e0a7fe591
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: 2a18c25d3ba0ca0f68f3753baab0485611cb1830a96a68ea50603296db7c90c5
+    review_sha256: a1cf06cede4518408bb6be9ed2330ccfb44c8e3e4cef38f0d4f3a9ac8f03ae78
+    claims:
+    - kind: fact
+      text: 本文把记忆写入与读取按会话划分：每个完整会话结束后写入一次记忆，并在每个会话后通过问答评测。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: We call one assistant response a turn, and a session a sequence of
+          turns spanning one period of interaction. A user’s history is then a sequence
+          of sessions S_{1},\dots,S_{T} , and the evaluation is conducted after each
+          complete session through question answering, so memory is written once per
+          session and read after every session.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 文本记忆与权重记忆共享同一中间表示：基础模型从会话中提取带时间戳的叙述句式记忆点；文本系统直接存储并检索这些句子，权重系统则将其转成训练监督。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: 'Both memory systems we study consume the same intermediate representation
+          for adding a session into memory: a base language model reads each session’s
+          dialog and extracts its key memory points, each written as one narrative
+          sentence carrying its timestamp. A text memory system stores and retrieves
+          those sentences directly; we instead convert them into training supervision,
+          using the same base model for the augmentation that produced the extraction.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者认为训练数据的问答形式比单纯增加数据量更重要：直接对原始记忆点或对话做继续预训练，向问答任务的迁移较差；其采用与评测一致的问答模板，并仅对答案部分计算损失。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: How that supervision is shaped matters more than how much of it there
+          is. Continued pretraining on memory points or dialogue as raw text transfers
+          poorly to question answering; what works is generating question-answer pairs
+          in the same prompt template used at evaluation, and training with the loss
+          masked to the answer.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: OPSD 为每位用户训练独立的 LoRA 适配器，学生在推理时不读取记忆上下文；教师使用同一基础模型，但可读取记忆窗口。教师窗口始终包含当前会话记忆点，再按从近到远的顺序加入预算容许的历史会话，而非读取全部累计记忆。
+      evidence_ids:
+      - A16
+      evidence:
+      - evidence_id: A16
+        quote: 'We train a per-user LoRA adapter to answer without context, using
+          the same base model conditioned on the context window as the teacher. Denoting
+          \pi_{\theta} for the student and \pi_{\mathrm{base}} for the base model,
+          the teacher is \pi_{\mathrm{base}}(\cdot\mid q,M_{t}) and the student is
+          \pi_{\theta}(\cdot\mid q) with no memory in the prompt. Here M_{t} is not
+          the entire accumulated memory, which eventually exceeds any context budget,
+          but a recency-bounded window over it: the current session’s memory points,
+          always kept, plus as many of the most recent prior sessions as fit a fixed
+          budget, usually the context limit of the model.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: OPSD 的 on-policy 机制是在学生自己采样的答案轨迹上，由教师评估相同 token，并最小化两者的分布差异；不是直接把教师生成的答案当作监督文本。
+      evidence_ids:
+      - A16
+      - A17
+      evidence:
+      - evidence_id: A16
+        quote: 'Training proceeds on-policy: for a question q drawn from the pool,
+          the student samples its own answer y\sim\pi_{\theta}(\cdot\mid q) , the
+          teacher scores exactly those tokens, and we minimize the divergence between
+          them on the sampled trajectory,'
+      - evidence_id: A17
+        quote: 'Sampling from the student rather than the teacher is what keeps the
+          objective on-policy, and it matters for both a mundane reason and a theoretical
+          one: an off-policy variant, like supervised learning over the teacher’s
+          answers, suffers from exposure bias and degenerates into repetition loops,
+          scoring well below the on-policy version.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者报告，跨会话训练时不能简单用上一会话积累后的学生充当教师，否则错误会逐步累积，导致后期遗忘曲线崩塌；用对抗式提问器扩展问题池虽有利于单会话实验，却会在多会话中因偏题而损害原生事实的保留。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: 'The first is that the teacher should not be replaced by the student:
+          Using the accumulating student snapshot from the previous session as a teacher,
+          the natural self-distillation choice lets errors compound across sessions,
+          and the forgetting curve collapses late in the horizon. The second is that
+          the question pool should stay fixed or grow only within a reasonable range.
+          Expanding it with an adversarially trained questioner helps in a single-session
+          probe but hurts across many sessions, where the generated questions can
+          drift onto unrelated topics and dilute the native facts the model needs
+          to retain.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: VtR 不是在回答前仅凭问题选择记忆系统，而是先让权重记忆回答，再分别以问题和生成答案检索文本库、各取 top-k。验证器依据答案锚定的证据将回答分成支持、冲突或无支持三类；只有“支持”直接保留，否则由不加载适配器的基础模型依据两组带时间戳证据的并集重新回答。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: Given the student’s answer \hat{y} to question q at session t , we
+          retrieve from the text store twice, once with q as the query and once with
+          \hat{y} , taking the top k of each. A verifier then judges \hat{y} against
+          the answer-anchored evidence as supported, conflicting, or unsupported.
+          Because it only has to emit one of three labels, the verifier is a cheap
+          classifier rather than a second LLM agent. If the verdict is supported,
+          the weight memory’s answer stands. Otherwise, the base model, with no adapter,
+          re-answers from the union of both retrieved evidence sets, each memory point
+          annotated with a timestamp, under an instruction to reply properly with
+          the retrieved evidence.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: VtR 实验中的文本库会合并或替换已失效的值，而不是简单堆积全部历史版本。作者报告，不合并时约三分之一的验证结果为冲突，合并后降至约 1%，说明文本库的更新管理是该路由机制的重要条件。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: More specifically, in this experiment, we retrieve against a merged
+          store, in which superseded values have been integrated into the previous
+          related statements or totally replaced them; without merging, a third of
+          all verdicts come back as conflicts, while merging reduces that to about
+          one percent.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者对双检索键的解释是：验证需要检索“答案实际声称了什么”，再生成需要检索“问题能够回答什么”；两组证据仅部分重叠，答案锚定检索能补充单独以问题检索时未浮现的证据。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: 'The two keys are also deliberately kept distinct since verification
+          and regeneration need different evidence: the audit should see what was
+          actually claimed, while the regenerator should see what the question makes
+          answerable. The two sets overlap only partially, and the answer-anchored
+          half contributes evidence that the question alone does not surface.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 论文区分原生问答评测与保留能力评测：主要结果使用 HaluMem 在问题首次可回答的会话提出问题的原生分布；保留能力则额外在 20、40 至
+        80 个会话后重问，并按问题年龄分别报告。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: HaluMem originally asks each question only in the session that first
+          makes it answerable, and that native distribution is what all our headline
+          numbers report. To study retention, we add a supplementary protocol that
+          re-asks every question 20,40,\dots,80 sessions later, which we report the
+          results per each age to trace each memory system’s forgetting curve (§4.3).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: 主实验使用 Qwen3.5-9B 完成提取、文本库管理、训练数据准备与问答，以控制不同系统的读取模型差异；Claude Sonnet 4.6
+        将答案判为正确、幻觉或遗漏，指标为不给部分分的 Correct%。论文还报告配对 McNemar 检验、按用户聚类的 bootstrap 95% 置信区间和逐用户差异。
+      evidence_ids:
+      - A24
+      evidence:
+      - evidence_id: A24
+        quote: One language model performs every text operation in the pipeline, including
+          memory-point extraction, text-store management, training-data preparation,
+          and question answering, so differences between systems are attributable
+          to the memory rather than to the reader. We use Qwen3.5-9B for the main
+          comparison and repeat it at a smaller scale to check that the effect is
+          not scale-specific (Appendix A.2). Claude Sonnet 4.6 serves as the judge,
+          labelling each response correct, hallucinated, or omitted, with no partial
+          credit; we report Correct% throughout, and the absence of partial credit
+          is worth keeping in mind for questions whose ground-truth answer is a terse
+          label. We report paired McNemar tests over matched questions, 95\% confidence
+          intervals from a bootstrap clustered on users, and per-user differences,
+          so that no claim rests on a single user’s behaviour.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者在八位 HaluMem-Long 用户的题集上报告：OPSD 正确率为 59.9%，高于 MemOS 式检索的 47.8%、提取记忆上下文的
+        51.9% 和原始对话上下文的 51.3%；相对检索的优势在八位用户上均为正。该结论应限定于这一题集，而不是整个 HaluMem 用户集合。
+      evidence_ids:
+      - A8
+      evidence:
+      - evidence_id: A8
+        quote: On the question set for eight HaluMem-Long users, OPSD reaches 59.9\%
+          , compared with 47.8\% for MemOS-style retrieval, 51.9\% for extracted context,
+          and 51.3\% for raw dialogue. The advantage over retrieval is positive for
+          all eight users, and the comparison with extracted context and retrieval
+          holds at 4B, 9B, and 27B.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 相同增强数据上的 SFT 仅达到 36.9%，低于所有受测文本基线。作者据此把 OPSD 的优势主要归因于训练目标，而非仅仅采用参数存储；这一判断来自本文的受测训练配方比较。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: 'That this accuracy is a property of the training recipe rather than
+          of parametric storage is shown by the weakest row in Table 1: supervised
+          fine-tuning on the identical augmented data reaches only 36.9\% , below
+          every text baseline, even though its stored representation and training
+          data match OPSD’s and only the objective differs.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 权重记忆的优势集中在较新事实，并非长期保留始终占优：作者报告其正确率随问题年龄从 59.9% 平滑降至第 80 个会话后的 32.4%，而检索从
+        47.8% 降至 40.1%，约超过 20 个会话后检索反超。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: 'Weight memory decays smoothly instead, from 59.9 to 32.4 by age 80
+          . Retrieval is nearly flat, from 47.8 to 40.1 , because a top- 5 fetch is
+          indifferent to how old a fact is. This is the precise scope condition on
+          §4.2: weight memory’s advantage is concentrated on recent material, and
+          retrieval overtakes it beyond roughly twenty sessions.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者观察到内容记忆与拒答习惯具有不同的遗忘行为：从问题年龄 0 到 100，记忆边界类别正确率由 81.7% 变为 88.1%，而各内容类别明显衰退；因此，保留“应当谨慎”的行为不等于保留具体事实。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: Within weight memory, forgetting is strikingly non-uniform. Between
+          age 0 and age 100 the memory-boundary category is flat, drifting from 81.7
+          to 88.1 , while every content category collapses. The model does not forget
+          that it should be careful; it forgets what it knew, and keeps answering
+          anyway.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者将权重记忆对未记录属性的编造解释为“缺失不可检查”：文本系统能检查检索列表中是否存在字段，参数却可能给出貌似合理的值。实验中出现了数据从未包含的具体薪资和体重，而且同一问题在不同年龄下的编造不一致。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: 'The mechanism is not knowledge but inspectability: a text system reads
+          a retrieved list, finds no such field, and reports its absence, whereas
+          parameters offer nothing to inspect and instead supply a plausible value.
+          The inventions are specific enough to be diagnostic, with concrete salaries
+          and body weights produced for attributes the dataset never contained, inconsistently
+          across ages for the same question.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 拒答能力强烈依赖未知答案增强样本。在作者的消融实验中，移除这类样本使记忆边界正确率从约 88% 降至 1%，整体下降 14—16 个百分点，幻觉率升至
+        60%；增加未知答案或反事实样本预算、加入组合问答增强则至多持平。
+      evidence_ids:
+      - A36
+      evidence:
+      - evidence_id: A36
+        quote: '(3) Training data matters more than capacity: unknown-answer augmentation
+          is solely responsible for the abstention ability. Removing it collapses
+          the memory boundary from 88\% to 1\% and costs 14 – 16 points overall, with
+          hallucination rising to 60\% —while doubling the unknown/counterfactual
+          budget or adding composite-QA augmentation is at best neutral (Appendix
+          A.4).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 仅凭查询特征难以判断权重记忆回答是否正确：作者报告正确与错误回答的 top-1 检索相似度几乎不可区分，而结合查询嵌入、相似度特征和提示词的分类器至多带来
+        0.9 个百分点提升。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: 'Query-memory similarity carries no signal at all: correct and incorrect
+          answers have indistinguishable top- 1 similarity distributions ( 0.735 against
+          0.741 for weight memory, 0.737 against 0.737 for retrieval), so every threshold
+          degenerates into always choosing the better system. A classifier over query
+          embeddings, similarity features and cue tokens gains at most 0.9 points,
+          and raw query embeddings actively hurt: whether the weights happen to have
+          memorized a fact is not legible in the question.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 置信度探针需要区分“问题是否可回答”和“模型答案是否正确”：作者在固定拒答字符串长度的探针中得到可回答性 AUC 0.918，但检测模型答错的
+        AUC 仅为 0.516，接近随机。
+      evidence_ids:
+      - A38
+      - A39
+      evidence:
+      - evidence_id: A38
+        quote: Controlling for that with a length-constant probe, which
+      - evidence_id: A39
+        quote: 'teacher-forces a fixed refusal string of identical token length for
+          every question, gives a genuinely clean detector, with an area under the
+          curve of 0.918 for answerability and negligible correlation with answer
+          length. But it detects answerability rather than correctness: against the
+          event that the model is wrong, the same probe is at chance ( 0.516 ).'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: VtR 在 HaluMem 原生问题上达到 66.1%，较 OPSD 提升 6.2 个百分点；作者报告该增益的 p 值为 2×10⁻⁶，按用户聚类的区间为
+        [3.6, 8.6]。路由并非全面改善：六类问题中五类提高，但记忆冲突类准确率下降。
+      evidence_ids:
+      - A39
+      - A8
+      evidence:
+      - evidence_id: A39
+        quote: VtR reaches 66.1\% , an improvement of 6.2 points over OPSD ( p=2\times
+          10^{-6} , user-clustered interval [3.6,8.6] )
+      - evidence_id: A8
+        quote: Answer verification with text-based regeneration adds 6.2 points over
+          OPSD on native HaluMem questions, improving five of six categories while
+          reducing memory-conflict accuracy.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: VtR 保留原权重答案的比例为 37.9%，其余均重新生成；作者报告所有记忆边界问题都会因缺乏文本支持被标记，再生成拒答，使该类别正确率达到
+        99.4%。因此，这不是只对少量异常回答调用文本回退的方案。
+      evidence_ids:
+      - A40
+      evidence:
+      - evidence_id: A40
+        quote: 'The gate keeps 37.9\% of answers and regenerates the rest. Its behaviour
+          is category-dependent in a way that matches the per-category picture (Table
+          8, Appendix A.7): it improves five of six categories, and every memory-boundary
+          question is flagged, correctly, since nothing in the store supports an unanswerable
+          question, and the regenerated answer is a refusal, which lifts that category
+          to 99.4\% .'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      text: LoCoMo 实验将全部会话合并成一份记忆，并在完整对话结束后统一问答，因此这一实验不能提供随问题年龄变化的保留曲线。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: LoCoMo asks all questions once after the full conversation, so there
+          is no notion of question age; we therefore pool every session into a single
+          memory and report end-of-conversation accuracy per LoCoMo category (single-hop,
+          temporal, multi-hop, open-domain, and adversarial, the last being unanswerable-from-context
+          questions that should be refused).
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: LoCoMo 上 OPSD 与提取文本记忆的总体差距很小：46.9% 对 46.4%，两者均高于 SFT 的 16.9%；不能把 HaluMem
+        上较大的领先幅度直接外推到该基准。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: OPSD matches extracted text memory on the content categories (single-hop
+          70.2 vs 69.3 , temporal 61.3 vs 61.7 , multi-hop 33.5 vs 33.3 ) and edges
+          it overall ( 46.9 vs 46.4 ), while both crush SFT ( 16.9 ); raw full-context
+          again loses on temporal questions ( 7.2 ), where a whole conversation in
+          the window obscures when each fact was held.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 权重记忆把成本前置到写入：除提取和问答增强外，还需蒸馏训练，而训练开销并未计入 token 账单。作者报告其读取输入 token 约为全文上下文的万分之一、检索的五分之一；这属于查询
+        token 节省，不能等同于完整部署成本下降。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: weight memory front-loads the cost into writing — extraction, QA augmentation,
+          and a distillation pass not billed in tokens — and then reads only the query
+          tokens, four orders of magnitude fewer than full context and a factor of
+          five below retrieval.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者按表中 token 账估算，OPSD 相对全文上下文约需每份记忆被查询 600 次才能抵消额外写入 token；相对已很便宜的检索，平衡点约为
+        10⁵ 次查询。这支持高复用或共享记忆的成本论证，而不是低频个人历史必然更便宜的结论。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: 'Against full context, OPSD’s roughly 150 M extra write tokens are
+          repaid after about 600 queries per stored memory, since each query saves
+          about 2.4\times 10^{5} input tokens. Against retrieval the break-even is
+          far higher, on the order of 10^{5} queries, because retrieval is already
+          cheap to read (about 310 input tokens saved per query against a 57 M-token
+          extra write): weight memory dominates full context almost immediately but
+          only overtakes retrieval on cost under very heavy, highly shared query load.'
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 评测裁判存在拒答判定不一致：作者检查发现，约五分之一被标为记忆边界“幻觉”的权重回答其实是有效拒答，而几乎相同的文本系统拒答却被判正确；据此作者估计真实编造率约为所报告值的
+        80%。
+      evidence_ids:
+      - A35
+      evidence:
+      - evidence_id: A35
+        quote: About a fifth of the boundary “hallucination” verdicts are in fact
+          valid abstentions scored wrong while a near-identical text refusal was scored
+          correct, so the true fabrication rate is roughly 80\% of the stated one;
+          this is one instance of the rubric artifacts catalogued in Appendix A.11.
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-1edbdfd7-44e3-4301-bbe3-b9e45e9a1454
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/arxiv-249e0a7fe591/report.md
+  report_sha256: cdc5f552b534fb0feceaf14b77f7ed728a6c0955129deae18b5d3249522b66ed
+  finished_at: '2026-12-14T15:53:47.660501+00:00'
+  production_accepted: false
+- key: huggingface-blog-dae62e7c34d3
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 1
+    research_sha256: cbdf48174c4494707689b06014fdb3b4709fb7473e04e4e558c083c13f258232
+    review_sha256: 89387ff2f6f082e8aa5b043536145c8a7a6ac795312690a30fd39817ae48c71f
+    claims:
+    - kind: author_claim
+      text: 作者强调，大上下文窗口只增加智能体可读取的材料，并不能替代记忆策略；应用仍需决定保留哪些内容、允许谁复用，以及如何处理更新。
+      evidence_ids:
+      - A1
+      evidence:
+      - evidence_id: A1
+        quote: A larger context window gives an agent more material to read. The application
+          still needs to decide what to retain, who can reuse it, and how to handle
+          updates.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称，MemOS Cloud 按类型组织记忆：事件记忆保留发生时间等细节，技能记忆保存可复用的任务步骤，事实与偏好则提供用户背景。
+      evidence_ids:
+      - A1
+      evidence:
+      - evidence_id: A1
+        quote: MemOS Cloud organizes memory by type so these records can serve different
+          purposes. Event memories retain details such as when something happened;
+          skills capture reusable task steps. Facts and preferences provide context
+          about the user.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者描述，Add Message 从对话中提取记忆，检查重复或冲突信息，并在需要时更新已有记录；应用还可通过 info 附加来源、环境等自定义元数据。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: Through Add Message , MemOS Cloud extracts memories from conversations,
+          checks for duplicated or conflicting information, and updates existing records
+          when needed. You can attach custom metadata, such as the source and environment,
+          using info .
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者描述，Search Memory 结合关键词与向量检索，按相关性排序并去除重复结果；检索还支持标签、时间、Agent、自定义元数据和记忆类型筛选，以及返回数量限制。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: Search Memory combines keyword and vector retrieval, ranks memories
+          by relevance, and removes duplicate results. Filters narrow the results
+          by tags, time, Agent, or custom metadata. Memory-type selection lets you
+          include skills, while a result limit controls how many memories are returned.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者介绍了两条记忆纠正路径：已知目标记录时，通过 Update Memory 按 ID 编辑；使用自然语言反馈时，由 MemOS 定位并更新相关记忆。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: If you know which record needs changing, Update Memory lets you edit
+          it by ID. With natural-language feedback , a user can describe the new procedure,
+          and MemOS locates and updates the relevant memories.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称，对于变化中的事实与偏好，时间感知机制保留历史版本，并利用查询中的时间线索区分当前信息与过去状态。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: For changing facts and preferences, our time-awareness mechanism maintains
+          historical versions and uses time cues in a query to distinguish current
+          information from earlier states.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者区分了归档与删除：过时流程可通过更新 API 归档；Delete Memory 可删除特定记忆，或清空 API 密钥所属项目内某个用户的记忆。作者同时提醒，删除工作流也应覆盖应用缓存或摘要中的副本。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: An outdated procedure can be archived through the update API. Delete
+          Memory supports removing specific memories or clearing a user’s memories
+          within the API key’s project. Include any copies kept in application caches
+          or summaries in your deletion workflow.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 据作者描述，MemOS Cloud 按项目和用户隔离记忆；Agent 筛选器可将某用户的记录限定到特定 Agent，而启用独立 Agent
+        记忆后，该 Agent 可拥有跨用户、跨对话的长期记忆。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: MemOS Cloud’s isolation controls separate memory by project and user.
+          Agent filters narrow a user’s records to a particular Agent; enabling independent
+          Agent memory gives that Agent its own long-term memory across users and
+          conversations.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者明确指出，应用后端应将 user_id 映射到已认证用户；conversation_id 只影响检索上下文，并不实施访问控制。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Map user_id values to authenticated users in your backend. A conversation_id
+          influences retrieval context and does not enforce access control.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者称，知识库可将上传文档转换为可检索记忆，并与用户记忆一起检索，使任务能够结合团队文档流程与此前交互的上下文。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: For shared setup guides, our knowledge bases turn uploaded documents
+          into searchable memory that can be retrieved alongside user memory. A task
+          can then combine the team’s documented procedure with context from earlier
+          interactions.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者描述的本地插件仅适用于受支持的智能体宿主：它将记忆存储在本地 SQLite 数据库中，并把捕获与检索接入宿主的任务生命周期；任务结束后记录对话、工具调用和反馈，下次任务开始前提供相关上下文。
+      evidence_ids:
+      - A3
+      - A4
+      evidence:
+      - evidence_id: A3
+        quote: In supported agent hosts, MemOS Local Plugin stores memory in a local
+          SQLite database and connects capture and retrieval to the host’s task lifecycle.
+      - evidence_id: A4
+        quote: It records conversations, tool calls, and feedback after a task, then
+          supplies relevant context before the next one.
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      text: 作者提出的是应用侧验证方案：用三个会话依次建立流程、让获授权的智能体应用流程、修改流程后再次提问；再从不同项目及删除后重复请求，同时检查检索记忆、实际传入模型的上下文和回答，以发现过时指令或作用域错误。
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: 'To check this in your application, use three sessions: establish the
+          procedure, have an authorized agent apply it, then change it and ask again.
+          Repeat the request from a different project and after deletion. Inspect
+          the retrieved memories and the context passed to the model, alongside its
+          answer, to spot stale instructions or scope errors.'
+      evidence_status: supported
+      evidence_note: ''
+  source_id: blog-fbd2c6c2-b0fa-4c68-9c6c-746daa4d2ce0
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/items/huggingface-blog-dae62e7c34d3/report.md
+  report_sha256: a61d597b5f03b33f3364b65f707840d404d01519c995f368520ad20072ad60d1
+  finished_at: '2026-12-14T15:54:38.026805+00:00'
+  production_accepted: false
+reserved_calls: 19
+completed_calls: 18
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 13250
+  output_tokens: 4903
+  total_tokens: 18153
+- input_tokens: 18240
+  output_tokens: 3046
+  total_tokens: 21286
+- input_tokens: 12081
+  output_tokens: 2599
+  total_tokens: 14680
+- input_tokens: 14263
+  output_tokens: 1444
+  total_tokens: 15707
+- input_tokens: 15604
+  output_tokens: 5112
+  total_tokens: 20716
+- input_tokens: 20230
+  output_tokens: 2963
+  total_tokens: 23193
+- input_tokens: 2245
+  output_tokens: 2420
+  total_tokens: 4665
+- input_tokens: 4700
+  output_tokens: 1456
+  total_tokens: 6156
+- input_tokens: 2386
+  output_tokens: 2058
+  total_tokens: 4444
+- input_tokens: 4513
+  output_tokens: 1329
+  total_tokens: 5842
+- input_tokens: 2646
+  output_tokens: 2462
+  total_tokens: 5108
+- input_tokens: 5138
+  output_tokens: 1580
+  total_tokens: 6718
+- input_tokens: 41343
+  output_tokens: 5786
+  total_tokens: 47129
+- input_tokens: 47262
+  output_tokens: 4038
+  total_tokens: 51300
+- input_tokens: 14758
+  output_tokens: 5223
+  total_tokens: 19981
+- input_tokens: 20082
+  output_tokens: 3528
+  total_tokens: 23610
+- input_tokens: 1793
+  output_tokens: 1377
+  total_tokens: 3170
+- input_tokens: 3194
+  output_tokens: 881
+  total_tokens: 4075
+monthly_reserved_calls: 0
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/agent_memory/research-batches/agent_memory-20261214-0900/receipt-attempt-1.yaml
+finished_at: '2026-12-14T15:54:38.612622+00:00'
+weekly_budget:
+  slot: 20261214-0900
+  reserved_calls: 19
+  limit: 100

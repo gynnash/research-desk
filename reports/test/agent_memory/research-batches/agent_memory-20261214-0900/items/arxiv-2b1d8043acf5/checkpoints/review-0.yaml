@@ -1,0 +1,170 @@
+binding: ff330dc70992ecbff8514fbda07cdfaccca0b75cb7b210f232c8acdf9c108d3a
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Our
+    empirical evidence comes from single-call factual-recall evaluation: the\n\nmemories
+    are page visits from web-agent trajectories, the future evaluation\n\ntasks are
+    questions with deterministically scored answers, and a reader answers\n\neach
+    question in one call without acting in an environment. We make no claim\n\nabout
+    procedural memory, acting agents, or a trained retention policy.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"For
+    a memory m and a later, distinct future task t , the conditional utility of\n\nm
+    for t is the change in reward that adding m causes, given the context\n\nfiller
+    F , the position p at which m is inserted, and the seed s :\n\n(1)\n\n\\Delta
+    U(m,t\\mid F,p,s)=R(t\\mid F\\cup_{p}m;s)-R(t\\mid F;s).\n\nA positive value means
+    the memory helped and a negative value that it hurt; a\n\nzero difference indicates
+    no measured change in reward, not identical answers\n\nor absence of useful information.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"Both
+    arms place the same controlled filler in the reader’s context, and the\n\nwith
+    arm adds m . The filler is 4 memory units of\n\n1{,}500 – 5{,}000 tokens each,
+    drawn from 50\n\ntrajectories disjoint from every trajectory that hosts a bearing
+    memory, so it\n\nnever contains another unit that bears on the task. The without
+    arm\n\nis therefore not an empty-context arm.","verdict":"supported"},{"evidence_id":"A17","quote":"The
+    memory set is written once, frozen and content-hashed before any\n\npairing exists,
+    and no arm writes, updates or deletes a memory.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A52","quote":"We
+    enforce this with\n\nfour structural barriers rather than by convention. (1) Arity:
+    the\n\nwriter function takes a segment and nothing else. (2) A closed field\n\nset:
+    the writer emits only the fields of its schema. (3) A metadata\n\ndenylist: the
+    weakest barrier, present to make a plumbing mistake fail loudly.\n\n(4) A single
+    interpolation point: the prompt has one placeholder, the\n\nsegment text. Each
+    barrier carries a negative control that plants the defect\n\nand requires the
+    check to fire.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"Raw
+    is deterministic and uses no\n\nmodel: the memory is the segment itself. Summary
+    is one writer call\n\nper segment at pinned decoding and prompt version. Structured
+    is one\n\nwriter call that emits a validated schema (memory type, trigger, action,\n\noutcome,
+    lesson, scope). A malformed structure is recorded as a failure and\n\nnever repaired.","verdict":"supported"},{"evidence_id":"A21","quote":"Formation
+    cost belongs to the representation. Raw makes zero writer calls;\n\nSummary and
+    Structured make one each per segment. Omitting that cost flatters\n\nthe model-written
+    representations, so we charge each its own, including\n\nwrites that failed after
+    consuming a call.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A25","quote":"Our
+    primary benchmark is the small tier of\n\nLongMemEval-V2 (Wu et al., 2026), where
+    each domain has exactly one haystack, so\n\nevery memory is available to every
+    question in its domain.","verdict":"supported"},{"evidence_id":"A25","quote":"We
+    segment at the page visit, the maximal run of consecutive states\n\nthat share
+    one URL, a boundary drawn by the past agent’s own navigation. This\n\nyields 1,889
+    memory units with a median of 7,261 tokens. Removing\n\none unit removes a median
+    3.33% of its trajectory and 0.058% of the domain\n\nhaystack, and segmentation
+    preserves answerability for 278 of 295\n\ndeterministically scored questions (94.2%).","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"For
+    each pair it reads three inputs: the memory’s text,\n\nthe task’s gold answer,
+    and the task’s evaluation specification. It\n\nnever reads the question, a reward,
+    or any model output, so the strata it\n\ndefines are not selected on the outcome.
+    A pair is answer-bearing (bearing) when the\n\nbenchmark’s own scorer would mark
+    the memory text correct against the gold\n\nanswer and the test singles this memory
+    out of its domain pool, firing\n\non at most eight of the 865–1,024 units available
+    to that task.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"Answer-bearing
+    is a screening label based on answer containment, not a\n\nmeasured positive-utility
+    label: paired evaluation measures the effect, and\n\nscreen-selected pairs can
+    still fail while pairs outside the screen can still\n\nhelp.","verdict":"supported"},{"evidence_id":"A19","quote":"Because
+    it consumes the gold answer, the screen\n\ncannot be deployed, and we do not propose
+    it as a retriever. Its role is to define, with the gold answer, the\n\nanswer-bearing
+    pairs; these screen-defined labels, not exhaustive ground truth\n\nfor useful
+    memories, are what we evaluate retrieval against (Section 5.3).","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"Each
+    memory is paired with three strata of\n\nfuture evaluation tasks: answer-bearing
+    task pairs (bearing);\n\nmatched-control task pairs, tasks of the same family
+    as a bearing task\n\n(static environment, dynamic environment or procedure) on
+    which the screen does\n\nnot fire for that memory; and the random-task stratum
+    (random),\n\nunscreened tasks drawn at random, over 218 tasks in all.\n\nAll three
+    strata contain the identical 60 memories, so contrasts are paired\n\nwithin memory
+    rather than against a different set of control memories. The design has 1{,}157
+    cells (Table 1).","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"For
+    each memory, we compare its mean paired\n\nreward gain on answer-bearing task
+    pairs with its mean gain on matched-control\n\ntask pairs. Averaged over the 60
+    memories, this contrast is +0.33 [+0.21,+0.46]\n\n(episode-clustered [+0.20,+0.47]
+    ; two-way over memories and\n\ntasks [$+0.1675$,$+0.4683$] ; Figure 3a).","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A35","quote":"With
+    the answer in context, the reader still fails on\n\n54\\% of bearing cells. The
+    planted-code test makes a simple\n\ninability to access the context less likely,
+    while failures to localize or use\n\nnatural evidence remain possible.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A38","quote":"On
+    the 277 cells evaluated under all\n\nthree representations, the paired bearing
+    - control effect is\n\n+0.3174 for Raw (95% CI [$+0.192$,$+0.448$] ).\n\nFor Summary
+    it is +0.0613 ( [$-0.042$,$+0.164$] ), and\n\nfor Structured it is -0.0498 ( [$-0.143$,$+0.038$]
+    )\n\n(Figure d in the supplement). Only Raw excludes zero. Per cell, Summary exposes\n\na
+    mean 323 tokens, Structured 238 and Raw 9{,}228 .","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A39","quote":"Under
+    the evaluated task-blind writing strategies, compressed\n\nrepresentations often
+    omit answer-bearing text and show smaller reward gains\n\nthan Raw; because the
+    sweep changes content and length together, it is\n\nconsistent with, rather than
+    proof of, retention of answer-bearing content\n\ndriving the gains.","verdict":"supported"},{"evidence_id":"A40","quote":"The
+    result describes one task-blind writer\n\nand prompt, whose structured schema
+    targets procedural lessons; a writer told to\n\nkeep values and identifiers might
+    keep more bearing content.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A40","quote":"We\n\nre-ran
+    the 277 representation cells with every arm of a cell given\n\nthe same token
+    count: the compressed arms and the no-memory arm were padded with\n\nfurther bearing-disjoint
+    filler (median 8{,}065 tokens) up to the Raw arm’s\n\ntotal, the memory kept at
+    its original position. On bearing cells Raw gains\n\n+0.35 [+0.23,+0.49] , while
+    Summary gains +0.04 and Structured\n\n+0.01 ; against Raw on the same cells they
+    lose -0.31\n\n[-0.44,-0.18] and -0.34 [-0.47,-0.21] .","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A111","quote":"Disclosed
+    defect: the no-memory cache key was\n\n(trajectory, task, replicate), so two memories
+    from one trajectory paired with\n\none task could share a no-memory response although
+    their padding differs. The\n\nheadline numbers exclude all 63 such cells ( n=77
+    bearing\n\ncells); including them ( n=135 ) changes no conclusion:","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A37","quote":"Ranking
+    the whole pool of 865 or 1{,}024 units by\n\nthe question, dense retrieval with
+    SFR-Embedding-Mistral ranks, on average,\n\n0.40 [0.31,0.50] of a task’s bearing
+    units in its top\n\nten (recall@10) when units are split into 512-token chunks,
+    and 0.35 when\n\nonly a 2,000-token prefix is embedded, against about 0.01 by
+    chance.\n\nThe lexical ranker BM25 reaches 0.21 , with an area under the ROC curve\n\n(AUROC)
+    of 0.86 .","verdict":"supported"},{"evidence_id":"A36","quote":"Recall@10 measures
+    recovery\n\nof these units, not of every helpful memory or the accuracy of a complete\n\nretrieval
+    system.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A72","quote":"First,
+    96.6% of the\n\nsimilarities are computed from a truncated prefix of the memory,
+    and bearing\n\ncontent sits mostly near the end of a segment: the first N tokens
+    retain it\n\nin 0.7% of cells against 28.9% for the last N (main paper, Section
+    ).","verdict":"supported"},{"evidence_id":"A72","quote":"Second,\n\nSpearman \\rho
+    over an outcome that is exactly zero in 84.8\\% of cells\n\nis depressed by ties
+    and is not what a retriever needs, which is to rank the\n\nbearing memory first.
+    We therefore claim only that this embedding\n\nconfiguration does not track utility,
+    not that embedding similarity cannot.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A110","quote":"Bearing
+    minus control, paired within memory:\n\n+0.50 [+0.37,+0.63] over 60 memories;\n\nepisode-clustered
+    [+0.34,+0.67] ( 35 episodes); two-way\n\n(memory \\times task) +0.40 [+0.26,+0.55]
+    . Across the\n\nthree positions of a cell, the label changes in 28 of 284\n\ncells
+    ( 10\\% ), and in 28 of the 81 cells that move\n\nat least once ( 35\\% ); position
+    accounts for 11\\% of\n\nthe variance of \\Delta U .","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A83","quote":"Both
+    readers ran in one session. Over 275 matched Raw cells on\n\n123 tasks ( 550 replicate
+    rows; these three counts are different\n\nunits), mean \\Delta U is +0.2182 under
+    the first reader and +0.3164\n\nunder the second, a paired change of +0.0982 [+0.0247,+0.1730]
+    .","verdict":"supported"},{"evidence_id":"A83","quote":"The within-memory\n\nbearing
+    - control contrast is +0.3462 [+0.2210,+0.4761] under the first reader and +0.6002
+    [+0.4787,+0.7144] under the second ( 59 memories). The no-memory\n\narm moves
+    by -0.0688 , so part of the gain is a weaker reader rather\n\nthan a better memory.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A23","quote":"We
+    ran no placebo arm of length-matched irrelevant content,\n\nso per-cell labels
+    include such perturbations.","verdict":"supported"},{"evidence_id":"A23","quote":"We
+    therefore report effects as paired contrasts between strata, which reduce\n\nsensitivity
+    to content-independent perturbation when its mean effect is\n\ncomparable across
+    the contrasted strata, and never as counts of labeled cells;\n\nwithout a placebo
+    arm we do not claim to isolate every such effect.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A22","quote":"A
+    flip rate is descriptive, not evidence of\n\nmemory \\times task interaction:
+    under a purely additive model\n\n\\Delta U=\\mu+a_{m}+b_{t} , simulated over 20
+    trials of 200 memories\n\n\\times 8 tasks, flip rates range from 53.5% to 92.0%
+    with no interaction\n\npresent (Supplement ). A flip rate also grows with the
+    number of cells\n\nper memory, so it can only be compared across groups at matched
+    cell counts.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A114","quote":"With
+    16 bearing cells able to show harm, against\n\nthe random stratum’s rate of 14.5\\%
+    , the screened design detects\n\n(80% power, two-sided \\alpha=0.05 ) only a bearing
+    harm rate of\n\n44\\% or more; the null on harm is therefore weak evidence.","verdict":"supported"}]},{"claim_index":22,"verdict":"supported","evidence":[{"evidence_id":"A80","quote":"On\n\npoint
+    estimates Summary overtakes Raw only for r\\gtrsim 5.5 , but\n\nits utility interval
+    spans zero at every r , so the crossing point is not\n\nestimated with any precision.","verdict":"supported"},{"evidence_id":"A80","quote":"The
+    relevant factor in deployment is exposures per write,\n\nnot cells per memory.","verdict":"supported"}]},{"claim_index":23,"verdict":"supported","evidence":[{"evidence_id":"A45","quote":"Our
+    measurements inform two memory-manager decisions without implementing\n\neither:
+    what to keep after an episode and what to show at each later step.\n\nRetention
+    would require combining task-conditioned utility profiles with\n\nan anticipated
+    future-task distribution and memory costs; our measurements\n\ncharacterize a
+    defined evaluation task set, not a deployed agent’s future\n\nreturn.","verdict":"supported"}]},{"claim_index":24,"verdict":"supported","evidence":[{"evidence_id":"A48","quote":"Single-item
+    insertion cannot see\n\nredundancy or complementarity between units, which Shapley-style
+    attribution\n\ncould (Yang et al., 2026). Our filler\n\ncomes from trajectories
+    that host no bearing memory, so it never contains\n\ncompeting evidence; realistic
+    retrieval would, which likely makes our bearing\n\neffect larger than a deployed
+    system would see.","verdict":"supported"}]},{"claim_index":25,"verdict":"supported","evidence":[{"evidence_id":"A88","quote":"Raw’s
+    own \\Delta U is\n\n-0.01 [-0.05,+0.02] on SciCode, where 122 of\n\n127 cells
+    are unchanged, and -0.05 [-0.17,+0.07]\n\non SWE-bench. With no Raw effect to
+    preserve or lose, a representation contrast\n\nthere is uninformative about representation;
+    these benchmarks bound where\n\nmemory matters for this reader, not how it should
+    be written\n\n(Section S6).","verdict":"supported"}]},{"claim_index":26,"verdict":"supported","evidence":[{"evidence_id":"A49","quote":"The
+    frozen v0.6-length-control snapshot contains 16,816 evaluation\n\nrecords, with
+    paired outcomes, costs and available text, plus schema and\n\nvalidation code.","verdict":"supported"},{"evidence_id":"A98","quote":"This
+    snapshot was built on 2 October 2026 and does not contain every later\n\nmanuscript
+    analysis; in particular, its condition inventory does not include\n\nthe fixed-total-context
+    experiment. The public Hub package contains schema and\n\nvalidation code, not
+    the complete experiment, analysis and prompt bundle.","verdict":"supported"},{"evidence_id":"A98","quote":"Per-pair
+    utility labels describe the recorded\n\nevaluation conditions, rather than unconditional
+    training targets.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0b118defc7a18077016b200ff30abc87d08088ebe313153051
+  usage:
+    input_tokens: 47262
+    output_tokens: 4038
+    total_tokens: 51300
