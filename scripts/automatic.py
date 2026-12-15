@@ -33,6 +33,37 @@ SUCCESS_STATUSES = {'healthy', 'skipped', 'cached', 'complete', 'collected', 'no
                     'research_rejected', 'insight_rejected', 'truncated'}
 
 
+def _research_item_failures(items):
+    """Expose stable item IDs and safe failure diagnostics, not provider text."""
+    failures = []
+    for item in items:
+        status, key = item.get('status'), item.get('key')
+        if status in {'summarized', 'skipped', 'duplicate', 'truncated'}:
+            continue
+        failure = {'status': status if status in {
+            'blocked', 'source_failed', 'deferred', 'revise', 'reject', 'rejected',
+        } else 'failed'}
+        if isinstance(key, str) and store.SAFE_ID.fullmatch(key):
+            failure['key'] = key
+        reason = item.get('reason')
+        if reason in ('unknown_request', 'no_verified_original_evidence', 'same_batch_identity_conflict',
+                      'identity_conflict', 'resume_original_batch_first', 'same_evidence_terminal',
+                      'formal_note_requires_proven_update'):
+            failure['reason'] = reason
+        diagnostic = item.get('request_diagnostic')
+        if isinstance(diagnostic, dict):
+            phase, code = diagnostic.get('phase'), diagnostic.get('code')
+            if (isinstance(phase, str) and isinstance(code, str)
+                    and (code in request_budget._REQUEST_PHASE_CODES.get(phase, ())
+                         or (phase, code) == ('reservation_recorded', 'exception_not_recorded'))):
+                failure.update(phase=phase, code=code)
+                http_status = diagnostic.get('http_status')
+                if type(http_status) is int and 400 <= http_status <= 599:
+                    failure['http_status'] = http_status
+        failures.append(failure)
+    return failures
+
+
 def _now():
     return datetime.now(timezone.utc)
 
@@ -341,7 +372,8 @@ def _cached_result(root, base, effective, admitter=None):
             and insight_status in {'complete', 'no_insight'}):
         # Enabling admission after a successful test or retrying failed export
         # must not rerun sources, Research, SDK generation or its review.
-        promoted = dict(result, status='truncated' if result.get('weekly_budget_cutoff') is True
+        promoted = dict(result, status='partial' if result.get('research_item_failures')
+                        else 'truncated' if result.get('weekly_budget_cutoff') is True
                         else insight_status, terminal=True)
         promoted.pop('failure_type', None)
         promoted.pop('failed_stage', None)
@@ -439,15 +471,18 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
         result['stages']['research'] = {'status': studied['status'], 'count': result['summary_count']}
         result['research_reserved_calls'] = studied.get('reserved_calls')
         result['research_completed_calls'] = studied.get('completed_calls')
+        finished_items = studied.get('items', [])
+        failures = _research_item_failures(finished_items)
+        if failures:
+            result['research_item_failures'] = failures
         if studied.get('weekly_budget_cutoff') is True or studied['status'] == 'truncated':
             result['weekly_budget_cutoff'] = True
-        if studied['status'] != 'truncated' and result.get('weekly_budget_cutoff') is True:
+        if result.get('weekly_budget_cutoff') is True and (studied['status'] != 'truncated' or failures):
             return _finish(root, base, dict(result, status='research_incomplete'))
         if studied['status'] == 'truncated':
             result['stages']['insight'] = {'status': 'skipped', 'receipt_path': None}
             return _finish(root, base, dict(result, status='truncated', terminal=True,
                                             reason='weekly_request_limit'))
-        finished_items = studied.get('items', [])
         skipped_papers = sum(item.get('reason') == request_budget.PAPER_INPUT_SKIP for item in finished_items)
         if skipped_papers:
             result['stages']['research']['skipped_papers'] = skipped_papers
@@ -459,8 +494,10 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
                 return _finish(root, base, dict(result, status='no_insight', terminal=True))
             return _finish(root, base, dict(result,
                 status='research_rejected' if settled else 'research_incomplete', terminal=settled))
-        if studied['status'] != 'complete' and not settled:
+        if studied['status'] not in {'complete', 'partial'} and not settled:
             return _finish(root, base, dict(result, status='research_incomplete'))
+        # The SDK builder validates the actual saved summary proofs per item.
+        # Incomplete items without a verified summary do not enter that bundle.
         phase = 'insight'
         retry_options = {'retry_failed': True} if operation == 'catchup' else {}
         insight = (insight_runner or harness.run)(root, context['insight_config_path'], identity,
@@ -485,12 +522,13 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
         if insight['status'] in {'complete', 'no_insight'}:
             phase = 'admission'
             result = _admit(root, effective,
-                dict(result, status=insight['status'], terminal=True), admitter)
+                dict(result, status='partial' if failures else insight['status'], terminal=True), admitter)
             return _finish(root, base, result)
         reason = insight.get('reason')
         if insight['status'] == 'truncated' and reason == 'weekly_request_limit':
             result['weekly_budget_cutoff'] = True
-            return _finish(root, base, dict(result, status='truncated', terminal=True, reason=reason))
+            return _finish(root, base, dict(result, status='partial' if failures else 'truncated',
+                                            terminal=True, reason=reason))
         rejected = reason == 'accuracy_review_not_passed'
         return _finish(root, base, dict(result, status='insight_rejected' if rejected else 'insight_incomplete',
                                         terminal=rejected, reason=reason))
@@ -584,7 +622,8 @@ def run(root, event='schedule', operation='run', cycle_id=None, publisher_contex
                 result.pop('model_calls')
             results.append(result)
         successes = sum(result['status'] in SUCCESS_STATUSES for result in results)
-        status = 'complete' if successes == len(results) else 'partial' if successes else 'failed'
+        status = ('complete' if successes == len(results) else 'partial'
+                  if successes or any(run['status'] == 'partial' for run in results) else 'failed')
         cutoff = any(result.get('weekly_budget_cutoff') is True for result in results)
         if status == 'complete' and cutoff:
             status = 'truncated'
