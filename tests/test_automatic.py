@@ -572,7 +572,10 @@ class RealStageIntegration(unittest.TestCase):
         system = workbench._read(workbench.REPOSITORY / workbench.SYSTEM_CONFIG)
         system['research'].pop('selection', None)
         # This fixture exercises transfer/replay with historical SDK v3 output.
-        system['insight'].setdefault('prompts', {})['version'] = 'codex-insight-v3'
+        if not unknown_request:
+            system['insight'].setdefault('prompts', {})['version'] = 'codex-insight-v3'
+        else:
+            self.assertEqual(system['insight']['prompts']['version'], harness.EVIDENCE_GATED_PROMPT_VERSION)
         (root / workbench.SYSTEM_CONFIG).write_bytes(workbench._yaml(system))
         workbench.initialize(root, adopt_existing=True)
         if unknown_request:
@@ -584,7 +587,18 @@ class RealStageIntegration(unittest.TestCase):
                 patch.object(research, 'SUMMARY_PROMPT_VERSION', version):
             if unknown_request:
                 from test_insight_admission import LiveFixtureBackend
-                backend = LiveFixtureBackend(observed={'generation': system['insight']['models']['generation'],
+                quote = {'source_id': 'R1', 'quote': 'This fictional public article explains source retrieval and memory boundaries.'}
+                scripts = {
+                    'generation': {'report': {'claims': [
+                        {'text': '有原文的观点', 'citations': [quote]},
+                        {'text': '无原文的观点', 'citations': [dict(quote, quote='Missing original evidence')]},
+                    ]}, 'insights': [{'body': '有原文的洞察', 'citations': [quote]}], 'topics': []},
+                    'review': {'checks': [
+                        {'location': 'report.claims[0]', 'citation_index': 0, 'evidence_status': 'supported'},
+                        {'location': 'insights[0]', 'citation_index': 0, 'evidence_status': 'supported'},
+                    ]},
+                }
+                backend = LiveFixtureBackend(scripts=scripts, observed={'generation': system['insight']['models']['generation'],
                                                      'review': system['insight']['models']['review']})
             else:
                 backend = RecordingBackend()
@@ -654,6 +668,11 @@ class RealStageIntegration(unittest.TestCase):
                     formal = insight_admission.read_fixed(publisher, 'agent_memory', 'first')
                     current = [source for source in formal['bundle']['sources'] if source['role'] == 'current']
                     self.assertEqual(len(current), 1)
+                    proof = store.checked_yaml(publisher, 'reports/test/agent_memory/codex-insight/first/accepted.yaml')
+                    self.assertEqual(proof['evidence_gate'], harness.ORIGINAL_QUOTES_GATE)
+                    formal_report = next((publisher / 'insights/agent_memory').rglob('*.md')).read_text()
+                    self.assertIn('有原文的观点', formal_report)
+                    self.assertNotIn('无原文的观点', formal_report)
                     self.assertNotIn('/' + result['research_item_failures'][0]['key'] + '/', current[0]['original_path'])
                 self.assertFalse((publisher / 'config').exists())
                 self.assertEqual(len(fixture.client.calls), research_calls)
