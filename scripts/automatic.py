@@ -202,6 +202,13 @@ def _compare_frozen_insight_defaults(effective, frozen):
         harness.ADVISORY_PROMPT_VERSION: {None, harness.LEGACY_PROMPT_VERSION, harness.CONCISE_PROMPT_VERSION},
         harness.EVIDENCE_GATED_PROMPT_VERSION: {None, harness.LEGACY_PROMPT_VERSION, harness.CONCISE_PROMPT_VERSION,
                              harness.ADVISORY_PROMPT_VERSION},
+        harness.NARRATIVE_GATED_PROMPT_VERSION: {None, harness.LEGACY_PROMPT_VERSION,
+                             harness.CONCISE_PROMPT_VERSION, harness.ADVISORY_PROMPT_VERSION,
+                             harness.EVIDENCE_GATED_PROMPT_VERSION},
+        harness.NARRATIVE_WARN_PROMPT_VERSION: {None, harness.LEGACY_PROMPT_VERSION,
+                             harness.CONCISE_PROMPT_VERSION, harness.ADVISORY_PROMPT_VERSION,
+                             harness.EVIDENCE_GATED_PROMPT_VERSION,
+                             harness.NARRATIVE_GATED_PROMPT_VERSION},
     }
     version = advertised.get('version') if isinstance(advertised, dict) else None
     frozen_prompts = frozen.get('prompts', {})
@@ -221,7 +228,9 @@ def _compare_frozen_insight_defaults(effective, frozen):
             insight.pop('review_policy')
     frozen_targets = frozen.get('generation', {}).get('target_words')
     generation = insight.get('generation', {})
-    if (frozen_targets == [3000, 4500]
+    if (version in {harness.NARRATIVE_GATED_PROMPT_VERSION, harness.NARRATIVE_WARN_PROMPT_VERSION}
+            and isinstance(frozen_targets, list)) or (
+            frozen_targets == [3000, 4500]
             and generation.get('target_words') == list(harness.CONCISE_TARGET_WORDS)):
         generation['target_words'] = frozen_targets
     return comparison
@@ -408,8 +417,11 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
     result = dict(initial, config_fingerprint=context['config_fingerprint'], context_path=base + '/context.yaml',
                   context_sha256=store.digest((root / base / 'context.yaml').read_bytes()))
     if (operation in {'run', 'catchup'}
-            and effective['insight'].get('prompts', {}).get('version') == harness.EVIDENCE_GATED_PROMPT_VERSION
-            and context['insight_config'].get('prompts', {}).get('version') != harness.EVIDENCE_GATED_PROMPT_VERSION):
+            and effective['insight'].get('prompts', {}).get('version') in {
+                harness.EVIDENCE_GATED_PROMPT_VERSION, harness.NARRATIVE_GATED_PROMPT_VERSION,
+                harness.NARRATIVE_WARN_PROMPT_VERSION}
+            and context['insight_config'].get('prompts', {}).get('version') !=
+                effective['insight'].get('prompts', {}).get('version')):
         # Old terminal receipts remain readable, but old unfinished attempts
         # cannot make more ungated requests or rewrite frozen prompts.
         return _finish(root, base, dict(result, status='blocked', reason='legacy_generation_frozen'))

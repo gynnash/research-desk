@@ -88,7 +88,8 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     policy = receipt.get('review_policy')
     advisory = policy == harness.ADVISORY_REVIEW
     gate = receipt.get('evidence_gate')
-    if gate is not None and gate != harness.ORIGINAL_QUOTES_GATE:
+    if gate is not None and gate not in {harness.ORIGINAL_QUOTES_GATE,
+                                         harness.ORIGINAL_QUOTES_WARN_GATE}:
         raise store.OfflineError('Insight 原文证据规则未知')
     if (receipt.get('topic') != topic or receipt.get('cycle_id') != cycle_id
             or receipt.get('backend') != 'codex' or receipt.get('simulation') is not False
@@ -111,11 +112,25 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     review = store.load_yaml(legacy._location(root, prefix + 'review.yaml'))
     if candidate.get('evidence_gate') != gate:
         raise store.OfflineError('Insight 原文证据规则与候选不一致')
+    narrative_version = candidate.get('narrative_version')
+    if narrative_version is not None and (type(narrative_version) is not int
+                                          or narrative_version not in (1, 2)):
+        raise store.OfflineError('Insight 叙述结构版本未知')
+    narrative = narrative_version in (1, 2)
+    evidence_warning = narrative_version == 2
+    if (narrative_version == 1 and gate != harness.ORIGINAL_QUOTES_GATE
+            or evidence_warning and gate != harness.ORIGINAL_QUOTES_WARN_GATE):
+        raise store.OfflineError('Insight 叙述结构缺少原文证据规则')
     review_text = json.dumps(review.get('review'), ensure_ascii=False)
-    decision = harness._gated_review(review_text) if gate else harness._review(review_text, advisory)
+    decision = (harness._gated_review(review_text, narrative=narrative,
+                                      evidence_warning=evidence_warning) if gate
+                else harness._review(review_text, advisory))
     if (review.get('policy') != policy or (not advisory and decision.get('decision') != 'pass')
             or review.get('candidate_sha256') != harness._sha(candidate)):
         raise store.OfflineError('独立准确性审阅没有绑定此 Insight 候选')
+    if narrative:
+        if harness._narrative_quality_issues(candidate, decision):
+            raise store.OfflineError('Insight 中文综合报告未通过完整性审阅')
     model_proofs = receipt.get('models', {})
     models = {role: model_proofs.get(role, {}).get('requested_model') for role in ('generation', 'review')}
     if (any(not isinstance(value, str) or not value or value.startswith('mock-') for value in models.values())
@@ -143,7 +158,8 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
                for number, source in enumerate(values, 1)]
     bundle = {'topic': topic, 'cycle_id': cycle_id, 'sources': sources}
     if harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
-                          evidence_gated=bool(gate)) != candidate:
+                          evidence_gated=bool(gate), narrative_gated=narrative,
+                          evidence_warning=evidence_warning) != candidate:
         raise store.OfflineError('Insight 候选不符合其固定原文集合')
     state = {'backend': 'codex', 'review': decision, 'review_policy': policy, 'tasks': {'review': {'result': {
         'requested_model': review.get('requested_model'), 'observed_model': review.get('observed_model'),
@@ -168,7 +184,8 @@ def _render(value):
     policy = value.get('review_policy', 'accuracy_only')
     advisory = policy == harness.ADVISORY_REVIEW
     review = value.get('review', {})
-    gated = candidate.get('evidence_gate') == harness.ORIGINAL_QUOTES_GATE
+    gated = candidate.get('evidence_gate') in {harness.ORIGINAL_QUOTES_GATE,
+                                              harness.ORIGINAL_QUOTES_WARN_GATE}
     if gated:
         candidate = harness.gated_public_candidate(candidate, review)
     dates = [source.get('research_date') for source in bundle['sources'] if source.get('research_date')]

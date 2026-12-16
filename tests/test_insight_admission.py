@@ -27,7 +27,9 @@ class LiveFixtureBackend(codex_fixtures.RecordingBackend):
         return {'live_ready': True, 'offline_ready': True, 'backend': self.name}
 
 
-def prepare_cycle(testcase, admit=True, scripts=None, *, evidence_gated=False):
+def prepare_cycle(testcase, admit=True, scripts=None, *, evidence_gated=False,
+                  narrative_gated=False, narrative_revision=False, narrative_warning=False,
+                  narrative_missing_checks=False):
     """Reusable complete portable proofs without an initialized real workspace."""
     temporary = tempfile.TemporaryDirectory(prefix='researchdesk-admission-fixtures-')
     testcase.addCleanup(temporary.cleanup)
@@ -46,8 +48,10 @@ def prepare_cycle(testcase, admit=True, scripts=None, *, evidence_gated=False):
     config = yaml.safe_load((ROOT / 'config/examples/codex-insight.yaml').read_text())
     config['prompts']['version'] = harness.ADVISORY_PROMPT_VERSION
     config['models'] = {'generation': 'fixture-generator', 'review': 'fixture-independent-reviewer'}
-    if evidence_gated:
-        config['prompts']['version'] = harness.EVIDENCE_GATED_PROMPT_VERSION
+    if evidence_gated or narrative_gated or narrative_warning:
+        config['prompts']['version'] = (harness.NARRATIVE_WARN_PROMPT_VERSION if narrative_warning
+                                       else harness.NARRATIVE_GATED_PROMPT_VERSION if narrative_gated
+                                       else harness.EVIDENCE_GATED_PROMPT_VERSION)
         bundle = admission.inputs.prepare_codex_bundle(fixture.root, 'agent_memory', 'first',
                                                         evidence_gated=True)
         first = bundle['sources'][0]
@@ -62,6 +66,48 @@ def prepare_cycle(testcase, admit=True, scripts=None, *, evidence_gated=False):
             'insights': [{'body': '证据保留的洞察', 'citations': [valid]}],
             'topics': [{'angle': '无独立证据判定的选题', 'citations': [valid]}]},
             'review': {'checks': [reviewed('report.claims[0]'), reviewed('insights[0]')]}}
+        if narrative_gated or narrative_warning:
+            scripts = {'generation': {'report': {'body': '不受验证的旁路正文', 'claims': [
+                {'section': '导读', 'title': '从原始记录理解记忆检索',
+                 'text': '这份资料讨论了如何保存记录并再次利用。', 'citations': [valid]},
+                {'section': '方法与机制', 'text': '作者以原始记录作为记忆利用的依据。',
+                 'citations': [valid]},
+                {'section': '适用边界', 'text': '这些方法的效果仍需在具体任务中核对。',
+                 'citations': [valid]}]},
+                'insights': [{'title': '原始记录应能被找回',
+                              'body': '作者讨论保存记录。\n\n据此推测，检索路径影响记录能否用于后续任务。',
+                              'citations': [valid]}], 'topics': []},
+                'review': {'report_quality': 'complete', 'quality_issues': [], 'checks': [
+                    reviewed('report.claims[0]'), reviewed('report.claims[1]'),
+                    reviewed('report.claims[2]'), reviewed('insights[0]')]}}
+            if narrative_warning:
+                scripts['generation']['report']['claims'][1]['citations'] = [invalid, valid]
+                scripts['generation']['report']['claims'][2]['citations'] = []
+                scripts['generation']['insights'][0]['citations'] = [invalid]
+                scripts['generation']['topics'] = [
+                    {'angle': '怎样进一步核对未获支持的记忆机制？', 'citations': []}]
+                scripts['review'] = {'report_quality': 'complete', 'quality_issues': [], 'checks': [
+                    reviewed('report.claims[0]'),
+                    {'location': 'report.claims[1]', 'citation_index': 0,
+                     'evidence_status': 'unsupported'},
+                    {'location': 'report.claims[1]', 'citation_index': 1,
+                     'evidence_status': 'supported'},
+                    {'location': 'insights[0]', 'citation_index': 0,
+                     'evidence_status': 'unsupported'}]}
+                if narrative_missing_checks:
+                    scripts['review'].pop('checks')
+            if narrative_revision:
+                revised = copy.deepcopy(scripts['generation'])
+                scripts['generation']['report']['claims'].pop(1)
+                scripts['review'] = {'report_quality': 'incomplete',
+                    'quality_issues': ['缺少解释记忆利用机制的段落。'],
+                    'checks': [reviewed('report.claims[0]'),
+                               reviewed('report.claims[1]'), reviewed('insights[0]')]}
+                scripts['revision'] = revised
+                scripts['review_revision'] = {'report_quality': 'complete',
+                    'quality_issues': [], 'checks': [reviewed('report.claims[0]'),
+                    reviewed('report.claims[1]'), reviewed('report.claims[2]'),
+                    reviewed('insights[0]')]}
     (fixture.root / 'config/codex-insight.yaml').write_text(yaml.safe_dump(config))
     backend = LiveFixtureBackend(scripts=scripts,
         observed={'generation': 'fixture-generator', 'review': 'fixture-independent-reviewer'})
@@ -74,6 +120,111 @@ def prepare_cycle(testcase, admit=True, scripts=None, *, evidence_gated=False):
 
 
 class OriginalQuoteAdmission(unittest.TestCase):
+    def test_warning_only_insight_without_review_checks_still_admits(self):
+        fixture, backend = prepare_cycle(self, narrative_warning=True,
+                                         narrative_missing_checks=True)
+        receipt = admission.read_fixed(fixture.root, 'agent_memory', 'first')
+        report_path = next(path for path in receipt['output_hashes'] if path.startswith('insights/'))
+        report = (fixture.root / report_path).read_text()
+        self.assertIn('未获独立审阅确认', report)
+        self.assertIn('作者以原始记录作为记忆利用的依据', report)
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+
+    def test_warning_only_insight_preserves_unsupported_prose_through_publish(self):
+        fixture, backend = prepare_cycle(self, narrative_warning=True)
+        calls = list(backend.calls)
+        receipt = admission.read_fixed(fixture.root, 'agent_memory', 'first')
+        report_path = next(path for path in receipt['output_hashes'] if path.startswith('insights/'))
+        report = (fixture.root / report_path).read_text()
+        for phrase in ('这份资料讨论了如何保存记录并再次利用',
+                       '作者以原始记录作为记忆利用的依据',
+                       '这些方法的效果仍需在具体任务中核对',
+                       '检索路径影响记录能否用于后续任务', '证据提示'):
+            self.assertIn(phrase, report)
+        topic_path = next(path for path in receipt['output_hashes'] if path.startswith('articles/'))
+        topic = (fixture.root / topic_path).read_text()
+        self.assertIn('怎样进一步核对未获支持的记忆机制', topic)
+        self.assertIn('证据提示', topic)
+        import confirmation_inputs
+        preview_source, _ = confirmation_inputs._trusted_cycle(
+            fixture.root, 'agent_memory', 'first', fixed_sdk=True)
+        self.assertTrue(preview_source['candidate']['topics'][0]['evidence_warnings'])
+
+        topic_rel, research_rel = 'config/research_topics.yaml', 'config/cycles/default.yaml'
+        topic_text = (fixture.root / topic_rel).read_text()
+        research_text = (fixture.root / research_rel).read_text()
+        insight_config = yaml.safe_load((fixture.root / 'config/codex-insight.yaml').read_text())
+        store.save_yaml(fixture.root, 'reports/test/agent_memory/automation/first/context.yaml', {
+            'schema_version': 1, 'topic': 'agent_memory', 'cycle_id': 'first',
+            'topics_path': topic_rel, 'topics_yaml_text': topic_text,
+            'topics_sha256': store.digest(topic_text.encode()),
+            'research_config_path': research_rel, 'research_config_yaml_text': research_text,
+            'research_config_sha256': store.digest(research_text.encode()),
+            'insight_config': {key: value for key, value in insight_config.items() if key != 'runtime'}})
+        import publish
+        with tempfile.TemporaryDirectory() as temporary:
+            published = Path(temporary) / 'published'
+            published.mkdir()
+            artifact = Path(temporary) / 'result'
+            self.assertTrue(publish.export(fixture.root, artifact, 'agent_memory', 'first', '8' * 40)[
+                'production_accepted'])
+            self.assertTrue(publish.apply(published, artifact)['production_accepted'])
+            published_receipt = admission.read_fixed(published, 'agent_memory', 'first')
+            self.assertEqual(published_receipt['output_hashes'], receipt['output_hashes'])
+            self.assertIn('证据提示', (published / report_path).read_text())
+        self.assertEqual(backend.calls, calls)
+
+    def test_revised_narrative_insight_survives_formal_admission_replay(self):
+        fixture, backend = prepare_cycle(self, narrative_gated=True, narrative_revision=True)
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review'),
+                                         ('continue_turn', 'revision'),
+                                         ('start', 'review_revision')])
+        receipt = admission.read_fixed(fixture.root, 'agent_memory', 'first')
+        report_path = next(path for path in receipt['output_hashes'] if path.startswith('insights/'))
+        report = (fixture.root / report_path).read_text()
+        self.assertIn('## 方法怎样运作', report)
+        self.assertEqual(admission.load(fixture.root, 'agent_memory', 'first')['output_hashes'],
+                         receipt['output_hashes'])
+
+    def test_narrative_insight_survives_formal_admission_and_publish_replay(self):
+        fixture, backend = prepare_cycle(self, narrative_gated=True)
+        calls = list(backend.calls)
+        receipt = admission.read_fixed(fixture.root, 'agent_memory', 'first')
+        report_path = next(path for path in receipt['output_hashes'] if path.startswith('insights/'))
+        report = (fixture.root / report_path).read_text()
+        self.assertIn('# 从原始记录理解记忆检索', report)
+        self.assertIn('## 先看主要结论', report)
+        self.assertIn('## 方法怎样运作', report)
+        self.assertIn('## 研究洞察：原始记录应能被找回', report)
+        self.assertIn('## 原文依据', report)
+        self.assertLess(report.index('## 方法怎样运作'), report.index('## 原文依据'))
+        self.assertNotIn('不受验证的旁路正文', report)
+        self.assertEqual(admission.load(fixture.root, 'agent_memory', 'first')['output_hashes'],
+                         receipt['output_hashes'])
+
+        topic_rel, research_rel = 'config/research_topics.yaml', 'config/cycles/default.yaml'
+        topic_text = (fixture.root / topic_rel).read_text()
+        research_text = (fixture.root / research_rel).read_text()
+        insight_config = yaml.safe_load((fixture.root / 'config/codex-insight.yaml').read_text())
+        store.save_yaml(fixture.root, 'reports/test/agent_memory/automation/first/context.yaml', {
+            'schema_version': 1, 'topic': 'agent_memory', 'cycle_id': 'first',
+            'topics_path': topic_rel, 'topics_yaml_text': topic_text,
+            'topics_sha256': store.digest(topic_text.encode()),
+            'research_config_path': research_rel, 'research_config_yaml_text': research_text,
+            'research_config_sha256': store.digest(research_text.encode()),
+            'insight_config': {key: value for key, value in insight_config.items() if key != 'runtime'}})
+        import publish
+        with tempfile.TemporaryDirectory() as temporary:
+            published = Path(temporary) / 'published'
+            published.mkdir()
+            artifact = Path(temporary) / 'result'
+            self.assertTrue(publish.export(fixture.root, artifact, 'agent_memory', 'first', '8' * 40)[
+                'production_accepted'])
+            self.assertTrue(publish.apply(published, artifact)['production_accepted'])
+            self.assertEqual(admission.read_fixed(published, 'agent_memory', 'first')['output_hashes'],
+                             receipt['output_hashes'])
+        self.assertEqual(backend.calls, calls)
+
     def test_verified_insight_round_trips_through_new_formal_admission(self):
         fixture, backend = prepare_cycle(self, evidence_gated=True)
         before = list(backend.calls)

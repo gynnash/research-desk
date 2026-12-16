@@ -753,7 +753,8 @@ def _codex_summary(root, relative, topic, hashes, *, evidence_gated=False):
     advisory = batch.advisory_result(result)
     if (type(revision) is not int or revision not in (0, 1)
             or advisory != batch.advisory_prompt(manifest.get('prompt_version'))
-            or (advisory and revision != 0)):
+            or (advisory and revision != 0 and manifest.get('prompt_version') not in {
+                batch.EVIDENCE_ARTICLE_PROMPT, batch.EVIDENCE_ARTICLE_WARN_PROMPT})):
         raise store.OfflineError('研究修订记录无效')
     expected = {(role, number) for number in range(revision + 1) for role in ('research', 'review')}
     completed = [event for event in relevant if event.get('type') == 'call_completed']

@@ -21,7 +21,7 @@ import note_paths as notes
 import offline as store
 
 
-SUMMARY_PROMPT_VERSION = batch.EVIDENCE_PROMPT
+SUMMARY_PROMPT_VERSION = batch.EVIDENCE_ARTICLE_WARN_PROMPT
 
 
 def settled_item(item, max_revisions):
@@ -269,8 +269,7 @@ def run(root, config_path, cycle_id, client=None, profile=None, fail_after=None)
             version = prompts.get('version') if isinstance(prompts, dict) else None
             if not isinstance(version, str) or version not in batch.SECTIONED_PROMPT_VERSIONS:
                 raise store.OfflineError('已有批次的逐篇研究提示词版本无效')
-            if (client is None and SUMMARY_PROMPT_VERSION == batch.EVIDENCE_PROMPT
-                    and version != batch.EVIDENCE_PROMPT):
+            if (client is None and version != SUMMARY_PROMPT_VERSION):
                 # Preserve existing outputs and their prompts. Do not construct
                 # a live client to finish the remaining old-policy model calls.
                 finished = {event['key'] for event in store.read_events(root, batch_base)

@@ -51,6 +51,11 @@ class ResearchEntry(unittest.TestCase):
             side_effect=AssertionError('Research must not start Insight')).start()
         self.writer = mock.patch.object(writing, 'run',
             side_effect=AssertionError('Research must not start Writing')).start()
+        # These checks exercise the frozen v8 evidence gate. New batches use
+        # v9 and have their own article presentation check below.
+        version = mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.EVIDENCE_PROMPT)
+        version.start()
+        self.addCleanup(version.stop)
 
     def collect(self):
         receipt = cycle.collect_originals(self.root, self.config_path, 'first', fetcher=self.fetcher)
@@ -135,6 +140,294 @@ class ResearchEntry(unittest.TestCase):
         generation, review = batch.instructions_for(batch.EVIDENCE_PROMPT)
         self.assertEqual([call['instructions'] for call in self.client.calls], [generation, review] * 2)
         self.assertEqual(len(self.client.calls[1]['payload']['candidate']['claims']), 3)
+
+    def test_v9_article_keeps_reviewed_structure_and_moves_quotes_after_prose(self):
+        self.collect()
+        with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.EVIDENCE_ARTICLE_PROMPT):
+            def candidate(value):
+                import re
+                raw = self.client.calls[-1]['payload']['original_material']
+                quote = re.search(r'^A1: ([^\n]+)', raw, re.M).group(1)
+                good = {'evidence_id': 'A1', 'quote': quote}
+                value.clear()
+                value.update(summary='未经证据门审阅的摘要', body='未经证据门审阅的正文',
+                    limitations=['未经证据门审阅的限制'], claims=[
+                        {'section': 'overview', 'kind': 'author_claim',
+                         'text': '作者研究来源引用和证据边界，并提出保留来源引用的处理思路。',
+                         'evidence': [good, {'evidence_id': 'A1', 'quote': '伪造的原文句子'}]},
+                        {'section': 'problem', 'kind': 'author_claim',
+                         'text': '问题是怎样让后续判断仍能追溯到原始材料。', 'evidence': [good]},
+                        {'section': 'method', 'kind': 'author_claim',
+                         'text': '处理方法先保存来源引用，再检查可支持的证据范围。', 'evidence': [good]},
+                        {'section': 'results', 'kind': 'fact',
+                         'text': '这项不受支持的性能结果必须删除。', 'evidence': [good]},
+                        {'section': 'results', 'kind': 'author_claim',
+                         'text': '作者说明来源引用可以帮助后续核对。', 'evidence': [good]},
+                        {'section': 'limits', 'kind': 'inference',
+                         'text': '这份材料不足以证明方法的量化性能优势。', 'evidence': [good]},
+                    ])
+
+            def review(value):
+                candidate = self.client.calls[-1]['payload']['candidate']
+                value['article_quality'] = 'pass'
+                value['checks'] = [
+                    {'claim_index': index,
+                     'verdict': 'unsupported' if index == 3 else 'supported',
+                     'evidence': [{**entry, 'verdict': 'supported'}
+                                  for entry in claim['evidence']]}
+                    for index, claim in enumerate(candidate['claims'])]
+
+            self.client.research_mutator = candidate
+            self.client.review_mutator = review
+            result = self.run_research()
+
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(len(result['summary_paths']), 2)
+        generation, independent_review = batch.instructions_for(batch.EVIDENCE_ARTICLE_PROMPT)
+        self.assertEqual([call['instructions'] for call in self.client.calls],
+                         [generation, independent_review] * 2)
+        for relative in result['summary_paths']:
+            rendered = (self.root / relative).read_text()
+            prose, appendix = rendered.split('## 逐段原文依据', 1)
+            problem = ('## 论文要解决什么问题' if 'arxiv-' in relative
+                       else '## 文章要解决什么问题')
+            self.assertLess(prose.index('作者研究来源引用'), prose.index(problem))
+            self.assertLess(prose.index(problem), prose.index('## 方法如何运作'))
+            self.assertIn('## 结果与证据', prose)
+            self.assertIn('## 适用边界与注意事项', prose)
+            self.assertNotIn('原文证据（', prose)
+            self.assertNotIn('A1：', prose)
+            self.assertIn('<details>', appendix)
+            self.assertIn('查看第 1 段原文依据', appendix)
+            self.assertIn('A1：', appendix)
+            for removed in ('伪造的原文句子', '不受支持的性能结果',
+                            '未经证据门审阅的摘要', '未经证据门审阅的正文',
+                            '未经证据门审阅的限制'):
+                self.assertNotIn(removed, rendered)
+
+    def test_v9_article_quality_failure_blocks_summary(self):
+        self.collect()
+        with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.EVIDENCE_ARTICLE_PROMPT):
+            def candidate(value):
+                import re
+                quote = re.search(r'^A1: ([^\n]+)',
+                    self.client.calls[-1]['payload']['original_material'], re.M).group(1)
+                value.clear()
+                value['claims'] = [
+                    {'section': section, 'kind': 'author_claim', 'text': section,
+                     'evidence': [{'evidence_id': 'A1', 'quote': quote}]}
+                    for section in ('overview', 'problem', 'method')]
+
+            def review(value):
+                candidate = self.client.calls[-1]['payload']['candidate']
+                value['article_quality'] = 'fail'
+                value['checks'] = [
+                    {'claim_index': index, 'verdict': 'supported',
+                     'evidence': [{**entry, 'verdict': 'supported'}
+                                  for entry in claim['evidence']]}
+                    for index, claim in enumerate(candidate['claims'])]
+
+            self.client.research_mutator = candidate
+            self.client.review_mutator = review
+            result = self.run_research()
+
+        self.assertEqual(result['status'], 'rejected')
+        self.assertEqual(result['summary_paths'], [])
+
+    def test_v9_short_source_can_pass_with_two_supported_sections(self):
+        self.collect()
+        with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.EVIDENCE_ARTICLE_PROMPT):
+            def candidate(value):
+                import re
+                quote = re.search(r'^A1: ([^\n]+)',
+                    self.client.calls[-1]['payload']['original_material'], re.M).group(1)
+                evidence = [{'evidence_id': 'A1', 'quote': quote}]
+                value.clear()
+                value['claims'] = [
+                    {'section': 'overview', 'kind': 'author_claim',
+                     'text': '作者说明这份材料的主要问题。', 'evidence': evidence},
+                    {'section': 'method', 'kind': 'author_claim',
+                     'text': '作者解释了处理步骤。', 'evidence': evidence}]
+
+            def review(value):
+                claims = self.client.calls[-1]['payload']['candidate']['claims']
+                value['article_quality'] = 'pass'
+                value['checks'] = [
+                    {'claim_index': index, 'verdict': 'supported',
+                     'evidence': [{**entry, 'verdict': 'supported'} for entry in claim['evidence']]}
+                    for index, claim in enumerate(claims)]
+
+            self.client.research_mutator = candidate
+            self.client.review_mutator = review
+            result = self.run_research()
+
+        self.assertEqual(result['status'], 'complete', result)
+        self.assertEqual(len(result['summary_paths']), 2)
+        for relative in result['summary_paths']:
+            body = (self.root / relative).read_text()
+            self.assertIn('作者说明这份材料的主要问题。', body)
+            self.assertIn('## 方法如何运作', body)
+
+    def test_v9_failed_quality_review_gets_one_revision_and_replays_without_calls(self):
+        self.collect()
+        with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.EVIDENCE_ARTICLE_PROMPT):
+            def candidate(value):
+                import re
+                quote = re.search(r'^A1: ([^\n]+)',
+                    self.client.calls[-1]['payload']['original_material'], re.M).group(1)
+                value.clear()
+                value['claims'] = [
+                    {'section': section, 'kind': 'author_claim',
+                     'text': {'overview': '导读说明来源引用与证据核对。',
+                              'method': '作者保存来源引用，以便后续检查证据。',
+                              'limits': '论文未提供本测试可核对的量化比较。'}[section],
+                     'evidence': [{'evidence_id': 'A1', 'quote': quote}]}
+                    for section in ('overview', 'method', 'limits')]
+
+            def review(value):
+                examined = self.client.calls[-1]['payload']['candidate']
+                first = self.client.review_count == 1
+                value['article_quality'] = 'fail' if first else 'pass'
+                value['quality_issues'] = ['需要补充方法衔接。'] if first else []
+                value['checks'] = [
+                    {'claim_index': index, 'verdict': 'supported',
+                     'evidence': [{**entry, 'verdict': 'supported'}
+                                  for entry in claim['evidence']]}
+                    for index, claim in enumerate(examined['claims'])]
+
+            self.client.research_mutator = candidate
+            self.client.review_mutator = review
+            result = self.run_research()
+            calls = len(self.client.calls)
+            cached = self.run_research()
+
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['items'][0]['revision_count'], 1)
+        self.assertEqual(calls, 6)
+        self.assertIn('previous_review', self.client.calls[2]['payload'])
+        self.assertTrue(cached['cached'])
+        self.assertEqual(len(self.client.calls), calls)
+        self.assertEqual(result['summary_paths'], cached['summary_paths'])
+
+    def test_v10_keeps_paragraphs_with_unsupported_missing_and_unmatched_quotes(self):
+        self.collect()
+        with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.EVIDENCE_ARTICLE_WARN_PROMPT):
+            def candidate(value):
+                import re
+                raw = self.client.calls[-1]['payload']['original_material']
+                quote = re.search(r'^A1: ([^\n]+)', raw, re.M).group(1)
+                valid = {'evidence_id': 'A1', 'quote': quote}
+                value.clear()
+                value['claims'] = [
+                    {'section': 'overview', 'kind': 'author_claim',
+                     'text': '导读保留：研究讨论来源引用与核对。', 'evidence': [valid]},
+                    {'section': 'problem', 'kind': 'author_claim',
+                     'text': '问题保留：审阅没有明确核对这一段。', 'evidence': [valid]},
+                    {'section': 'method', 'kind': 'author_claim',
+                     'text': '方法保留：这一机制尚无可定位引文。',
+                     'evidence': [{'evidence_id': 'A1', 'quote': '不存在于原文的候选引文'}]},
+                    {'section': 'results', 'kind': 'fact',
+                     'text': '结果保留：模型没有提供引文。', 'evidence': []},
+                    {'section': 'limits', 'kind': 'inference',
+                     'text': '边界保留：审阅认为引文不支持该判断。', 'evidence': [valid]},
+                ]
+
+            def review(value):
+                claims = self.client.calls[-1]['payload']['candidate']['claims']
+                value['article_quality'] = 'pass'
+                value['quality_issues'] = []
+                value['checks'] = [
+                    {'claim_index': index,
+                     'verdict': 'unsupported' if index == 4 else 'supported',
+                     'evidence': [{**entry, 'verdict': 'supported'}
+                                  for entry in claim['evidence']]}
+                    for index, claim in enumerate(claims) if index != 1]
+
+            self.client.research_mutator = candidate
+            self.client.review_mutator = review
+            result = self.run_research()
+
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(len(self.client.calls), 4)
+        statuses = [claim['evidence_status'] for claim in result['items'][0]
+                    ['evidence_projection']['claims']]
+        self.assertEqual(statuses, ['supported', 'unchecked', 'unmatched', 'missing', 'unsupported'])
+        for relative in result['summary_paths']:
+            body = (self.root / relative).read_text()
+            for paragraph in ('导读保留', '问题保留', '方法保留', '结果保留', '边界保留'):
+                self.assertIn(paragraph, body)
+            self.assertIn('## 证据提示', body)
+            self.assertIn('未能在已采集原文中逐字定位', body)
+            self.assertIn('独立审阅认为现有引文未能支持', body)
+            self.assertIn('独立审阅未明确确认引文支持', body)
+            self.assertIn('未在原文逐字定位', body)
+            self.assertIn('不存在于原文的候选引文', body)
+
+    def test_v10_coverage_revision_replays_into_insight_input(self):
+        self.collect()
+        with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.EVIDENCE_ARTICLE_WARN_PROMPT):
+            def candidate(value):
+                import re
+                quote = re.search(r'^A1: ([^\n]+)',
+                    self.client.calls[-1]['payload']['original_material'], re.M).group(1)
+                value.clear()
+                value['claims'] = [
+                    {'section': 'overview', 'kind': 'author_claim',
+                     'text': '导读说明材料的研究问题。',
+                     'evidence': [{'evidence_id': 'A1', 'quote': quote}]},
+                    {'section': 'method', 'kind': 'author_claim',
+                     'text': '方法解释如何保存来源引用。', 'evidence': []}]
+
+            def review(value):
+                claims = self.client.calls[-1]['payload']['candidate']['claims']
+                first = self.client.review_count == 1
+                value['article_quality'] = 'fail' if first else 'pass'
+                value['quality_issues'] = ['缺少衔接解释。'] if first else []
+                value['checks'] = [
+                    {'claim_index': index, 'verdict': 'supported',
+                     'evidence': [{**entry, 'verdict': 'supported'}
+                                  for entry in claim['evidence']]}
+                    for index, claim in enumerate(claims)]
+
+            self.client.research_mutator = candidate
+            self.client.review_mutator = review
+            result = self.run_research()
+
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['items'][0]['revision_count'], 1)
+        self.assertEqual(len(result['summary_paths']), 2)
+        import insight_inputs
+        bundle = insight_inputs.prepare_codex_bundle(
+            self.root, 'agent_memory', 'first', as_of='2035-01-01',
+            lookback_days=3650, evidence_gated=True)
+        self.assertEqual(len([source for source in bundle['sources']
+                              if source['role'] == 'current']), 2)
+        self.assertTrue(all('方法解释如何保存来源引用。' in source['summary_text']
+                            for source in bundle['sources'] if source['role'] == 'current'))
+
+    def test_v10_persistent_content_gap_still_blocks_summary(self):
+        self.collect()
+        with mock.patch.object(research, 'SUMMARY_PROMPT_VERSION', batch.EVIDENCE_ARTICLE_WARN_PROMPT):
+            def candidate(value):
+                value.clear()
+                value['claims'] = [
+                    {'section': 'overview', 'kind': 'author_claim',
+                     'text': '只有导读，尚未解释方法。', 'evidence': []}]
+
+            def review(value):
+                value['article_quality'] = 'fail'
+                value['quality_issues'] = ['缺少方法说明。']
+                value['checks'] = []
+
+            self.client.research_mutator = candidate
+            self.client.review_mutator = review
+            result = self.run_research()
+
+        self.assertEqual(result['status'], 'rejected')
+        self.assertEqual(result['summary_paths'], [])
+        self.assertEqual({item['reason'] for item in result['items']},
+                         {'article_quality_incomplete'})
+        self.assertEqual(len(self.client.calls), 8)
 
     def test_frozen_v8_prunes_fake_missing_and_reviewer_rejected_evidence(self):
         self.collect()

@@ -184,7 +184,9 @@ def _trusted_cycle(root, topic, cycle_id, fixed_sdk=False):
             current._verify_bindings(root, value['output_hashes'])
             paths = [base + '/plan.yaml', base + '/plan.yaml.sha256',
                      base + '/accepted.yaml', base + '/accepted.yaml.sha256']
-            if value['candidate'].get('evidence_gate') == current.harness.ORIGINAL_QUOTES_GATE:
+            if value['candidate'].get('evidence_gate') in {
+                    current.harness.ORIGINAL_QUOTES_GATE,
+                    current.harness.ORIGINAL_QUOTES_WARN_GATE}:
                 value['candidate'] = current.harness.gated_public_candidate(value['candidate'], value['review'])
             value['proof_hashes'] = {path: store.digest(_path(root, path).read_bytes()) for path in paths}
         else:

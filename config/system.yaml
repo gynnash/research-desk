@@ -101,13 +101,13 @@ insight:
     timeout_seconds: 240
   review_policy: advisory_review
   prompts:
-    version: codex-insight-v4
+    version: codex-insight-v6
   history:
     lookback_days: 180
   generation:
     target_words:
-    - 700
-    - 1200
+    - 2200
+    - 3600
     min_insights: 1
   limits:
     max_agent_turns: 4

@@ -18,7 +18,7 @@
 
 `agent_memory` 的研究范围和关键词已配置，可直接调整或新增其他主题。按[会员授权](local-membership-analysis.md)准备自己的实际模型和独立审阅模型；自动运行与旧正式准入仍保持关闭。仅复制配置不会完成账户授权。
 
-[Codex 后端与 Harness 技术方案](codex-backend.md)已接通官方 SDK：当前 Mac 可使用 ResearchDesk 自有 ChatGPT 会员授权，由 Codex 执行文件工具和模型循环。新路径只做内容准确性审阅，文风和结构由生成提示词引导。默认旧后端与定时开关保持不变，Research/Writing 尚未迁移；具体边界见 [SDK 能力核实](codex-sdk-capabilities.md)。
+[Codex 后端与 Harness 技术方案](codex-backend.md)已接通官方 SDK：当前 Mac 可使用 ResearchDesk 自有 ChatGPT 会员授权，由 Codex 执行文件工具和模型循环。新路径核查事实证据与关键内容覆盖，中文文风由生成提示词引导。默认旧后端与定时开关保持不变，Research/Writing 尚未迁移；具体边界见 [SDK 能力核实](codex-sdk-capabilities.md)。
 
 以下命令只做元数据预检或临时目录内的虚构离线验收，不登录、不调用模型，也不需要安装 Codex SDK：
 
@@ -68,7 +68,7 @@ python3 -B scripts/cycle.py collect --config config/cycles/default.yaml --cycle-
 python3 -B scripts/research.py --cycle-id agent-memory-manual-001
 ```
 
-整体结构可读的总结会新增到 `summary/<主题>/`，缺失或不支持结论的证据在对应段落标注。预算、失败补跑与人工修改保护详见[Research 说明](research.md)。
+按问题、方法、结果与边界组织的中文总结会新增到 `summary/<主题>/`。证据不足时保留正文并显示提示，候选原文引文及核验状态列在文末。写作依据见[总结与 Insight 的提示词设计](prompt-quality.md)；预算、失败补跑与人工修改保护详见[Research 说明](research.md)。
 
 知乎来源先按[官方 API 接入说明](zhihu-api.md)验证本人凭证、额度和搜索候选。该独立客户端不运行模型、不自动保存资料；搜索摘要不能直接进入全文研究批次。
 

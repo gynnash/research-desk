@@ -162,13 +162,309 @@ class CodexHarnessAcceptance(unittest.TestCase):
         return harness.run(self.root, self.config, self.cycle, backend=backend,
                            state_root=self.state, **kwargs)
 
-    def _enable_quote_gate(self):
+    def _enable_quote_gate(self, version=None):
         config = yaml.safe_load(self.config.read_text(encoding='utf-8'))
-        config.setdefault('prompts', {})['version'] = harness.EVIDENCE_GATED_PROMPT_VERSION
+        config.setdefault('prompts', {})['version'] = version or harness.EVIDENCE_GATED_PROMPT_VERSION
         self.config.write_text(yaml.safe_dump(config), encoding='utf-8')
         self.bundle['sources'][0]['original_quote_blocks'] = [
             '第一段：作者\n区分写入和使用。', '第二段：作者记录时间。']
         self.bundle['sources'][1]['original_quote_blocks'] = ['独立原文讨论索引。']
+
+    @staticmethod
+    def _v5_generation():
+        quote = lambda source, value: {'source_id': source, 'quote': value}
+        current = quote('R1', '作者\n区分写入和使用。')
+        history = quote('H1', '独立原文讨论索引。')
+        return {'report': {'title': '未经引文审阅的标题', 'body': '未经引文审阅的报告正文',
+            'claims': [
+                {'section': '导读', 'title': '从“写入”到“使用”的机制问题',
+                 'text': '作者区分“写入”和“使用”；另一份资料讨论索引。二者共同提出如何保存和定位信息的问题。',
+                 'citations': [current, history]},
+                {'section': '问题与背景', 'text': '来源区分记忆写入与使用这两个环节。',
+                 'citations': [current]},
+                {'section': '方法与机制', 'text': '一份原文区分写入和使用，另一份讨论索引。',
+                 'citations': [current, history]},
+                {'section': '结果与比较', 'text': '这些材料分别讨论了记忆使用与索引。',
+                 'citations': [current, history]},
+                {'section': '结果与比较', 'text': '独立审阅否决的结果不应出现。',
+                 'citations': [current]},
+                {'section': '适用边界', 'text': '这些原文只记录了机制，效果尚需进一步验证。',
+                 'citations': [current]},
+                {'section': '综合判断', 'text': '据此推测，记忆能否被利用与索引方式有关。',
+                 'citations': [current, history]},
+                {'section': '方法与机制', 'text': '伪造引文支撑的段落不应出现。',
+                 'citations': [quote('R1', '根本不存在的原文')]},
+                {'section': '方法与机制', 'text': '只获半数引文审阅的段落不应出现。',
+                 'citations': [current, history]},
+            ]},
+            'insights': [{'title': '“写入”与“使用”应分别检验',
+                          'body': '原文把写入与使用区分开来，因此可能存在不同的失败环节。\n\n'
+                                  '这提示我们分别检查保存与索引过程；这一判断仍需统一任务验证。',
+                          'citations': [current, history]}],
+            'topics': [{'angle': '记忆怎样写下并找到？', 'citations': [current]}],
+            'summary': '未经引文审阅的顶层摘要'}
+
+    @staticmethod
+    def _v5_review(quality='complete'):
+        report_indices = [0, 1, 2, 3, 5, 6]
+        checks = [{'location': 'report.claims[%s]' % index, 'citation_index': citation_index,
+                   'evidence_status': 'supported'}
+                  for index in report_indices
+                  for citation_index in range(2 if index in (0, 2, 3, 6) else 1)]
+        checks += [{'location': 'report.claims[4]', 'evidence_status': 'unsupported'},
+                   {'location': 'report.claims[7]', 'citation_index': 0,
+                    'evidence_status': 'supported'},
+                   {'location': 'insights[0]', 'citation_index': 0,
+                    'evidence_status': 'supported'},
+                   {'location': 'insights[0]', 'citation_index': 1,
+                    'evidence_status': 'supported'},
+                   {'location': 'topics[0]', 'citation_index': 0,
+                    'evidence_status': 'supported'}]
+        return {'report_quality': quality,
+                'quality_issues': [] if quality == 'complete' else ['缺少关键机制步骤。'],
+                'checks': checks}
+
+    def test_v5_renders_reviewed_chinese_article_with_evidence_at_end(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': self._v5_review()})
+        result = self.run_harness(backend)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+        self.assertEqual(result['evidence_gate'], harness.ORIGINAL_QUOTES_GATE)
+        files = {Path(path).name: (self.root / path).read_text(encoding='utf-8')
+                 for path in result['outputs']}
+        report = files['report.md']
+        prose, appendix = report.split('## 原文依据', 1)
+        self.assertIn('# 从“写入”到“使用”的机制问题', prose)
+        for heading in ('先看主要结论', '这些研究要解决什么问题', '方法怎样运作',
+                        '结果说明了什么', '放在一起如何理解', '哪些边界不能忽略'):
+            self.assertIn('## ' + heading, prose)
+        self.assertLess(prose.index('## 方法怎样运作'), prose.index('## 结果说明了什么'))
+        self.assertLess(prose.index('## 放在一起如何理解'), prose.index('## 哪些边界不能忽略'))
+        self.assertIn('## 研究洞察：“写入”与“使用”应分别检验', prose)
+        self.assertIn('不同的失败环节。\n\n这提示我们分别检查', prose)
+        self.assertNotIn('[已采集原文]', prose)
+        self.assertIn('<details>', appendix)
+        self.assertIn('[已采集原文]', appendix)
+        for removed in ('独立审阅否决的结果', '伪造引文支撑的段落',
+                        '只获半数引文审阅的段落',
+                        '根本不存在的原文', '未经引文审阅的标题',
+                        '未经引文审阅的报告正文', '未经引文审阅的顶层摘要'):
+            self.assertNotIn(removed, report)
+        projected = yaml.safe_load(files['candidate.yaml'])
+        self.assertEqual(projected['narrative_version'], 1)
+        self.assertEqual(projected['report']['title'], '从“写入”到“使用”的机制问题')
+        self.assertEqual(len(projected['report']['claims']), 8)
+        self.assertEqual(len(projected['insights']), 1)
+
+    def test_v5_incomplete_report_does_not_export(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(),
+            'review': self._v5_review('incomplete'),
+            'revision': self._v5_generation(),
+            'review_revision': self._v5_review('incomplete')})
+        result = self.run_harness(backend)
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['reason'], 'report_quality_incomplete')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review'),
+                                         ('continue_turn', 'revision'), ('start', 'review_revision')])
+        self.assertEqual(self.run_harness(backend)['status'], 'failed')
+        self.assertEqual(len(backend.calls), 4)
+        self.assertFalse((self.root / 'insights/test/agent_memory' / self.cycle / 'report.md').exists())
+
+    def test_v5_revision_repairs_incomplete_report_and_resume_binds_final_proof(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        revision = self._v5_generation()
+        revision['report']['claims'][0]['text'] = '修订导读：原文讨论记忆的写入、使用与索引。'
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(),
+            'review': self._v5_review('incomplete'),
+            'revision': revision,
+            'review_revision': self._v5_review()},
+            observed={'generation': 'fixture-generator', 'review': 'fixture-reviewer',
+                      'revision': 'fixture-generator', 'review_revision': 'fixture-reviewer'})
+        self.assertEqual(self.run_harness(backend, fail_after='review')['status'], 'interrupted')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+        result = self.run_harness(backend)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review'),
+                                         ('continue_turn', 'revision'), ('start', 'review_revision')])
+        files = {Path(path).name: self.root / path for path in result['outputs']}
+        report = files['report.md'].read_text(encoding='utf-8')
+        self.assertIn('修订导读', report)
+        self.assertEqual(yaml.safe_load(files['candidate.yaml'].read_text())['report']['claims'][0]['text'],
+                         '修订导读：原文讨论记忆的写入、使用与索引。')
+        candidate_proof = yaml.safe_load(files['candidate.yaml'].read_text())
+        review_proof = yaml.safe_load(files['review.yaml'].read_text())
+        self.assertEqual(review_proof['candidate_sha256'], harness._sha(candidate_proof))
+        self.assertEqual(review_proof['review']['report_quality'], 'complete')
+        self.assertEqual(review_proof['observed_model'], 'fixture-reviewer')
+        self.assertEqual(review_proof['requested_model'], result['models']['review']['requested_model'])
+        self.assertEqual(result['models']['generation']['observed_model'], 'fixture-generator')
+        checkpoint = harness._checkpoint(next(self.state.rglob('state.json')))
+        final_response = checkpoint['tasks']['review_revision']['result']['final_response']
+        self.assertEqual(review_proof['response_sha256'], harness._sha(final_response.encode()))
+        self.assertEqual(self.run_harness(backend)['status'], 'complete')
+        self.assertEqual(len(backend.calls), 4)
+
+    def test_v5_structural_loss_triggers_revision_even_when_verdict_complete(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        first_review = self._v5_review()
+        first_review['checks'] = [check for check in first_review['checks']
+                                  if check['location'] != 'report.claims[0]']
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': first_review,
+            'revision': self._v5_generation(), 'review_revision': self._v5_review()})
+        self.assertEqual(self.run_harness(backend)['status'], 'complete')
+        self.assertEqual(len(backend.calls), 4)
+        revision_task = next(task for task in backend.tasks.values() if task.phase == 'revision')
+        self.assertIn('缺少可核验的导读', revision_task.instructions)
+
+    def test_v5_only_lead_survives_triggers_revision(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        first_review = self._v5_review()
+        first_review['checks'] = [check for check in first_review['checks']
+                                  if check['location'] == 'report.claims[0]']
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': first_review,
+            'revision': self._v5_generation(), 'review_revision': self._v5_review()})
+        self.assertEqual(self.run_harness(backend)['status'], 'complete')
+        self.assertEqual(len(backend.calls), 4)
+        revision_task = next(task for task in backend.tasks.values() if task.phase == 'revision')
+        self.assertIn('缺少导读以外的必要解释层次', revision_task.instructions)
+
+    def test_v5_unknown_revision_resumes_without_duplicate_generation(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': self._v5_review('incomplete'),
+            'revision': {'_status': 'blocked_unknown', 'response': None},
+            'review_revision': self._v5_review()},
+            inspected={'revision': self._v5_generation()})
+        self.assertEqual(self.run_harness(backend)['status'], 'blocked_unknown')
+        self.assertEqual(self.run_harness(backend)['status'], 'complete')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review'),
+                                         ('continue_turn', 'revision'), ('inspect', 'revision'),
+                                         ('start', 'review_revision')])
+
+    def test_v5_complete_verdict_with_optional_quality_note_does_not_block(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        review = self._v5_review()
+        review['quality_issues'] = ['可以把标题写得更简洁。']
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': review})
+        self.assertEqual(self.run_harness(backend)['status'], 'complete')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+
+    def test_v5_respects_revision_limit(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        config = yaml.safe_load(self.config.read_text(encoding='utf-8'))
+        config['limits']['max_revisions'] = 0
+        self.config.write_text(yaml.safe_dump(config), encoding='utf-8')
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': self._v5_review('incomplete')})
+        result = self.run_harness(backend)
+        self.assertEqual((result['status'], result['reason']), ('failed', 'report_quality_incomplete'))
+        self.assertEqual(len(backend.calls), 2)
+
+    def test_v5_reserves_budget_for_independent_rereview(self):
+        self._enable_quote_gate(harness.NARRATIVE_GATED_PROMPT_VERSION)
+        config = yaml.safe_load(self.config.read_text(encoding='utf-8'))
+        config['limits']['max_agent_turns'] = 3
+        self.config.write_text(yaml.safe_dump(config), encoding='utf-8')
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': self._v5_review('incomplete')})
+        result = self.run_harness(backend)
+        self.assertEqual((result['status'], result['reason']), ('failed', 'agent_turn_limit'))
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+
+    def test_v6_keeps_unverified_report_insight_and_topic_prose_with_visible_warnings(self):
+        self._enable_quote_gate(harness.NARRATIVE_WARN_PROMPT_VERSION)
+        generation = self._v5_generation()
+        generation['report']['claims'][7]['citations'].append(
+            {'source_id': 'R99', 'quote': '不存在的来源引用'})
+        generation['report']['claims'].append({
+            'section': '适用边界', 'text': '这段没有引文，仍应让读者看到并提示核实。',
+            'citations': []})
+        generation['insights'].append({
+            'title': '尚待检验的判断', 'body': '这条洞察仍需要原文证据。', 'citations': []})
+        generation['topics'].append({'angle': '缺少原文引文的选题', 'citations': []})
+        review = self._v5_review()
+        review['checks'].append({'location': 'report.claims[4]', 'citation_index': 0,
+                                 'evidence_status': 'unsupported'})
+        backend = RecordingBackend(scripts={
+            'generation': generation, 'review': review})
+        result = self.run_harness(backend)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['evidence_gate'], harness.ORIGINAL_QUOTES_WARN_GATE)
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+        files = {Path(path).name: self.root / path for path in result['outputs']}
+        report = files['report.md'].read_text(encoding='utf-8')
+        for retained in ('独立审阅否决的结果不应出现', '伪造引文支撑的段落不应出现',
+                         '只获半数引文审阅的段落不应出现',
+                         '这段没有引文，仍应让读者看到并提示核实',
+                         '这条洞察仍需要原文证据'):
+            self.assertIn(retained, report)
+        self.assertIn('> 证据提示：', report)
+        self.assertIn('未在本批已采集原文中逐字找到', report)
+        self.assertIn('未提供原文引文', report)
+        self.assertIn('未获独立审阅确认', report)
+        self.assertIn('被独立审阅判为未支持本段', report)
+        self.assertIn('来源编号未在本批资料中', report)
+        topic = files['topic-2.md'].read_text(encoding='utf-8')
+        self.assertIn('缺少原文引文的选题', topic)
+        self.assertIn('> 证据提示：未提供原文引文', topic)
+        candidate = yaml.safe_load(files['candidate.yaml'].read_text(encoding='utf-8'))
+        self.assertEqual(candidate['narrative_version'], 2)
+        self.assertEqual(len(candidate['report']['claims']), 10)
+        self.assertEqual(len(candidate['insights']), 2)
+        self.assertEqual(len(candidate['topics']), 2)
+        self.assertEqual(harness._candidate(json.dumps(candidate, ensure_ascii=False), self.bundle,
+            advisory=True, evidence_gated=True, narrative_gated=True, evidence_warning=True), candidate)
+
+    def test_v6_substantive_coverage_failure_still_blocks_when_revision_disabled(self):
+        self._enable_quote_gate(harness.NARRATIVE_WARN_PROMPT_VERSION)
+        config = yaml.safe_load(self.config.read_text(encoding='utf-8'))
+        config['limits']['max_revisions'] = 0
+        self.config.write_text(yaml.safe_dump(config), encoding='utf-8')
+        generation = self._v5_generation()
+        for claim in generation['report']['claims']:
+            claim['citations'] = []
+        review = self._v5_review('incomplete')
+        review['quality_issues'] = ['遗漏了方法的关键步骤，读者无法理解机制。']
+        result = self.run_harness(RecordingBackend(scripts={
+            'generation': generation, 'review': review}))
+        self.assertEqual((result['status'], result['reason']), ('failed', 'report_quality_incomplete'))
+        self.assertIn('遗漏了方法的关键步骤', result['quality_issues'][0])
+
+    def test_v6_unverified_lead_remains_in_report(self):
+        self._enable_quote_gate(harness.NARRATIVE_WARN_PROMPT_VERSION)
+        generation = self._v5_generation()
+        generation['report']['claims'][0]['citations'] = []
+        review = self._v5_review()
+        review['checks'] = [check for check in review['checks']
+                            if check['location'] != 'report.claims[0]']
+        backend = RecordingBackend(scripts={'generation': generation, 'review': review})
+        result = self.run_harness(backend)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
+        report_path = next(path for path in result['outputs'] if path.endswith('/report.md'))
+        report = (self.root / report_path).read_text(encoding='utf-8')
+        self.assertIn('作者区分“写入”和“使用”', report)
+        self.assertIn('> 证据提示：未提供原文引文', report)
+
+    def test_v6_missing_review_checks_warns_without_blocking(self):
+        self._enable_quote_gate(harness.NARRATIVE_WARN_PROMPT_VERSION)
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(),
+            'review': {'report_quality': 'complete', 'quality_issues': []}})
+        result = self.run_harness(backend)
+        self.assertEqual(result['status'], 'complete')
+        report_path = next(path for path in result['outputs'] if path.endswith('/report.md'))
+        report = (self.root / report_path).read_text(encoding='utf-8')
+        self.assertIn('作者区分“写入”和“使用”', report)
+        self.assertIn('未获独立审阅确认', report)
 
     def test_v4_emits_only_claims_with_surviving_original_quote_and_drops_loose_prose(self):
         self._enable_quote_gate()

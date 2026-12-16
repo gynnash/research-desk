@@ -18,11 +18,11 @@ codex:
   timeout_seconds: 240
 review_policy: advisory_review
 prompts:
-  version: codex-insight-v4
+  version: codex-insight-v6
 history:
   lookback_days: 180
 generation:
-  target_words: [700, 1200]  # Report and insights combined. Shorter is fine.
+  target_words: [2200, 3600]  # Report and insights combined; adjust to actual evidence.
   min_insights: 1           # A goal; insufficient evidence may yield no_insight.
 limits:
   max_agent_turns: 4        # Explicit turns, NOT a replacement for model calls.
