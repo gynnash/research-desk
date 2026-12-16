@@ -1,0 +1,67 @@
+binding: c41d05b82a37dd4e23138e9ca2959cd53e0bd026c6bb878a8b2fc5ee94ce8da3
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"If
+    the agents that need a preference already share a runtime, try the rule change
+    there first. A separate service becomes more attractive when a correction made
+    in one application also needs to reach the others.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"Mem0
+    can add memory extraction and search to an agent you already run. Graphiti is
+    worth considering when the task depends on how relationships change over time.
+    Letta gives memory a home inside a stateful agent runtime.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"MemOS
+    Open Source is a fit when several agents need to call the same self-hosted memory
+    service and your team wants to customize how that service processes, retrieves,
+    or corrects a memory.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"LangGraph
+    PostgresStore Production-oriented LangGraph persistence backed by standard PostgreSQL
+    Full control over namespaces, schemas, SQL migrations, and transactional writes
+    Not a turnkey memory pipeline: your team writes and maintains extraction, deduplication,
+    and conflict resolution","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Suppose
+    a customer says, “Text me about this ticket only.” If the stored record says the
+    customer prefers texts for all cases, inspect how MemReader processed the message.
+    If the record retained “this ticket only” but appears in a different case, inspect
+    the scope supplied by the application and the records selected by SearchHandler
+    .","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"The
+    application still decides which records the caller may access. For the regional-preference
+    change, start by passing the authorized account and region through the existing
+    service. That gives the team a chance to meet the requirement in application code
+    before taking on a change it will have to maintain inside the framework.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Score
+    extension effort with one fictional rule-change pilot Use two fictional accounts,
+    Alpha and Beta, and start with a single default contact channel for each. Keep
+    the answer model, prompts, and expected results the same across candidates. For
+    every request, compare what retrieval returned, what reached the model, and which
+    channel the assistant selected on the test ticket.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Give
+    Alpha three defaults: email for standard cases in the West, phone for standard
+    cases in the East, and portal updates for priority cases in the West. Open a fresh
+    session for each. Comparing East and West tests whether region matters. Comparing
+    standard and priority cases in the West tests tier without changing region.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Then
+    ask for SMS on one ticket only. That ticket should switch to SMS, and the next
+    ticket in the same region and tier should return to its usual channel.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Revoke
+    the contractor’s access to Alpha, keep the session open, and ask again. Check
+    both the retrieved records and the final model input. An old summary can carry
+    the preference forward even after retrieval has stopped returning it.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"An
+    authorized colleague should still be able to handle Alpha’s case. Repeat the query
+    as Beta to confirm it gets its own default, and without a signed-in identity to
+    confirm the application rejects the request before looking up customer records.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Change
+    Alpha’s West standard preference from email to phone. Delete the East override,
+    where the account default now applies. Query each case in a new session using
+    both the original wording and a paraphrase. Check the target records as well as
+    the replies. The West priority case should still use the portal, which gives you
+    a quick way to spot an update or deletion that reached too far.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Snapshot
+    the test data, upgrade one framework dependency, and run the cases again. Record
+    the adapter code your team maintains, the upstream files it had to patch, the
+    services it operates, and the engineering hours the upgrade took. If switching
+    embedding providers is also on the roadmap, test that separately so you can tell
+    which change affected retrieval.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"The
+    table below reflects publicly documented open-source capabilities. Production
+    throughput, latency, and audit compliance still require testing on your own target
+    hardware and pinned release versions.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"If
+    a few keyed records in PostgreSQL handle the policy, PostgresStore may be all
+    the team needs. If several existing agents need the same correction and one change
+    to a MemOS handler fixes the behavior for all of them, the pilot has identified
+    a concrete reason to run a shared service. The most useful number in the comparison
+    may be how many places an engineer has to touch the next time a customer changes
+    the rule.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_042ca34cfa179cca016b1680d0c82887d08e5187e004575066
+  usage:
+    input_tokens: 4534
+    output_tokens: 1267
+    total_tokens: 5801

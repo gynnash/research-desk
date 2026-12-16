@@ -1,0 +1,156 @@
+binding: 2a8d6103b39bf6ba91e7f4a0325aa31d3e026130c42ffcb9b8ef450563f4c8e3
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"The
+    framework follows an offline-to-online workflow. Offline, visual adaptation prepares
+    representations for different compression levels, after which a fixed reader is
+    used to calibrate replacement-loss and serving-cost models. Online, these models
+    jointly guide the selection of historical representations and their rewrite boundary
+    under memory and context budgets. Finally, an in-place executor applies the selected
+    modifications while preserving reusable cached prefixes and sharing suffix reconstruction.
+    Throughout this process, historical observation slots and their surrounding interactions
+    remain intact, and the current observation is retained at full fidelity.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"Each
+    historical observation o_{i} , i<t , retains its original slot and source identity,
+    with representations ranging from full visual evidence and source text (Full+T)
+    to compact visual features with the same text (VISk+T), source text alone (Text),
+    and provenance placeholders (PH). Here, T_{i} denotes available source-derived
+    information, such as GUI text or extracted document text. Sharing the same T_{i}
+    across visual levels isolates visual fidelity from text availability, while placeholders
+    preserve source identity without retaining the observation payload.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"We
+    introduce lightweight LoRA parameters \\phi into late vision blocks, while the
+    original vision weights, native merger, and language decoder remain frozen [9].","verdict":"supported"},{"evidence_id":"A13","quote":"A
+    fixed causal allocator samples historical representation assignments s across
+    different memory budgets, combining full images, compact visual features, source
+    text, and placeholders. Full-history samples are also included to maintain exposure
+    to uncompressed observations.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"For
+    Qwen3-VL-8B, we use rank-16 LoRA in vision blocks 23–26 and train with history
+    budgets of 4K, 8K, and 16K tokens, with a full-history sampling probability of
+    0.25 .","verdict":"supported"},{"evidence_id":"A14","quote":"After adaptation,
+    the reader checkpoint and representation interface are fixed before calibrating
+    replacement-loss predictors and serving-cost profiles. This ensures that subsequent
+    memory decisions are evaluated using the same reader and representation interface,
+    without online parameter updates.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"Selecting
+    which observations to compress cannot be separated from deciding when to update
+    memory. Replacing an early observation may reduce retained context but invalidate
+    a long cached suffix, whereas changing later observations may preserve more reusable
+    context. Once a rewrite is necessary, however, additional modifications within
+    the affected suffix can share reconstruction. EffiMem therefore evaluates memory
+    fidelity and rewrite scope jointly.","verdict":"supported"},{"evidence_id":"A17","quote":"Retaining
+    fewer historical tokens does not necessarily reduce inference cost, since memory
+    edits may invalidate cached context.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"where
+    B bounds managed history, including placeholders, and L_{\\max} bounds the complete
+    input, including instructions, protected interactions, and the full current observation,
+    with generation capacity reserved.","verdict":"supported"},{"evidence_id":"A15","quote":"This
+    determines the first potentially affected history slot, while the actual cache-reuse
+    boundary depends on rendered prefix identities.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"We
+    estimate the downstream effect of changing a historical representation through
+    offline interventions on a fixed reader v . For slot i and candidate r , we compare
+    reference-output losses before and after replacement, holding the remaining history
+    and reference trajectory fixed:","verdict":"supported"},{"evidence_id":"A16","quote":"where
+    \\mathcal{U}_{t} contains the affected current decision and sampled later reference
+    decisions, \\ell_{v} is token-normalized reference loss, and w_{t,u}\\geq 0 with
+    \\sum_{u}w_{t,u}=1 . The signed difference captures both detrimental and beneficial
+    replacements, allowing compression to reduce loss when redundant or distracting
+    evidence is removed. Future reference information is used only for offline supervision.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"Because
+    the value of an observation depends on evidence retained elsewhere, a predictor
+    \\widehat{d}_{\\psi} conditions on the observed context x_{t} , current assignment
+    S_{t} , and candidate features and costs.","verdict":"supported"},{"evidence_id":"A17","quote":"where
+    the optional interaction residual \\widehat{J}_{\\omega} captures joint effects
+    beyond the sum of individual replacements. It is learned from multi-entry intervention
+    labels when enabled and set to zero otherwise, with \\widehat{D}_{t}(S_{t})=0
+    .","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"where
+    \\widehat{C}_{t}^{\\rm aux} accounts for unpaid representation preparation, transfers,
+    and controller overhead. The prefill term covers newly appended input and shared
+    suffix reconstruction, while the read term approximates context-dependent decoding
+    over K reference reads. The output-load estimate \\widehat{o}_{t} uses previous
+    calls, and no future task information enters online cost estimation. Even a feasible
+    no-op incurs current-call processing and management costs.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"where
+    \\lambda controls the quality–efficiency trade-off and is selected on development
+    data.","verdict":"supported"},{"evidence_id":"A18","quote":"The bounded solver
+    enumerates candidate earliest rewrite positions and searches over representation
+    assignments within each editable suffix. For a candidate boundary, earlier slots
+    remain unchanged, and a cost-diversified beam search explores feasible replacements.
+    A feasible no-op, a low-cost completion, and the prepared serial proposal are
+    protected from ordinary pruning. Finalists are rendered through the actual processor
+    to verify memory constraints and cache identities before selection. No-op remains
+    available whenever it satisfies the hard constraints.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"Once
+    a memory plan is selected, EffiMem applies all replacements together in their
+    original history slots. The observation order, past actions, feedback, and current
+    full-fidelity observation remain unchanged. Rather than independently reconstructing
+    each modified entry, the executor preserves the prefix preceding the first changed
+    cache identity and rebuilds the affected suffix once. Unchanged observations within
+    this suffix share the same reconstruction. The resulting memory assignment is
+    retained, and subsequent interactions are appended until another update is selected,
+    without changing the reader’s native KV format.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"Actual
+    cache reuse depends on prefix identities, block alignment, residency, and eviction,
+    which may differ from the planner’s estimates.","verdict":"supported"},{"evidence_id":"A19","quote":"Reusing
+    cached prefixes reduces prefill computation, but context-dependent decoding costs
+    remain [11].","verdict":"supported"},{"evidence_id":"A19","quote":"We separately
+    report resident KV-cache occupancy, uncached input, and complete task runtime
+    under the specified stopping rule. Runtime includes representation preparation,
+    transfers, controller operations, tools, and reader calls, including no-op requests.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"Cross-task
+    evaluations use 200 development items per benchmark.","verdict":"supported"},{"evidence_id":"A21","quote":"The
+    broad cross-reader evaluation uses EffiMem-FB, our unadapted-reader fixed-batch
+    controller; learned-controller and visual-adaptation results are evaluated separately
+    under their stated configurations.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"AndroTMem-Bench
+    uses recorded-screen replay, with first-finish as the primary completion metric;
+    it is not a live closed-loop evaluation.","verdict":"supported"},{"evidence_id":"A32","quote":"Because
+    the benchmark replays recorded screens, these observations characterize memory-management
+    behavior rather than causal success in a live environment.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A25","quote":"As
+    shown in Tab. 2, on AndroTMem-Bench with Qwen3-VL-8B, EffiMem-FB achieves 9.0\\%
+    first-finish completion compared with 7.5\\% for full history, while reducing
+    uncached computation to 0.14\\times and execution time to 0.13\\times that of
+    full history. On MMLongBench-Doc, accuracy changes from 39.0\\% to 39.5\\% , with
+    0.73\\times resident KV and 0.39\\times execution time.","verdict":"supported"},{"evidence_id":"A22","quote":"Each
+    arm uses 200 development items and an 8K text ladder against image-only full history
+    (not Full+T).","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A23","quote":"KV
+    is measured resident server-pool peak rather than active-KV\n\nor analytic prompt-KV.","verdict":"supported"},{"evidence_id":"A24","quote":"Mem
+    denotes historical payload tokens/call, not KV bytes.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A27","quote":"We
+    first compare historical representation levels under a fixed Qwen3-VL-8B reader.
+    On AndroTMem-Bench, the 8K text-based controller achieves 9.0\\% first-finish
+    completion, while introducing pooled visual levels yields 8.5\\% . The pooled
+    setting reduces resident KV from 0.97\\times to 0.71\\times full history, but
+    increases execution time from 0.13\\times to 0.30\\times , reflecting additional
+    representation-processing costs.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A27","quote":"We
+    further examine compression-conditioned vision adaptation under matched compressed
+    histories. Mixed-history adaptation reduces reference-action NLL from 0.437 for
+    the original reader to 0.277 , but does not improve GUI completion. These results
+    distinguish the quality of compressed representations from their downstream task
+    utility and serving cost.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"Under
+    the matched unadapted-reader comparison on AndroTMem-Bench, Learned Joint reduces
+    historical tokens from 4{,}740 to 2{,}387 per call and uncached work from 57.2
+    K to 37.8 K tokens per task relative to serial planning. Both achieve 8.5\\% first-finish
+    completion. This comparison isolates the additional efficiency achieved by searching
+    over fidelity assignments and rewrite boundaries together, rather than fixing
+    the representation assignment before the final update decision.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"For
+    example, on AndroTMem-Bench, FIFO achieves 10.0\\% completion with 5{,}020 memory
+    tokens per call, compared with 9.0\\% and 4{,}795 for EffiMem-FB. On MMLongBench-Doc,
+    relevance-based retirement achieves 40.1\\% with 2{,}652 tokens, compared with
+    39.5\\% and 2{,}989 for EffiMem-FB. These differences indicate that no single
+    heuristic consistently dominates, motivating the use of context-dependent replacement-loss
+    estimates when constructing complete memory plans.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"On
+    LongDocURL, for example, the 8K controller reduces historical memory by 29.6\\%
+    but requires 1.23\\times uncached input work relative to full history. This illustrates
+    why execution-aware memory management must account for cache reconstruction rather
+    than retained tokens alone. The 4K/16K and 8K budget experiments were executed
+    in different jobs, so their measured runtime and resident-KV ratios are not interpreted
+    as a controlled cross-budget performance frontier.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"With
+    the reader frozen, we additionally train a residual compressor (k16R) for the
+    16 pooled tokens of each retired page and restore one retired page at query time
+    (Fig. 3(b), Tabs. S4 and S5).","verdict":"supported"},{"evidence_id":"A29","quote":"On
+    SlideVQA [24], the ColQwen2-plus-k16R configuration achieves 59.9\\% exact match
+    versus 53.1\\% for full visual history, using 0.30\\times resident KV but 1.26\\times
+    end-to-end time.","verdict":"supported"}]},{"claim_index":22,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"Once
+    a memory plan is selected, EffiMem applies all replacements together in their
+    original history slots. The observation order, past actions, feedback, and current
+    full-fidelity observation remain unchanged. Rather than independently reconstructing
+    each modified entry, the executor preserves the prefix preceding the first changed
+    cache identity and rebuilds the affected suffix once. Unchanged observations within
+    this suffix share the same reconstruction. The resulting memory assignment is
+    retained, and subsequent interactions are appended until another update is selected,
+    without changing the reader’s native KV format.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0dbe5853c4b480b1016b200d1aeec087d0bc2437752ce5d53e
+  usage:
+    input_tokens: 18240
+    output_tokens: 3046
+    total_tokens: 21286

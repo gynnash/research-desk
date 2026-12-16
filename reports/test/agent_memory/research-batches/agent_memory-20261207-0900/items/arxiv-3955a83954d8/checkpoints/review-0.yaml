@@ -1,0 +1,157 @@
+binding: d924a6419dc638298cca869cddfa6c916b317957491e1149ee517a8eb1c45aea
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"Throughout
+    this section, an observation is a single measured effect of applying mutations,
+    and an insight is the summary of the observations sharing the same identifier.
+    Memory is then the graph whose nodes are these insights and whose edges store
+    how mutations interact when applied together, as illustrated in Figure 1. Memory
+    is self-evolving as the agent writes observations from its own evaluations, constructs
+    memory from the observations, and retrieves the relevant insights.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A9","quote":"In
+    detail, an identifier is composed of a property, germline, region and mutation,
+    where the region is a contiguous block of residues that define a framework or
+    complementarity-determining region (e.g. FR1 or CDR2) and the mutation position
+    comes from AHo alignment (Honegger & PluÈckthun, 2001), such as immunogenicity/IGHV3-23/[cdr1]/H:A47D.
+    The AHo scheme enables a single insight to accumulate evidence across antibodies
+    of different lengths. We use exact matching so that observations are aggregated
+    only when their biological context and substitution match. Consequently, the same
+    mutation observed under a different context forms a different insight.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A9","quote":"Each
+    new observation updates only the insight sharing its identifier, leaving the rest
+    of memory untouched. Therefore, the cost scales with the number of identifiers
+    affected by the new observation rather than the total memory size, whereas rewriting
+    the entire memory grows more expensive as experience accumulates.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A10","quote":"In
+    detail, an insight accumulates the mean effect across turns on each property computed
+    by the oracle, the number of observations, and the directional votes over every
+    observation sharing the identifier. The directional vote records whether the mutation
+    moved the property toward the objective, so that the insight reports not only
+    the average magnitude of an effect but also how consistently that effect occurs.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A11","quote":"For
+    each pair of mutations a and b in the set, we additionally apply a alone, b alone,
+    and a and b together to the starting sequence, and measure the resulting property
+    changes \\Delta_{a} , \\Delta_{b} , and \\Delta_{ab} . Each node stores the mean
+    isolated effect when the mutation is applied alone as single_avg, while avg stores
+    the mean effect of the complete evaluated mutation sets containing that mutation
+    to reflect the effects of co-applied mutations.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"The
+    epistatic effect is then the deviation of the pair from additivity, \\varepsilon_{ab}=\\Delta_{ab}-\\Delta_{a}-\\Delta_{b}
+    . When \\varepsilon_{ab}=0 , the joint effect equals the sum of the individual
+    effects, indicating additivity and no epistasis. A nonzero \\varepsilon_{ab} indicates
+    an epistatic interaction: positive values mean that the joint property change
+    exceeds the sum of the individual changes, whereas negative values mean that it
+    falls below this sum. The edge between a and b stores the mean of \\Delta_{ab}
+    as co_avg and the mean of \\varepsilon_{ab} as epistasis_avg over every observation
+    of that pair.","verdict":"supported"},{"evidence_id":"A30","quote":"To address
+    these challenges, MemIG stores oracle-measured quantities under the biological
+    context-derived identifiers and connects them through oracle-measured interactions.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"Based
+    on the constructed graph, memory is retrieved before each rollout and injected
+    into the prompt.","verdict":"supported"},{"evidence_id":"A13","quote":"In detail,
+    we collect the insights whose identifiers match the germline and the target properties
+    of the current sequence, and whose mutations match its wild-type residues at the
+    corresponding AHo\n\npositions. We rank them by their net directional votes breaking
+    ties by the magnitude of the avg, and select up to K insights. In addition to
+    these exact-match insights, the memory also includes global insights that aggregate
+    mutation trends across germlines to capture broader mutation trends, as detailed
+    in Appendix B.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"The
+    retrieved insights are curated into natural language so that the agent receives
+    interpretable guidance. Specifically, we curate each insight with an LLM, which
+    also receives up to N 1-hop neighbor insights and their edges from the epistasis
+    graph, so that the text describes both the isolated and joint effects. Curation
+    produces the guidance presented to the agent without modifying the stored quantitative\n\nstatistics.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"Memory
+    is initialized as empty and the memory of the sequence is written only after all
+    of its rollouts have been scored. Therefore, the rollouts of a sequence share
+    the same memory snapshot, and a sequence retrieves only the insights accumulated
+    from the sequences optimized before it.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"We
+    utilize six baselines, including two statistical and four LLM-based approaches.
+    The statistical baselines include random and MCMC (Metropolis et al., 1953).","verdict":"supported"},{"evidence_id":"A17","quote":"The
+    LLM-based baselines include a vanilla LLM agent and three LLM agents with different
+    memory frameworks, including observations-only, DC-Cu (Suzgun et al., 2026), and
+    ACE (Zhang et al., 2026a). The vanilla LLM agent applies the agentic system without
+    memory. Next, the LLM agent with observations receives the same oracle outputs
+    that MemIG uses to construct its memory, but in their raw form rather than aggregated
+    under identifiers or curated.","verdict":"supported"},{"evidence_id":"A18","quote":"For
+    fair comparison, we provide all LLM-based baselines with the same tool access,
+    prompt, maximum input and output tokens, and turn budget, which isolates the contribution
+    of the memory.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"Pass@
+    k estimates the probability that at least one of k sampled rollouts passes, computed
+    as 1-\\binom{n-c}{k}/\\binom{n}{k} , where n rollouts are sampled and c pass.
+    We report k\\in\\{1,3\\} . A rollout passes when the optimized sequence improves
+    upon the starting sequence for minimization and maximization tasks, or lies within
+    the target interval for range tasks.","verdict":"supported"},{"evidence_id":"A16","quote":"Specifically,
+    it is computed as the signed difference between the optimized and the starting
+    property values in the favorable direction for minimization and maximization tasks,
+    and as the reduction in distance to the target interval for range tasks.","verdict":"supported"},{"evidence_id":"A16","quote":"Notably,
+    both metrics are computed at the best turn of each rollout determined by the reward
+    and are then averaged over all rollouts.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"We
+    randomly select 100 antibody sequences from the OAS dataset (Olsen et al., 2022)
+    and generate 10 rollouts per sequence. We filter out the sequences that already
+    satisfy the target constraint, so the pass@ k of the starting sequences is zero
+    by construction.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A20","quote":"We
+    observe that MemIG consistently improves multiple property optimization across
+    both backbones. Specifically, it achieves the highest average improvement on Haiku-4.5
+    (0.718 vs. 0.602 for the strongest baseline) and GLM-5.3-Flash (1.754 vs. 1.621),
+    while also attaining the best pass@1 on both backbones.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"The
+    goal of this task is to optimize the binding of an antibody to a given antigen
+    by mutating CDR-H3. Specifically, we optimize two confidence scores of a structure
+    prediction model, the predicted TM score (pTM) for the antibody structure and
+    the interface predicted TM score (AbAg-ipTM) for the antibody-antigen interaction,
+    where we target >0.8 and >0.7 respectively. Such confidence scores discriminate
+    binders from non-binders and therefore serve as useful proxies for in silico binding
+    optimization (Abramson et al., 2024; Lin et al., 2022; Zhang et al., 2026b). We
+    employ Protenix-v2 (Zhang et al., 2026b) for its predictive power and open availability.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A24","quote":"Among
+    the non-structural methods, we observe that MemIG attains the best pass@1 in 9
+    of the 11 clusters with GLM-5.3-Flash and in 7 of the 11 clusters with Haiku-4.5,
+    and the highest improvement in every cluster with GLM- 5.3-Flash.","verdict":"supported"},{"evidence_id":"A24","quote":"The
+    structural baselines included as reference anchors lead on improvement, since
+    improvement is averaged over all designs regardless of whether they pass the constraint.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A23","quote":"We
+    add two structural baselines for in silico antibody optimization task, including
+    ProteinMPNN (Dauparas et al., 2022) and AbMPNN (Dreyer et al., 2023). These baselines
+    inverse-fold the native complex with every position fixed except CDR-H3. It is
+    notable that they receive the backbone coordinates of the antibody-antigen complex,
+    whereas MemIG observes the sequence alone.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A25","quote":"We
+    conduct the following analyses on the in silico antibody binding optimization
+    task with GLM-5.3-Flash on three randomly picked clusters (148, 193, 993).","verdict":"supported"},{"evidence_id":"A26","quote":"In
+    detail, the indexable identifier drops the germline+region field which keeps property
+    and mutation only. Next, the epistasis graph removes the edges, so that memory
+    stores the information of each mutation without access to the joint effects. As
+    shown in Table 1, we observe that every ablation degrades the pass rate, which
+    shows that all components contribute to satisfying the constraints. In contrast,
+    the ablated epistasis attain a higher improvement, since improvement is averaged
+    over all designs regardless of whether they satisfy the constraint.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A27","quote":"In
+    detail, we take the insights that MemIG retrieves for each starting antibody as
+    a fixed reference set, and compare MEMIG’s proposals with this reference set.
+    The adoption measures the fraction of proposed mutations that appear anywhere
+    in the reference set, while helpful and harmful adoption further split this fraction
+    by whether the recorded effect of the matched insight points toward or against
+    the objective based on their directional votes.","verdict":"supported"},{"evidence_id":"A27","quote":"We
+    observe that 93.1% of the proposals by MemIG were present in the memory. These
+    mutations were mostly from helpful insights, not from harmful insights, which
+    shows that the agent reads and understands the recorded direction of an insight.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"We
+    report clusters 148 and 993, whose germline remains constant across the starting
+    complexes, so that the insights accumulated from earlier rollouts apply directly
+    to later ones. We observe that MemIG improves over memory versions while the vanilla
+    LLM stays near flat, so the gain comes from the accumulated memory rather than
+    from the agent itself.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"Notably,
+    this decomposition requires additional oracle calls, which is possible because
+    property oracles are cheap and re-runnable on any sequence.","verdict":"supported"},{"evidence_id":"A18","quote":"For
+    fair comparison, we provide all LLM-based baselines with the same tool access,
+    prompt, maximum input and output tokens, and turn budget, which isolates the contribution
+    of the memory.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"First,
+    our evaluation is conducted in silico using computational property oracles. This
+    bounds the cost model of the epistasis decomposition, which assumes oracles that
+    can be re-run freely. Although these oracles provide a controlled testbed, improvements
+    may not directly translate to experimentally measured properties.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"Second,
+    MemIG currently represents mutation interactions through pairwise epistasis edges.
+    Although each edge is estimated by evaluating the individual mutations and their
+    pair, multi-mutation designs may exhibit higher-order interactions.","verdict":"supported"}]},{"claim_index":22,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"Next,
+    the curation step of MemIG relies on the capability of the backbone model, as
+    in prior work (Zhang et al., 2026a; Suzgun et al., 2026). If the model fails to
+    describe a retrieved insight faithfully, the curated guidance may be misleading
+    while the quantitative record mitigates this.","verdict":"supported"}]},{"claim_index":23,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"Our
+    findings suggest that the unit of memory should be defined by the domain it serves,
+    and that grounding memory in measured quantities rather than generated text allows
+    experience to accumulate without summarization. Although we instantiate MEMIG
+    for antibody optimization, the framework can extend to other oracle-guided optimization
+    problems when the domain provides a suitable identifier.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_036ac002332497e5016b1682a164e887d08deb35c5da3ecbb3
+  usage:
+    input_tokens: 16941
+    output_tokens: 3220
+    total_tokens: 20161

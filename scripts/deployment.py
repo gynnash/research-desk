@@ -165,6 +165,8 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
         details['reason'] = result['reason']
     if result.get('weekly_budget_cutoff') is True:
         details['weekly_budget_cutoff'] = True
+    if result.get('research_item_failures'):
+        details['research_item_failures'] = result['research_item_failures']
     if 'weekly_budget' in result:
         details['weekly_budget'] = result['weekly_budget']
 
@@ -188,7 +190,8 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
 
     if 'runs' in result:
         runs = result['runs']
-        details['runs'] = [{key: run[key] for key in ('topic', 'cycle_id', 'status', 'weekly_budget_cutoff')
+        details['runs'] = [{key: run[key] for key in ('topic', 'cycle_id', 'status', 'weekly_budget_cutoff',
+                                                                  'production_accepted', 'research_item_failures')
                             if key in run} for run in runs]
         cycles = [(run['topic'], run['cycle_id']) for run in runs if exportable(run)]
         if cycles:

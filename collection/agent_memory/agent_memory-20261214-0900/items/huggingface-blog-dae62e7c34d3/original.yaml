@@ -1,0 +1,225 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: rss
+  id: huggingface-blog-dae62e7c34d3
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  archive: true
+candidate:
+  key: huggingface-blog-dae62e7c34d3
+  kind: blog
+  topic: agent_memory
+  metadata:
+    title: Persistent Agent Memory Should Make the Next Task Easier
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+    authors: []
+    published_at: '2026-10-27'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+    source_version: null
+    content_hash: 55b840ba6d7ec693528a71fd70ceed78f7d2fe24599c82eb8ec71ecfa5836ebb
+    evidence_sha256: bae613572e83880199fbb973c356c0a96853cf02e73071f991c34ec453cee604
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task;
+        chars 1-1317
+      text_sha256: 3604df34aae0ce8443a47f7fa5fa754e5eb55ea42920e371e7547e491b71e7a6
+      quote: Back to Articles Persistent Agent Memory Should Make the Next Task Easier
+        Community Article Published October 27, 2026 Upvote 2 MemT MemTensor-MemT
+        Follow MemTensor Archie
+    - id: A2
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task;
+        chars 1318-2571
+      text_sha256: 5e3a2bdebc271d9e57594f27d5d537a3c318ef9552011da0b2e5975de8861fd9
+      quote: ''
+    - id: A3
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task;
+        chars 2572-3941
+      text_sha256: 978eed965dc05d96411daac204aa43140c01d6366933872c3087a0a0fa08b922
+      quote: ''
+    - id: A4
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task;
+        chars 3942-4454
+      text_sha256: cbb3c19548dfbf6c9b413aac4de3bae5c1735d399c5d9232ab9c7ae6490d5c75
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+    sections:
+    - id: S1
+      title: Persistent Agent Memory Should Make the Next Task Easier
+      location: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+      total_chars: 4454
+      selected_chars: 4454
+    total_chars: 4454
+    selected_chars: 4454
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+  source_id: blog-fbd2c6c2-b0fa-4c68-9c6c-746daa4d2ce0
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 55b840ba6d7ec693528a71fd70ceed78f7d2fe24599c82eb8ec71ecfa5836ebb
+  metadata_hash: 4885ed2a94dcbd7527bc44d68974c24a001a0aa17665685a273f3a69681d094d
+  upstream_updated_at: null
+material: '[S1] Persistent Agent Memory Should Make the Next Task Easier (https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task)
+
+  A1: Back to Articles Persistent Agent Memory Should Make the Next Task Easier Community
+  Article Published October 27, 2026 Upvote 2 MemT MemTensor-MemT Follow MemTensor
+  Archie Ang angarchie Follow MemTensor How we think about continuity, correction,
+  and boundaries at MemTensor Suppose a team discovers on Tuesday that integration
+  tests fail unless the database is started first. On Friday, another agent picks
+  up a related task. It needs the confirmed setup procedure, including when it applies.
+  When the team changes that procedure, the stored instruction needs to change with
+  it. That is the experience we are building toward with MemOS: useful knowledge that
+  carries over between tasks and stays open to correction. A large context window
+  is not a memory policy A larger context window gives an agent more material to read.
+  The application still needs to decide what to retain, who can reuse it, and how
+  to handle updates. In the testing example, the failure is an event. The confirmed
+  setup sequence is a reusable procedure, with the relevant environment and conditions
+  attached. MemOS Cloud organizes memory by type so these records can serve different
+  purposes. Event memories retain details such as when something happened; skills
+  capture reusable task steps. Facts and preferences provide context about the user.
+
+  A2:  You can control which categories are generated and which are included in a
+  search. Continuity is a four-step loop Capture. Through Add Message , MemOS Cloud
+  extracts memories from conversations, checks for duplicated or conflicting information,
+  and updates existing records when needed. You can attach custom metadata, such as
+  the source and environment, using info . For Tuesday’s test run, submit the discussion
+  that confirms the setup sequence and identifies where it applies. The metadata also
+  gives your application fields to filter on later. Retrieve. Search Memory combines
+  keyword and vector retrieval, ranks memories by relevance, and removes duplicate
+  results. Filters narrow the results by tags, time, Agent, or custom metadata. Memory-type
+  selection lets you include skills, while a result limit controls how many memories
+  are returned. For Friday’s task, retrieve the relevant testing instructions and
+  pass them to the model with the current request. Correct. Suppose the team introduces
+  a script that starts the database automatically. If you know which record needs
+  changing, Update Memory lets you edit it by ID. With natural-language feedback ,
+  a user can describe the new procedure, and MemOS locates and updates the relevant
+  memories.
+
+  A3:  For changing facts and preferences, our time-awareness mechanism maintains
+  historical versions and uses time cues in a query to distinguish current information
+  from earlier states. Stop using or delete. An outdated procedure can be archived
+  through the update API. Delete Memory supports removing specific memories or clearing
+  a user’s memories within the API key’s project. Include any copies kept in application
+  caches or summaries in your deletion workflow. Sharing needs an owner Before sharing
+  a procedure across agents, decide who maintains it and which users or projects should
+  be able to use it. MemOS Cloud’s isolation controls separate memory by project and
+  user. Agent filters narrow a user’s records to a particular Agent; enabling independent
+  Agent memory gives that Agent its own long-term memory across users and conversations.
+  Map user_id values to authenticated users in your backend. A conversation_id influences
+  retrieval context and does not enforce access control. For shared setup guides,
+  our knowledge bases turn uploaded documents into searchable memory that can be retrieved
+  alongside user memory. A task can then combine the team’s documented procedure with
+  context from earlier interactions. In supported agent hosts, MemOS Local Plugin
+  stores memory in a local SQLite database and connects capture and retrieval to the
+  host’s task lifecycle.
+
+  A4:  It records conversations, tool calls, and feedback after a task, then supplies
+  relevant context before the next one. Recurring patterns can develop into reusable
+  skills. To check this in your application, use three sessions: establish the procedure,
+  have an authorized agent apply it, then change it and ask again. Repeat the request
+  from a different project and after deletion. Inspect the retrieved memories and
+  the context passed to the model, alongside its answer, to spot stale instructions
+  or scope errors.'
+record:
+  kind: blog
+  metadata:
+    title: Persistent Agent Memory Should Make the Next Task Easier
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+    authors: []
+    published_at: '2026-10-27'
+  body_text: 'Back to Articles Persistent Agent Memory Should Make the Next Task Easier
+    Community Article Published October 27, 2026 Upvote 2 MemT MemTensor-MemT Follow
+    MemTensor Archie Ang angarchie Follow MemTensor How we think about continuity,
+    correction, and boundaries at MemTensor Suppose a team discovers on Tuesday that
+    integration tests fail unless the database is started first. On Friday, another
+    agent picks up a related task. It needs the confirmed setup procedure, including
+    when it applies. When the team changes that procedure, the stored instruction
+    needs to change with it. That is the experience we are building toward with MemOS:
+    useful knowledge that carries over between tasks and stays open to correction.
+    A large context window is not a memory policy A larger context window gives an
+    agent more material to read. The application still needs to decide what to retain,
+    who can reuse it, and how to handle updates. In the testing example, the failure
+    is an event. The confirmed setup sequence is a reusable procedure, with the relevant
+    environment and conditions attached. MemOS Cloud organizes memory by type so these
+    records can serve different purposes. Event memories retain details such as when
+    something happened; skills capture reusable task steps. Facts and preferences
+    provide context about the user. You can control which categories are generated
+    and which are included in a search. Continuity is a four-step loop Capture. Through
+    Add Message , MemOS Cloud extracts memories from conversations, checks for duplicated
+    or conflicting information, and updates existing records when needed. You can
+    attach custom metadata, such as the source and environment, using info . For Tuesday’s
+    test run, submit the discussion that confirms the setup sequence and identifies
+    where it applies. The metadata also gives your application fields to filter on
+    later. Retrieve. Search Memory combines keyword and vector retrieval, ranks memories
+    by relevance, and removes duplicate results. Filters narrow the results by tags,
+    time, Agent, or custom metadata. Memory-type selection lets you include skills,
+    while a result limit controls how many memories are returned. For Friday’s task,
+    retrieve the relevant testing instructions and pass them to the model with the
+    current request. Correct. Suppose the team introduces a script that starts the
+    database automatically. If you know which record needs changing, Update Memory
+    lets you edit it by ID. With natural-language feedback , a user can describe the
+    new procedure, and MemOS locates and updates the relevant memories. For changing
+    facts and preferences, our time-awareness mechanism maintains historical versions
+    and uses time cues in a query to distinguish current information from earlier
+    states. Stop using or delete. An outdated procedure can be archived through the
+    update API. Delete Memory supports removing specific memories or clearing a user’s
+    memories within the API key’s project. Include any copies kept in application
+    caches or summaries in your deletion workflow. Sharing needs an owner Before sharing
+    a procedure across agents, decide who maintains it and which users or projects
+    should be able to use it. MemOS Cloud’s isolation controls separate memory by
+    project and user. Agent filters narrow a user’s records to a particular Agent;
+    enabling independent Agent memory gives that Agent its own long-term memory across
+    users and conversations. Map user_id values to authenticated users in your backend.
+    A conversation_id influences retrieval context and does not enforce access control.
+    For shared setup guides, our knowledge bases turn uploaded documents into searchable
+    memory that can be retrieved alongside user memory. A task can then combine the
+    team’s documented procedure with context from earlier interactions. In supported
+    agent hosts, MemOS Local Plugin stores memory in a local SQLite database and connects
+    capture and retrieval to the host’s task lifecycle. It records conversations,
+    tool calls, and feedback after a task, then supplies relevant context before the
+    next one. Recurring patterns can develop into reusable skills. To check this in
+    your application, use three sessions: establish the procedure, have an authorized
+    agent apply it, then change it and ask again. Repeat the request from a different
+    project and after deletion. Inspect the retrieved memories and the context passed
+    to the model, alongside its answer, to spot stale instructions or scope errors.'
+  coverage: fulltext
+  upstream_updated_at: null
+  content_hash: 55b840ba6d7ec693528a71fd70ceed78f7d2fe24599c82eb8ec71ecfa5836ebb
+  extraction:
+    kind: official_html
+    boundary: blog-content
+    url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+  publication_date_basis: article
+document: null
+responses:
+- url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+  requested_url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+  content_type: text/html
+  fetched_at: '2026-12-14T15:26:10.915192+00:00'
+  status: 200
+  redirects: []
+  sha256: d80a45f35b3c50225e0508337a06021c1280b7480783a853df411cdafb2ba0a6
+captured_at: '2026-12-14T15:34:44.307343+00:00'

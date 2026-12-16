@@ -431,13 +431,43 @@ class ScheduledPipeline(unittest.TestCase):
         self.health.assert_not_called()
         self.researcher.assert_not_called()
 
-    def test_research_error_remains_incomplete_with_a_healthy_summary(self):
+    def test_research_item_failure_does_not_block_insight_or_admission(self):
+        self.update({'admission': {'enabled': True}})
         self.researcher.return_value = {'status': 'partial', 'summary_paths': ['summary.md'],
-            'items': [{'status': 'summarized'}, {'status': 'blocked', 'reason': 'unknown_request'}]}
-        failed = self.run_pipeline(event='manual', cycle_id='network-error')
-        self.assertEqual(failed['status'], 'research_incomplete')
-        self.assertFalse(failed['terminal'])
-        self.insight.assert_not_called()
+            'items': [{'key': 'healthy', 'status': 'summarized'},
+                      {'key': 'failed-paper', 'status': 'blocked', 'reason': 'unknown_request',
+                       'request_diagnostic': {'phase': 'inference', 'code': 'network_error',
+                                              'request_id': 'PRIVATE'}}]}
+        admit = Mock(return_value={'production_accepted': True, 'receipt_path': 'formal.yaml'})
+        result = self.run_pipeline(event='manual', cycle_id='network-error', admitter=admit)
+        self.assertEqual(result['status'], 'partial')
+        self.assertTrue(result['terminal'])
+        self.assertTrue(result['production_accepted'])
+        self.assertEqual(result['research_item_failures'], [
+            {'key': 'failed-paper', 'status': 'blocked', 'reason': 'unknown_request',
+             'phase': 'inference', 'code': 'network_error'}])
+        saved = store.checked_yaml(self.root, result['receipt_path'])
+        self.assertEqual(saved['research_item_failures'], result['research_item_failures'])
+        replay = self.run_pipeline(event='manual', cycle_id='network-error', admitter=admit)
+        self.assertEqual(replay['status'], 'partial')
+        self.assertTrue(replay['cached'])
+        self.researcher.assert_called_once()
+        self.insight.assert_called_once()
+        admit.assert_called_once()
+
+    def test_partial_research_still_requires_successful_insight(self):
+        self.update({'admission': {'enabled': True}})
+        self.researcher.return_value = {'status': 'partial', 'summary_paths': ['summary.md'],
+            'items': [{'key': 'healthy', 'status': 'summarized'},
+                      {'key': 'failed-paper', 'status': 'blocked', 'reason': 'unknown_request'}]}
+        self.insight.return_value = {'status': 'failed'}
+        admit = Mock()
+        result = self.run_pipeline(event='manual', cycle_id='failed-insight', admitter=admit)
+        self.assertEqual(result['status'], 'insight_incomplete')
+        self.assertFalse(result['production_accepted'])
+        self.assertEqual(result['research_item_failures'][0]['key'], 'failed-paper')
+        self.insight.assert_called_once()
+        admit.assert_not_called()
 
     def test_insight_error_code_and_phase_are_saved_without_raw_provider_values(self):
         for cycle_id, code, expected in (
@@ -496,7 +526,10 @@ class RealStageIntegration(unittest.TestCase):
     def test_partial_model_fields_and_advisory_reviews_survive_publication(self):
         self.run_real_stages(advisory_feedback=True)
 
-    def run_real_stages(self, skip_oversized=False, advisory_feedback=False):
+    def test_unconfirmed_request_does_not_block_verified_subset_transfer(self):
+        self.run_real_stages(unknown_request=True)
+
+    def run_real_stages(self, skip_oversized=False, advisory_feedback=False, unknown_request=False):
         import cycle
         import harness
         import research
@@ -522,12 +555,14 @@ class RealStageIntegration(unittest.TestCase):
 
             fixture.client.research_mutator = imperfect_research
             fixture.client.review_mutator = advisory_research_review
-        if skip_oversized:
+        if skip_oversized or unknown_request:
             infer = fixture.client.infer
 
             def reject_oversized_paper(model, instructions, input_text, **limits):
                 result = infer(model, instructions, input_text, **limits)
                 if json.loads(input_text)['metadata']['source'] == 'arXiv':
+                    if unknown_request:
+                        raise membership.MembershipError('network_error')
                     raise membership.MembershipError('context_length_exceeded', 400)
                 return result
 
@@ -537,13 +572,36 @@ class RealStageIntegration(unittest.TestCase):
         system = workbench._read(workbench.REPOSITORY / workbench.SYSTEM_CONFIG)
         system['research'].pop('selection', None)
         # This fixture exercises transfer/replay with historical SDK v3 output.
-        system['insight'].setdefault('prompts', {})['version'] = 'codex-insight-v3'
+        if not unknown_request:
+            system['insight'].setdefault('prompts', {})['version'] = 'codex-insight-v3'
+        else:
+            self.assertEqual(system['insight']['prompts']['version'], harness.EVIDENCE_GATED_PROMPT_VERSION)
         (root / workbench.SYSTEM_CONFIG).write_bytes(workbench._yaml(system))
         workbench.initialize(root, adopt_existing=True)
+        if unknown_request:
+            value = workbench._read(root / workbench.LOCAL_CONFIG)
+            value = workbench.merge_config(value, {'admission': {'enabled': True}})
+            workbench._write(root / workbench.LOCAL_CONFIG, workbench._yaml(value))
         version = research.batch.ADVISORY_PROMPT if advisory_feedback else research.SUMMARY_PROMPT_VERSION
         with tempfile.TemporaryDirectory(prefix='researchdesk-integration-sdk-') as outside, \
                 patch.object(research, 'SUMMARY_PROMPT_VERSION', version):
-            backend = RecordingBackend()
+            if unknown_request:
+                from test_insight_admission import LiveFixtureBackend
+                quote = {'source_id': 'R1', 'quote': 'This fictional public article explains source retrieval and memory boundaries.'}
+                scripts = {
+                    'generation': {'report': {'claims': [
+                        {'text': '有原文的观点', 'citations': [quote]},
+                        {'text': '无原文的观点', 'citations': [dict(quote, quote='Missing original evidence')]},
+                    ]}, 'insights': [{'body': '有原文的洞察', 'citations': [quote]}], 'topics': []},
+                    'review': {'checks': [
+                        {'location': 'report.claims[0]', 'citation_index': 0, 'evidence_status': 'supported'},
+                        {'location': 'insights[0]', 'citation_index': 0, 'evidence_status': 'supported'},
+                    ]},
+                }
+                backend = LiveFixtureBackend(scripts=scripts, observed={'generation': system['insight']['models']['generation'],
+                                                     'review': system['insight']['models']['review']})
+            else:
+                backend = RecordingBackend()
             if advisory_feedback:
                 backend.scripts = {
                     'generation': {'report': {'body': '正文可读', 'source_ids': None},
@@ -562,9 +620,12 @@ class RealStageIntegration(unittest.TestCase):
                 'health_checker': lambda root, config: {'membership_authorized': True, 'model_calls': 0},
             }
             result = automatic.run(root, event='manual', cycle_id='first', **dependencies)
-            self.assertEqual(result['status'], 'complete', result)
+            self.assertEqual(result['status'], 'partial' if unknown_request else 'complete', result)
+            if unknown_request:
+                self.assertTrue(result['production_accepted'])
+                self.assertEqual(result['research_item_failures'][0]['code'], 'network_error')
             self.assertEqual(result['collection_count'], 2)
-            summary_count, research_calls = (1, 3) if skip_oversized else (2, 4)
+            summary_count, research_calls = (1, 3) if skip_oversized or unknown_request else (2, 4)
             self.assertEqual(result['summary_count'], summary_count)
             self.assertEqual(len(fixture.client.calls), research_calls)
             if skip_oversized:
@@ -601,6 +662,18 @@ class RealStageIntegration(unittest.TestCase):
                         (publisher / 'insights/test/agent_memory/first').rglob('*.md'))
                     self.assertIn('正文可读', insight_text)
                     self.assertIn('材料未支持该结论', insight_text)
+                if unknown_request:
+                    import insight_admission
+                    self.assertTrue(applied['production_accepted'])
+                    formal = insight_admission.read_fixed(publisher, 'agent_memory', 'first')
+                    current = [source for source in formal['bundle']['sources'] if source['role'] == 'current']
+                    self.assertEqual(len(current), 1)
+                    proof = store.checked_yaml(publisher, 'reports/test/agent_memory/codex-insight/first/accepted.yaml')
+                    self.assertEqual(proof['evidence_gate'], harness.ORIGINAL_QUOTES_GATE)
+                    formal_report = next((publisher / 'insights/agent_memory').rglob('*.md')).read_text()
+                    self.assertIn('有原文的观点', formal_report)
+                    self.assertNotIn('无原文的观点', formal_report)
+                    self.assertNotIn('/' + result['research_item_failures'][0]['key'] + '/', current[0]['original_path'])
                 self.assertFalse((publisher / 'config').exists())
                 self.assertEqual(len(fixture.client.calls), research_calls)
                 self.assertEqual(len(backend.calls), 2)

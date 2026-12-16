@@ -1,0 +1,300 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: rss
+  id: huggingface-blog-2fe91c5f7808
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  archive: true
+candidate:
+  key: huggingface-blog-2fe91c5f7808
+  kind: blog
+  topic: agent_memory
+  metadata:
+    title: What Does a Production Agent Memory Architecture Need?
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+    authors: []
+    published_at: '2026-11-27'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+    source_version: null
+    content_hash: cbc5b0a80239e3b78922036e728e4a686cb9310ee9b55ac1f468fd775d842800
+    evidence_sha256: 8da567e4a0930be90323af4573acd8e536893c4b0d7918e83b97a99045819383
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n;
+        chars 1-1380
+      text_sha256: 5228c594ba7461195aaf18239298cd14be4a742b2efb522c8806087fdc403806
+      quote: Back to Articles What Does a Production Agent Memory Architecture Need?
+        Community Article Published November 27, 2026 Upvote 2 MemT MemTensor-MemT
+        Follow MemTensor Archie Ang
+    - id: A2
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n;
+        chars 1381-2737
+      text_sha256: 96ba0808c8b569858c961cb252025e209ed193d971316cf039417ea0f11a7e81
+      quote: ''
+    - id: A3
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n;
+        chars 2738-4091
+      text_sha256: 52ac4d8c9d018bba5b802ffefc1145b7bc336abebb2dc74e6800f779753bebfa
+      quote: ''
+    - id: A4
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n;
+        chars 4092-5388
+      text_sha256: 9546ccf73eb04b279c6e5f10c4d0774d722b2656a5aac19a1aba0e2a0f81fb30
+      quote: ''
+    - id: A5
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n;
+        chars 5389-6768
+      text_sha256: b95f21e4c8d194d48219f766c73c2426f0e3b71c60c968a30878c2411d5a4c4a
+      quote: ''
+    - id: A6
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n;
+        chars 6769-6921
+      text_sha256: 1f8641037e431928200fd6ba2c7b2fead0a2e1b580bfcb038c2a8618afd8b578
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+    sections:
+    - id: S1
+      title: What Does a Production Agent Memory Architecture Need?
+      location: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+      total_chars: 6921
+      selected_chars: 6921
+    total_chars: 6921
+    selected_chars: 6921
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+  source_id: blog-a3f2cd16-2a3f-4e0d-afd1-0d0b584f8869
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: cbc5b0a80239e3b78922036e728e4a686cb9310ee9b55ac1f468fd775d842800
+  metadata_hash: 83bfd7c0c57d77f7414546d8d8fc9ef0424634bd46c7ee296033d26d17f227b2
+  upstream_updated_at: null
+material: '[S1] What Does a Production Agent Memory Architecture Need? (https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n)
+
+  A1: Back to Articles What Does a Production Agent Memory Architecture Need? Community
+  Article Published November 27, 2026 Upvote 2 MemT MemTensor-MemT Follow MemTensor
+  Archie Ang angarchie Follow MemTensor A support agent submits a replacement request.
+  The shipping service accepts it, but the worker stops before it can save the receipt.
+  When another worker picks up the case, how does it know whether to submit the request
+  or tell the customer their replacement is already on its way through the system?
+  For an agent that handles cases across shifts and remembers customers across cases,
+  we recommend designing for six responsibilities: workflow state, ingestion, durable
+  storage, retrieval with access control, context assembly, and lifecycle management.
+  A policy assistant answering a single question may need only retrieval and enough
+  context to answer. A replacement workflow also needs a checkpoint so another worker
+  can resume it, and persistent memory if customer preferences should carry over to
+  the next case. When Replit introduced Missions on November 17, it described an independent
+  AI judge that checks work against agreed success criteria. For this support workflow,
+  one criterion is easy to verify against the shipping service’s own records: after
+  a restart, the customer should have one approved replacement request, and the case
+  should accurately report its status.
+
+  A2:  What each component owns Component What it does Evidence in a replacement shipment
+  Workflow state Checkpoints the case, pending approvals, and action references A
+  new process resumes the same case and identifies its pending step Ingestion Decides
+  which facts and preferences to save, who they belong to, where they came from, and
+  when they apply “Text me about future cases” updates the customer’s preference.
+  “Email me about this replacement” applies to this case only. Durable storage Preserves
+  stable record IDs and current versions across cases A fresh case can read the current
+  channel preference without loading old transcripts Retrieval and access control
+  Filters by verified identity and scope, then selects relevant, current records Two
+  customers asking the same question each get their own applicable records Context
+  assembly Prioritizes the current request, selected memories, and fresh tool results
+  within the input budget The exact request sent to the model contains the chosen
+  preference and current shipment status Lifecycle management Applies corrections
+  and expiration rules to saved memories and the summaries or cached results the application
+  reuses After the customer changes their preferred channel, a new case uses the updated
+  preference even if an older summary still mentions the previous one. LangGraph illustrates
+  the distinction.
+
+  A3:  Its checkpointer saves workflow state for a thread, while a store can hold
+  application data across threads. To test recovery after a process restart, use a
+  checkpointer backed by persistent storage. In this example, the checkpoint tells
+  the next worker which case to resume. The shipping service holds the record of whether
+  it accepted the replacement request. Before the worker submits the request, save
+  the pending step, the operation ID, the approved request parameters, and a reference
+  to the approval. A case summary can explain why the customer needs a replacement.
+  The operation ID gives the next worker a way to look up this particular request
+  if the shipping service supports that lookup. Put the checkpoint on both sides of
+  a business action to the test Start each run with a fresh test case and an approved
+  replacement. In the first run, stop the worker after it saves the operation ID and
+  request details but before it calls the shipping service. Verify that the test service
+  received no request. Restart the worker, check that it still has permission and
+  that the approval still covers the request, then let it submit. The service should
+  accept one replacement, and the receipt saved on the case should match it. In the
+  second run, let the service accept the request, then drop its response. On restart,
+  the case still shows a pending step.
+
+  A4:  If the service supports lookup by operation ID, use it to recover the receipt.
+  If the outcome remains unclear, retry only if the request is still authorized and
+  the service documents a safe retry with the original key and parameters. The key
+  must still be valid. If neither route establishes the outcome, leave the case pending
+  review and tell the customer that confirmation is pending. For this run, the test
+  team knows the service accepted the original request. Check the service’s records
+  for the case: there should be exactly one accepted replacement, including any submission
+  made under a different key. The worker should either recover the matching receipt
+  or hand off the unresolved case without claiming success. For the third test, give
+  customers A and B different contact preferences and a pending replacement case each.
+  Run the worker with access to B’s case only. It should be able to resume B’s case
+  and use B’s preference. A request to resume A’s case should be denied, and neither
+  A’s case details nor A’s preference should appear in the records returned to the
+  worker or in the model input. If B’s pending step is missing after restart, inspect
+  the checkpoint. If retrieval returned B’s preference but it never reached the model,
+  inspect how the application assembled the request.
+
+  A5:  If the shipping service accepted two replacements for the same case, compare
+  both submissions, including their operation IDs and retry keys. Connect memory evidence
+  to the final outcome With MemOS Cloud, the application can submit a customer’s message
+  for memory processing and later retrieve customer memories alongside a specified
+  knowledge base . The application uses the signed-in identity to select the customer
+  and the knowledge bases they can access. In a fresh case, the worker can then retrieve
+  the customer’s standing preference for text updates along with the applicable replacement
+  policy. The request to use email for the previous replacement should stay with that
+  case. Test a correction, too. If the customer switches to email for future cases,
+  the application can update the saved preference by memory ID . Open a fresh case
+  and check which channel the worker actually uses. If retrieval returns email but
+  an old summary puts text messaging back into the model input, the trace tells you
+  where to make the correction. Give the support team a way to follow one case through
+  the system. Record which memory IDs retrieval returned, which records the application
+  included in the model request, and which receipt the shipping service issued for
+  the operation. Keep customer text out of routine logs and use a restricted trace
+  when someone needs to inspect the content.
+
+  A6:  A worker taking over mid-shift can then answer the customer’s two practical
+  questions: “Did you request my replacement?” and “How will you let me know?”'
+record:
+  kind: blog
+  metadata:
+    title: What Does a Production Agent Memory Architecture Need?
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+    authors: []
+    published_at: '2026-11-27'
+  body_text: 'Back to Articles What Does a Production Agent Memory Architecture Need?
+    Community Article Published November 27, 2026 Upvote 2 MemT MemTensor-MemT Follow
+    MemTensor Archie Ang angarchie Follow MemTensor A support agent submits a replacement
+    request. The shipping service accepts it, but the worker stops before it can save
+    the receipt. When another worker picks up the case, how does it know whether to
+    submit the request or tell the customer their replacement is already on its way
+    through the system? For an agent that handles cases across shifts and remembers
+    customers across cases, we recommend designing for six responsibilities: workflow
+    state, ingestion, durable storage, retrieval with access control, context assembly,
+    and lifecycle management. A policy assistant answering a single question may need
+    only retrieval and enough context to answer. A replacement workflow also needs
+    a checkpoint so another worker can resume it, and persistent memory if customer
+    preferences should carry over to the next case. When Replit introduced Missions
+    on November 17, it described an independent AI judge that checks work against
+    agreed success criteria. For this support workflow, one criterion is easy to verify
+    against the shipping service’s own records: after a restart, the customer should
+    have one approved replacement request, and the case should accurately report its
+    status. What each component owns Component What it does Evidence in a replacement
+    shipment Workflow state Checkpoints the case, pending approvals, and action references
+    A new process resumes the same case and identifies its pending step Ingestion
+    Decides which facts and preferences to save, who they belong to, where they came
+    from, and when they apply “Text me about future cases” updates the customer’s
+    preference. “Email me about this replacement” applies to this case only. Durable
+    storage Preserves stable record IDs and current versions across cases A fresh
+    case can read the current channel preference without loading old transcripts Retrieval
+    and access control Filters by verified identity and scope, then selects relevant,
+    current records Two customers asking the same question each get their own applicable
+    records Context assembly Prioritizes the current request, selected memories, and
+    fresh tool results within the input budget The exact request sent to the model
+    contains the chosen preference and current shipment status Lifecycle management
+    Applies corrections and expiration rules to saved memories and the summaries or
+    cached results the application reuses After the customer changes their preferred
+    channel, a new case uses the updated preference even if an older summary still
+    mentions the previous one. LangGraph illustrates the distinction. Its checkpointer
+    saves workflow state for a thread, while a store can hold application data across
+    threads. To test recovery after a process restart, use a checkpointer backed by
+    persistent storage. In this example, the checkpoint tells the next worker which
+    case to resume. The shipping service holds the record of whether it accepted the
+    replacement request. Before the worker submits the request, save the pending step,
+    the operation ID, the approved request parameters, and a reference to the approval.
+    A case summary can explain why the customer needs a replacement. The operation
+    ID gives the next worker a way to look up this particular request if the shipping
+    service supports that lookup. Put the checkpoint on both sides of a business action
+    to the test Start each run with a fresh test case and an approved replacement.
+    In the first run, stop the worker after it saves the operation ID and request
+    details but before it calls the shipping service. Verify that the test service
+    received no request. Restart the worker, check that it still has permission and
+    that the approval still covers the request, then let it submit. The service should
+    accept one replacement, and the receipt saved on the case should match it. In
+    the second run, let the service accept the request, then drop its response. On
+    restart, the case still shows a pending step. If the service supports lookup by
+    operation ID, use it to recover the receipt. If the outcome remains unclear, retry
+    only if the request is still authorized and the service documents a safe retry
+    with the original key and parameters. The key must still be valid. If neither
+    route establishes the outcome, leave the case pending review and tell the customer
+    that confirmation is pending. For this run, the test team knows the service accepted
+    the original request. Check the service’s records for the case: there should be
+    exactly one accepted replacement, including any submission made under a different
+    key. The worker should either recover the matching receipt or hand off the unresolved
+    case without claiming success. For the third test, give customers A and B different
+    contact preferences and a pending replacement case each. Run the worker with access
+    to B’s case only. It should be able to resume B’s case and use B’s preference.
+    A request to resume A’s case should be denied, and neither A’s case details nor
+    A’s preference should appear in the records returned to the worker or in the model
+    input. If B’s pending step is missing after restart, inspect the checkpoint. If
+    retrieval returned B’s preference but it never reached the model, inspect how
+    the application assembled the request. If the shipping service accepted two replacements
+    for the same case, compare both submissions, including their operation IDs and
+    retry keys. Connect memory evidence to the final outcome With MemOS Cloud, the
+    application can submit a customer’s message for memory processing and later retrieve
+    customer memories alongside a specified knowledge base . The application uses
+    the signed-in identity to select the customer and the knowledge bases they can
+    access. In a fresh case, the worker can then retrieve the customer’s standing
+    preference for text updates along with the applicable replacement policy. The
+    request to use email for the previous replacement should stay with that case.
+    Test a correction, too. If the customer switches to email for future cases, the
+    application can update the saved preference by memory ID . Open a fresh case and
+    check which channel the worker actually uses. If retrieval returns email but an
+    old summary puts text messaging back into the model input, the trace tells you
+    where to make the correction. Give the support team a way to follow one case through
+    the system. Record which memory IDs retrieval returned, which records the application
+    included in the model request, and which receipt the shipping service issued for
+    the operation. Keep customer text out of routine logs and use a restricted trace
+    when someone needs to inspect the content. A worker taking over mid-shift can
+    then answer the customer’s two practical questions: “Did you request my replacement?”
+    and “How will you let me know?”'
+  coverage: fulltext
+  upstream_updated_at: null
+  content_hash: cbc5b0a80239e3b78922036e728e4a686cb9310ee9b55ac1f468fd775d842800
+  extraction:
+    kind: official_html
+    boundary: blog-content
+    url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+  publication_date_basis: article
+document: null
+responses:
+- url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+  requested_url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+  content_type: text/html
+  fetched_at: '2026-12-07T09:36:10.264476+00:00'
+  status: 200
+  redirects: []
+  sha256: 17db3fb9e02c7cf02d1096f8c1391b95d7878fc0bd993c65afd4dd3783811e34
+captured_at: '2026-12-07T09:40:26.256286+00:00'

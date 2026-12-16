@@ -1,0 +1,508 @@
+candidate:
+  key: arxiv-ff342c373dca
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: 'DC-Bench: Does Agent Memory Keep What Decisions Depend On?'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.01503
+    authors:
+    - Oks, Leon
+    - Li, Kelvin
+    - Lin, Wei
+    - Pendharkar, Dhruv
+    - Karlinsky, Leonid
+    - Darrell, Trevor
+    - Herzig, Roei
+    published_at: '2026-12-01'
+    arxiv_id: '2612.01503'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2612.01503
+    source_version: v1
+    content_hash: b096424111310c455c6b87729cf602c54048a648aeca058afc4fe4a47756c99e
+    evidence_sha256: 2a4ca75043b234233a06915f4ed3e254d9fcbfa3c659b30248474e1f41ace8df
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2612.01503v1; chars 1-396
+      text_sha256: 2706ab04a674972d33c84d9baadc48a488d90ecb9e1eca8cf31b3fe85826c67c
+      quote: 'Leon Oks ††thanks: Equal contribution. Kelvin Li11footnotemark: 1 Wei
+        Lin Affiliation: Cal Poly San Luis Obispo University of California, Berkeley
+        XeroProject page: https://dc-bench-memory.github.io/ Dhruv Pendharkar'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2612.01503v1#abstract1; chars 1-1337
+      text_sha256: 265c40c00727df5b8d9c71add8c7221cec8c9073b34e24d7c4e43b15c0fca448
+      quote: ''
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/html/2612.01503v1#abstract1; chars 1338-1609
+      text_sha256: 2517c1bab4a5d9d63f7cec19cbe56749968fdccbb111b635b341fd8c287bdd83
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2612.01503v1#S1; chars 1-1159
+      text_sha256: 36a29a33273120e1fc8a27a6f0ddca3c55403fe10990e8ac0ff3d83413f637aa
+      quote: ''
+    - id: A5
+      section_id: S3
+      location: https://arxiv.org/html/2612.01503v1#S1; chars 1160-2467
+      text_sha256: 9463b6c09e6933bc6200472bd771d1fae8ca660ff0940b614e5b8034131486b1
+      quote: ''
+    - id: A6
+      section_id: S3
+      location: https://arxiv.org/html/2612.01503v1#S1; chars 2468-3833
+      text_sha256: e4e77d84b198a40fc0c50b6e3e7501710c24d6cd46ad466ea772d7140c320c4c
+      quote: ''
+    - id: A7
+      section_id: S3
+      location: https://arxiv.org/html/2612.01503v1#S1; chars 3834-5048
+      text_sha256: f8a8d850d5b2ed60f53acb71d15d1eee4a2add202d0385aeba0d7e7fe764af6e
+      quote: ''
+    - id: A8
+      section_id: S3
+      location: https://arxiv.org/html/2612.01503v1#S1; chars 5049-5833
+      text_sha256: c3b8e59d5fec046df63f9cfbc7a5f698124693030b054b419dca464b3302c9d7
+      quote: ''
+    - id: A9
+      section_id: S4
+      location: https://arxiv.org/html/2612.01503v1#S2.SS0.SSS0.Px1; chars 1-427
+      text_sha256: fa70c54016d965ddb9fb79db559a86e8c9bbfd377d1e9b17f8a1c14cf2443124
+      quote: ''
+    - id: A10
+      section_id: S5
+      location: https://arxiv.org/html/2612.01503v1#S2.SS0.SSS0.Px2; chars 1-615
+      text_sha256: 1b93f5f66ee20524d9112741bae805bbd48c3a99dc4de75be961862f2b586b34
+      quote: ''
+    - id: A11
+      section_id: S6
+      location: https://arxiv.org/html/2612.01503v1#S2.SS0.SSS0.Px3; chars 1-534
+      text_sha256: 8c8e6e0c0524078e814da17226640dbe4703170ae82c2dec1181b14056dc6bd2
+      quote: ''
+    - id: A12
+      section_id: S7
+      location: https://arxiv.org/html/2612.01503v1#S2.SS0.SSS0.Px4; chars 1-975
+      text_sha256: d5e3b409780e035c09b75c8f690a33214dc9be800850fd032b4609d4515945b3
+      quote: ''
+    - id: A13
+      section_id: S8
+      location: https://arxiv.org/html/2612.01503v1#S3.SS1; chars 1-1198
+      text_sha256: d20bc64ebd1ba84cb32e9ebcd01caa7b01aee9d9eb2d9eacf334e762bb55c36f
+      quote: ''
+    - id: A14
+      section_id: S9
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2; chars 1-342
+      text_sha256: da674d34c702a2ef0eb9f218deedc23f1e1c762161e0dde17eade98659a899a6
+      quote: ''
+    - id: A15
+      section_id: S10
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px1; chars 1-265
+      text_sha256: ab2a3f17b91bbff15228c7588a8043bc4fdc148be7a3b41517523c1090f5a78e
+      quote: ''
+    - id: A16
+      section_id: S11
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px2; chars 1-932
+      text_sha256: f1cb18ad11e8873b88439d4d349aedd3bc0a1a5bb157dbf02f8273ecb39c4ce5
+      quote: ''
+    - id: A17
+      section_id: S12
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px3; chars 1-532
+      text_sha256: 8c94736fe5530bf57b0017b7e42279af7e2f3fb528eed2650e2ec39565cc5be8
+      quote: ''
+    - id: A18
+      section_id: S13
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px4; chars 1-282
+      text_sha256: 3073dd1c9b26a4ee63dd59ca06335763522cae5a56308ec4ffc4c0f9a54c27ea
+      quote: ''
+    - id: A19
+      section_id: S14
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px5; chars 1-525
+      text_sha256: fc256062fd4b5b761ee50bd9a1d85148d4f2ca4d8517ff4a9e94f5d3ee07b850
+      quote: ''
+    - id: A20
+      section_id: S15
+      location: https://arxiv.org/html/2612.01503v1#S3.SS3; chars 1-597
+      text_sha256: 6bb2864a2ad4bb2e1e61fceb243869a2212d1c96fb9cc000553ef0b02c8fd508
+      quote: ''
+    - id: A21
+      section_id: S16
+      location: https://arxiv.org/html/2612.01503v1#S3.SS3.SSS0.Px1; chars 1-283
+      text_sha256: c40e564a2645ae48b32b0818e2c2d2ae9ccb8a904417a3596598c5638d0fdbec
+      quote: ''
+    - id: A22
+      section_id: S17
+      location: https://arxiv.org/html/2612.01503v1#S3.SS3.SSS0.Px2; chars 1-1033
+      text_sha256: c6f838c7cf8940f589f0ede30629f72be34b77b748763687968c8e3a18f01585
+      quote: ''
+    - id: A23
+      section_id: S18
+      location: https://arxiv.org/html/2612.01503v1#S3.SS4; chars 1-1336
+      text_sha256: 406958c02edb6d32d451dea153dc8dfbbfa5b6154275cc12a72e469e9ca3c6d0
+      quote: ''
+    - id: A24
+      section_id: S18
+      location: https://arxiv.org/html/2612.01503v1#S3.SS4; chars 1337-1743
+      text_sha256: 242682f17bc17b88b079db1a0af35f34742fc7b757a197036f014cc28e4adeca
+      quote: ''
+    - id: A25
+      section_id: S19
+      location: https://arxiv.org/html/2612.01503v1#S4; chars 1-1321
+      text_sha256: f7da6c96d3b6013fa248a38244debe2c1f34b962bc74057f17b0c6efe9013ec0
+      quote: ''
+    - id: A26
+      section_id: S19
+      location: https://arxiv.org/html/2612.01503v1#S4; chars 1322-1788
+      text_sha256: 383a627eca3b0f6f9cde9b53c9157ef001df55d822e3069e4346444bd0a3dc01
+      quote: ''
+    - id: A27
+      section_id: S20
+      location: https://arxiv.org/html/2612.01503v1#S5.SS1.SSS0.Px1; chars 1-751
+      text_sha256: bf3989f08c9906c7bd0e652f5bc789c6e0e027749b2909d72d3687722178844a
+      quote: ''
+    - id: A28
+      section_id: S21
+      location: https://arxiv.org/html/2612.01503v1#S5.SS1.SSS0.Px2; chars 1-1050
+      text_sha256: 8cfea2773e4d644744c98b7ede1c93ef2e10f1e2cd47cdb9c5368ee582c11be8
+      quote: ''
+    - id: A29
+      section_id: S22
+      location: https://arxiv.org/html/2612.01503v1#S5.SS2; chars 1-1399
+      text_sha256: 09c203ca4818d44a8329701a05367443f11982ffdbaa014c2679ee757b2aa475
+      quote: ''
+    - id: A30
+      section_id: S22
+      location: https://arxiv.org/html/2612.01503v1#S5.SS2; chars 1400-2760
+      text_sha256: b448e11f7db62e8d5d20785f8fa7b3b6439d5c60801235075cf8aee1ae2cbb0b
+      quote: ''
+    - id: A31
+      section_id: S22
+      location: https://arxiv.org/html/2612.01503v1#S5.SS2; chars 2761-4019
+      text_sha256: 83816568e608740d1e4a0e892e27d8b55b988916c2ec40bd1383832ae91d11a4
+      quote: ''
+    - id: A32
+      section_id: S23
+      location: https://arxiv.org/html/2612.01503v1#S5.SS3; chars 1-1160
+      text_sha256: f9745df42f202486dd63a5a77faecdd59015a930c70108828ecac2d8813580e1
+      quote: ''
+    - id: A33
+      section_id: S24
+      location: https://arxiv.org/html/2612.01503v1#S5.SS4; chars 1-276
+      text_sha256: b4e328c5ce432920930a69b9e650719deb94c21b73791ec0401b06217cbeac2c
+      quote: ''
+    - id: A34
+      section_id: S25
+      location: https://arxiv.org/html/2612.01503v1#S5.SS4.SSS0.Px1; chars 1-687
+      text_sha256: f79d593ca5255e7589776e8085f00260be6ca17dd877161d00d5a6b16540af1d
+      quote: ''
+    - id: A35
+      section_id: S26
+      location: https://arxiv.org/html/2612.01503v1#S5.SS4.SSS0.Px2; chars 1-500
+      text_sha256: 45c67a13e41c2f629d904f570657f13729350396f420ed7a515872e7ac1ae43e
+      quote: ''
+    - id: A36
+      section_id: S27
+      location: https://arxiv.org/html/2612.01503v1#S5.SS5; chars 1-538
+      text_sha256: b57cc65e6a9d0746b7fd4c4d8cec72b1b128b17abd4f00a398acc931163d3d61
+      quote: ''
+    - id: A37
+      section_id: S28
+      location: https://arxiv.org/html/2612.01503v1#S5.SS5.SSS0.Px1; chars 1-542
+      text_sha256: cfc3c65e6bc3bdcaa6a51e54aa01e75f8239fdf31a809c6ad099f3255c0dfaed
+      quote: ''
+    - id: A38
+      section_id: S29
+      location: https://arxiv.org/html/2612.01503v1#S5.SS5.SSS0.Px2; chars 1-253
+      text_sha256: 31cd3bcdfcd6014092510bf58165a68cda01cb1846da38765dc14c25bf13c8c8
+      quote: ''
+    - id: A39
+      section_id: S30
+      location: https://arxiv.org/html/2612.01503v1#S5.SS6; chars 1-406
+      text_sha256: 0c06a87e3a10ac5c29ab6cb1cbf9298e8488d330e497a31adce060b70e2e7b8e
+      quote: ''
+    - id: A40
+      section_id: S31
+      location: https://arxiv.org/html/2612.01503v1#S5.SS7; chars 1-692
+      text_sha256: 2e12c43b08c37b8179124a07478c6e08e2a7c25bf36c961b4ff192f9076dab2a
+      quote: ''
+    - id: A41
+      section_id: S32
+      location: https://arxiv.org/html/2612.01503v1#S6; chars 1-557
+      text_sha256: c8bf94bebc5c0aab3624bc6224c63d1465222f6e43cedef23fd24bc6633138c6
+      quote: ''
+    - id: A42
+      section_id: S33
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px1; chars 1-445
+      text_sha256: 9a73a4a55101b3c866005d6b1ed42d14bcbab73b5870259d88bd61013d3ec430
+      quote: ''
+    - id: A43
+      section_id: S34
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px2; chars 1-293
+      text_sha256: 78f532f05fd6d50ab9c556d0e8dbb8cab8dd733a355598c738285cb58430bb36
+      quote: ''
+    - id: A44
+      section_id: S35
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px3; chars 1-400
+      text_sha256: ca39da2e2165420cffe9c9ddc6d7b17cd06a067cc8d0420ec35f64cbe8a59bed
+      quote: ''
+    - id: A45
+      section_id: S36
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px4; chars 1-370
+      text_sha256: 8978175ea222ff7f1adb9f370f82d9c6687b0b1b842c3205fd936d96ca164238
+      quote: ''
+    - id: A46
+      section_id: S37
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px5; chars 1-396
+      text_sha256: c8a957d7490a6388fb0bcb2db70b1eb752a4eb65fcfc91058417225b65c2e4ea
+      quote: ''
+    - id: A47
+      section_id: S38
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px6; chars 1-349
+      text_sha256: 82f482cc4c28a3aaa93b0ce1c06e0729c300b44031f7c07c1959403eb03a119d
+      quote: ''
+    - id: A48
+      section_id: S39
+      location: https://arxiv.org/html/2612.01503v1#Sx2; chars 1-500
+      text_sha256: 3bfa13d7ec7fd9d01606a4842e8a203a084f7887a56b7ec3d0508c13f84574e0
+      quote: ''
+    - id: A49
+      section_id: S41
+      location: https://arxiv.org/html/2612.01503v1#Sx2; chars 1-82
+      text_sha256: 6ae9e37284993046d6f1ba3990d5ddfe0b682e72d4e7c2dcfd243e441ed76e4b
+      quote: ''
+    abstract_content_hash: 970b2d096e0116de0b2d79f29b14217557a2c4223356dacd40949fb8feec6e03
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2612.01503v1
+    sections:
+    - id: S1
+      title: 'DC-Bench: Does Agent Memory Keep What Decisions Depend On?'
+      location: https://arxiv.org/html/2612.01503v1
+      total_chars: 396
+      selected_chars: 396
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2612.01503v1#abstract1
+      total_chars: 1609
+      selected_chars: 1609
+    - id: S3
+      title: 1 Introduction
+      location: https://arxiv.org/html/2612.01503v1#S1
+      total_chars: 5833
+      selected_chars: 5833
+    - id: S4
+      title: General agent benchmarks.
+      location: https://arxiv.org/html/2612.01503v1#S2.SS0.SSS0.Px1
+      total_chars: 427
+      selected_chars: 427
+    - id: S5
+      title: Memory-focused benchmarks.
+      location: https://arxiv.org/html/2612.01503v1#S2.SS0.SSS0.Px2
+      total_chars: 615
+      selected_chars: 615
+    - id: S6
+      title: Information recovery and decision use.
+      location: https://arxiv.org/html/2612.01503v1#S2.SS0.SSS0.Px3
+      total_chars: 534
+      selected_chars: 534
+    - id: S7
+      title: Memory methods.
+      location: https://arxiv.org/html/2612.01503v1#S2.SS0.SSS0.Px4
+      total_chars: 975
+      selected_chars: 975
+    - id: S8
+      title: 3.1 Setting and Evaluation Target
+      location: https://arxiv.org/html/2612.01503v1#S3.SS1
+      total_chars: 1198
+      selected_chars: 1198
+    - id: S9
+      title: 3.2 Construction
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2
+      total_chars: 342
+      selected_chars: 342
+    - id: S10
+      title: Decision-critical information.
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px1
+      total_chars: 265
+      selected_chars: 265
+    - id: S11
+      title: Controlled context.
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px2
+      total_chars: 932
+      selected_chars: 932
+    - id: S12
+      title: Task-grounded correctness.
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px3
+      total_chars: 532
+      selected_chars: 532
+    - id: S13
+      title: Foreseeable importance.
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px4
+      total_chars: 282
+      selected_chars: 282
+    - id: S14
+      title: Available evidence.
+      location: https://arxiv.org/html/2612.01503v1#S3.SS2.SSS0.Px5
+      total_chars: 525
+      selected_chars: 525
+    - id: S15
+      title: 3.3 Evaluation
+      location: https://arxiv.org/html/2612.01503v1#S3.SS3
+      total_chars: 597
+      selected_chars: 597
+    - id: S16
+      title: Information recoverability (L1).
+      location: https://arxiv.org/html/2612.01503v1#S3.SS3.SSS0.Px1
+      total_chars: 283
+      selected_chars: 283
+    - id: S17
+      title: Decision use (L2).
+      location: https://arxiv.org/html/2612.01503v1#S3.SS3.SSS0.Px2
+      total_chars: 1033
+      selected_chars: 1033
+    - id: S18
+      title: 3.4 Coverage and Usability
+      location: https://arxiv.org/html/2612.01503v1#S3.SS4
+      total_chars: 1743
+      selected_chars: 1743
+    - id: S19
+      title: '4 Method: DC-Ledger'
+      location: https://arxiv.org/html/2612.01503v1#S4
+      total_chars: 1788
+      selected_chars: 1788
+    - id: S20
+      title: Protocol.
+      location: https://arxiv.org/html/2612.01503v1#S5.SS1.SSS0.Px1
+      total_chars: 751
+      selected_chars: 751
+    - id: S21
+      title: Baselines.
+      location: https://arxiv.org/html/2612.01503v1#S5.SS1.SSS0.Px2
+      total_chars: 1050
+      selected_chars: 1050
+    - id: S22
+      title: '5.2 Finding 1: Correct on One History Is Not Enough'
+      location: https://arxiv.org/html/2612.01503v1#S5.SS2
+      total_chars: 4019
+      selected_chars: 4019
+    - id: S23
+      title: '5.3 Finding 2: Recoverable Information Is Not Always Used'
+      location: https://arxiv.org/html/2612.01503v1#S5.SS3
+      total_chars: 1160
+      selected_chars: 1160
+    - id: S24
+      title: '5.4 Finding 3: More History Is Not Always Better'
+      location: https://arxiv.org/html/2612.01503v1#S5.SS4
+      total_chars: 276
+      selected_chars: 276
+    - id: S25
+      title: Prompt length.
+      location: https://arxiv.org/html/2612.01503v1#S5.SS4.SSS0.Px1
+      total_chars: 687
+      selected_chars: 687
+    - id: S26
+      title: Recall distance.
+      location: https://arxiv.org/html/2612.01503v1#S5.SS4.SSS0.Px2
+      total_chars: 500
+      selected_chars: 500
+    - id: S27
+      title: 5.5 Method Ablations
+      location: https://arxiv.org/html/2612.01503v1#S5.SS5
+      total_chars: 538
+      selected_chars: 538
+    - id: S28
+      title: Rewriting and recent steps.
+      location: https://arxiv.org/html/2612.01503v1#S5.SS5.SSS0.Px1
+      total_chars: 542
+      selected_chars: 542
+    - id: S29
+      title: Event log.
+      location: https://arxiv.org/html/2612.01503v1#S5.SS5.SSS0.Px2
+      total_chars: 253
+      selected_chars: 253
+    - id: S30
+      title: 5.6 Benchmark Ablations
+      location: https://arxiv.org/html/2612.01503v1#S5.SS6
+      total_chars: 406
+      selected_chars: 406
+    - id: S31
+      title: 5.7 End-to-End Evaluation
+      location: https://arxiv.org/html/2612.01503v1#S5.SS7
+      total_chars: 692
+      selected_chars: 692
+    - id: S32
+      title: 6 Conclusion
+      location: https://arxiv.org/html/2612.01503v1#S6
+      total_chars: 557
+      selected_chars: 557
+    - id: S33
+      title: Controlled environments.
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px1
+      total_chars: 445
+      selected_chars: 445
+    - id: S34
+      title: Fixed histories.
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px2
+      total_chars: 293
+      selected_chars: 293
+    - id: S35
+      title: Model dependence.
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px3
+      total_chars: 400
+      selected_chars: 400
+    - id: S36
+      title: Serialized observations.
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px4
+      total_chars: 370
+      selected_chars: 370
+    - id: S37
+      title: Action labels and verification.
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px5
+      total_chars: 396
+      selected_chars: 396
+    - id: S38
+      title: AppWorld coverage.
+      location: https://arxiv.org/html/2612.01503v1#Sx1.SS0.SSS0.Px6
+      total_chars: 349
+      selected_chars: 349
+    - id: S39
+      title: Ethical Considerations
+      location: https://arxiv.org/html/2612.01503v1#Sx2
+      total_chars: 500
+      selected_chars: 500
+    - id: S41
+      title: Ethical Considerations
+      location: https://arxiv.org/html/2612.01503v1#Sx2
+      total_chars: 82
+      selected_chars: 82
+    total_chars: 34175
+    selected_chars: 34175
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2612.01503
+  - url:https://arxiv.org/abs/2612.01503
+  source_id: paper-91711ebb-3be4-4893-a1d9-63010c6470c4
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: b096424111310c455c6b87729cf602c54048a648aeca058afc4fe4a47756c99e
+  metadata_hash: b7a98f3635aa08fe018c60d203f5eac9c728fdfb69e452edbc0c2bd4e30ff99e
+  upstream_updated_at: '2026-12-01'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2612.01503v1
+    status: success
+    reason: extracted
+  archive:
+    path: collection/agent_memory/agent_memory-20261214-0900/items/arxiv-ff342c373dca/original.yaml
+    sha256: e773331ed8a5ae0a7ab25d2cc8838d0f5427b21c87e5879b997ae2a66f5d7c6c
+    markdown_path: collection/agent_memory/agent_memory-20261214-0900/items/arxiv-ff342c373dca/original.md
+    markdown_sha256: f39a4132f3991ee1e3ab0d8edefbdd6b50a1cbf45a1687501eb7cb94c04bffdb
+material_sha256: 2a4ca75043b234233a06915f4ed3e254d9fcbfa3c659b30248474e1f41ace8df
+action: research
+reason: no_completed_real_research

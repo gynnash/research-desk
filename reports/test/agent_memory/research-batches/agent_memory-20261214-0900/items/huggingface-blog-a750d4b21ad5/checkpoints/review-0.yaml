@@ -1,0 +1,70 @@
+binding: 2accbe4dca1679dd26c970b2d782e4873fe76013f2af1f08c191a77586787d88
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"A
+    shared board helps agents coordinate while they’re running. Once a case spans
+    sessions, the next worker needs a way to retrieve the right records.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"These
+    six responsibilities can share a service. The workflow also needs a durable checkpoint
+    so a new worker can recover the incident ID, pending step, and any approval it
+    needs.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"1.
+    Ingestion & Write Admission Normalize events, classify sensitivity, deduplicate,
+    and approve writes with provenance Every chat turn becomes an untrusted permanent
+    fact","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"2.
+    Structured & Scoped Memory Store Keep facts, episodes, summaries, embeddings,
+    and validity metadata under user, session, agent, and tenant scopes A correct
+    fact is retrieved in the wrong boundary","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"3.
+    Policy-Aware Retrieval & Budgeted Injection Apply identity, ACL, freshness, and
+    relevance filters before ranking and reserve prompt budget Retrieval returns plausible
+    but unauthorized or oversized context","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"4.
+    State Update, Conflict Resolution & Forgetting Version facts, resolve contradictions,
+    expire temporary state, and honor deletion requests Old preferences and new policies
+    compete indefinitely","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"5.
+    Shared Workspace vs. Private Scope Separate peer-visible leads from private reasoning
+    and define promotion rules A draft thought becomes shared truth or a useful lead
+    stays invisible","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Observability,
+    Audit & Cost Telemetry Trace writes, retrievals, injected items, decisions, deletions,
+    latency, and spend Teams cannot reproduce a bad answer or price a swarm","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"MemReader
+    turns incoming material into memory records, MemCube organizes them, and MemScheduler
+    handles background work such as indexing. An existing incident workflow can add
+    and search memories or submit feedback through the FastAPI REST service .","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"In
+    MemOS Cloud, the project API key selects the project. The backend maps the signed-in
+    user to a user_id and can search user memory alongside an authorized knowledge
+    base . That lets a handoff include both customer history and a shared runbook.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"A
+    conversation_id gives memories from that conversation more weight in search without
+    restricting results to that session. An agent_id can filter records, with independent
+    agent memory available as a project setting.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"The
+    application decides who can publish a finding or approve an exception. To remove
+    one note, delete it by memory ID . Cloud also supports clearing a user’s or an
+    agent’s memories within the project. It has no bulk-delete option for a conversation
+    or knowledge base. The application owns any copies in its handoff summaries.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"For
+    self-hosting, verify the operations against your chosen open-source release.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Test
+    the handoff on a staging incident Give four agents separate working notes and
+    a shared incident board. Assign intake, log analysis, policy review, and incident
+    command. In this fictional case, checkout depends on inventory.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Intake
+    flags inventory timeouts. The analyst checks a test log and posts a finding with
+    a source reference. Restart the commander from its checkpoint. It should resume
+    the pending step and cite the finding. A marked private draft should appear in
+    neither the commander’s input nor its handoff.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Revoke
+    the exception. Keep the timeouts active. Have the policy reviewer revoke the exception,
+    then resume the original session with its old summary available. The next decision
+    should follow the runbook. Check the paging queue for a receipt before counting
+    the escalation as complete.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Have
+    two authorized agents update the incident owner. The incident service assigns
+    revision 7 to the database team update and revision 8 to the checkout team update.
+    Deliver the revisions in both orders, resetting between runs.","verdict":"supported"},{"evidence_id":"A5","quote":"Each
+    handoff should name the checkout team.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"For
+    each run, compare retrieved records with the final model input and check the memory
+    token budget. Track elapsed time per incident and usage per session. To estimate
+    cost, include background memory work and apply the rates for each service. Use
+    the same handoff criteria for a single-agent baseline.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Check
+    that a second tenant can read its own case without seeing the first. Delete a
+    test note and check both retrieval and the cached summary, keeping an unrelated
+    finding as a control. Rerun the cases after a model or framework upgrade.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"At
+    shift change, the incoming commander should be able to name the current owner,
+    trace the timeout report to its source, and find the receipt for the page. Those
+    three checks tell you whether the memory system helped someone finish the work.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_01fda818f2e7e5d6016b200ea4049c87d0ad92b090e577b03a
+  usage:
+    input_tokens: 4700
+    output_tokens: 1456
+    total_tokens: 6156

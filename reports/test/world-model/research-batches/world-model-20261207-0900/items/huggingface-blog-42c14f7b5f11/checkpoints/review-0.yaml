@@ -1,0 +1,78 @@
+binding: e4af9f3de5d300d8170f0b59d9338a76bf5907ce3af77d06ad02374231338093
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"All
+    four models are post-trained examples of Cosmos 3 Nano and have 16B trainable
+    parameters. The models use OpenMDW1.1, permitting commercial and non-commercial
+    use under its terms.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Cosmos3-Nano-Transfer-Auto
+    is a bidirectional model for offline synthetic driving data generation. It generates
+    synchronized video across up to 11 camera views, including fisheyes, and supports
+    joint RGB–LiDAR generation. Per-camera World Scenario Map (WSM) controls specify
+    scene structure and traffic motion, while text prompts guide appearance.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Developers
+    can vary environmental conditions to expand training and evaluation coverage,
+    with optional initial RGB images to anchor scene appearance. Joint LiDAR generation
+    additionally uses aligned HD-map range-map controls.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Start
+    by post-training it on your data to accommodate your camera layout, LiDAR configuration,
+    and target environment. The adapted model can be used directly for offline data
+    generation or undergo causal training and few-step distillation for fast streaming
+    simulation—the development path used to create Cosmos3-Nano-Sim-Auto.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Cosmos3-Nano-Sim-Auto
+    is the causally distilled streaming variant of Transfer-Auto.","verdict":"supported"},{"evidence_id":"A4","quote":"It
+    generates successive small chunks of synchronized camera video and LiDAR in just
+    a few denoising steps, using generated history and updated driving controls to
+    support fast streaming and long, interactive rollouts.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Closed-loop
+    interaction requires a simulation runtime and WSM renderer to update those controls
+    from driving inputs. For a new sensor rig or domain, adapt Transfer-Auto first,
+    then distill it into Sim-Auto.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Your
+    simulator computes motion, contacts, and physical state. Sim-Transfer uses its
+    spatial controls and a text prompt to render color observations that a policy
+    can consume.","verdict":"supported"},{"evidence_id":"A4","quote":"Text guides
+    appearance; physics and ground-truth state stay with the simulator.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Depth:
+    relative distance from the camera. Segmentation: regions and object boundaries.
+    Edges: scene contours. Blur: coarse appearance and layout.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"It
+    supports interactive two-arm simulation for YAM and AgiBot embodiments, controlled
+    by a policy or human-operated joysticks. Start with an image, move the robot or
+    camera, and generate the next observations. One control sequence can switch between
+    viewpoint changes and manipulation.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"The
+    mixed-action example uses 59 control values, padded to 64 during training. Its
+    schema defines coordinate frames, rotations, gripper calibration, validity masks,
+    and control domains. Follow those conventions so each value describes the intended
+    motion.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Keep
+    timing aligned: T transitions need T+1 observations. Training transforms raw captures
+    into the model’s action representation; released inference actions are already
+    normalized.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Here,
+    Sim-Transfer generates visuals from a physics simulator’s updated state; Sim-Bimanual
+    generates the next observation directly from the scene and robot actions.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"Cosmos
+    3’s Mixture-of-Transformers backbone connects separate text-processing and visual-generation
+    networks through attention. The generator predicts each short segment from the
+    prompt, available controls, and generated history.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"Denoising
+    refines noisy, compressed video representations into a segment. Temporal-causal
+    attention lets it read available history and controls while blocking future target
+    observations. A key/value cache retains attention information for the next prediction.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"After
+    the initial image, each latent time step represents four RGB frames. Transfer
+    predicts one step per chunk; the optimized Bimanual setup in the report predicts
+    two. Smaller chunks let new controls affect generation more often.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"Stage
+    0 — Bidirectional adaptation: learn the domain and its control-to-video relationships
+    from complete recorded clips.","verdict":"supported"},{"evidence_id":"A7","quote":"Stage
+    1 — Teacher forcing: predict each chunk from earlier recorded observations and
+    available controls, with the clean answer and future targets masked out.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Stage
+    2 — Consistency distillation: use a frozen teacher to train a student that generates
+    each chunk in four denoising steps. Stage 3 — Self-forcing: train on the student’s
+    generated history. A frozen teacher and an auxiliary score model supply the distribution-matching
+    signal.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Why
+    the final stage matters: a slightly mispredicted object becomes context for later
+    frames, so errors can compound. Self-forcing exposes training to that generated
+    history. Distillation and caching reduce the cost of producing each observation.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"The
+    post-training recipes start from Cosmos3-Nano or compatible base weights and cover
+    all four stages. Keep full training checkpoints to resume; exported inference
+    weights omit optimizer and other training state.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"The
+    published vLLM-Omni setup was tested on one GB200; this is not a minimum-memory
+    specification.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"These
+    problems remain hard: the work ahead is to measure where the models faithfully
+    support policy learning and evaluation, understand their limits, and improve where
+    they fall short.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"Evaluate
+    quality on held-out episodes: a successful short run verifies execution, not convergence.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0d790d3444bd48da016b168984e4f487d085d01e1acf3b7d06
+  usage:
+    input_tokens: 5676
+    output_tokens: 1665
+    total_tokens: 7341

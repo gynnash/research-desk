@@ -1,0 +1,115 @@
+binding: 8ed6c0d82c450c176627cb3af4f22c5d94098600358514d1a1b526220789b367
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Hybrid
+    memory operates in three phases: an offline curation phase that\n\nprocesses each
+    conversation session, an offline consolidation phase, and a final retrieval-and-generation
+    phase that responds to user queries.","verdict":"supported"},{"evidence_id":"A8","quote":"Both
+    memory stores are populated at session granularity: after each\n\nconversation
+    session concludes, we run curation over its transcript.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A9","quote":"For
+    each session, we create holistic episodic memories using an LLM. As shown in Figure
+    1, each entry contains three fields:\n\na short title identifying the episode,
+    a one-sentence summary distilling its key point, and a details paragraph preserving
+    the narrative context, including the event and any relevant background. Each episodic
+    record is additionally annotated with the session timestamp.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A10","quote":"Each
+    tuple is stored as (e,\\,r,\\,o,\\,t,\\,c) . As shown in Figure 1,\n\ne is the
+    entity, r the relation label, o the object,\n\nt the timestamp, and c the source
+    context which captures the richer context from which the tuple was extracted.
+    The contextual description c provides provenance: it records not just\n\nwhat
+    the tuple asserts but in what context it was mentioned,\n\nwhich is important
+    for preserving nuance that structured extraction\n\ninevitably loses, such as
+    the speaker’s intent, the circumstances under which a fact was stated, and additional
+    details. The timestamp t additionally grounds each triplet temporally, addressing
+    a common failure mode of relation-based memory where relational facts are stored
+    without any record of when they were true.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"These
+    two representations reflect fundamentally different assumptions about\n\nwhat
+    makes memory useful: episodic memory preserves narrative context\n\nand sequence,
+    while structured relational memory prioritizes compact,\n\nqueryable relational
+    structure.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A13","quote":"To
+    address this, we introduce a periodic clustering-based consolidation mechanism
+    that groups semantically similar memories using HDBSCAN Campello et al. (2013),
+    enabling the merging of evolving concepts, resolution of conflicting information,
+    and de-duplication of redundant entries across sessions. As shown in Figure 1,
+    all memories in a cluster are fed to an LLM which then decides whether to merge
+    or delete memories.","verdict":"supported"},{"evidence_id":"A19","quote":"For
+    clustering we have used UMAP McInnes et al. (2018) for dimension reduction and
+    density based HDBSCAN Campello et al. (2013) for clustering.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"MERGE:
+    merging memories in C_{k} that are redundant or complementary into a single piece
+    of consolidated memory, preserving salient information while reducing duplication:","verdict":"supported"},{"evidence_id":"A14","quote":"DELETE:
+    removing a piece of memory m_{i}\\in C_{k} that is outdated, conflicting, or superseded:","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"At
+    query time, we perform independent top- k semantic similarity searches over the\n\nepisodic
+    memory and structured relational memory stores separately.\n\nFor episodic memory,
+    each episode’s details field is indexed, yielding\n\none vector per episode.\n\nFor
+    structured relational memory, each tuple is indexed as a natural-language string\n\nconcatenating
+    its components (e.g., “Subject, Relation,\n\nObject”), yielding one vector per
+    triplet.","verdict":"supported"},{"evidence_id":"A6","quote":"First, we combine
+    episodic memory with a lightweight relational tuple store retrieved by semantic
+    similarity and grounded with timestamps and source context, leveraging complementary
+    narrative and entity-relation memories.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"The
+    two stores are searched independently, returning the top- k episodes from episodic
+    memory and the top- 2k tuples from structured relational memory. The episodic
+    memories are more verbose than relational tuples, so within the same budget approximately
+    twice as many relational entries can be retrieved.\n\nWe set k=10 since performance
+    plateaus beyond this value (see the budget analysis in Section 5.2).","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"LoCoMo
+    Maharana et al. (2024), featuring 1,540 QA pairs from 10 distinct dialogues across
+    four reasoning categories: Single-Hop, Multi-Hop, Temporal, and Open-domain. On
+    average, the conversations in LoCoMo span multiple sessions with 24K tokens; and
+    LongMemEval-S Wu et al. (2025), a substantially more challenging evaluation setting,
+    comprising 500 meticulously curated questions embedded within synthetic but realistic
+    chat histories that average 115K tokens per question.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"We
+    compare with state-of-the-art memory frameworks, including FullContext (all sessions
+    placed in context) RAG-4096 (sessions chunked into 4096 token segments), LangMem
+    Chase (2022), Mem0 Chhikara et al. (2025), Zep Rasmussen et al. (2025), and Nemori
+    Nan et al. (2025).","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"We
+    report results where memory curation, consolidation and answer generation are
+    backed by gpt-4.1-mini and gpt-4o-mini models. We use text-embedding-3-small for
+    vector embedding and retrieval.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A12","quote":"Table
+    1: Performance on the LoCoMo dataset using LLM-as-a-judge, F1 and BLEU scores.
+    Baselines LangMem, Mem0, RAG, Zep and Nemori were taken from Nan et al. (2025).
+    Bold indicates the best among memory methods.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A20","quote":"Our
+    system consistently outperforms all baselines when using gpt-4o-mini, achieving
+    a score of 83.5\\% . Notably, this surpasses the FullContext baseline, empirically
+    validating that the addition of long context can lead to performance degradation.
+    With gpt-4.1-mini, our approach reaches 90.2\\% , a significant 6.7\\% absolute
+    improvement over the gpt-4o-mini results. While this score is slightly below the
+    FullContext performance of 91.3\\% , our system remains highly competitive while
+    utilizing 87\\% fewer tokens.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A20","quote":"Appendix
+    D provides an ablation study on the contribution of each component. The results
+    demonstrate that the most substantial improvements (+6.3 points in Multi-Hop and
+    +6.8 points in Temporal reasoning on gpt-4o-mini) emerge due to interaction between
+    the two memory types.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A15","quote":"single-session-preference\n\n0.167\n\n0.867\n\n0.500","verdict":"supported"},{"evidence_id":"A15","quote":"Average\n\n0.656\n\n0.746\n\n0.855\n\nTable
+    2: Detailed performance comparison on LongMemEval-S (gpt-4.1-mini) across question
+    types.","verdict":"supported"},{"evidence_id":"A15","quote":"Question Type\n\nFull-context\n\nNemori\n\nOurs","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A23","quote":"All\n\nexperiments
+    in this section use LoCoMo.","verdict":"supported"},{"evidence_id":"A25","quote":"Figure
+    2: Effect of retrieval budget k on LLM Score with gpt-4.1-mini. Performance plateaus
+    at k{=}10 .\n\nPerformance increases sharply from k{=}2 to k{=}10 and then plateaus,\n\nwith
+    diminishing returns of < 1 point between k{=}10 and k{=}20 .\n\nNotably, even
+    at k{=}2 the system retains 0.811 score, indicating that\n\nretrieval is reasonably
+    precise rather than relying on a large budget.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A22","quote":"Furthermore,
+    as in Table 5, our consolidation method reduces the size of the memory store by
+    16.34\\% with only 1% degradation in performance, demonstrating effective memory
+    compression without much loss in accuracy.","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A23","quote":"All\n\nexperiments
+    in this section use LoCoMo.","verdict":"supported"},{"evidence_id":"A26","quote":"We
+    evaluate\n\nmcs \\in\\{2,5,10,20\\} with gpt-4.1-mini in\n\nTable 5.","verdict":"supported"},{"evidence_id":"A26","quote":"Performance
+    is largely stable for mcs \\in[5,20] , with LLM Score ranging from\n\n0.892–0.898,
+    all within 1 point of the no-consolidation baseline (0.902). At\n\nmcs =2 , performance
+    drops by 2.6 points, which we attribute to\n\nover-aggressive consolidation where
+    small groups of similar embeddings are\n\nprematurely merged.","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A26","quote":"As
+    mcs increases, memory compression decreases\n\nmonotonically from 30.9% to 9.6%,
+    while the number of clusters (and\n\ncorresponding LLM consolidation calls) is
+    reduced by up to 15 \\times . This\n\nhighlights a favorable trade-off: moderate
+    cluster sizes (mcs \\in[5,10] )\n\nachieve meaningful compression (16–22%) with
+    negligible accuracy loss.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"First,
+    our current evaluation focuses exclusively on textual conversational data.\n\nAlthough
+    the system is modality agnostic, extending it to support non-textual modalities
+    such as vision and audio remains an important direction for future work.","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"We
+    report results where memory curation, consolidation and answer generation are
+    backed by gpt-4.1-mini and gpt-4o-mini models.","verdict":"supported"},{"evidence_id":"A28","quote":"Second,
+    our experiments reveal that memory curation quality can vary substantially across
+    different backbone LLMs, as observed shifting from gpt-4.1-mini to gpt-4o-mini
+    resulted in a 6.7 percentage point drop.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_08e5a65425530905016b1681938c6487d09f4e401ebecb45b7
+  usage:
+    input_tokens: 13640
+    output_tokens: 2585
+    total_tokens: 16225

@@ -1,0 +1,71 @@
+binding: ffdc4be482ffbeffdd559d21765eed4b985dfdb894b86072c67bbfaa31269488
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"By
+    the end, the team should know where the standard policy lives, how the customer’s
+    exception is retrieved, and what needs to change when that exception is withdrawn.
+    That is a more useful basis for choosing a memory framework than a demo that only
+    shows the assistant remembering a fact.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"Keep
+    shared policy separate from customer-specific information, and preserve the source
+    and scope of each fact.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"A
+    workflow with durable state may need a searchable store.","verdict":"supported"},{"evidence_id":"A2","quote":"An
+    application that follows changing relationships may benefit from a temporal graph.
+    A team that needs to process, retrieve, and correct several kinds of memory may
+    want a dedicated memory layer.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"The
+    open-source framework lets teams configure and extend the components in their
+    own environment. MemOS Cloud provides a managed service for adding memory through
+    APIs. Both give applications a way to carry information into later interactions.
+    The choice depends on how much of the infrastructure and customization the team
+    wants to manage.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"In
+    the returns example, the assistant can retrieve the relevant agreement and explain
+    it. The order service applies the current return entitlement. That gives the product
+    a clear place to update the rule when a contract changes.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"Resolve
+    the customer through the authenticated session, then select the information that
+    customer is allowed to use. The model can interpret the question using the information
+    the application provides.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"In
+    MemOS Cloud, the standard return policy can be stored as shared information in
+    a knowledge base , while customer-specific information can be organized within
+    the appropriate user and project scope . The application can bring both into the
+    same request after it has determined which customer is asking and what they are
+    allowed to access.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"MemReader
+    processes conversations or documents into memory items. MemCube organizes memory
+    for users and application scenarios. SearchHandler retrieves relevant memories,
+    while FeedbackHandler handles corrections.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"If
+    the 60-day term was missed, inspect how the agreement was processed.","verdict":"supported"},{"evidence_id":"A4","quote":"If
+    the term is saved but doesn’t appear for the customer, check retrieval and scope.
+    If the saved term is outdated, send a correction and verify the result.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Suppose
+    a conversation includes a request for a longer return period that has not been
+    approved. The application needs to preserve that distinction when it processes
+    the request. Making the request easier to retrieve won’t turn it into an approved
+    agreement.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Build
+    a short evaluation around policy change. Ask about an ordinary customer, the customer
+    with a special contract, and an order placed under the previous policy. Then withdraw
+    the exception and repeat the current question. The answer should reflect the updated
+    agreement.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Now
+    ask about an order placed while the 60-day exception was still active. The application
+    may need the terms that applied to that order, depending on the company’s return
+    rules. Keep that historical agreement or order record available so the assistant
+    can distinguish it from the current policy.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"Keep
+    the input, retrieved information, and results together. If the answer is wrong,
+    the team can check whether the agreement was processed incorrectly, the wrong
+    scope was selected, or the evidence was interpreted incorrectly.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Use
+    an explicit correction when you intend to change a saved fact. An ordinary conversation
+    message and a correction to an existing memory can serve different purposes.","verdict":"supported"},{"evidence_id":"A5","quote":"For
+    teams using MemOS Cloud, there are two ways to submit a correction. If the application
+    knows which record contains the 60-day exception, it can update that memory directly
+    . If an authorized user explains the change in a conversation, the application
+    can submit natural-language feedback with the conversation context.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"After
+    the update, search again to check that the current agreement is returned for the
+    right customer. Keep the historical order case in the test as well. Finally, introduce
+    a second source for the same agreement. Check whether your application can preserve
+    its origin and identify the latest approved terms.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"For
+    each extension, record where it lives: application code, configuration, a documented
+    handler, or a framework fork.","verdict":"supported"},{"evidence_id":"A5","quote":"Keep
+    the policy cases as a small regression set. Run them when the framework, model,
+    or retrieval configuration changes, and keep a readable export of the information
+    they depend on.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_08dac7dd8391570f016b200ef2524887d0bee9a575e8be1ca2
+  usage:
+    input_tokens: 4513
+    output_tokens: 1329
+    total_tokens: 5842

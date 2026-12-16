@@ -1,0 +1,109 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: agent_memory
+topics_file: config/local/automation/agent_memory-20261214-0900/topics.yaml
+models:
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+budget:
+  max_documents: 10
+  max_calls_per_item: 100
+  max_calls_per_batch: 100
+  month_max_calls: 100
+  max_input_chars: 600000
+  max_output_chars: 24000
+  timeout_seconds: 240
+  max_revisions: 1
+prompts:
+  version: research-batch-v8
+sources:
+- adapter: arxiv
+  id: arxiv-7f57e3575913
+  kind: paper
+  url: https://arxiv.org/abs/2612.08451v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: langchain
+  id: langchain-d1c642d093a0
+  kind: blog
+  url: https://www.langchain.com/blog/building-persistent-agents
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-ff342c373dca
+  kind: paper
+  url: https://arxiv.org/abs/2612.01503v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-049c527547e3
+  kind: paper
+  url: https://arxiv.org/abs/2612.14093v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: rss
+  id: huggingface-blog-a750d4b21ad5
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: &id001
+  - huggingface.co
+  archive: true
+- adapter: rss
+  id: huggingface-blog-5b3121fe04c1
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/choosing-an-agent-memory-framework-by-the-code-you
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: *id001
+  archive: true
+- adapter: rss
+  id: huggingface-blog-70255392cf56
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/agent-memory-architecture-building-cross-session-m
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: *id001
+  archive: true
+- adapter: arxiv
+  id: arxiv-2b1d8043acf5
+  kind: paper
+  url: https://arxiv.org/abs/2611.03930v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-249e0a7fe591
+  kind: paper
+  url: https://arxiv.org/abs/2611.05636v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: rss
+  id: huggingface-blog-dae62e7c34d3
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: *id001
+  archive: true

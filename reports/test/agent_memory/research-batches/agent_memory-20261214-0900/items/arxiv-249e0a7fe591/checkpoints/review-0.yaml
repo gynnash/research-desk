@@ -1,0 +1,160 @@
+binding: 589771ff486e79688e6663d3acbbab42fe33afce728f40908fb88a14b7080b5d
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"We
+    call one assistant response a turn, and a session a sequence of turns spanning
+    one\n\nperiod of interaction. A user’s history is then a sequence of sessions
+    S_{1},\\dots,S_{T} , and the evaluation is conducted after each complete session
+    through question answering, so memory is written once per session and read after
+    every session.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"Both
+    memory systems we study consume the same intermediate representation for adding
+    a session into memory: a base language model reads each session’s dialog and extracts
+    its key memory points, each written as one narrative sentence carrying its timestamp.
+    A text memory system stores and retrieves those sentences directly; we instead
+    convert them into training supervision, using the same base model for the augmentation\n\nthat
+    produced the extraction.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A14","quote":"How
+    that supervision is shaped matters more than how much of it there is. Continued
+    pretraining on memory points or dialogue as raw text transfers poorly to question
+    answering; what works is generating question-answer pairs in the same prompt template
+    used at evaluation, and training with the loss masked to the answer.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"We
+    train a per-user LoRA adapter to answer without context, using the same base model\n\nconditioned
+    on the context window as the teacher. Denoting \\pi_{\\theta} for the student
+    and \\pi_{\\mathrm{base}} for\n\nthe base model, the teacher is \\pi_{\\mathrm{base}}(\\cdot\\mid
+    q,M_{t}) and the student is\n\n\\pi_{\\theta}(\\cdot\\mid q) with no memory in
+    the prompt. Here M_{t} is not the entire accumulated\n\nmemory, which eventually
+    exceeds any context budget, but a recency-bounded window over it:\n\nthe current
+    session’s memory points, always kept, plus as many of the most recent prior sessions
+    as\n\nfit a fixed budget, usually the context limit of the model.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A16","quote":"Training
+    proceeds on-policy: for a question\n\nq drawn from the pool, the student samples
+    its own answer y\\sim\\pi_{\\theta}(\\cdot\\mid q) , the\n\nteacher scores exactly
+    those tokens, and we minimize the divergence between them on the sampled\n\ntrajectory,","verdict":"supported"},{"evidence_id":"A17","quote":"Sampling
+    from the student rather than the teacher is what keeps the objective on-policy,
+    and it\n\nmatters for both a mundane reason and a theoretical one: an off-policy
+    variant, like supervised learning over the teacher’s answers, suffers from exposure
+    bias and degenerates into repetition loops, scoring well\n\nbelow the on-policy
+    version.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A17","quote":"The
+    first is\n\nthat the teacher should not be replaced by the student: Using the
+    accumulating student snapshot from the\n\nprevious session as a teacher, the natural
+    self-distillation choice lets errors compound across\n\nsessions, and the forgetting
+    curve collapses late in the horizon. The second\n\nis that the question pool should
+    stay fixed or grow only within a reasonable range. Expanding it\n\nwith an adversarially
+    trained questioner helps in a single-session probe but hurts across many\n\nsessions,
+    where the generated questions can drift onto unrelated topics and dilute the native
+    facts\n\nthe model needs to retain.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A18","quote":"Given
+    the student’s answer \\hat{y} to question q at session t , we retrieve\n\nfrom
+    the text store twice, once with q as the query and once with \\hat{y} , taking
+    the top k of\n\neach. A verifier then judges \\hat{y} against the answer-anchored
+    evidence as supported,\n\nconflicting, or unsupported. Because it only has to
+    emit one of three labels, the verifier is a\n\ncheap classifier rather than a
+    second LLM agent. If the verdict is supported, the weight memory’s\n\nanswer stands.
+    Otherwise, the base model, with no adapter, re-answers from the union of both
+    retrieved evidence sets, each memory point annotated with a timestamp, under an
+    instruction to reply properly with the retrieved evidence.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"More
+    specifically, in this experiment, we retrieve against a merged store, in which
+    superseded values have been integrated into the previous related statements or
+    totally replaced them; without merging, a\n\nthird of all verdicts come back as
+    conflicts, while merging reduces that to about one percent.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A19","quote":"The
+    two keys\n\nare also deliberately kept distinct since verification and regeneration
+    need different evidence:\n\nthe audit should see what was actually claimed, while
+    the regenerator should see what the question\n\nmakes answerable. The two sets
+    overlap only partially, and the answer-anchored half contributes\n\nevidence that
+    the question alone does not surface.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A21","quote":"HaluMem
+    originally asks each question only in the session that first makes it answerable,
+    and that native\n\ndistribution is what all our headline numbers report. To study
+    retention, we add a\n\nsupplementary protocol that re-asks every question 20,40,\\dots,80
+    sessions later, which we report the results per each age to trace each memory
+    system’s forgetting curve\n\n(§4.3).","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A24","quote":"One
+    language model performs every text operation in the pipeline, including memory-point\n\nextraction,
+    text-store management, training-data preparation, and question answering, so\n\ndifferences
+    between systems are attributable to the memory rather than to the reader. We use\n\nQwen3.5-9B
+    for the main comparison and repeat it at a smaller scale to check that the effect
+    is not\n\nscale-specific (Appendix A.2). Claude Sonnet 4.6 serves as the judge,
+    labelling each\n\nresponse correct, hallucinated, or omitted, with no partial
+    credit; we report Correct% throughout,\n\nand the absence of partial credit is
+    worth keeping in mind for questions whose ground-truth answer is a\n\nterse label.
+    We report paired McNemar tests over matched\n\nquestions, 95\\% confidence intervals
+    from a bootstrap clustered on users, and per-user\n\ndifferences, so that no claim
+    rests on a single user’s behaviour.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A8","quote":"On
+    the question set for eight HaluMem-Long users, OPSD reaches 59.9\\% , compared
+    with 47.8\\% for MemOS-style retrieval, 51.9\\% for extracted context, and 51.3\\%
+    for raw dialogue.\n\nThe advantage over retrieval is positive for all eight users,
+    and the comparison with extracted context and retrieval holds at 4B, 9B, and 27B.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A28","quote":"That
+    this accuracy is a property of the training recipe rather than of parametric storage
+    is\n\nshown by the weakest row in Table 1: supervised fine-tuning on the identical
+    augmented\n\ndata reaches only 36.9\\% , below every text baseline, even though
+    its stored representation and\n\ntraining data match OPSD’s and only the objective
+    differs.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"Weight
+    memory decays smoothly instead, from 59.9 to 32.4 by age 80 .\n\nRetrieval is
+    nearly flat, from 47.8 to 40.1 , because a top- 5 fetch is indifferent to how
+    old a\n\nfact is. This is the precise scope condition on §4.2: weight memory’s
+    advantage is\n\nconcentrated on recent material, and retrieval overtakes it beyond
+    roughly twenty sessions.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A32","quote":"Within
+    weight memory, forgetting is strikingly non-uniform. Between age 0 and age 100
+    the\n\nmemory-boundary category is flat, drifting from 81.7 to 88.1 , while every
+    content category\n\ncollapses. The\n\nmodel does not forget that it should be
+    careful; it forgets what it knew, and keeps answering\n\nanyway.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A35","quote":"The
+    mechanism is not knowledge but inspectability: a text\n\nsystem reads a retrieved
+    list, finds no such field, and reports its absence, whereas parameters\n\noffer
+    nothing to inspect and instead supply a plausible value. The inventions are specific
+    enough\n\nto be diagnostic, with concrete salaries and body weights produced for
+    attributes the dataset never\n\ncontained, inconsistently across ages for the
+    same question.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A36","quote":"(3)
+    Training data matters more than\n\ncapacity: unknown-answer augmentation is solely
+    responsible for the abstention ability. Removing it\n\ncollapses the memory boundary
+    from 88\\% to 1\\% and costs 14 – 16 points overall, with hallucination\n\nrising
+    to 60\\% —while doubling the unknown/counterfactual budget or adding composite-QA
+    augmentation\n\nis at best neutral (Appendix A.4).","verdict":"supported"}]},{"claim_index":17,"verdict":"supported","evidence":[{"evidence_id":"A36","quote":"(4)
+    Anti-forgetting replay of cached answers helps\n\nthe tail but craters dynamic
+    update, because re-supervising a stale answer re-teaches a superseded\n\nvalue
+    (Appendix A.5).","verdict":"supported"}]},{"claim_index":18,"verdict":"supported","evidence":[{"evidence_id":"A38","quote":"Query-memory
+    similarity carries no signal at all: correct and incorrect answers have\n\nindistinguishable
+    top- 1 similarity distributions ( 0.735 against 0.741 for weight memory,\n\n0.737
+    against 0.737 for retrieval), so every threshold degenerates into always choosing
+    the\n\nbetter system. A classifier over query embeddings, similarity features
+    and cue tokens gains at most\n\n0.9 points, and raw query embeddings actively
+    hurt: whether the weights happen to have\n\nmemorized a fact is not legible in
+    the question.","verdict":"supported"}]},{"claim_index":19,"verdict":"supported","evidence":[{"evidence_id":"A38","quote":"Controlling
+    for that with a length-constant probe, which","verdict":"supported"},{"evidence_id":"A39","quote":"teacher-forces
+    a fixed refusal string of identical token length for every question, gives a\n\ngenuinely
+    clean detector, with an area under the curve of 0.918 for answerability and negligible\n\ncorrelation
+    with answer length. But it detects answerability rather than correctness: against
+    the\n\nevent that the model is wrong, the same probe is at chance ( 0.516 ).","verdict":"supported"}]},{"claim_index":20,"verdict":"supported","evidence":[{"evidence_id":"A39","quote":"VtR
+    reaches 66.1\\% , an improvement of 6.2 points over OPSD\n\n( p=2\\times 10^{-6}
+    , user-clustered interval [3.6,8.6] )","verdict":"supported"},{"evidence_id":"A8","quote":"Answer
+    verification with text-based regeneration adds 6.2 points over OPSD on native
+    HaluMem questions, improving five of six categories while reducing memory-conflict
+    accuracy.","verdict":"supported"}]},{"claim_index":21,"verdict":"supported","evidence":[{"evidence_id":"A40","quote":"The
+    gate keeps 37.9\\% of answers and regenerates the rest. Its behaviour\n\nis category-dependent
+    in a way that matches the per-category picture (Table 8, Appendix A.7): it\n\nimproves
+    five of six categories, and every memory-boundary question is flagged, correctly,
+    since\n\nnothing in the store supports an unanswerable question, and the regenerated
+    answer is a refusal,\n\nwhich lifts that category to 99.4\\% .","verdict":"supported"}]},{"claim_index":22,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"LoCoMo
+    asks all questions once after the\n\nfull conversation, so there is no notion
+    of question age; we therefore pool every session into a\n\nsingle memory and report
+    end-of-conversation accuracy per LoCoMo category (single-hop, temporal,\n\nmulti-hop,
+    open-domain, and adversarial, the last being unanswerable-from-context questions
+    that\n\nshould be refused).","verdict":"supported"}]},{"claim_index":23,"verdict":"supported","evidence":[{"evidence_id":"A33","quote":"OPSD
+    matches extracted text memory on the content categories\n\n(single-hop 70.2 vs
+    69.3 , temporal 61.3 vs 61.7 , multi-hop 33.5 vs 33.3 ) and edges it\n\noverall
+    ( 46.9 vs 46.4 ), while both crush SFT ( 16.9 ); raw full-context again loses
+    on temporal\n\nquestions ( 7.2 ), where a whole conversation in the window obscures
+    when each fact was held.","verdict":"supported"}]},{"claim_index":24,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"weight
+    memory front-loads the cost into writing — extraction, QA\n\naugmentation, and
+    a distillation pass not billed in tokens — and then reads only the query tokens,\n\nfour
+    orders of magnitude fewer than full context and a factor of five below retrieval.","verdict":"supported"}]},{"claim_index":25,"verdict":"supported","evidence":[{"evidence_id":"A29","quote":"Against
+    full context, OPSD’s roughly 150 M\n\nextra write tokens are repaid after about
+    600 queries per stored memory, since each query saves\n\nabout 2.4\\times 10^{5}
+    input tokens. Against retrieval the break-even is far higher, on the order\n\nof
+    10^{5} queries, because retrieval is already cheap to read (about 310 input tokens
+    saved per\n\nquery against a 57 M-token extra write): weight memory dominates
+    full context almost immediately\n\nbut only overtakes retrieval on cost under
+    very heavy, highly shared query load.","verdict":"supported"}]},{"claim_index":26,"verdict":"supported","evidence":[{"evidence_id":"A35","quote":"About
+    a fifth of the boundary “hallucination” verdicts are in fact valid abstentions\n\nscored
+    wrong while a near-identical text refusal was scored correct, so the true fabrication
+    rate is\n\nroughly 80\\% of the stated one; this is one instance of the rubric
+    artifacts catalogued in\n\nAppendix A.11.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0f7d706ead6cc732016b2010bd47c487d0b35eb20524cb95eb
+  usage:
+    input_tokens: 20082
+    output_tokens: 3528
+    total_tokens: 23610

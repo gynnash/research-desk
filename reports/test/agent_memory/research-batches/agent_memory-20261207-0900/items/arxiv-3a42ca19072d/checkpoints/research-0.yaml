@@ -1,0 +1,177 @@
+binding: 28309b9b66505f09223841afa4feb3bade8d89823f487eea61ab022520374f40
+result:
+  text: '{"claims":[{"kind":"author_claim","text":"作者将记忆调度定义为独立于存储和检索内容的问题：主智能体在推进任务的同时还要识别记忆需求、构造查询并等待访问，这种耦合增加调度负担和执行延迟；MemSidecar
+    将这些职责交给独立模块。","evidence":[{"evidence_id":"A6","quote":"We study this scheduling
+    coupling: the agent makes task decisions while identifying memory needs, constructing
+    queries, and initiating and waiting for memory access. This adds scheduling burden
+    to the main agent, while memory recall waits block task progress and increase
+    overall execution latency. We assign memory scheduling to a separate module that
+    uses task goals and visible context to determine retrieval content and organizes
+    triggering, preparation, and delivery around task execution."}]},{"kind":"fact","text":"MemSidecar
+    的主智能体负责规划和执行，sidecar 负责组织历史、匹配记忆触发条件及准备上下文；Hooks 与 Foresight 是可独立选择的模式，共享 Global
+    Memory 和 Workspace Memory。","evidence":[{"evidence_id":"A11","quote":"MemSidecar
+    assigns memory scheduling to a sidecar module working with the main agent. The
+    main agent plans and executes the task; the sidecar organizes history, matches
+    memory triggers, and prepares context. Global Memory and Workspace Memory provide
+    shared storage for two independently selectable scheduling modes, Hooks and Foresight."}]},{"kind":"fact","text":"双层记忆按信息的复用范围划分，而非直接按短期与长期划分：Global
+    Memory 保存跨任务复用的知识和用户偏好，Workspace Memory 保存特定工作区内的知识、技能、经验和任务状态。","evidence":[{"evidence_id":"A15","quote":"The
+    layers distinguish information by its scope of reuse. Global Memory stores knowledge
+    and user preferences reusable across tasks. Workspace Memory stores knowledge,
+    skills, experience, and task state within a particular workspace."}]},{"kind":"fact","text":"记忆写入发生在阶段或任务边界：sidecar
+    从交互与工具结果中提取带适用条件的事实和状态，并在一次维护过程中完成抽取、查重及必要更新；已有条目足够时保留，缺失事实补充，状态变化时修订。","evidence":[{"evidence_id":"A15","quote":"At
+    a stage or task boundary, the sidecar extracts useful facts and task state from
+    observed interactions and tool results. Each entry expresses a reusable fact or
+    a coherent piece of state, together with its applicability conditions."},{"evidence_id":"A15","quote":"Extraction,
+    duplicate checking, and necessary updates are performed in one maintenance pass.
+    Existing entries are retained when they already capture the information; new observations
+    add missing facts or revise changed state."}]},{"kind":"fact","text":"Global Memory
+    使用主题组织的知识图谱：父子主题构成层级索引，知识节点可连接多个主题；知识节点围绕具体命题组织内容并记录适用条件，从而让不同任务经不同主题路径访问同一内容。","evidence":[{"evidence_id":"A16","quote":"Parent–child
+    topic relations form a hierarchical index: a parent topic groups related needs,
+    and its children narrow the access direction. A knowledge node can connect to
+    several related topics, allowing different tasks to reach the same content through
+    their respective topic paths."},{"evidence_id":"A16","quote":"Knowledge nodes
+    are the basic units of reuse. Each node organizes content around a specific proposition
+    and records the conditions under which it applies."}]},{"kind":"fact","text":"Workspace
+    Memory 内部同时包含可复用技能和工作记忆：前者保存项目流程、经验与操作程序，后者保存当前任务进度和产物；项目与主题索引将两者关联，以同时恢复“如何执行”和“执行到哪里”。","evidence":[{"evidence_id":"A17","quote":"\\mathcal{S}
+    stores established project workflows, experience, and procedures for similar tasks.
+    \\mathcal{W} stores current task progress and artifacts. The former supports reuse
+    across tasks; the latter supports continuity across steps. Project and topic indices
+    connect them so an agent can recover both how to work and where work has reached."}]},{"kind":"fact","text":"Hooks
+    在记忆写入或配置时，由 LLM 根据条目内容和适用条件生成可执行谓词，并绑定宿主事件；事件匹配后直接向主智能体提供绑定内容，无须主智能体先发起记忆查询。单个条目可以绑定多个
+    Hook。","evidence":[{"evidence_id":"A18","quote":"The main agent uses the bound
+    content to continue planning and execution without first issuing a memory query."},{"evidence_id":"A18","quote":"At
+    memory writing or configuration time, an LLM generates an executable predicate
+    from the entry’s content and applicability conditions, then binds it and the corresponding
+    host event to that entry."},{"evidence_id":"A18","quote":"One entry can carry
+    multiple Hooks for different uses."}]},{"kind":"fact","text":"Hooks 区分状态条件与动作条件：前者检查任务阶段或环境状态，后者在执行前检查操作及参数；提前交付记忆可让主智能体修改待执行动作。","evidence":[{"evidence_id":"A19","quote":"State
+    conditions check task phases or environmental state; action conditions check the
+    operation and arguments before execution. They can be configured separately or
+    combined."},{"evidence_id":"A20","quote":"The entry binding determines content,
+    and the predicate determines delivery timing. Memory received before execution
+    lets the main agent revise its pending action, connecting the entry to the decision
+    it affects."}]},{"kind":"fact","text":"Foresight 根据初始指令和可见记忆主题目录预测潜在查询，并在后台检索，形成任务级缓存；预测从任务开始时启动，记忆写入更新目录后还可以补充准备。其并行化目标是让准备过程与主智能体计算重叠。","evidence":[{"evidence_id":"A21","quote":"Foresight
+    predicts potential queries from the initial instruction and visible memory-topic
+    directory, then prepares corresponding historical results in a task-scoped cache.
+    Background preparation overlaps with the main agent’s computation to reduce later
+    access waits (man-pages project, 2026)."},{"evidence_id":"A21","quote":"An independent
+    ForesightAgent generates queries from instruction q and visible directory I .
+    Prediction starts with the task and can supplement preparation after observed
+    memory writes update the directory."}]},{"kind":"fact","text":"Foresight 并未取消主智能体的按需查询：主智能体仍按任务进展形成实际查询，由
+    LLM 判断其与预测查询是否表达同一记忆需求，再复用匹配且有效的缓存。缓存未准备好时仍需等待剩余准备过程，没有可用匹配时回退到正常检索。","evidence":[{"evidence_id":"A22","quote":"The
+    main agent forms queries from its task progress. An LLM judges whether the actual
+    and predicted queries express the same memory need; the scheduler then reuses
+    matching, valid cached results."},{"evidence_id":"A22","quote":"A ready result
+    is read directly from cache; an earlier request waits for the remaining preparation.
+    Foresight schedules retrieval ahead of access to support continued execution through
+    time overlap. Requests without a usable match use normal retrieval."}]},{"kind":"fact","text":"两种模式共用上下文交付约束：选中条目的有效文本先合并、去重，再按上下文预算打包；Hooks
+    选择条件匹配的绑定条目，Foresight 选择预取或正常检索返回的条目。","evidence":[{"evidence_id":"A17","quote":"Delivery
+    merges and deduplicates their useful text, then packs it within the context budget:"},{"evidence_id":"A17","quote":"For
+    Hooks, \\mathcal{B}_{t} contains the bound entries whose conditions match; for
+    Foresight, it contains prefetched or normally retrieved query results. Both use
+    the same content organization and delivery budget."}]},{"kind":"fact","text":"实验中的
+    MemoryArena 包含 701 个跨会话依赖任务序列、4,850 个阶段，覆盖购物、团队旅行规划、渐进式网页搜索及数学物理推理；MCP-Persona
+    包含 173 个英文任务、724 个检查点，使用个人应用的有状态模拟器。","evidence":[{"evidence_id":"A27","quote":"MemoryArena
+    organizes dependent tasks across sessions (He et al., 2026). It contains 701 task
+    sequences and 4,850 stages, covering bundled web shopping, group travel planning,
+    Progressive Web Search, and mathematical and physical reasoning."},{"evidence_id":"A27","quote":"MCP-Persona
+    provides stateful simulators for personal applications (Wang et al., 2026). Its
+    173 English tasks contain 724 checkpoints and cover collaboration platforms (CP),
+    content management (CM), social media (SM), email (EM), and cross-server Lark,
+    Rednote, and Mixed tasks."}]},{"kind":"fact","text":"实验以 GPT-5.4-mini 执行主任务，以
+    Qwen3-8B 负责记忆管理、检索和查询预测；各方法在同一数据集内使用相同任务输入、环境工具及执行预算，Hooks 与 Foresight 分别评估。","evidence":[{"evidence_id":"A30","quote":"GPT-5.4-mini
+    executes the main tasks, while Qwen3-8B handles memory management, retrieval,
+    and query prediction. Methods use the same task inputs, environment tools, and
+    execution budgets within each dataset."},{"evidence_id":"A26","quote":"Hooks and
+    Foresight are evaluated independently."}]},{"kind":"fact","text":"基线包含 Mem0、A-Mem、LightMem，以及
+    OpenClaw、ZCode、DSH 等 harness 记忆策略；但这里的 OpenClaw 仅使用文件记忆子集，DSH 使用官方 MCP Reference
+    Memory 示例，不能将结果直接视为这些完整运行框架的总体能力比较。","evidence":[{"evidence_id":"A26","quote":"We
+    compare MemSidecar with traditional memory systems and harness memory policies
+    on MemoryArena and MCP-Persona, evaluating task quality and execution efficiency."},{"evidence_id":"A28","quote":"Mem0:
+    fact extraction, consolidation, and vector retrieval (Chhikara et al., 2025)."},{"evidence_id":"A28","quote":"A-Mem:
+    structured notes, associative links, and memory evolution (Xu et al., 2025)."},{"evidence_id":"A28","quote":"LightMem:
+    sensory, short-term, and long-term stages that compress and organize information,
+    with offline long-term consolidation (Fang et al., 2026)."},{"evidence_id":"A28","quote":"OpenClaw:
+    file memory and dated logs associated with sessions; the current comparison uses
+    its file-memory subset (contributors, 2026)."},{"evidence_id":"A28","quote":"ZCode:
+    project-level Memory that consolidates useful information after conversations
+    and loads the index in later sessions within the same project (Z.ai, 2026)."},{"evidence_id":"A29","quote":"DSH:
+    the DeepSeek Harness MCP-memory integration; this protocol selects the official
+    MCP Reference Memory example, which exposes entity, relation, and observation
+    storage together with graph-memory access and search (DeepSeek, 2026)."}]},{"kind":"fact","text":"评测区分完整任务成功与阶段得分：MemoryArena
+    的 SR 衡量完整成功任务，PS 汇总阶段得分；MCP-Persona 汇总检查点得分。成本中的 Store Token 仅统计记忆抽取、写入、更新及 Hook
+    谓词生成的模型输出；Retrieve Token 统计交给主模型的累计记忆文本、schema 输入以及预测输入输出，而不是所有系统计算成本。","evidence":[{"evidence_id":"A31","quote":"MemoryArena
+    reports complete-task success rate (SR) and stage score rate (PS) for each of
+    four categories. SR aggregates fully successful tasks, and PS aggregates stage
+    scores."},{"evidence_id":"A31","quote":"MCP-Persona reports checkpoint score rates
+    for each category. Overall aggregates checkpoint scores across all categories."},{"evidence_id":"A31","quote":"Store
+    Token counts model outputs for memory extraction, writing, updating, and Hook
+    predicate generation. Retrieve Token includes cumulative memory text and schema
+    inputs delivered to the main model plus prediction inputs and outputs. Runtime
+    is end-to-end seconds per complete task."}]},{"kind":"author_claim","text":"作者报告，在
+    MemoryArena 的四个类别中，Hooks 和 Foresight 的阶段得分率均超过最强外部基线，完整任务成功率均至少与其持平；Foresight
+    在购物、搜索、推理上的成功率分别为 8.67%、23.98%、48.33%。","evidence":[{"evidence_id":"A32","quote":"Foresight
+    obtains SR values of 8.67%, 23.98%, and 48.33% on shopping, search, and reasoning,
+    with PS values of 64.33%, 25.41%, and 70.23%."},{"evidence_id":"A32","quote":"Both
+    modes exceed the strongest external baseline on PS and at least match it on SR
+    in all four categories."}]},{"kind":"fact","text":"旅行规划仍是明显失败场景：Hooks 与 Foresight
+    的完整任务成功率仅为 3.70% 和 4.81%，阶段得分率为 2.84% 和 3.80%；因此总体相对提升不能解读为已可靠解决长程任务。","evidence":[{"evidence_id":"A32","quote":"Complete-task
+    success remains low in travel planning. Hooks and Foresight obtain SR values of
+    3.70% and 4.81%, with PS values of 2.84% and 3.80%, respectively."}]},{"kind":"fact","text":"在
+    MCP-Persona 上，作者报告 Hooks、Foresight 的 Overall 检查点得分为 41.23%、44.34%，最强外部基线 DSH 为
+    36.53%；Hooks 用时 82.5 秒、Foresight 用时 109.7 秒，Hooks 的 Store、Retrieve 和时间三项成本最低。","evidence":[{"evidence_id":"A33","quote":"In
+    Table 2, Hooks and Foresight obtain Overall scores of 41.23% and 44.34%. The strongest
+    external baseline, DSH, scores 36.53%; Hooks exceeds it by 4.70 percentage points,
+    and Foresight exceeds it by 7.80 percentage points."},{"evidence_id":"A33","quote":"Hooks
+    uses 3,032 Store tokens and 1,720 Retrieve tokens with a time of 82.5 seconds;
+    Foresight uses 3,114 and 2,288 tokens with a time of 109.7 seconds. Hooks has
+    the lowest value in all three cost columns."}]},{"kind":"fact","text":"两种模式存在质量与延迟之外的不同成本权衡：MemoryArena
+    上 Foresight 的 Store 和 Retrieve token 均少于 Hooks，但用时更长；Hooks 为 535 秒，Foresight 为
+    617 秒，不能把预测预取等同于总运行时间必然更短。","evidence":[{"evidence_id":"A32","quote":"Hooks uses
+    19,612 Store tokens and 6,201 Retrieve tokens with a time of 535 seconds; Foresight
+    uses 17,852 and 6,069 tokens with a time of 617 seconds. Foresight uses fewer
+    tokens in both memory-cost columns, while Hooks finishes sooner."}]},{"kind":"author_claim","text":"双层消融通过禁用某层的读写、保持其他模型、调度策略和预算不变进行。作者报告，MCP-Persona
+    更依赖 Workspace，而 MemoryArena 更依赖 Global；移除任一层都会提高两种模式的 Store 和 Retrieve token，作者据此认为双层配置兼顾质量与记忆效率。","evidence":[{"evidence_id":"A34","quote":"Removing
+    a layer disables its writes and reads. Other models, scheduling policies, and
+    budgets remain fixed."},{"evidence_id":"A34","quote":"On MCP-Persona, retaining
+    only Workspace yields Overall scores of 38.67% for Hooks and 39.92% for Foresight,
+    both above their Global-only counterparts. MemoryArena shows the opposite pattern:
+    Global-only Hooks and Foresight reach 10.70% and 10.98%, exceeding the corresponding
+    Workspace-only results of 9.84% and 10.27%."},{"evidence_id":"A34","quote":"Removing
+    either layer increases Store and Retrieve tokens relative to Full in both modes,
+    indicating that the full dual-layer memory configuration benefits both task performance
+    and memory efficiency."}]},{"kind":"author_claim","text":"作者按执行步骤位置划分 MCP-Persona
+    的早、中、晚期检查点，报告 Mem0 的通过率从 35.8% 降至 23.6%，下降 12.2 个百分点；DSH、Hooks、Foresight 分别下降
+    3.8、0.7、3.1 个百分点。作者认为 Hooks 的曲线最平坦，而 Foresight 在各阶段的通过率最高。","evidence":[{"evidence_id":"A36","quote":"Figure
+    3(a) groups checkpoints into early, middle, and late stages according to their
+    execution-step positions and reports the pass rate for each stage. Mem0 declines
+    from 35.8% to 23.6%, a drop of 12.2 percentage points; DSH, Hooks, and Foresight
+    decline by 3.8, 0.7, and 3.1 points, respectively."},{"evidence_id":"A36","quote":"Hooks
+    has the flattest curve, while Foresight achieves the highest pass rate at every
+    stage, showing how continued delivery of relevant memories supports long-horizon
+    execution."}]},{"kind":"fact","text":"在需要个性化信息的动作所对应的记忆交付点增加检索，可以改善基线质量，但代价明显：Mem0
+    的 Overall 从 29.49% 升至 35.29%，DSH 从 36.53% 升至 39.09%；Retrieve token 分别增加 90.3%、105.0%，运行时间分别增加
+    82.1%、92.2%。该干预下两者仍低于标准 Foresight 的 44.34%。","evidence":[{"evidence_id":"A37","quote":"For
+    actions requiring personalized information, additional retrieval is performed
+    at the corresponding memory-delivery points."},{"evidence_id":"A37","quote":"Additional
+    retrieval increases Mem0’s Overall from 29.49% to 35.29% and DSH’s from 36.53%
+    to 39.09%, gains of 5.80 and 2.56 percentage points. Retrieve tokens rise from
+    3,402 to 6,475 for Mem0 and from 3,692 to 7,567 for DSH, increases of 90.3% and
+    105.0%, respectively. Runtime rises from 181.1 to 329.8 seconds for Mem0 and from
+    147.3 to 283.1 seconds for DSH, increases of 82.1% and 92.2%, respectively. Foresight
+    achieves 44.34% Overall with 2,288 Retrieve tokens and 109.7 seconds."}]},{"kind":"author_claim","text":"作者在
+    MCP-Persona 任务 153 的案例中展示了“已存储但未及时召回”的失败：Slack 通知状态写入 Workspace 后，Foresight 在主智能体检查飞书参与者期间预取该状态，并在第
+    5 步实际查询到来时提供消息引用；Mem0 虽存储了状态，却在先前工具结果离开活动上下文后未能找回引用，导致后续动作缺少目标消息。此结论限于该案例。","evidence":[{"evidence_id":"A38","quote":"Figure
+    4 presents the execution trace of MCP-Persona task 153: find a route to a client’s
+    office, post a Slack meeting notice, check Feishu participants, and react to the
+    new notice."},{"evidence_id":"A38","quote":"After the Slack notice is posted,
+    its state is written to Workspace. Foresight prefetches this state while the main
+    agent checks Feishu participants, then delivers the message reference when the
+    actual query arrives at Step 5, enabling the reaction. Mem0 stores the notice
+    state but fails to recall its reference after the earlier tool result leaves active
+    context, leaving the subsequent action without its target message."}]}]}'
+  model: gpt-6.1-sol
+  response_id: resp_043d9baeec0238e1016b168368c11487d0968a2335870d6e7c
+  usage:
+    input_tokens: 14294
+    output_tokens: 4556
+    total_tokens: 18850

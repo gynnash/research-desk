@@ -1,0 +1,93 @@
+binding: 6e4b2b36c901f6448aea29f008ebead959c5f574a9ebe1deac45e8ffce218f05
+result:
+  text: '{"checks":[{"claim_index":0,"verdict":"supported","evidence":[{"evidence_id":"A1","quote":"I
+    trained a world model of GTA V. You give it one start image and hold WASD, and
+    it generates the game one frame at a time while you play. There is no game engine
+    underneath, the whole thing is a neural network. It is a 630M-parameter transformer
+    that I designed and trained from scratch.","verdict":"supported"}]},{"claim_index":1,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"At
+    384x672 one frame is 1,008 tokens. If I keep the whole history window at full
+    resolution, every token of a new frame attends to 26,208 keys, in all 28 blocks,
+    on every denoising pass. That is too much work to stay playable. If I keep only
+    a few frames instead, the model has almost no past to work with.","verdict":"supported"}]},{"claim_index":2,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"My
+    bet is that the two kinds of past are not needed equally. A frame generated a
+    moment ago matters in detail, because the next frame has to continue its motion
+    pixel for pixel. A frame generated many seconds ago should matter only in outline:
+    what was there, roughly where. So in Summaryformer every frame is stored twice,
+    at two sizes, and the model writes both itself.","verdict":"supported"}]},{"claim_index":3,"verdict":"supported","evidence":[{"evidence_id":"A2","quote":"record(t)
+    = [ raw(t) : 1,008 tokens ] ++ [ sum(t) : 96 tokens ] raw(t) is the frame''s latent
+    grid, one token per cell (24x42). sum(t) is 96 summary tokens. They start from
+    a learned init that is the same for every frame, they have no position on the
+    grid, and they go through the same 28 blocks in the same forward pass as the raw
+    tokens. The summary tokens are all that later frames will get from this one, so
+    training pushes them to hold a compact description of the frame.","verdict":"supported"}]},{"claim_index":4,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"There
+    is no separate summarizer network and no extra pass. The summary is a by-product
+    of generating the frame.","verdict":"supported"},{"evidence_id":"A3","quote":"While
+    frame t is being generated, each of its tokens attends to: itself, raw tokens
+    and summary tokens; the last 2 frames as whole records, at full resolution; the
+    older frames in the window of 24, as their 96 summary tokens only; the start image
+    as a whole record. It is never evicted.","verdict":"supported"}]},{"claim_index":5,"verdict":"supported","evidence":[{"evidence_id":"A3","quote":"All
+    of that lives in one preallocated key/value buffer per block: | Z0 : record(0)
+    | RAW : 3 records, rotating | SUM : 22 x 96 summary rows, rotating | read = buffer[0
+    : end] Z0 is the start image. RAW holds the frame being generated and the 2 before
+    it. SUM holds one 96-row summary for each older frame in the window. When a frame
+    falls out of the raw region, the keys and values of its 96 summary tokens are
+    copied into SUM , over the oldest summary there, and its 1,008 raw rows are overwritten
+    by the next frame.","verdict":"supported"}]},{"claim_index":6,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"The
+    order of the slots does not matter, because every key carries its own frame id
+    in its rotary position. Attention is then one dense read of the filled part of
+    the buffer. There is no attention mask and nothing is concatenated: what a frame
+    may see is decided by what is in the buffer. With the trained window the buffer
+    holds 6,528 keys. The same span with every frame kept whole would be 26,208.","verdict":"supported"}]},{"claim_index":7,"verdict":"supported","evidence":[{"evidence_id":"A4","quote":"The
+    raw tokens and the summary tokens of a frame share the same position in time,
+    so rotary positions alone cannot tell them apart. I did not add a token-type embedding.
+    Each attention head has 12 temporal RoPE planes, and the two slowest ones barely
+    rotate over the distances that occur inside the window, so they carry no usable
+    position. Summary tokens get an exact quarter turn on those two planes. A query
+    can then weight \"summary of frame t\" and \"pixel of frame t\" separately, using
+    dimensions that were idle anyway.","verdict":"supported"}]},{"claim_index":8,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"Whenever
+    the gap between the start image and the oldest frame in memory reaches 5, the
+    start image''s keys are rotated forward, in place, to bring the gap back to 1.
+    Values are untouched and nothing is recomputed.","verdict":"supported"}]},{"claim_index":9,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"The
+    keys you are holding become a 5-number action. If the raw region is full, the
+    oldest frame in it is evicted to its summary. The new frame is denoised in three
+    passes (t = 999, 878, 669). Each pass writes the frame''s record into its slot
+    and reads the buffer. One more pass runs on the clean result and rewrites that
+    slot, so the memory only ever holds clean frames. The frame is committed and the
+    autoencoder decodes that one latent frame into 4 RGB frames. Those frames are
+    encoded as H.264 and streamed to the browser.","verdict":"supported"}]},{"claim_index":10,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"630,205,008
+    parameters. 28 blocks, width 1280, 20 heads of 64, SwiGLU feed-forward. Latents.
+    48 channels on a /16 grid, from my own autoencoder. The start image is one latent
+    frame, and every later latent frame is 4 RGB frames, so a window of 24 covers
+    96 RGB frames.","verdict":"supported"}]},{"claim_index":11,"verdict":"supported","evidence":[{"evidence_id":"A5","quote":"There
+    is no text. I stripped the text cross-attention out for the GTA model.","verdict":"supported"},{"evidence_id":"A6","quote":"In
+    the GTA model, the denoising timestep modulates every block, and the player''s
+    action, the frame rate and the grid shape are added to that modulation, each through
+    its own learned gate. Diffusion. v-prediction on a cosine noise schedule with
+    a log-SNR shift.","verdict":"supported"}]},{"claim_index":12,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"Everything
+    is trained from scratch, the autoencoder too. Nothing is fine-tuned from someone
+    else''s model. The model was pretrained on 100 million images, 4 million videos
+    and 200,000 very long videos. It was then trained on GG800, my own dataset of
+    about 800 hours of GTA V gameplay (100,000 videos) with recorded controls.","verdict":"supported"}]},{"claim_index":13,"verdict":"supported","evidence":[{"evidence_id":"A6","quote":"I
+    am not claiming the ingredients are new. KV caches, rotary positions and extra
+    learned tokens all existed before this. What I have not seen put together is:
+    summary tokens produced by the generator''s own forward pass and kept as the only
+    trace of older frames, with whole records kept for the newest few; one key/value
+    buffer with a raw region and a summary region, fed by eviction and read with a
+    single unmasked attention call; marking the kind of a token with a fixed rotation
+    on RoPE planes that carry no position; rotating the cached keys of the anchor
+    frame so it stays next to a moving window.","verdict":"supported"}]},{"claim_index":14,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"The
+    architecture gives the model a window of 24 latent frames at a low cost, but this
+    checkpoint was not trained to convergence, for budget reasons, so I don''t know
+    yet whether it can fully use that window. Right now it can''t hold context for
+    long.","verdict":"supported"}]},{"claim_index":15,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"Sessions
+    are finite. The position table holds 4096 frame ids and a session stops at the
+    last one. The server also has a time limit per session, 180 seconds by default.
+    It needs a CUDA GPU, and one GPU process serves one player at a time.","verdict":"supported"}]},{"claim_index":16,"verdict":"supported","evidence":[{"evidence_id":"A7","quote":"The
+    weights and the inference code are on Hugging Face, under Apache-2.0:","verdict":"supported"},{"evidence_id":"A6","quote":"The
+    release is inference only. There is no training code in the repository.","verdict":"supported"}]}]}'
+  model: gpt-6-astra
+  response_id: resp_0e69dccef0a8b69c016b168a99845087d09fc0ab9f6113e848
+  usage:
+    input_tokens: 6537
+    output_tokens: 1990
+    total_tokens: 8527
