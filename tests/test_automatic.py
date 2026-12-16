@@ -571,11 +571,11 @@ class RealStageIntegration(unittest.TestCase):
         # explicit system policy leaves the optional attention ranking off.
         system = workbench._read(workbench.REPOSITORY / workbench.SYSTEM_CONFIG)
         system['research'].pop('selection', None)
-        # This fixture exercises transfer/replay with historical SDK v3 output.
+        # Most cases exercise historical SDK v3; the partial run uses current v6.
         if not unknown_request:
             system['insight'].setdefault('prompts', {})['version'] = 'codex-insight-v3'
         else:
-            self.assertEqual(system['insight']['prompts']['version'], harness.EVIDENCE_GATED_PROMPT_VERSION)
+            self.assertEqual(system['insight']['prompts']['version'], harness.NARRATIVE_WARN_PROMPT_VERSION)
         (root / workbench.SYSTEM_CONFIG).write_bytes(workbench._yaml(system))
         workbench.initialize(root, adopt_existing=True)
         if unknown_request:
@@ -590,11 +590,15 @@ class RealStageIntegration(unittest.TestCase):
                 quote = {'source_id': 'R1', 'quote': 'This fictional public article explains source retrieval and memory boundaries.'}
                 scripts = {
                     'generation': {'report': {'claims': [
-                        {'text': '有原文的观点', 'citations': [quote]},
-                        {'text': '无原文的观点', 'citations': [dict(quote, quote='Missing original evidence')]},
-                    ]}, 'insights': [{'body': '有原文的洞察', 'citations': [quote]}], 'topics': []},
-                    'review': {'checks': [
+                        {'section': '导读', 'title': '记忆证据的核对',
+                         'text': '有原文的观点', 'citations': [quote]},
+                        {'section': '方法与机制', 'text': '无原文的观点',
+                         'citations': [dict(quote, quote='Missing original evidence')]},
+                    ]}, 'insights': [{'title': '有原文的洞察', 'body': '有原文的洞察',
+                                     'citations': [quote]}], 'topics': []},
+                    'review': {'report_quality': 'complete', 'quality_issues': [], 'checks': [
                         {'location': 'report.claims[0]', 'citation_index': 0, 'evidence_status': 'supported'},
+                        {'location': 'report.claims[1]', 'citation_index': 0, 'evidence_status': 'unsupported'},
                         {'location': 'insights[0]', 'citation_index': 0, 'evidence_status': 'supported'},
                     ]},
                 }
@@ -645,7 +649,7 @@ class RealStageIntegration(unittest.TestCase):
             fixture.writer.assert_not_called()
             with tempfile.TemporaryDirectory(prefix='researchdesk-integration-artifact-') as transfer:
                 artifact = Path(transfer) / 'artifact'
-                publisher = Path(transfer) / 'publisher'
+                publisher = (Path(transfer) / 'publisher').resolve()
                 publisher.mkdir()
                 exported = publish.export(root, artifact, 'agent_memory', 'first', 'a' * 40)
                 applied = publish.apply(publisher, artifact)
@@ -669,10 +673,11 @@ class RealStageIntegration(unittest.TestCase):
                     current = [source for source in formal['bundle']['sources'] if source['role'] == 'current']
                     self.assertEqual(len(current), 1)
                     proof = store.checked_yaml(publisher, 'reports/test/agent_memory/codex-insight/first/accepted.yaml')
-                    self.assertEqual(proof['evidence_gate'], harness.ORIGINAL_QUOTES_GATE)
+                    self.assertEqual(proof['evidence_gate'], harness.ORIGINAL_QUOTES_WARN_GATE)
                     formal_report = next((publisher / 'insights/agent_memory').rglob('*.md')).read_text()
                     self.assertIn('有原文的观点', formal_report)
-                    self.assertNotIn('无原文的观点', formal_report)
+                    self.assertIn('无原文的观点', formal_report)
+                    self.assertIn('证据提示', formal_report)
                     self.assertNotIn('/' + result['research_item_failures'][0]['key'] + '/', current[0]['original_path'])
                 self.assertFalse((publisher / 'config').exists())
                 self.assertEqual(len(fixture.client.calls), research_calls)
