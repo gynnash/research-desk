@@ -1,0 +1,99 @@
+candidates:
+- adapter: hackernews
+  source_id: hackernews
+  kind: paper
+  url: https://arxiv.org/abs/2612.22951
+  metadata:
+    title: 'Just-in-Time Worlds: An Agentic World Model That Grows Where You Go'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.22951
+    authors:
+    - Zhao, Canyu
+    - Xiang, Xunzhi
+    - Yu, Zhu
+    - Hu, Wenbo
+    - Liu, Kunhao
+    - Chen, Hao
+    - Liu, Mingyu
+    - Wang, Weijie
+    - Geng, Hua
+    - Shi, Duochao
+    - Li, Liyang
+    - Shan, Ying
+    - Shen, Chunhua
+    published_at: '2026-12-14'
+    arxiv_id: '2612.22951'
+    source_version: v1
+  published_at: '2026-12-14'
+  upstream_updated_at: '2026-12-14'
+  content_hash: 9671aef13652b0e097b63e61b0f6de46d298aaf6b3fb2eb7c5c7c4f11d165a11
+  identity_keys:
+  - arxiv:2612.22951
+  - url:https://arxiv.org/abs/2612.22951
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: hackernews-a7dd1ed36fc4
+    kind: paper
+    url: https://arxiv.org/abs/2612.22951v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 5.442418
+    observed_at: '2026-12-21T07:25:23.455474+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.22951
+      source_url: https://huggingface.co/papers/2612.22951
+      observed_at: '2026-12-21T07:25:27.322707+00:00'
+      status: partial
+      metrics:
+        upvotes: 76
+        comments: null
+      response_sha256: d3766f1ac9ca9c49ffc0d2bafc46c0127dbc9a39e5170993a3556febab3d560a
+      digest_scope: response_body
+      reason: missing_or_invalid_metrics
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.22951&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792653377%2Ccreated_at_i%3C1797837377
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.22951&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792653377%2Ccreated_at_i%3C1797837377
+      observed_at: '2026-12-21T07:25:28.816627+00:00'
+      status: observed
+      metrics:
+        points: 2
+        comments: 0
+        matching_stories: 1
+      response_sha256: d3363ba0ad7227b4c5091048990d807b871a95f2bc3064acba2c7b2c8076d6a8
+      digest_scope: response_body
+      stories:
+      - source_url: https://news.ycombinator.com/item?id=50909206
+        original_url: https://arxiv.org/abs/2612.22951
+        created_at_i: 1797361370
+        points: 2
+        comments: 0
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+skipped:
+- source:
+    adapter: arxiv
+    id: hackernews-38abc1b15ca1
+    kind: paper
+    url: https://arxiv.org/abs/2612.22806v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  action: skipped
+  reason: paper_input_too_large
+pending: []

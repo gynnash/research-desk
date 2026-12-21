@@ -1,0 +1,127 @@
+binding: 44e4065c7a24815db2cac032d0008e105c8bb561800982deef297f1ccd48be34
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A40\",\n          \"quote\": \"A box interface connects the world state that\
+    \ agents construct and modify to the video model that generates its visual detail.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A40\",\n          \"quote\": \"In our experiments, boxes reduce the cost of\
+    \ constructing regions and interactions compared with coarse meshes.\",\n    \
+    \      \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 1,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A4\",\n          \"quote\": \"Memory\
+    \ mechanisms can recall past observations [32, 30], but an object moved while\
+    \ out of view leaves no observation to recall.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A5\",\n          \"quote\"\
+    : \"Writing mesh geometry slows construction when new regions and interactions\
+    \ must be ready as the user arrives.\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A12\",\n          \"quote\": \"Each entity has a persistent identity, a semantic\
+    \ description, and a 3D bounding box.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A14\",\n          \"quote\"\
+    : \"World state stores object states, while visual history stores their generated\
+    \ appearance.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n \
+    \   },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A16\",\n     \
+    \     \"quote\": \"The world engine adjusts placements to satisfy support, collision,\
+    \ and passage constraints and returns infeasible interior layouts for revision.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"When users revisit a region, the world engine\
+    \ loads its saved state instead of constructing it again.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 4,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A18\",\n          \"quote\": \"These queries ignore the\
+    \ user’s camera and occlusion, so NPCs can act on objects outside the current\
+    \ view.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A18\",\n          \"quote\": \"The world engine checks\
+    \ the path and placement, executes the transport, and saves the stool’s new location\
+    \ after release.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 5,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A19\",\n     \
+    \     \"quote\": \"Fully hidden entities are omitted.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A20\",\n\
+    \          \"quote\": \"To give box conditions semantic control, we bind each\
+    \ entity description d_{i} to the video region traced by its box through regional\
+    \ attention.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A23\",\n          \"quote\": \"The first frame supplies\
+    \ initial appearance, the preceding block supports local continuity, and two retrieved\
+    \ blocks provide context beyond the recent window.\",\n          \"verdict\":\
+    \ \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 6,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A26\",\n          \"quote\": \"Our training set contains\
+    \ approximately 100,000 clips from Sekai [23], Sekai2 [15], and OmniWorld [54].\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A28\",\n          \"quote\": \"We adapt the box-conditioned model to causal\
+    \ generation in 17-frame blocks [17, 12].\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A29\",\n          \"quote\"\
+    : \"We distill the causal model to four denoising steps with DMD [45] and timestep\
+    \ shift 3.\",\n          \"verdict\": \"supported\"\n        },\n        {\n \
+    \         \"evidence_id\": \"A23\",\n          \"quote\": \"The first frame comes\
+    \ from the real video in training and from GPT-Image at inference.\",\n      \
+    \    \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 7,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A31\",\n          \"quote\": \"SolarRenderer [7],\
+    \ LynnReal-Omni [26], and EdenLive [18] receive the same 2D box conditions.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"IoU measures overlap between projected target\
+    \ boxes and Grounding DINO detections [24] on moving tracks, sampled at 2 fps,\
+    \ with missed detections scored zero.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 8,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A24\",\n          \"quote\": \"0.691\\n\\n3.80\\n\\n3.53\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A31\",\n          \"quote\": \"Its VBench quality score is within 1.61 points\
+    \ of the best baseline.\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A32\",\n   \
+    \       \"quote\": \"We average DeepSeek Flash’s first responses over 30 paired\
+    \ scenes.\",\n          \"verdict\": \"supported\"\n        },\n        {\n  \
+    \        \"evidence_id\": \"A33\",\n          \"quote\": \"During exploration,\
+    \ a chunk takes 1.52 s to construct with boxes and 14.09 s with coarse meshes\
+    \ on average\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A35\",\n          \"quote\": \"For lift-and-carry\
+    \ and tray handover, box setup takes 1.21 and 1.03 s.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A34\",\n\
+    \          \"quote\": \"In the forest example (Fig. 4), boxes are ready on arrival\
+    \ and coarse meshes take another 7.69 s.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 10,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A38\",\n          \"quote\": \"We use bidirectional models for the box-conditioning\
+    \ ablation.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A38\",\n          \"quote\": \"Removing regional\
+    \ attention lowers keyframe IoU from 0.960 to 0.874, and removing the box-outline\
+    \ video lowers it to 0.695, while VBench quality changes by at most 0.37 points\
+    \ (Tab. 3).\",\n          \"verdict\": \"supported\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"claim_index\": 11,\n      \"verdict\": \"supported\",\n \
+    \     \"evidence\": [\n        {\n          \"evidence_id\": \"A39\",\n      \
+    \    \"quote\": \"Pose-based retrieval\\n\\n0.592\\n\\n0.825\\n\\n0.154\\n\\n20.10\\\
+    n\\n0.504\",\n          \"verdict\": \"supported\"\n        },\n        {\n  \
+    \        \"evidence_id\": \"A37\",\n          \"quote\": \"When the camera returns,\
+    \ the video model renders their updated positions from the projected boxes.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A30\",\n          \"quote\": \"For example, the towel-folding case represents\
+    \ the changing object extent with boxes, leaving cloth shape and hand motion to\
+    \ generation.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n \
+    \   },\n    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A41\",\n     \
+    \     \"quote\": \"Limited resources constrained the scale of our video model\
+    \ training, which contributes to imperfections in appearance and fine-grained\
+    \ motion.\",\n          \"verdict\": \"supported\"\n        },\n        {\n  \
+    \        \"evidence_id\": \"A12\",\n          \"quote\": \"Shape, texture, articulated\
+    \ pose, and secondary motion remain open to generation, guided by the supplied\
+    \ text and visual history.\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A17\",\n   \
+    \       \"quote\": \"We limit the viewing range and build new regions outside\
+    \ it to keep construction out of sight.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A37\",\n          \"quote\"\
+    : \"Supplementary Sec. A varies only the NPC action within the same scene.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\"\
+    : \"pass\",\n  \"quality_issues\": []\n}"
+  model: gpt-6-astra
+  response_id: resp_0ea8e207646b80c4016b28d509ef6087d082ace756a50d75b4
+  usage:
+    input_tokens: 16916
+    output_tokens: 2146
+    total_tokens: 19062

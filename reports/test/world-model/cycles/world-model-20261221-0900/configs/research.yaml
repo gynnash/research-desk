@@ -1,0 +1,28 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+topics_file: config/local/automation/world-model-20261221-0900/topics.yaml
+models:
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+budget:
+  max_documents: 1
+  max_calls_per_item: 100
+  max_calls_per_batch: 100
+  month_max_calls: 100
+  max_input_chars: 600000
+  max_output_chars: 24000
+  timeout_seconds: 240
+  max_revisions: 1
+prompts:
+  version: research-batch-v10
+sources:
+- adapter: arxiv
+  id: hackernews-a7dd1ed36fc4
+  kind: paper
+  url: https://arxiv.org/abs/2612.22951v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
