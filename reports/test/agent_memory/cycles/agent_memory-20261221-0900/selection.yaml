@@ -1,0 +1,4125 @@
+candidates:
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.04978
+  metadata:
+    title: Agent Memory Scaling Laws for Verified Trainium Kernel Generation
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.04978
+    authors:
+    - Simran Kaur
+    - Evan Becker
+    - Benjamin Bowman
+    - Aditya Golatkar
+    - Alessandro Achille
+    - Wei Xia
+    - Stefano Soatto
+    published_at: '2026-12-03'
+    arxiv_id: '2612.04978'
+    source_version: v1
+  published_at: '2026-12-03'
+  upstream_updated_at: '2026-12-03T04:48:21Z'
+  content_hash: 26df872ef9f0d1e94f6cef781897dbe55f2bacbe9a16312c12f2c8050caa55a2
+  identity_keys:
+  - arxiv:2612.04978
+  - url:https://arxiv.org/abs/2612.04978
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-33f6a6eb7153
+    kind: paper
+    url: https://arxiv.org/abs/2612.04978v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 1.098612
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.04978
+      source_url: https://huggingface.co/papers/2612.04978
+      observed_at: '2026-12-21T07:13:08.519761+00:00'
+      status: partial
+      metrics:
+        upvotes: 2
+        comments: null
+      response_sha256: 379e6dfb4a9eb62a97335d0ef9b13985ebc0ae36d8d68d2a1b0749f073c7b6db
+      digest_scope: response_body
+      reason: missing_or_invalid_metrics
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.04978&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.04978&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:09.655401+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 497fdaa63c90764b67d8d1c081fc4f3f35f43cd4e26d4a93be927eb00dbcd3bd
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.21492
+  metadata:
+    title: 'Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting
+      in LLM Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.21492
+    authors:
+    - Muhammad Salman Al Farisi
+    - Tian Huat Tan
+    published_at: '2026-12-14'
+    arxiv_id: '2612.21492'
+    source_version: v1
+  published_at: '2026-12-14'
+  upstream_updated_at: '2026-12-14T04:54:33Z'
+  content_hash: 05fb33d6da0ea7faa6ffe13d8a0fcb4825f6a14a934614e04dc35050eb7046ab
+  identity_keys:
+  - arxiv:2612.21492
+  - url:https://arxiv.org/abs/2612.21492
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-d9f7a53b0999
+    kind: paper
+    url: https://arxiv.org/abs/2612.21492v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.693147
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.21492
+      source_url: https://huggingface.co/papers/2612.21492
+      observed_at: '2026-12-21T07:12:35.233796+00:00'
+      status: partial
+      metrics:
+        upvotes: 1
+        comments: null
+      response_sha256: 3e00bf1aff713112da861ee979daa7e034e61a8b50f6b4192acb513df769da2e
+      digest_scope: response_body
+      reason: missing_or_invalid_metrics
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.21492&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.21492&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:36.802943+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 8424c0afb05d9b6ab1b337a4c6a68d0795deb8f87b5a71e1df9e12a9cad94db1
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+- adapter: rss
+  source_id: huggingface-blog
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  metadata:
+    title: 'Extending Open-Source Agent Memory Frameworks in Enterprise Stacks: Architecture,
+      Dependencies, and Upgrade Risk'
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+    authors: []
+    published_at: '2026-12-18'
+  published_at: '2026-12-18'
+  upstream_updated_at: null
+  content_hash: f253aac60367cdd9f6c801f43f5ef648210e83babd6ac502b0b992285332b9a9
+  identity_keys:
+  - url:https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  discovery_event: published
+  coverage: fulltext
+  source:
+    adapter: rss
+    id: huggingface-blog-c583a570bb7d
+    kind: blog
+    url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    publisher: Hugging Face Blog
+    allowed_hosts: &id001
+    - huggingface.co
+    archive: true
+  attention:
+    status: observed
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=https%3A%2F%2Fhuggingface.co%2Fblog%2FMemTensor%2Fextending-open-source-agent-memory-frameworks-in-e&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=https%3A%2F%2Fhuggingface.co%2Fblog%2FMemTensor%2Fextending-open-source-agent-memory-frameworks-in-e&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:12.304800+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: a2c5351387f3adb4b2a3661ff214b28d053ab5356f9c1a5a5c7b6e88be538222
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.17068
+  metadata:
+    title: Discovering Effective Agent Memory Designs through Program Evolution
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.17068
+    authors:
+    - Xinheng Ding
+    - Seyyed Saeid Cheshmi
+    - Ziyang Zhang
+    - Tairan Chen
+    - Wenya Xie
+    - Yu Hou
+    - Rui Zhang
+    - Zirui Liu
+    published_at: '2026-11-12'
+    arxiv_id: '2611.17068'
+    source_version: v1
+  published_at: '2026-11-12'
+  upstream_updated_at: '2026-11-12T16:42:04Z'
+  content_hash: a561819b52653646c08670c8a110d9e5d26b9729a458225f77e85b7d03195e51
+  identity_keys:
+  - arxiv:2611.17068
+  - url:https://arxiv.org/abs/2611.17068
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-f7cc7ff83113
+    kind: paper
+    url: https://arxiv.org/abs/2611.17068v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.17068
+      source_url: https://huggingface.co/api/papers/2611.17068
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.17068&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.17068&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:30.775688+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 72c7bc0bfb22831541fb4efde031052f84f754e140c3f8a88c5316c38e704636
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.18150
+  metadata:
+    title: Who Should Be on the Panel? Task-Conditioned Persona Selection for LLM
+      Trading Agents
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.18150
+    authors:
+    - Boming Yang
+    - Yuquan Wang
+    - Jiaxian Guo
+    - Yusuke Iwasawa
+    - Yutaka Matsuo
+    published_at: '2026-11-13'
+    arxiv_id: '2611.18150'
+    source_version: v1
+  published_at: '2026-11-13'
+  upstream_updated_at: '2026-11-13T13:25:31Z'
+  content_hash: 77793ba264432045267e5c80ab17dfb463e8265bda48e74a973430151f9bd9b0
+  identity_keys:
+  - arxiv:2611.18150
+  - url:https://arxiv.org/abs/2611.18150
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-5b1155d17503
+    kind: paper
+    url: https://arxiv.org/abs/2611.18150v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.18150
+      source_url: https://huggingface.co/api/papers/2611.18150
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.18150&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.18150&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:27.172809+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 63a83a9713b4803632854ac947fb92370bf923133d707436a2fad600812a8a51
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.18133
+  metadata:
+    title: 'Forget the Lineage: Forward-Secure, Lineage-Complete Cryptographic Erasure
+      for LLM-Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.18133
+    authors:
+    - Yulliwas Ameur
+    - Billal Mokhtari
+    - Samia Bouzefrane
+    published_at: '2026-11-13'
+    arxiv_id: '2611.18133'
+    source_version: v1
+  published_at: '2026-11-13'
+  upstream_updated_at: '2026-11-13T13:01:47Z'
+  content_hash: 3211c563c833dc03a014517112f5e961a2bc6e3e890d8bb3d5a53bc6fd295acf
+  identity_keys:
+  - arxiv:2611.18133
+  - url:https://arxiv.org/abs/2611.18133
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-d6bebde3bbfc
+    kind: paper
+    url: https://arxiv.org/abs/2611.18133v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.18133
+      source_url: https://huggingface.co/api/papers/2611.18133
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.18133&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.18133&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:29.074634+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: e9275ebcd1a5cf26d197980ef9423845cd7cbfc6c72a41978ff98598143d1c8a
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+- adapter: rss
+  source_id: huggingface-blog
+  kind: blog
+  url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  metadata:
+    title: Better Agent Memory Starts Before Retrieval
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+    authors: []
+    published_at: '2026-12-17'
+  published_at: '2026-12-17'
+  upstream_updated_at: null
+  content_hash: 90239ae1b9ec5cfcebe81b4f98ca07c344c50f161666510454f27c5c6e271222
+  identity_keys:
+  - url:https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  discovery_event: published
+  coverage: fulltext
+  source:
+    adapter: rss
+    id: huggingface-blog-baf9dfa1fb2f
+    kind: blog
+    url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    publisher: Hugging Face Blog
+    allowed_hosts: *id001
+    archive: true
+  attention:
+    status: observed
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=https%3A%2F%2Fhuggingface.co%2Fblog%2Fadaptionlabs%2Fbetter-agent-memory-starts-before-retrieval&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=https%3A%2F%2Fhuggingface.co%2Fblog%2Fadaptionlabs%2Fbetter-agent-memory-starts-before-retrieval&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:05.760976+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 807a93adb5463023fc39083009af47c70bfb8f57fe9d9e295b03e008e6135598
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+- adapter: rss
+  source_id: huggingface-blog
+  kind: blog
+  url: https://huggingface.co/blog/javadtaghia/atmem-2310-bounded-evidence-discovery-for-persiste
+  metadata:
+    title: 'AtMem 2.3.10: Bounded Evidence Discovery for Persistent Agent Memory'
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/javadtaghia/atmem-2310-bounded-evidence-discovery-for-persiste
+    authors: []
+    published_at: '2026-10-24'
+  published_at: '2026-10-24'
+  upstream_updated_at: null
+  content_hash: b60c4425f896f1aebcdc50064652ca7e50e65bd39014ef282512a2bc4a71d0fe
+  identity_keys:
+  - url:https://huggingface.co/blog/javadtaghia/atmem-2310-bounded-evidence-discovery-for-persiste
+  discovery_event: published
+  coverage: fulltext
+  source:
+    adapter: rss
+    id: huggingface-blog-52ef2894f4d1
+    kind: blog
+    url: https://huggingface.co/blog/javadtaghia/atmem-2310-bounded-evidence-discovery-for-persiste
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    publisher: Hugging Face Blog
+    allowed_hosts: *id001
+    archive: true
+  attention:
+    status: observed
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=https%3A%2F%2Fhuggingface.co%2Fblog%2Fjavadtaghia%2Fatmem-2310-bounded-evidence-discovery-for-persiste&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=https%3A%2F%2Fhuggingface.co%2Fblog%2Fjavadtaghia%2Fatmem-2310-bounded-evidence-discovery-for-persiste&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:16.755533+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 544cca4f63681267929176f282877d65552aad63139de4e775b1039f86d0539d
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+skipped: []
+pending:
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.19859
+  metadata:
+    title: When Facts Change, Which Decisions Break? Dependency-Aware Context Graphs
+      for Agents
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.19859
+    authors:
+    - Paul Deepakraj Retinraj
+    published_at: '2026-11-15'
+    arxiv_id: '2611.19859'
+    source_version: v1
+  published_at: '2026-11-15'
+  upstream_updated_at: '2026-11-15T07:53:36Z'
+  content_hash: be42200bcdfb8d3bd3da80a269b7644ab936f91d4e3c268d9921eada0aaf0fae
+  identity_keys:
+  - arxiv:2611.19859
+  - url:https://arxiv.org/abs/2611.19859
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-0ea7873f3a09
+    kind: paper
+    url: https://arxiv.org/abs/2611.19859v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.19859
+      source_url: https://huggingface.co/api/papers/2611.19859
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.19859&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.19859&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:21.366998+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: a373dc6723b76444ff5855bede70422c73058d775821f38ebb5413fecaccfdee
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.19752
+  metadata:
+    title: 'StaleBench: Isolating Stale Retrieval in Agent Memory, and Pricing the
+      Fix'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.19752
+    authors:
+    - S M Mahbub Murshed
+    published_at: '2026-11-15'
+    arxiv_id: '2611.19752'
+    source_version: v1
+  published_at: '2026-11-15'
+  upstream_updated_at: '2026-11-15T03:29:02Z'
+  content_hash: cbfc024d118db6ce339a59d3cbfc5720008c8367f4c266169b780c962aa4e134
+  identity_keys:
+  - arxiv:2611.19752
+  - url:https://arxiv.org/abs/2611.19752
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-90469d5315f7
+    kind: paper
+    url: https://arxiv.org/abs/2611.19752v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.19752
+      source_url: https://huggingface.co/api/papers/2611.19752
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.19752&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.19752&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:24.307884+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 6cf0b4e4645d4ff5b7bc20901b106326ac514f8545be377f7b4084a4f159ec78
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.20144
+  metadata:
+    title: 'HEAMS: Holistic Evaluation of Agent Memory Systems'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.20144
+    authors:
+    - Chirag Goel
+    - Jacob Lavoie
+    - Amirhossein Naghshzan
+    - Jordan Bannister
+    - Marzia Nouri
+    - Mehar Bhatia
+    - Matt Harris
+    - Siva Reddy
+    - Arsène Fansi Tchango
+    - Gaétan Marceau Caron
+    published_at: '2026-11-15'
+    arxiv_id: '2611.20144'
+    source_version: v1
+  published_at: '2026-11-15'
+  upstream_updated_at: '2026-11-15T17:26:34Z'
+  content_hash: 7e1f478df80ada5896294f3ffca5455858da296eaf77338b77b6ceee414276ef
+  identity_keys:
+  - arxiv:2611.20144
+  - url:https://arxiv.org/abs/2611.20144
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-ec14ae6f850c
+    kind: paper
+    url: https://arxiv.org/abs/2611.20144v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.20144
+      source_url: https://huggingface.co/api/papers/2611.20144
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.20144&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.20144&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:19.319144+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: f1e0c48c2087720f636ec761c119a9cf93f33fb860332f1f8ae67b380bea16ae
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.21019
+  metadata:
+    title: 'MemDoctor: Stage-wise Error Attribution and Repair for MLLM Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.21019
+    authors:
+    - Ruiyang Jiang
+    - Xinyang Liao
+    - Weikai Huang
+    - Yuqi Niu
+    - Junjie Zhou
+    - Yubin Zheng
+    published_at: '2026-11-16'
+    arxiv_id: '2611.21019'
+    source_version: v1
+  published_at: '2026-11-16'
+  upstream_updated_at: '2026-11-16T12:38:53Z'
+  content_hash: d1a087a74064cbdaa2f995fc72a1cce205cbae71eaf296e8050a79e4f86bd572
+  identity_keys:
+  - arxiv:2611.21019
+  - url:https://arxiv.org/abs/2611.21019
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-30b7606ab970
+    kind: paper
+    url: https://arxiv.org/abs/2611.21019v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.21019
+      source_url: https://huggingface.co/api/papers/2611.21019
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.21019&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.21019&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:13.828223+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: cf74c450d955f8b1f6c7a75cb7d6de43f7482c750bd1de3ef877908627a5e5b4
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.21478
+  metadata:
+    title: 'Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.21478
+    authors:
+    - Ruizhe Li
+    - Licheng Zhang
+    - Mingxuan Du
+    - Zhendong Mao
+    published_at: '2026-11-16'
+    arxiv_id: '2611.21478'
+    source_version: v2
+  published_at: '2026-11-16'
+  upstream_updated_at: '2026-11-18T05:49:30Z'
+  content_hash: e34b63189dec46b5101d7d03461bb7bb6b08d53d4b2b7fb3c88862597cd073f4
+  identity_keys:
+  - arxiv:2611.21478
+  - url:https://arxiv.org/abs/2611.21478
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-410534c3cb07
+    kind: paper
+    url: https://arxiv.org/abs/2611.21478v2
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.21478
+      source_url: https://huggingface.co/api/papers/2611.21478
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.21478&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.21478&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:09.720193+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: fae6b86cbcdb8476c0e0171fef632bb9eb78e69b755c8f79a353b48ed3f6bbc5
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.20927
+  metadata:
+    title: 'LEDGER: Auditable Agent Memory Under Change'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.20927
+    authors:
+    - Md Aidul Islam
+    - Md Nasir Uddin Shuvo
+    - Muhammad Waseem
+    - Pekka Abrahamsson
+    published_at: '2026-11-16'
+    arxiv_id: '2611.20927'
+    source_version: v1
+  published_at: '2026-11-16'
+  upstream_updated_at: '2026-11-16T11:37:23Z'
+  content_hash: 338bdbb3b163554eaa76df813d78f2780b79b8670082c6ad02ba65e30c245a1c
+  identity_keys:
+  - arxiv:2611.20927
+  - url:https://arxiv.org/abs/2611.20927
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-c19317bbb586
+    kind: paper
+    url: https://arxiv.org/abs/2611.20927v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.20927
+      source_url: https://huggingface.co/api/papers/2611.20927
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.20927&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.20927&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:17.003963+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: e1a459a97f3f5d2fd21559d933c23fbc3d6f6e49d3ae454b4b5c584d4a3a3e1f
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.22102
+  metadata:
+    title: 'EvoDisco: Strategy Discovery for Evolving Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.22102
+    authors:
+    - Mingyang Liu
+    - Qingcan Kang
+    - Shixiong Kai
+    - Kaichao Liang
+    - Xiaojin Fu
+    - Tao Zhong
+    - Linqi Song
+    published_at: '2026-11-17'
+    arxiv_id: '2611.22102'
+    source_version: v1
+  published_at: '2026-11-17'
+  upstream_updated_at: '2026-11-17T02:37:56Z'
+  content_hash: 373e26da8784c93e91efd56cf1a53b29478b5e47aa5de48d8d96aa2b4d88375b
+  identity_keys:
+  - arxiv:2611.22102
+  - url:https://arxiv.org/abs/2611.22102
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-1d921b8ef7a2
+    kind: paper
+    url: https://arxiv.org/abs/2611.22102v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.22102
+      source_url: https://huggingface.co/api/papers/2611.22102
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.22102&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.22102&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:06.212619+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: a1b0b52e80203db272f85c4af7a95a0e03128ab46cf67b84bf401730cc14d11f
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.22461
+  metadata:
+    title: 'Surfacing Disagreement Beats Resolving It: A Gated Ablation Study of Provenance-Weighted
+      Memory for Multi-Agent Debate'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.22461
+    authors:
+    - Ziaullah Khan
+    - Abdul Rehman Khalid
+    - Shrestha Nischal Lal
+    - Nheng Vanchhay
+    - Md Ariful Islam Mozumder
+    - Hee-Cheol Kim
+    published_at: '2026-11-17'
+    arxiv_id: '2611.22461'
+    source_version: v1
+  published_at: '2026-11-17'
+  upstream_updated_at: '2026-11-17T09:23:13Z'
+  content_hash: d71a741d8ed15a2ed2e21866a7cd7b22d10c009921713b21f2d2cb6240e350a7
+  identity_keys:
+  - arxiv:2611.22461
+  - url:https://arxiv.org/abs/2611.22461
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-53d1888f4bc0
+    kind: paper
+    url: https://arxiv.org/abs/2611.22461v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.22461
+      source_url: https://huggingface.co/api/papers/2611.22461
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.22461&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.22461&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:55.375556+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: b59328999f3b8b86a626e4f5f5d80c28184b7c79960cea00fa2bd1e3e8869574
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.22245
+  metadata:
+    title: 'Multi-Agent Memory Inconsistency: Where Factual Conflicts Disappear in
+      LLM Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.22245
+    authors:
+    - Hejia Zhang
+    - Zhongming Yu
+    - Yimin Ding
+    - Wei-Ting Chen
+    - Hengjia Yu
+    - Wentao Ni
+    - Yijun Liu
+    - Cong Xu
+    - Xin Chen
+    - Matrix Yao
+    - Fan Zhao
+    - Jishen Zhao
+    published_at: '2026-11-17'
+    arxiv_id: '2611.22245'
+    source_version: v3
+  published_at: '2026-11-17'
+  upstream_updated_at: '2026-12-15T21:25:22Z'
+  content_hash: 61f440cd168942f2539245c6ab1a788df295e636b4101acdb14ec9ecefa93dac
+  identity_keys:
+  - arxiv:2611.22245
+  - url:https://arxiv.org/abs/2611.22245
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-8ebf6eb64b07
+    kind: paper
+    url: https://arxiv.org/abs/2611.22245v3
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.22245
+      source_url: https://huggingface.co/api/papers/2611.22245
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.22245&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.22245&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:00.799406+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: cd4002ed5b35635abfc9d63a52404d834104aee042497cfa39b59db780ed6ab3
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.22113
+  metadata:
+    title: 'RegimeCouncil: Paired-Evidence Routing For Memory Conflict Governance
+      In LLM Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.22113
+    authors:
+    - Qingcan Kang
+    - Mingyang Liu
+    - Shixiong Kai
+    - Tao Zhong
+    - Mingxuan Yuan
+    published_at: '2026-11-17'
+    arxiv_id: '2611.22113'
+    source_version: v4
+  published_at: '2026-11-17'
+  upstream_updated_at: '2026-11-27T08:46:22Z'
+  content_hash: 3c07de3df02064669e072c69cd1213a6a24b6c715403a9bff948310d66dd6d96
+  identity_keys:
+  - arxiv:2611.22113
+  - url:https://arxiv.org/abs/2611.22113
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-9a878fae4ab1
+    kind: paper
+    url: https://arxiv.org/abs/2611.22113v4
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.22113
+      source_url: https://huggingface.co/api/papers/2611.22113
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.22113&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.22113&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:14:03.976506+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 5da355c1ffa384c7e98f15ccb351de5fd74bb98a87d071bf71cdb8c999785cd7
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.22274
+  metadata:
+    title: 'GuardAgent: A Memory-Augmented Agentic Framework for Adaptive Detection
+      of Adversarial Promotions in LLM-Based Recommendation'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.22274
+    authors:
+    - Shiyi Yang
+    - Xinshu Li
+    - Chen Wang
+    - Xiwei Xu
+    - Liming Zhu
+    - Lina Yao
+    published_at: '2026-11-17'
+    arxiv_id: '2611.22274'
+    source_version: v1
+  published_at: '2026-11-17'
+  upstream_updated_at: '2026-11-17T06:20:53Z'
+  content_hash: a3537340e494db9957f190a1897efb56defc1dac77efd16239b411b696ffdf80
+  identity_keys:
+  - arxiv:2611.22274
+  - url:https://arxiv.org/abs/2611.22274
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-bf5a891ad3c9
+    kind: paper
+    url: https://arxiv.org/abs/2611.22274v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.22274
+      source_url: https://huggingface.co/api/papers/2611.22274
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.22274&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.22274&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:58.773865+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: f96c13c15c8a5cbcd381094a0ca9cc307cb84fb8c8f77ef6777747369accb0f2
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.24165
+  metadata:
+    title: 'MemoSync: Co-Managing Developer-Agent Metamemory Across Contexts'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.24165
+    authors:
+    - Baiqiao Zhang
+    - Junze Li
+    - Chunyang Luo
+    - Yuying Tang
+    - Wenshuo Zhang
+    - Shiyuan Piao
+    - Dingdong Liu
+    - Shuai Ma
+    - Xiaojuan Ma
+    published_at: '2026-11-18'
+    arxiv_id: '2611.24165'
+    source_version: v1
+  published_at: '2026-11-18'
+  upstream_updated_at: '2026-11-18T10:06:51Z'
+  content_hash: 61c235287f863573633fbec0ddd2c383959a1cfa725e7e827b5e412d609ab291
+  identity_keys:
+  - arxiv:2611.24165
+  - url:https://arxiv.org/abs/2611.24165
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-3082d1a7fc9e
+    kind: paper
+    url: https://arxiv.org/abs/2611.24165v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.24165
+      source_url: https://huggingface.co/api/papers/2611.24165
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.24165&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.24165&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:53.720481+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 898c190b92cebb07909da58d8c117ab56ffb84023858d2ec745fbad86ff4ce31
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 2
+      reported_hits: 2
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.25123
+  metadata:
+    title: 'Forget Freely, Grep Later: Lossless, Index-Free Memory for Long-Horizon
+      LLM Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.25123
+    authors:
+    - Ziyan Yang
+    - Taiwei Shi
+    - Jieyu Zhao
+    published_at: '2026-11-18'
+    arxiv_id: '2611.25123'
+    source_version: v1
+  published_at: '2026-11-18'
+  upstream_updated_at: '2026-11-18T20:02:57Z'
+  content_hash: a5192325387fc3fda075ef76178e47802232728fba1b6fb2997cb10992b7a071
+  identity_keys:
+  - arxiv:2611.25123
+  - url:https://arxiv.org/abs/2611.25123
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-71ceb4b6707d
+    kind: paper
+    url: https://arxiv.org/abs/2611.25123v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.25123
+      source_url: https://huggingface.co/api/papers/2611.25123
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.25123&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.25123&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:50.387096+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 03fddbbe103babe79e99351b15a55573b48f57ba3ce07091614e8a233df37140
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.24422
+  metadata:
+    title: Resolution as Attention for Efficient Agent Memory Perception
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.24422
+    authors:
+    - Siqi Xiang
+    - Zhipeng Xu
+    - Shengrui Liu
+    - Zulong Chen
+    - Chunyan Miao
+    - Shijian Lu
+    published_at: '2026-11-18'
+    arxiv_id: '2611.24422'
+    source_version: v1
+  published_at: '2026-11-18'
+  upstream_updated_at: '2026-11-18T13:43:16Z'
+  content_hash: c199228b50bcd84ee6eabdf55912e4f4e16d19e6edc3dea317c0d72294bdbeb1
+  identity_keys:
+  - arxiv:2611.24422
+  - url:https://arxiv.org/abs/2611.24422
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-bfad962f2641
+    kind: paper
+    url: https://arxiv.org/abs/2611.24422v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.24422
+      source_url: https://huggingface.co/api/papers/2611.24422
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.24422&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.24422&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:51.999027+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 30e5243aed687dc7eb4324c5561d028315387cff2aab7611e0eaf458a48669fd
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.26361
+  metadata:
+    title: How Much Should an Agent Remember? Deployment Lessons from Self-Distilled
+      Memory for LLM Agents
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.26361
+    authors:
+    - K. R. Jayaram
+    - Vatche Isahagian
+    - Aswath Vaithinathan Aravindan
+    - Vinod Muthusamy
+    - Punleuk Oum
+    - Gaodan Fang
+    - Michal Ulewicz
+    - Gegi Thomas
+    - Evelyn Duesterwald
+    published_at: '2026-11-19'
+    arxiv_id: '2611.26361'
+    source_version: v1
+  published_at: '2026-11-19'
+  upstream_updated_at: '2026-11-19T16:29:16Z'
+  content_hash: ef9c3698612d11d8b47a7f6b0209af36ff604ee6517d78e5d1ab2c49419466d3
+  identity_keys:
+  - arxiv:2611.26361
+  - url:https://arxiv.org/abs/2611.26361
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-db0cdf77d7a4
+    kind: paper
+    url: https://arxiv.org/abs/2611.26361v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.26361
+      source_url: https://huggingface.co/api/papers/2611.26361
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.26361&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.26361&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:49.012439+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 1c29259def5851e3c5b8a57b49b92c5f16962f46b0dc308f61b82c847a839f7b
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.26427
+  metadata:
+    title: 'MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory
+      Management'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.26427
+    authors:
+    - Xuyang Liu
+    - Chenwen Lu
+    - Junxi Wang
+    - Siyu Ren
+    - Xinying Lin
+    - Siteng Huang
+    - Hongli Sun
+    - Linfeng Zhang
+    - Honggang Chen
+    published_at: '2026-11-19'
+    arxiv_id: '2611.26427'
+    source_version: v1
+  published_at: '2026-11-19'
+  upstream_updated_at: '2026-11-19T17:05:55Z'
+  content_hash: 3c6293bcba35c4eabfec840d1fc32f108120837d5130cf9fa8e80b7ab9cba538
+  identity_keys:
+  - arxiv:2611.26427
+  - url:https://arxiv.org/abs/2611.26427
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-fae7c4756d09
+    kind: paper
+    url: https://arxiv.org/abs/2611.26427v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.26427
+      source_url: https://huggingface.co/api/papers/2611.26427
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.26427&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.26427&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:47.504840+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: a43822bb15b59e53decd7ab29de1c01cb5ce30d2848316c7599c9e6a1a6b7c51
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.27138
+  metadata:
+    title: 'Double counting in LLM evidence fusion: exact posteriors separate rule
+      compliance from posterior gain'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.27138
+    authors:
+    - Tengfei Shao
+    - Asma Rezaei
+    - Ali Reza Kamali
+    published_at: '2026-11-20'
+    arxiv_id: '2611.27138'
+    source_version: v1
+  published_at: '2026-11-20'
+  upstream_updated_at: '2026-11-20T05:19:40Z'
+  content_hash: a507308aed4751dd8fe1e86f39061a18367c73820bad7c777c04f39cebd59c05
+  identity_keys:
+  - arxiv:2611.27138
+  - url:https://arxiv.org/abs/2611.27138
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-b428be3094dc
+    kind: paper
+    url: https://arxiv.org/abs/2611.27138v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.27138
+      source_url: https://huggingface.co/api/papers/2611.27138
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.27138&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.27138&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:45.863392+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 58f47576ec5b660219f98109c00d17056063763996468d9638365060fc250d2b
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.29036
+  metadata:
+    title: Grounding Collaborative Agents in Group Cognition
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.29036
+    authors:
+    - Zhaoxuan Tan
+    - Mengting Wan
+    - Jingbo Yang
+    - Kwei-Herng Lai
+    - Renyi Qu
+    - Lorenzo Jaime Flores
+    - Meng Jiang
+    - Longqi Yang
+    - Victor Poznanski
+    - Pei Zhou
+    published_at: '2026-11-21'
+    arxiv_id: '2611.29036'
+    source_version: v1
+  published_at: '2026-11-21'
+  upstream_updated_at: '2026-11-21T20:54:55Z'
+  content_hash: fd0e2612e5444bd51e37a132eb2a55442b01c67456a0dd5d324cf31c16e7148b
+  identity_keys:
+  - arxiv:2611.29036
+  - url:https://arxiv.org/abs/2611.29036
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-df3366577a21
+    kind: paper
+    url: https://arxiv.org/abs/2611.29036v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.29036
+      source_url: https://huggingface.co/api/papers/2611.29036
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.29036&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.29036&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:43.073041+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: efda02c5a2e6d336af30c33c38a8c2e3c150157e77969a6dd9ce3f277056b7cf
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.29255
+  metadata:
+    title: 'NoeVera: Can Knowledge Guide Experiments and Experiments Refine Knowledge?'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.29255
+    authors:
+    - Pinaki Prasad Guha Neogi
+    - Spyros Mastorakis
+    - Ankur Mallick
+    - Saravan Rajmohan
+    - Victor Rühle
+    published_at: '2026-11-22'
+    arxiv_id: '2611.29255'
+    source_version: v1
+  published_at: '2026-11-22'
+  upstream_updated_at: '2026-11-22T05:49:43Z'
+  content_hash: de812310236a70acff8c16b736a7a51f6db8cffcaf9dcbd067bcbaf522d3bf95
+  identity_keys:
+  - arxiv:2611.29255
+  - url:https://arxiv.org/abs/2611.29255
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-0aa6574e03cc
+    kind: paper
+    url: https://arxiv.org/abs/2611.29255v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.29255
+      source_url: https://huggingface.co/api/papers/2611.29255
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.29255&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.29255&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:41.034978+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 78d6de8cb24d720261e81f270ef98c4551ac64e59551d20be6fc3378d194b29b
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.31344
+  metadata:
+    title: 'Query Obfuscation with Embedding-Optimized Noise (EON): A Representational
+      Blindspot in Agentic Retrieval'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.31344
+    authors:
+    - Ankit Gupta
+    - Christoph Adami
+    - Emily Dolson
+    published_at: '2026-11-23'
+    arxiv_id: '2611.31344'
+    source_version: v1
+  published_at: '2026-11-23'
+  upstream_updated_at: '2026-11-23T17:53:49Z'
+  content_hash: 1227592098a3dfe89b37c0a2ec72d45fc61e6b37d30622a1eb1b57ca03683819
+  identity_keys:
+  - arxiv:2611.31344
+  - url:https://arxiv.org/abs/2611.31344
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-75a743c12f4a
+    kind: paper
+    url: https://arxiv.org/abs/2611.31344v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.31344
+      source_url: https://huggingface.co/api/papers/2611.31344
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.31344&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.31344&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:37.302612+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 1f8bf22ad81c17543690b0a57be4a88bbeec0d0df88ec913bf2febe1cfd1fa7d
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.33005
+  metadata:
+    title: 'Leto: Utility-Centric Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.33005
+    authors:
+    - Shuguang Chen
+    - Salman Paracha
+    published_at: '2026-11-24'
+    arxiv_id: '2611.33005'
+    source_version: v1
+  published_at: '2026-11-24'
+  upstream_updated_at: '2026-11-24T17:30:06Z'
+  content_hash: 13afe059fec42e54080a5adb2866b70fa787e1a25a6155e9a6447a22c356aea9
+  identity_keys:
+  - arxiv:2611.33005
+  - url:https://arxiv.org/abs/2611.33005
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-290c028b0601
+    kind: paper
+    url: https://arxiv.org/abs/2611.33005v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.33005
+      source_url: https://huggingface.co/api/papers/2611.33005
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.33005&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.33005&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:35.671526+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 696eeac16d1bf093bcf1aecfe250296f71c19afa4e8f933d3a469f2dbc0a8340
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.36401
+  metadata:
+    title: 'Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six
+      Language Models'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.36401
+    authors:
+    - Radhika Motwani
+    published_at: '2026-11-26'
+    arxiv_id: '2611.36401'
+    source_version: v1
+  published_at: '2026-11-26'
+  upstream_updated_at: '2026-11-26T17:09:18Z'
+  content_hash: 4544f3ffacf4bf7f9b876766a8bdd8bbe494277b9ddb63736c35967eb8a261c7
+  identity_keys:
+  - arxiv:2611.36401
+  - url:https://arxiv.org/abs/2611.36401
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-0e335d7d57bf
+    kind: paper
+    url: https://arxiv.org/abs/2611.36401v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.36401
+      source_url: https://huggingface.co/api/papers/2611.36401
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.36401&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.36401&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:29.903364+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 7dfd2051a631c7c0fece5bb8abb4db7c0cbcdfc6d968dfc9ca0640c347f53c4f
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.35443
+  metadata:
+    title: When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale
+      State in Persistent Agent Memory
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.35443
+    authors:
+    - Joongwon Chae
+    - Lihui Luo
+    - Wenjie Li
+    - Yang Liu
+    - Zichen Liang
+    - Peter E. Lobie
+    - Peiwu Qin
+    published_at: '2026-11-26'
+    arxiv_id: '2611.35443'
+    source_version: v1
+  published_at: '2026-11-26'
+  upstream_updated_at: '2026-11-26T02:52:14Z'
+  content_hash: d84d1d2d25b16df5d3794d61f95abf9cde5b4a2a89b6f58b13532e378dc89988
+  identity_keys:
+  - arxiv:2611.35443
+  - url:https://arxiv.org/abs/2611.35443
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-1580e7de9bdd
+    kind: paper
+    url: https://arxiv.org/abs/2611.35443v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.35443
+      source_url: https://huggingface.co/api/papers/2611.35443
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.35443&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.35443&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:33.258536+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 48dce2780fb8bc699a9129812ad2b29d49cfa223436a8de3736c5dc040ad3368
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.35707
+  metadata:
+    title: 'TIMA: Test-Time Internalization for Agentic Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.35707
+    authors:
+    - Xiaohang Sui
+    - Yongjian Fu
+    - Yizhe Zhao
+    - Sheng Yue
+    - Ju Ren
+    published_at: '2026-11-26'
+    arxiv_id: '2611.35707'
+    source_version: v1
+  published_at: '2026-11-26'
+  upstream_updated_at: '2026-11-26T07:51:21Z'
+  content_hash: 25df389cff2fde666b926e83c677ee3c1e9791a7c91bd02bea08bdfba5de3bf4
+  identity_keys:
+  - arxiv:2611.35707
+  - url:https://arxiv.org/abs/2611.35707
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-5b12004a0c0d
+    kind: paper
+    url: https://arxiv.org/abs/2611.35707v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.35707
+      source_url: https://huggingface.co/api/papers/2611.35707
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.35707&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.35707&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:31.761451+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 07a658965f8300f2f23c06f4129aa54c286de69b93f5c8f56b5aae052871e4f1
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.37136
+  metadata:
+    title: Recall or Recheck? Evaluating Memory-Augmented Agents in Evolving Mobile
+      Environments
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.37136
+    authors:
+    - Qiyi Wang
+    - Weigao Sun
+    - Junpeng Zhao
+    - Keda Li
+    - Junhan Shi
+    - Xiao Lin
+    - Yiran Zhong
+    - Zifeng Cheng
+    - Zhiwei Jiang
+    - Qing Gu
+    - Steven Hoi
+    published_at: '2026-11-27'
+    arxiv_id: '2611.37136'
+    source_version: v1
+  published_at: '2026-11-27'
+  upstream_updated_at: '2026-11-27T09:26:30Z'
+  content_hash: 32d78e6701d84b8d2dd04bdf338035c26d644740c43fbb241eb1be0ef98879fc
+  identity_keys:
+  - arxiv:2611.37136
+  - url:https://arxiv.org/abs/2611.37136
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-1d7d3159aa87
+    kind: paper
+    url: https://arxiv.org/abs/2611.37136v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.37136
+      source_url: https://huggingface.co/papers/2611.37136
+      observed_at: '2026-12-21T07:13:26.719062+00:00'
+      status: partial
+      metrics:
+        upvotes: 0
+        comments: null
+      response_sha256: 10a2984e4ecbdbd005ba894a2575c9dd8a22897b630677fe6a2f506ef322b7da
+      digest_scope: response_body
+      reason: missing_or_invalid_metrics
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.37136&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.37136&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:27.897529+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: f957d3425244d0b6c2bf089b880aacb85d18f9beba5b29dc9340e6d0a7d1ddc8
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.41580
+  metadata:
+    title: 'OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent
+      Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.41580
+    authors:
+    - Junhan Shi
+    - Qiyi Wang
+    - Zhenning Shi
+    - Xiongwei Wu
+    - Ming Ma
+    - Baoqi Pei
+    - Yong Jiang
+    - Qing Li
+    - Weigao Sun
+    - Yiran Zhong
+    - Steven Hoi
+    published_at: '2026-11-30'
+    arxiv_id: '2611.41580'
+    source_version: v1
+  published_at: '2026-11-30'
+  upstream_updated_at: '2026-11-30T16:38:12Z'
+  content_hash: 710561e06122cd3ea00d52ba1634fc3d6c29ff50e51fdee8e1dc10e407e957a1
+  identity_keys:
+  - arxiv:2611.41580
+  - url:https://arxiv.org/abs/2611.41580
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-0f5f882288fe
+    kind: paper
+    url: https://arxiv.org/abs/2611.41580v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.41580
+      source_url: https://huggingface.co/api/papers/2611.41580
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.41580&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.41580&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:14.763871+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 11321ec834105e914ea7b61fe6dafef6be4b84c6f7ed89fbe875c2e16236074c
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.41382
+  metadata:
+    title: Deterministic Conflict Resolution for Shared Memory in Multi-Agent LLM
+      Systems
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.41382
+    authors:
+    - Maryem Jlassi
+    - Hadi Hasan
+    - Ali Chehab
+    published_at: '2026-11-30'
+    arxiv_id: '2611.41382'
+    source_version: v1
+  published_at: '2026-11-30'
+  upstream_updated_at: '2026-11-30T15:19:29Z'
+  content_hash: 86b6ee633d1ead54ec797d028f759314e0cf81171be521fbcbacd75f7759bf90
+  identity_keys:
+  - arxiv:2611.41382
+  - url:https://arxiv.org/abs/2611.41382
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-4e7fbefed5fc
+    kind: paper
+    url: https://arxiv.org/abs/2611.41382v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.41382
+      source_url: https://huggingface.co/api/papers/2611.41382
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.41382&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.41382&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:17.357101+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 3fd9786329ae1ae4a561f1dd125d864b772ee1cb9d92d77519dc4f867fdec09f
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.41223
+  metadata:
+    title: Towards Trustworthy AI Agents through Ontologies, Knowledge Graphs and
+      Agent Memory Management. A Joint Statement from the Olympia AI Data Infrastructure
+      Summit 2026
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.41223
+    authors:
+    - Yannis Tzitzikas
+    - Nikos Ntarmos
+    - Nick Bassiliades
+    - Diego Calvanese
+    - Georgios Chalkiadakis
+    - Diego Collarana
+    - Claudia d'Amato
+    - Martin Doerr
+    - Yannis Ioannidis
+    - Shang-Ling Jui
+    - Arijit Khan
+    - Kostas Magoutis
+    - Georgios Paliouras
+    - Jeff Z. Pan
+    - Ioannis Pitas
+    - Dimitris Plexousakis
+    - Joseph Sifakis
+    - Grigoris Tsagkatakis
+    - Grigoris Tsoumakas
+    - Panos Vassiliadis
+    - Bo Zhao
+    published_at: '2026-11-30'
+    arxiv_id: '2611.41223'
+    source_version: v1
+  published_at: '2026-11-30'
+  upstream_updated_at: '2026-11-30T14:00:20Z'
+  content_hash: 3cd9e952f3135bce4801cf7b3aeb37435bcbefcbf56759fc0028d31023dbd401
+  identity_keys:
+  - arxiv:2611.41223
+  - url:https://arxiv.org/abs/2611.41223
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-8b87055b84c6
+    kind: paper
+    url: https://arxiv.org/abs/2611.41223v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.41223
+      source_url: https://huggingface.co/api/papers/2611.41223
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.41223&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.41223&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:20.131443+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: de7c84e68cc260c52ec10b51ecae4538724dad07136e598c8193fd1372edc2b9
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.41123
+  metadata:
+    title: 'PRISM: A Personalized Dual-Memory Self-Evolving Framework'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.41123
+    authors:
+    - Qijia Zhuang
+    - Xueming Han
+    - Jiaheng Liu
+    - Yuyao Zhang
+    - Fanyu Meng
+    - Junlan Feng
+    - Yuxiang Ren
+    published_at: '2026-11-30'
+    arxiv_id: '2611.41123'
+    source_version: v1
+  published_at: '2026-11-30'
+  upstream_updated_at: '2026-11-30T13:03:20Z'
+  content_hash: dd2049a2a0b47e9e75c59c9e1ae8e1bebc15ba164d24e5c8ce273b6d2667fb3a
+  identity_keys:
+  - arxiv:2611.41123
+  - url:https://arxiv.org/abs/2611.41123
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-929d985fbe93
+    kind: paper
+    url: https://arxiv.org/abs/2611.41123v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.41123
+      source_url: https://huggingface.co/api/papers/2611.41123
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.41123&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.41123&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:22.593222+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 4c631a72d8fa2660a2a787197a738cda1c7f934e6b87f87936de36dbd83a12e3
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2611.40323
+  metadata:
+    title: When Does Query Expansion Help Agent Memory? A Multi-Seed Study of Selective
+      Expansion and Gate Reliability
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.40323
+    authors:
+    - Salomon Diei
+    published_at: '2026-11-30'
+    arxiv_id: '2611.40323'
+    source_version: v1
+  published_at: '2026-11-30'
+  upstream_updated_at: '2026-11-30T03:03:01Z'
+  content_hash: cbbae8f1539330dbf1374ce4c569a25144b06f47ffc915ab0e096cadc3932ff9
+  identity_keys:
+  - arxiv:2611.40323
+  - url:https://arxiv.org/abs/2611.40323
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-b263f009c742
+    kind: paper
+    url: https://arxiv.org/abs/2611.40323v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2611.40323
+      source_url: https://huggingface.co/api/papers/2611.40323
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2611.40323&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2611.40323&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:25.389251+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 42589670db3492c895ba62b467a2c3fb42fee6dc370e32f766205e8a553633ee
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.03064
+  metadata:
+    title: 'Rewind-HNSW: Memory-Efficient Rewindable HNSW'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.03064
+    authors:
+    - Victor Harry Shea
+    - Qi Chen
+    - Baotong Lu
+    - Qianxi Zhang
+    - Tianzheng Wang
+    - Kaisong Huang
+    published_at: '2026-12-02'
+    arxiv_id: '2612.03064'
+    source_version: v1
+  published_at: '2026-12-02'
+  upstream_updated_at: '2026-12-02T03:22:19Z'
+  content_hash: 35294a1a2bba033a1705732ffda95b561ba2b6bc0f2447f36d7d7bc819836d66
+  identity_keys:
+  - arxiv:2612.03064
+  - url:https://arxiv.org/abs/2612.03064
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-a93baa8820ca
+    kind: paper
+    url: https://arxiv.org/abs/2612.03064v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.03064
+      source_url: https://huggingface.co/api/papers/2612.03064
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.03064&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.03064&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:12.103458+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 56767cb2b1f9bb6905cdcd76d570b36b45e155f5e58d15667779206e1b2fa5bd
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 2
+      reported_hits: 2
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.05877
+  metadata:
+    title: Big Data Architecture for Large Organizations:Incorporating Generative
+      AI and Agentic AI
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.05877
+    authors:
+    - Fathima Nuzla Ismail
+    - Shanika Amarasoma
+    - Abira Sengupta
+    published_at: '2026-12-03'
+    arxiv_id: '2612.05877'
+    source_version: v1
+  published_at: '2026-12-03'
+  upstream_updated_at: '2026-12-03T15:10:17Z'
+  content_hash: e4886203dcfc0f20b2c855030375fd8f43833938d69e51b15604ddd80ffc41c7
+  identity_keys:
+  - arxiv:2612.05877
+  - url:https://arxiv.org/abs/2612.05877
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-679cb19ffb69
+    kind: paper
+    url: https://arxiv.org/abs/2612.05877v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.05877
+      source_url: https://huggingface.co/api/papers/2612.05877
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.05877&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.05877&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:06.888584+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 41af6c1e6fe7bb17fa4bfaff517c1107bcf5c7bbef37fa99bb7c7b5b1bc09a9d
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.10379
+  metadata:
+    title: Reflective Dual-level Memory-augmented Agent for Long Video Comprehension
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.10379
+    authors:
+    - Chulun Zhou
+    - Chunkang Zhang
+    - Xingjie Zhuang
+    - Jialong Tang
+    - Baosong Yang
+    - Wai Lam
+    published_at: '2026-12-07'
+    arxiv_id: '2612.10379'
+    source_version: v1
+  published_at: '2026-12-07'
+  upstream_updated_at: '2026-12-07T05:42:08Z'
+  content_hash: 3b56d5ebc1b3f148a6609e306b0d0a0e268b2dbcead58b31191651776c8fccd7
+  identity_keys:
+  - arxiv:2612.10379
+  - url:https://arxiv.org/abs/2612.10379
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-2c3d55cde412
+    kind: paper
+    url: https://arxiv.org/abs/2612.10379v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.10379
+      source_url: https://huggingface.co/api/papers/2612.10379
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.10379&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.10379&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:02.726428+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: c31366f6d4f4bc6700a3524b6446e1286b48e72322599f4cd0a1122a126a0155
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.11982
+  metadata:
+    title: 'FlashMEM: Bridging Agent Memory and Efficient LLM Inference'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.11982
+    authors:
+    - Huanming Shen
+    - Mengyao Xu
+    - Jiahao Wang
+    - Yifan Zhang
+    - Hongtao Chen
+    - Chen Lin
+    - Peilin LI
+    - Ziwei Yuan
+    - Yongwei Wu
+    - Mingxing Zhang
+    published_at: '2026-12-07'
+    arxiv_id: '2612.11982'
+    source_version: v1
+  published_at: '2026-12-07'
+  upstream_updated_at: '2026-12-07T19:37:20Z'
+  content_hash: a00bbf51140b61afa08b5fe2c2db214f1b2a5a2f29c50c112758ce6abaca62cc
+  identity_keys:
+  - arxiv:2612.11982
+  - url:https://arxiv.org/abs/2612.11982
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-7bc7e042f332
+    kind: paper
+    url: https://arxiv.org/abs/2612.11982v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.11982
+      source_url: https://huggingface.co/api/papers/2612.11982
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.11982&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.11982&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:13:00.061279+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 22c219502378b14d5da2366d986db2533afa458f0f45c331d8ac713683144c73
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.12108
+  metadata:
+    title: A Write-Path Reconciliation Leak in Shared Agent Memory
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.12108
+    authors:
+    - Fei Wang
+    - Nizar Kadri
+    published_at: '2026-12-07'
+    arxiv_id: '2612.12108'
+    source_version: v1
+  published_at: '2026-12-07'
+  upstream_updated_at: '2026-12-07T21:27:37Z'
+  content_hash: 87c433b2b5efab0174715e9a7b7c71e34dcd9267c51ff4ac5a5ebcadc30250e5
+  identity_keys:
+  - arxiv:2612.12108
+  - url:https://arxiv.org/abs/2612.12108
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-d1045eabf0d1
+    kind: paper
+    url: https://arxiv.org/abs/2612.12108v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.12108
+      source_url: https://huggingface.co/papers/2612.12108
+      observed_at: '2026-12-21T07:12:56.775769+00:00'
+      status: partial
+      metrics:
+        upvotes: 0
+        comments: null
+      response_sha256: 569006206409da42464bd2be215828e9db49b60415e872a381c2c9195a5f4d9d
+      digest_scope: response_body
+      reason: missing_or_invalid_metrics
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.12108&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.12108&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:57.879953+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 09506e02ac1e0b230d7f71364389c586ac2ba1e5dfeb721e9d1316ff994628ac
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.12621
+  metadata:
+    title: 'MADE: Pre-Generation Auditing of Directional Exposure in Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.12621
+    authors:
+    - Jianhao Chen
+    - Shiqin Wang
+    - Haoyang Chen
+    - Jiawei Chen
+    - Jianjie Huang
+    - Tieyun Qian
+    published_at: '2026-12-08'
+    arxiv_id: '2612.12621'
+    source_version: v1
+  published_at: '2026-12-08'
+  upstream_updated_at: '2026-12-08T07:26:22Z'
+  content_hash: 5471ed84fe20cbb24ea27a9736afe28ef8ef8ef62dbc8da78b49745c365c2ca5
+  identity_keys:
+  - arxiv:2612.12621
+  - url:https://arxiv.org/abs/2612.12621
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-64c11a07791a
+    kind: paper
+    url: https://arxiv.org/abs/2612.12621v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.12621
+      source_url: https://huggingface.co/papers/2612.12621
+      observed_at: '2026-12-21T07:12:53.426140+00:00'
+      status: partial
+      metrics:
+        upvotes: 0
+        comments: null
+      response_sha256: 94f8a3ef12c02386d9efa3e38d3e80e78b3695dd38ec041935f34d08b16e8493
+      digest_scope: response_body
+      reason: missing_or_invalid_metrics
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.12621&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.12621&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:54.559879+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: bbad9499dda5f1afdfc16945c13da732aa93721ad6deb047b5bb8f65c614c38d
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.14993
+  metadata:
+    title: 'OPSDM: On-policy self-distillation for personalized agent memory via dual-perspective
+      supervision'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.14993
+    authors:
+    - Shuochen Liu
+    - Na Luo
+    - Yuhao Chen
+    - Junda Lin
+    - Derong Xu
+    - Haotian Zhang
+    - Xiangyu Zhao
+    - Li Zeng
+    - Tong Xu
+    published_at: '2026-12-09'
+    arxiv_id: '2612.14993'
+    source_version: v1
+  published_at: '2026-12-09'
+  upstream_updated_at: '2026-12-09T13:45:50Z'
+  content_hash: 4b21ff2b0b9aa57202e4b60470ae00d28b534896e45ce6a15ee9ee051e59bf93
+  identity_keys:
+  - arxiv:2612.14993
+  - url:https://arxiv.org/abs/2612.14993
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-ec4c246b9481
+    kind: paper
+    url: https://arxiv.org/abs/2612.14993v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.14993
+      source_url: https://huggingface.co/api/papers/2612.14993
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.14993&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.14993&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:50.947946+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 1dadd34664876c55e12ed9b7651bbca4cade59955d7c2b2ba1979503ad1cd9ad
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.18117
+  metadata:
+    title: 'Beyond Recall: A Fine-Grained Multimodal Benchmark for Agent Memory across
+      Images, Videos, and Documents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.18117
+    authors:
+    - Chenyu Wang
+    - Junkai Chen
+    - Zhongkai Xue
+    - Zhetao Guo
+    - Shu Wu
+    published_at: '2026-12-11'
+    arxiv_id: '2612.18117'
+    source_version: v1
+  published_at: '2026-12-11'
+  upstream_updated_at: '2026-12-11T07:56:48Z'
+  content_hash: 0bf2c3ff3085cba911a2fef2c1f1e2b3753ce6dd39be7f1b3beefbad8dd9d2ca
+  identity_keys:
+  - arxiv:2612.18117
+  - url:https://arxiv.org/abs/2612.18117
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-288b490e0a18
+    kind: paper
+    url: https://arxiv.org/abs/2612.18117v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.18117
+      source_url: https://huggingface.co/api/papers/2612.18117
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.18117&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.18117&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:47.801963+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 6b309d94d65035d6df446228ea9428fc1d8284f86c0a178b8865c7802bb8494b
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.18217
+  metadata:
+    title: 'ADMIT: Support-Gated Memory-Write Admission for Document QA Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.18217
+    authors:
+    - Joongmin Shin
+    - Gyuho Shim
+    - Hyeonseok Moon
+    - Jaehyung Seo
+    published_at: '2026-12-11'
+    arxiv_id: '2612.18217'
+    source_version: v1
+  published_at: '2026-12-11'
+  upstream_updated_at: '2026-12-11T09:27:28Z'
+  content_hash: d95382a6195980066c2f450c76610283f0e6a364f7c27d86af8810400baa2e5b
+  identity_keys:
+  - arxiv:2612.18217
+  - url:https://arxiv.org/abs/2612.18217
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-2e16c9ca9664
+    kind: paper
+    url: https://arxiv.org/abs/2612.18217v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.18217
+      source_url: https://huggingface.co/api/papers/2612.18217
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.18217&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.18217&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:44.646654+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 8073342a206d6feed59294f96e45137ef561bbfaf42a0a88a12d8b59af4da2b8
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.21501
+  metadata:
+    title: Ontology-Guided Memory for Consequence-Aware Visual Task Planning
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.21501
+    authors:
+    - Wending Yan
+    - Taiyu Jin
+    - Qisen Wang
+    - Peilin Zong
+    - Kaihua Tang
+    published_at: '2026-12-14'
+    arxiv_id: '2612.21501'
+    source_version: v2
+  published_at: '2026-12-14'
+  upstream_updated_at: '2026-12-18T15:08:28Z'
+  content_hash: 59bee694cba4af368078e1e569ab795cfa95844e13757278a6d0c6834961a21c
+  identity_keys:
+  - arxiv:2612.21501
+  - url:https://arxiv.org/abs/2612.21501
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-334e47eebe16
+    kind: paper
+    url: https://arxiv.org/abs/2612.21501v2
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.21501
+      source_url: https://huggingface.co/api/papers/2612.21501
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.21501&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.21501&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:34.063653+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 51a8c8c280b44830b844c0a16cc8b33e858906973ad904bf997754bcc63dd6e6
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.21429
+  metadata:
+    title: 'LangState: Evaluating What Multilingual Agent Memory Keeps After a Correction'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.21429
+    authors:
+    - Shivam Negi
+    - Arpit Rawat
+    - Rashi Jain
+    - Spandan Ghose Chowdhury
+    published_at: '2026-12-14'
+    arxiv_id: '2612.21429'
+    source_version: v1
+  published_at: '2026-12-14'
+  upstream_updated_at: '2026-12-14T03:38:06Z'
+  content_hash: fa8e5b0d193178de12048701c4fb0ef8a037c3c967ebf4fc504a232b0669b421
+  identity_keys:
+  - arxiv:2612.21429
+  - url:https://arxiv.org/abs/2612.21429
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-59c270332feb
+    kind: paper
+    url: https://arxiv.org/abs/2612.21429v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.21429
+      source_url: https://huggingface.co/api/papers/2612.21429
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.21429&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.21429&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:41.629900+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: cd53701cf9690a678c086de576d0e5739b59f4a52e6322c6759caa6189a4c068
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.21580
+  metadata:
+    title: 'Build on Recall: Query-reusable Just-in-Time Construction for On-Device
+      Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.21580
+    authors:
+    - Kuai Yu
+    - Shengwen Liang
+    published_at: '2026-12-14'
+    arxiv_id: '2612.21580'
+    source_version: v1
+  published_at: '2026-12-14'
+  upstream_updated_at: '2026-12-14T06:32:06Z'
+  content_hash: 60727b7deaec99b6a4e700e764c2aeebdf8915dceb09ab0085a419bf2515d610
+  identity_keys:
+  - arxiv:2612.21580
+  - url:https://arxiv.org/abs/2612.21580
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-7496934cbb72
+    kind: paper
+    url: https://arxiv.org/abs/2612.21580v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.21580
+      source_url: https://huggingface.co/api/papers/2612.21580
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.21580&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.21580&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:31.546607+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 13b6c14e02c0caf2063a2d367857be49846702ee8a466250d4c6907e415550ec
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.24958
+  metadata:
+    title: 'BoRSI: Brain-Oriented Recursive Self-Improvement for Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.24958
+    authors:
+    - Yanjing Yang
+    - Lyuye Zhang
+    - Shi Yan
+    - Wenbo Guo
+    - Bohan Liu
+    - Chenxing Zhong
+    - Yang Liu
+    - He Zhang
+    published_at: '2026-12-15'
+    arxiv_id: '2612.24958'
+    source_version: v1
+  published_at: '2026-12-15'
+  upstream_updated_at: '2026-12-15T17:38:39Z'
+  content_hash: ab5d3609fcbcf60cb55c146f25ef1af3dcb5585b936eb2684cef4ca37a8cdcf1
+  identity_keys:
+  - arxiv:2612.24958
+  - url:https://arxiv.org/abs/2612.24958
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-8182ebdd58ea
+    kind: paper
+    url: https://arxiv.org/abs/2612.24958v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.24958
+      source_url: https://huggingface.co/api/papers/2612.24958
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.24958&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.24958&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:27.316730+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: d4cd9fda63ee1611f4a3052977a1bea5ce43754d0c90076882a1cb12fe012c2f
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.25069
+  metadata:
+    title: 'AnchorOpt: Structured Runtime Optimization in Agent Harnesses'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.25069
+    authors:
+    - Wei Sun
+    - Tenzin Gyaltsen
+    - Ruofeng Liu
+    - Linh Tran
+    published_at: '2026-12-15'
+    arxiv_id: '2612.25069'
+    source_version: v1
+  published_at: '2026-12-15'
+  upstream_updated_at: '2026-12-15T18:36:47Z'
+  content_hash: 3a64703b8d66abd25a53718812fd7b58b39138dad7d1de894eb345e36631ccb7
+  identity_keys:
+  - arxiv:2612.25069
+  - url:https://arxiv.org/abs/2612.25069
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-ba855d7b173a
+    kind: paper
+    url: https://arxiv.org/abs/2612.25069v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.25069
+      source_url: https://huggingface.co/api/papers/2612.25069
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.25069&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.25069&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:22.994339+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 5ddbf2203fcbd0b85cd1b10d9eebadaa052df74340ee489a2b4c78f86dc74e0c
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.25039
+  metadata:
+    title: 'Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage
+      Audit for Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.25039
+    authors:
+    - Andrew Ryan
+    published_at: '2026-12-15'
+    arxiv_id: '2612.25039'
+    source_version: v1
+  published_at: '2026-12-15'
+  upstream_updated_at: '2026-12-15T18:20:59Z'
+  content_hash: 3d3e63b2371000f6ded2d24310f59a00d651c86ec80a7b8e299c12f08dd4fa9a
+  identity_keys:
+  - arxiv:2612.25039
+  - url:https://arxiv.org/abs/2612.25039
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-fda296c4f256
+    kind: paper
+    url: https://arxiv.org/abs/2612.25039v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.25039
+      source_url: https://huggingface.co/api/papers/2612.25039
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.25039&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.25039&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:25.041964+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 1222ad6b49590c085498328cf8693dbb4de5aee76d68fddcb34380b81c66b4f7
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.25673
+  metadata:
+    title: 'My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference
+      in Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.25673
+    authors:
+    - Ali Rahbar
+    published_at: '2026-12-16'
+    arxiv_id: '2612.25673'
+    source_version: v1
+  published_at: '2026-12-16'
+  upstream_updated_at: '2026-12-16T00:20:32Z'
+  content_hash: dbfa785713ebbea00d5cdf5930202e195d230438126dc78afa1251d463b2487e
+  identity_keys:
+  - arxiv:2612.25673
+  - url:https://arxiv.org/abs/2612.25673
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-400f4f8be7ac
+    kind: paper
+    url: https://arxiv.org/abs/2612.25673v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.25673
+      source_url: https://huggingface.co/api/papers/2612.25673
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.25673&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.25673&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:20.636961+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 2f30213378538227abb613463a8d3456e01273f073323290a617dfbfca808c19
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 1
+      reported_hits: 1
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.28144
+  metadata:
+    title: 'Losing Track of Sources: Measuring and Preventing Revocation Errors in
+      Agent Memory Systems'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.28144
+    authors:
+    - Takumi Otsuka
+    - Kentaroh Toyoda
+    - Alex Leung
+    - Bhuvaneswari U
+    published_at: '2026-12-17'
+    arxiv_id: '2612.28144'
+    source_version: v1
+  published_at: '2026-12-17'
+  upstream_updated_at: '2026-12-17T08:10:49Z'
+  content_hash: 6178bf7369d81984449311a08d32b330999d5c2ed3dd923011d1cf09cb7076f2
+  identity_keys:
+  - arxiv:2612.28144
+  - url:https://arxiv.org/abs/2612.28144
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-c950ff736fb2
+    kind: paper
+    url: https://arxiv.org/abs/2612.28144v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.28144
+      source_url: https://huggingface.co/api/papers/2612.28144
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.28144&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.28144&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:14.760863+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 899bcab38f13e803861655ce23e98b9b1030cc3834856ad9e5a0a9d6c860547c
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.30095
+  metadata:
+    title: 'IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.30095
+    authors:
+    - Yilin Zhang
+    - Chunyu Wei
+    - Yueguo Chen
+    published_at: '2026-12-18'
+    arxiv_id: '2612.30095'
+    source_version: v1
+  published_at: '2026-12-18'
+  upstream_updated_at: '2026-12-18T05:49:39Z'
+  content_hash: 20961e69ac54869cdf0c2f237d735990997ae3366efee2f56bdc7937490fdebb
+  identity_keys:
+  - arxiv:2612.30095
+  - url:https://arxiv.org/abs/2612.30095
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-0ac2fdc66706
+    kind: paper
+    url: https://arxiv.org/abs/2612.30095v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.30095
+      source_url: https://huggingface.co/api/papers/2612.30095
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.30095&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.30095&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:09.166179+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 4ec39c4e6e4dcb093281ca43d7c7f748b5c1c5fc467bede2d4e31acde4d67da2
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity
+- adapter: arxiv
+  source_id: arxiv
+  kind: paper
+  url: https://arxiv.org/abs/2612.30388
+  metadata:
+    title: 'SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.30388
+    authors:
+    - Zhanbo Wang
+    - Kai Lv
+    - Jiangyun Zhu
+    - Chengguang Xu
+    - Feng Jin
+    - Mingyu Li
+    published_at: '2026-12-18'
+    arxiv_id: '2612.30388'
+    source_version: v1
+  published_at: '2026-12-18'
+  upstream_updated_at: '2026-12-18T09:34:55Z'
+  content_hash: 49d3e2b8ef839e022ae9da7056da13fac7679d4e5e1a0575980253ec6cd5bf29
+  identity_keys:
+  - arxiv:2612.30388
+  - url:https://arxiv.org/abs/2612.30388
+  discovery_event: published
+  coverage: abstract_only
+  source:
+    adapter: arxiv
+    id: arxiv-d165fbd9b297
+    kind: paper
+    url: https://arxiv.org/abs/2612.30388v1
+    evidence_max_chars: 200000
+    reading:
+      mode: full_text_required
+    archive: true
+  attention:
+    status: partial
+    community_attention_score: 0.0
+    observed_at: '2026-12-21T07:12:01.137933+00:00'
+    scope: Observed Hugging Face paper votes/comments and matching Hacker News stories
+      only; not research quality or whole-web popularity.
+    formula: log1p(hf_upvotes) + log1p(hn_points) + 0.5*log1p(hf_comments) + 0.5*log1p(hn_comments);
+      missing metrics omitted
+    providers:
+    - provider: huggingface
+      request_url: https://huggingface.co/api/papers/2612.30388
+      source_url: https://huggingface.co/api/papers/2612.30388
+      observed_at: '2026-12-21T07:12:01.137933+00:00'
+      status: unknown
+      metrics: {}
+      response_sha256: null
+      reason: provider_fetch_or_schema_failed
+      error_type: SourceError
+    - provider: hackernews
+      request_url: https://hn.algolia.com/api/v1/search?query=2612.30388&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      source_url: https://hn.algolia.com/api/v1/search?query=2612.30388&restrictSearchableAttributes=url&tags=story&hitsPerPage=10&numericFilters=created_at_i%3E%3D1792652182%2Ccreated_at_i%3C1797836182
+      observed_at: '2026-12-21T07:12:04.741886+00:00'
+      status: no_matching_story
+      metrics:
+        points: 0
+        comments: 0
+        matching_stories: 0
+      response_sha256: 314e5a857df19b4bd5e291e502d56cfa88980d6ff1be5ab64c13748eb2b1f948
+      digest_scope: response_body
+      stories: []
+      search_complete: false
+      inspected_hits: 0
+      reported_hits: 0
+      limitation: At most 10 search hits; only exact original identities and in-window
+        stories count. No matching story is not zero global attention.
+    score_is_observed_lower_bound: true
+  attention_fallback_reason: attention_below_minimum
+  reason: cycle_capacity

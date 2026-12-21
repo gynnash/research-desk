@@ -1,0 +1,7555 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: arxiv
+  id: arxiv-5b1155d17503
+  kind: paper
+  url: https://arxiv.org/abs/2611.18150v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+candidate:
+  key: arxiv-5b1155d17503
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: Who Should Be on the Panel? Task-Conditioned Persona Selection for LLM
+      Trading Agents
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.18150
+    authors:
+    - Yang, Boming
+    - Wang, Yuquan
+    - Guo, Jiaxian
+    - Iwasawa, Yusuke
+    - Matsuo, Yutaka
+    published_at: '2026-11-13'
+    arxiv_id: '2611.18150'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2611.18150
+    source_version: v1
+    content_hash: 84ae6a2dde9b5a66ff9e57dd0d3518f2db2f7c269d9f04ddb0b296245f4cce64
+    evidence_sha256: 778f7fb634c6ce0559f322fb50a8b5f1b912080ab83337180bebdde3647b8439
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2611.18150v1; chars 1-183
+      text_sha256: 99f33b7a9e3e14a03013d85d8d7604f558c4becfb40ae3deb0c5441e5c97ebcd
+      quote: 'Boming Yang* Yuquan Wang* Jiaxian Guo Yusuke Iwasawa Yutaka Matsuo Affiliation:
+        Graduate School of Engineering, The University of Tokyo Email: boming.yang@weblab.t.u-tokyo.ac.jp'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2611.18150v1#abstract1; chars 1-1019
+      text_sha256: baa73b7dfd9bec3282d319f490d2d601997f8b5f834bd7e0f199e7c2838d8ee0
+      quote: Multi-agent LLM systems are
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/html/2611.18150v1#abstract1; chars 1020-1852
+      text_sha256: a6c034a72969135be0af46724c11e4f12fa1b6b5d758a4485d694f243dfb014a
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2611.18150v1#S1; chars 1-1362
+      text_sha256: 70c29aa76c4305e586253ea64f4fe21d8a78e0bc4c2a68a81b7f4c709a624020
+      quote: ''
+    - id: A5
+      section_id: S3
+      location: https://arxiv.org/html/2611.18150v1#S1; chars 1363-2695
+      text_sha256: 0d027ab30b6f2d2f26f60cccb52faa2587172bfbd5c56bee4745692caff9daa7
+      quote: ''
+    - id: A6
+      section_id: S3
+      location: https://arxiv.org/html/2611.18150v1#S1; chars 2696-4069
+      text_sha256: e941e81cb5ce19a99defc36f824e073d880253e0acdcd0a5c8080e8de2595ce2
+      quote: ''
+    - id: A7
+      section_id: S3
+      location: https://arxiv.org/html/2611.18150v1#S1; chars 4070-5390
+      text_sha256: 1c34b8d3d92f2f03f141925ecd1a2a95e8df5cee70b1cd40f973ae2707fafa76
+      quote: ''
+    - id: A8
+      section_id: S3
+      location: https://arxiv.org/html/2611.18150v1#S1; chars 5391-5668
+      text_sha256: 30823fab65b004357b198a5f55bdba4cd9c5438544123440db95c19e7ea53eb2
+      quote: ''
+    - id: A9
+      section_id: S4
+      location: https://arxiv.org/html/2611.18150v1#S2.SS1; chars 1-1257
+      text_sha256: 2f432e150577d34fc7abf54593f9da7157edb80be9f3f58255b034cee2c9fe1a
+      quote: ''
+    - id: A10
+      section_id: S4
+      location: https://arxiv.org/html/2611.18150v1#S2.SS1; chars 1258-1772
+      text_sha256: c638573173641125eda610b8cd6e62d9095e9d8b0f1832f11bf055e276d28c28
+      quote: ''
+    - id: A11
+      section_id: S5
+      location: https://arxiv.org/html/2611.18150v1#S2.SS2; chars 1-1300
+      text_sha256: cdeef30b06fc746a34fb5ff4cfe40d0770ad790dbaba31420abc21d51c501c17
+      quote: ''
+    - id: A12
+      section_id: S5
+      location: https://arxiv.org/html/2611.18150v1#S2.SS2; chars 1301-1987
+      text_sha256: 0f7bfd7333c4fabb5460407cedc8242562def10d99a4388b47742055e004347c
+      quote: ''
+    - id: A13
+      section_id: S6
+      location: https://arxiv.org/html/2611.18150v1#S3; chars 1-1361
+      text_sha256: 37ba9cab33d3d07ab211b67be3faadf53f3740f3689f4a8796b344e3c5e77b3b
+      quote: ''
+    - id: A14
+      section_id: S6
+      location: https://arxiv.org/html/2611.18150v1#S3; chars 1362-1784
+      text_sha256: 2c444339c399eff2d24ecf606c8f23f7242c8f115f7345559e0eaf40ff2da9ff
+      quote: ''
+    - id: A15
+      section_id: S7
+      location: https://arxiv.org/html/2611.18150v1#S3.SS1; chars 1-532
+      text_sha256: cd5f444a8377216cc25995c26f2258dc7dcfc979fbe38ee2278cf0961e0387ee
+      quote: ''
+    - id: A16
+      section_id: S8
+      location: https://arxiv.org/html/2611.18150v1#S3.SS2; chars 1-1081
+      text_sha256: fa40782ce96c24d4888304c38bc4471a5989d757bb09d4e93d3fcbe016820df2
+      quote: ''
+    - id: A17
+      section_id: S9
+      location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px1; chars 1-653
+      text_sha256: 6a147346f21fefc7ee702a766d34ca01d133eae55d4f20835403b766ca29078f
+      quote: ''
+    - id: A18
+      section_id: S10
+      location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px2; chars 1-420
+      text_sha256: 18ba4efc97211124a412f3dd20d9cc1aa179cbf70cebb441acd6f96500794061
+      quote: ''
+    - id: A19
+      section_id: S11
+      location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px3; chars 1-820
+      text_sha256: 7e6b31e20eafd132622fb3d315a23217e09b57ce02cd089f414cdeeb789cf39a
+      quote: ''
+    - id: A20
+      section_id: S12
+      location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px4; chars 1-314
+      text_sha256: 9f9e93f49185b46b7070c2b03394d4659358d92c9888affd94f5763e1572aee1
+      quote: ''
+    - id: A21
+      section_id: S13
+      location: https://arxiv.org/html/2611.18150v1#S4; chars 1-422
+      text_sha256: cbdbf1a0019f0cd93eca98ca8e7221a8cc6fa9c259ceb4d9cef6b3b78c746c15
+      quote: ''
+    - id: A22
+      section_id: S14
+      location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px1; chars 1-875
+      text_sha256: 4d0399757a14060c10a644851ce5a00224c1265dc529b24d9e1c344448cbbedd
+      quote: ''
+    - id: A23
+      section_id: S15
+      location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px2; chars 1-358
+      text_sha256: 987716d0baacbeb4e10949c7c045486af3cd764b42ad2bd445baad060414ff1e
+      quote: ''
+    - id: A24
+      section_id: S16
+      location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px3; chars 1-793
+      text_sha256: 818fe7388481f64ec3c2144605a24083698ee3b44c1f3c7b5613c3d9f483a70d
+      quote: ''
+    - id: A25
+      section_id: S17
+      location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px4; chars 1-253
+      text_sha256: 8bf3ba1edf12eb20367dc6e6869fe3c2f2ef2843f9df7aab5d0593ef54b3f51b
+      quote: ''
+    - id: A26
+      section_id: S18
+      location: https://arxiv.org/html/2611.18150v1#S4.SS2; chars 1-1398
+      text_sha256: 7f0ef9b2882f4bd22c56cfd4d4a2234b78a159ae6cec412ba3847ca4d1bf8838
+      quote: ''
+    - id: A27
+      section_id: S18
+      location: https://arxiv.org/html/2611.18150v1#S4.SS2; chars 1399-2798
+      text_sha256: beb4e133e53dbef66b67d0158f50f4bb6bbef231a98d1110e62aa14e807dc55b
+      quote: ''
+    - id: A28
+      section_id: S18
+      location: https://arxiv.org/html/2611.18150v1#S4.SS2; chars 2799-4060
+      text_sha256: d288e91300701a03dc778f43975fee457da60e94b67dea11bde34469e9bfb069
+      quote: ''
+    - id: A29
+      section_id: S18
+      location: https://arxiv.org/html/2611.18150v1#S4.SS2; chars 4061-5078
+      text_sha256: 8afe3d9da226379a0dc14d56d0ce5a67cf59f0407f88c1ef18895f75343e89a4
+      quote: ''
+    - id: A30
+      section_id: S18
+      location: https://arxiv.org/html/2611.18150v1#S4.SS2; chars 5079-5823
+      text_sha256: 38766cfe8a01c4eac1ddeb66a827dd3d4e9007080d9e95d6005096a9215e46cc
+      quote: ''
+    - id: A31
+      section_id: S19
+      location: https://arxiv.org/html/2611.18150v1#S4.SS3; chars 1-1360
+      text_sha256: 23a6cffacf2dd4562535d90e46a1582c9ec0878d57863141f2b07b640632c98e
+      quote: ''
+    - id: A32
+      section_id: S19
+      location: https://arxiv.org/html/2611.18150v1#S4.SS3; chars 1361-1802
+      text_sha256: feba6a1a3937452ace8181c20480bb60b1b36370b01ee62080651e593255e56e
+      quote: ''
+    - id: A33
+      section_id: S20
+      location: https://arxiv.org/html/2611.18150v1#S4.SS4; chars 1-1315
+      text_sha256: 7ccaa3840f646b415a9e238d94962e17457d33f765f674f331d55a0cf3fcb75e
+      quote: ''
+    - id: A34
+      section_id: S20
+      location: https://arxiv.org/html/2611.18150v1#S4.SS4; chars 1316-2198
+      text_sha256: 15e79251898ea3a6d6ed5c01daff94262d2e7821d4011725bede84dd08025714
+      quote: ''
+    - id: A35
+      section_id: S21
+      location: https://arxiv.org/html/2611.18150v1#S4.SS5; chars 1-1103
+      text_sha256: 81a3ea60eb80ed862ac46ddae200cf5af8a758a516b9cfdc65a55c514cc8ad66
+      quote: ''
+    - id: A36
+      section_id: S21
+      location: https://arxiv.org/html/2611.18150v1#S4.SS5; chars 1104-1454
+      text_sha256: b71ab011e49560839bb9e54a379bef5cb9767ef8be3c8eb763725e52b1cb478e
+      quote: ''
+    - id: A37
+      section_id: S22
+      location: https://arxiv.org/html/2611.18150v1#S5; chars 1-1187
+      text_sha256: 4839a7f4e4efe7d10336bd530d6cd0f2690b614f653cf8f310bd129d8512ca48
+      quote: ''
+    - id: A38
+      section_id: S23
+      location: https://arxiv.org/html/2611.18150v1#Sx1; chars 1-736
+      text_sha256: 4a12ba2669fa397ceadf7438abdae1ebaf82974a483e659ad95ca6aeddac22cf
+      quote: ''
+    - id: A39
+      section_id: S24
+      location: https://arxiv.org/html/2611.18150v1#Sx2; chars 1-655
+      text_sha256: 7fb36ac0f60bd820c6dcea3068811b2848f09033c05d18f162aba98db08e4441
+      quote: ''
+    abstract_content_hash: 77793ba264432045267e5c80ab17dfb463e8265bda48e74a973430151f9bd9b0
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2611.18150v1
+    sections:
+    - id: S1
+      title: Who Should Be on the Panel? Task-Conditioned Persona Selection for LLM
+        Trading Agents
+      location: https://arxiv.org/html/2611.18150v1
+      total_chars: 183
+      selected_chars: 183
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2611.18150v1#abstract1
+      total_chars: 1852
+      selected_chars: 1852
+    - id: S3
+      title: 1 Introduction
+      location: https://arxiv.org/html/2611.18150v1#S1
+      total_chars: 5668
+      selected_chars: 5668
+    - id: S4
+      title: 2.1 LLM Agents for Financial Trading
+      location: https://arxiv.org/html/2611.18150v1#S2.SS1
+      total_chars: 1772
+      selected_chars: 1772
+    - id: S5
+      title: 2.2 Composition and Coordination in Multi-Agent LLM Systems
+      location: https://arxiv.org/html/2611.18150v1#S2.SS2
+      total_chars: 1987
+      selected_chars: 1987
+    - id: S6
+      title: 3 FinPanel
+      location: https://arxiv.org/html/2611.18150v1#S3
+      total_chars: 1784
+      selected_chars: 1784
+    - id: S7
+      title: 3.1 Preliminaries
+      location: https://arxiv.org/html/2611.18150v1#S3.SS1
+      total_chars: 532
+      selected_chars: 532
+    - id: S8
+      title: 3.2 Overview
+      location: https://arxiv.org/html/2611.18150v1#S3.SS2
+      total_chars: 1081
+      selected_chars: 1081
+    - id: S9
+      title: Recruiter.
+      location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px1
+      total_chars: 653
+      selected_chars: 653
+    - id: S10
+      title: Traders.
+      location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px2
+      total_chars: 420
+      selected_chars: 420
+    - id: S11
+      title: Distiller.
+      location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px3
+      total_chars: 820
+      selected_chars: 820
+    - id: S12
+      title: Manager.
+      location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px4
+      total_chars: 314
+      selected_chars: 314
+    - id: S13
+      title: 4 Experiments
+      location: https://arxiv.org/html/2611.18150v1#S4
+      total_chars: 422
+      selected_chars: 422
+    - id: S14
+      title: Benchmark and data.
+      location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px1
+      total_chars: 875
+      selected_chars: 875
+    - id: S15
+      title: Backbone.
+      location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px2
+      total_chars: 358
+      selected_chars: 358
+    - id: S16
+      title: Baselines.
+      location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px3
+      total_chars: 793
+      selected_chars: 793
+    - id: S17
+      title: Evaluation metrics.
+      location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px4
+      total_chars: 253
+      selected_chars: 253
+    - id: S18
+      title: 4.2 Overall Performance Comparison (RQ1)
+      location: https://arxiv.org/html/2611.18150v1#S4.SS2
+      total_chars: 5823
+      selected_chars: 5823
+    - id: S19
+      title: 4.3 Effect of Persona Selection (RQ2)
+      location: https://arxiv.org/html/2611.18150v1#S4.SS3
+      total_chars: 1802
+      selected_chars: 1802
+    - id: S20
+      title: 4.4 Effect of the Track Record and Warm-up (RQ3)
+      location: https://arxiv.org/html/2611.18150v1#S4.SS4
+      total_chars: 2198
+      selected_chars: 2198
+    - id: S21
+      title: 4.5 Effect of Panel Size and Aggregation (RQ4)
+      location: https://arxiv.org/html/2611.18150v1#S4.SS5
+      total_chars: 1454
+      selected_chars: 1454
+    - id: S22
+      title: 5 Conclusion
+      location: https://arxiv.org/html/2611.18150v1#S5
+      total_chars: 1187
+      selected_chars: 1187
+    - id: S23
+      title: Limitations
+      location: https://arxiv.org/html/2611.18150v1#Sx1
+      total_chars: 736
+      selected_chars: 736
+    - id: S24
+      title: Ethics Statement
+      location: https://arxiv.org/html/2611.18150v1#Sx2
+      total_chars: 655
+      selected_chars: 655
+    total_chars: 33622
+    selected_chars: 33622
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2611.18150
+  - url:https://arxiv.org/abs/2611.18150
+  source_id: paper-d36a726a-3a16-40d6-95c7-085812beeb59
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 84ae6a2dde9b5a66ff9e57dd0d3518f2db2f7c269d9f04ddb0b296245f4cce64
+  metadata_hash: f1b67947a6dd8533bdbd9a96445b06c7666a4dd16ce4c8645c4dc0f65b08ee6c
+  upstream_updated_at: '2026-11-13'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.18150v1
+    status: success
+    reason: extracted
+material: "[S1] Who Should Be on the Panel? Task-Conditioned Persona Selection for\
+  \ LLM Trading Agents (https://arxiv.org/html/2611.18150v1)\nA1: Boming Yang*\n\n\
+  Yuquan Wang*\n\nJiaxian Guo\n\nYusuke Iwasawa\n\nYutaka Matsuo\n\nAffiliation: Graduate\
+  \ School of Engineering, The University of Tokyo\n\nEmail: boming.yang@weblab.t.u-tokyo.ac.jp\n\
+  [S2] Abstract (https://arxiv.org/html/2611.18150v1#abstract1)\nA2: Multi-agent LLM\
+  \ systems are built by fixing a cast of roles and then designing how the cast coordinates.\
+  \ Which agents should make up the group for a given task is left to the designer,\
+  \ and the same cast is reused for every task. Financial trading makes the cost of\
+  \ that choice visible: stocks trade differently, and the trading styles suited to\
+  \ one need not suit another. We study task-conditioned persona selection, composing\
+  \ the group from the characteristics of the task it will face, and instantiate it\
+  \ with FinPanel, an LLM multi-agent trading system in which a recruiter selects\
+  \ a panel of named trader personas for each stock from a direction-blind statistical\
+  \ sketch of how the stock trades, each persona gives an independent daily call in\
+  \ its own style, and a manager commits the trade after reading the panel’s arguments\
+  \ and their desk-kept, hierarchical track records. Because nothing is returned to\
+  \ the traders, the panel stays the panel that was selected, and it can trade a new\
+  \ stock from an empty record.\nA3:  On eight US stocks over the out-of-knowledge\
+  \ year 2025, against three prior LLM trading agents re-implemented in the same framework\
+  \ and against rule-based, predictive and reinforcement-learning baselines, the selected\
+  \ panel is ahead of a fixed panel of the same size and of the prior agents run as\
+  \ their papers prescribe, with a shallower drawdown than buy-and-hold on every stock;\
+  \ it keeps its performance with no warm-up and with no record at all, whereas the\
+  \ memory-augmented agents’ returns swing with their warm-up; and neither more seats\
+  \ nor the manager’s reading of the arguments substitutes for selecting the right\
+  \ ones. Who is in the group is a design decision to be made per task, before how\
+  \ the group coordinates.11\n\n1\n\nOur code is available at\n\nhttps://github.com/tinyrolls/FinPanel.\n\
+  \n11footnotetext: Equal contribution.\n[S3] 1 Introduction (https://arxiv.org/html/2611.18150v1#S1)\n\
+  A4: Autonomous agents built on large language models (LLMs) are increasingly organised\
+  \ as groups: several agents with distinct roles that debate, vote or hand work to\
+  \ one another (Du et al., 2024; Hong et al., 2024; Chen et al., 2024). The design\
+  \ of such a group has two parts, who is in it and how it coordinates, and research\
+  \ has concentrated on the second. A system fixes a cast, a set of analysts, critics\
+  \ or debaters chosen by the designer, and then studies how the cast should talk;\
+  \ which agents should make up the group for the task at hand is seldom a decision\
+  \ the system makes.\n\nFinancial trading is a setting in which that decision has\
+  \ a visible price. A trading decision has to be made every day from prices, technical\
+  \ indicators, news and filings, under uncertainty, and stocks trade differently,\
+  \ so the style that suits one need not suit another (Sharpe, 1992). The industry\
+  \ is organised around this fact: a multi-manager platform runs many portfolio managers\
+  \ who trade independently, each in its own style, and allocates capital among them\
+  \ on the record each has earned (Goldman Sachs Asset Management, 2024). For a stock\
+  \ such as TSLA, a desk would seat a tail-risk trader and a trend follower rather\
+  \ than a value investor, and would judge each by what its calls earned.\n\nRecent\
+  \ LLM agents for single-stock trading leave both parts of the design fixed.\nA5:\
+  \  Memory-augmented single agents such as FinMem (Yu et al., 2025) and FinAgent\
+  \ (Zhang et al., 2024) give one agent a character chosen by the designer and a self-reflective\
+  \ memory of its own trades; role-based multi-agent systems such as TradingAgents\
+  \ (Xiao et al., 2024) and FinCon (Yu et al., 2024) model a trading firm with a fixed\
+  \ cast of analysts, bull and bear researchers, a trader and risk officers. In either\
+  \ case the same cast trades every stock, and no step of the system asks which traders\
+  \ suit this stock. What composition there is does not hold, either: following Reflexion\
+  \ (Shinn et al., 2023), what an agent learns is returned to the agent that learned\
+  \ it, so the agent is reshaped by its history on the stock, has to be warmed up\
+  \ on months or years of that history before its memory holds anything, and starts\
+  \ a new stock from nothing. Neither decision is made for the stock.\n\nTo address\
+  \ these limitations, we propose FinPanel, an LLM multi-agent trading system that\
+  \ composes a panel of traders for each stock the way a desk does. Our starting point\
+  \ is that the name of a well-known trader is a style the backbone already holds:\
+  \ asked to trade as a tail-risk investor or as a trend follower, the model behaves\
+  \ accordingly from the first day, without any history of the stock. FinPanel exploits\
+  \ this through four roles.\nA6:  A recruiter reads a direction-blind statistical\
+  \ sketch of how the stock trades and seats N named real traders suited to it. Each\
+  \ trader reads the same daily information and gives an independent call with an\
+  \ argument, in its own style. A distiller settles each call against the next day’s\
+  \ market and maintains a hierarchical track record of each trader over month, quarter,\
+  \ half-year and year, which is kept for the manager and never returned to the trader,\
+  \ so that each trader keeps the style it was selected for. A manager reads the arguments\
+  \ and the records and commits the portfolio to one action. Because a trader’s call\
+  \ depends neither on the panel nor on any record, the panel stays the panel that\
+  \ was selected, can start on a new stock from an empty record, and can be taken\
+  \ apart and evaluated on the same trader calls.\n\nWe evaluate FinPanel on eight\
+  \ US stocks over the full year 2025 and its first half, a test period after the\
+  \ knowledge cutoff of the backbone we use, against FinMem, FinAgent and TradingAgents\
+  \ re-implemented in the same framework and against rule-based, predictive and reinforcement-learning\
+  \ baselines. Run as their papers prescribe, the three prior systems trail FinPanel,\
+  \ which returns 16.1% on the mean of the eight stocks against 7.9% for the best\
+  \ of them, and FinPanel has a shallower maximum drawdown than buy-and-hold on all\
+  \ eight stocks.\nA7:  The ablations, each paired on identical trader calls, then\
+  \ ask where the gain comes from. A fixed panel of the same six names loses most\
+  \ of it, so it is not from having traders; a panel selected from the ticker alone\
+  \ lands with the fixed panel, so it is from the sketch; eight seats do no better\
+  \ than six and the manager adds only a few points over the majority of the same\
+  \ calls, so neither more members nor a stronger aggregator substitutes for selecting\
+  \ the right ones; and the panel keeps its performance with no warm-up and with no\
+  \ record at all, so it is not from history on the stock, whereas the memory-augmented\
+  \ agents’ returns swing with their warm-up. We call the gain the selection effect.\n\
+  \nOur contributions are summarised as follows:\n\n•\n\nWe frame task-conditioned\
+  \ persona selection, choosing who is in a multi-agent group from a description of\
+  \ the task that contains no outcome, as a design decision in its own right, and\
+  \ instantiate it in financial trading with FinPanel.\n\n•\n\nThrough controlled\
+  \ ablations on identical trader calls, we show that selecting the traders for the\
+  \ stock accounts for the gain over a fixed panel, that neither more seats nor the\
+  \ manager’s aggregation substitutes for it, and that the panel keeps its performance\
+  \ from an empty record on a new stock, or with no record at all.\n\n•\n\n\nA8: We\
+  \ provide a controlled evaluation on a public backtesting benchmark over an out-of-knowledge\
+  \ year, against three prior LLM trading agents re-implemented in our framework and\
+  \ run under both warm-up regimes; the framework, the re-implementations and all\
+  \ prompts are open-sourced.\n[S4] 2.1 LLM Agents for Financial Trading (https://arxiv.org/html/2611.18150v1#S2.SS1)\n\
+  A9: LLM-based trading agents make daily decisions on a single stock from prices,\
+  \ technical indicators, news and filings. One line of work equips a single agent\
+  \ with memory and reflection. FinMem (Yu et al., 2025) layers a memory of market\
+  \ events and the agent’s own reflections under a character whose risk preference\
+  \ is set by the designer; FinAgent (Zhang et al., 2024) adds tool use and a two-level\
+  \ reflection over past trades. These systems follow the Reflexion pattern (Shinn\
+  \ et al., 2023), in which what the agent learns is returned to the agent that learned\
+  \ it, so the memory has to be warmed up on the stock before it holds anything, and\
+  \ the reported results include the warm-up. A second line organises several agents\
+  \ in the roles of a trading firm. TradingAgents (Xiao et al., 2024) assigns analyst,\
+  \ bull and bear researcher, trader and risk-management roles and lets them debate\
+  \ to a decision; FinCon (Yu et al., 2024) coordinates a manager and analysts with\
+  \ verbal reinforcement; QuantAgents (Li et al., 2025) fixes a cast of specialised\
+  \ agents around a simulated desk. In these systems the views are assigned by role,\
+  \ a bull and a bear researcher answer different questions by construction, and the\
+  \ cast is designed once and reused for every stock.\nA10:  FinPanel differs from\
+  \ both lines in who trades: its traders are named real traders selected for the\
+  \ stock, every trader answers the same question in its own style, and the record\
+  \ of each trader is kept for the manager rather than returned to the trader. FINSABER\
+  \ (Li et al., 2026), a backtesting benchmark that re-evaluates LLM trading strategies\
+  \ under strict time ordering and trading costs, finds that their reported advantages\
+  \ shrink on longer windows and wider universes; we evaluate under its protocol (§4.1).\n\
+  [S5] 2.2 Composition and Coordination in Multi-Agent LLM Systems (https://arxiv.org/html/2611.18150v1#S2.SS2)\n\
+  A11: A large body of work studies how a group of LLM agents should be composed and\
+  \ how it should coordinate. On composition, MetaGPT (Hong et al., 2024) encodes\
+  \ roles as standard operating procedures, AgentVerse (Chen et al., 2024) has an\
+  \ LLM write the expert descriptions for each task with the number of experts fixed\
+  \ by hand, DyLAN (Liu et al., 2024) selects agents by an importance score measured\
+  \ inside the task, and AgentInit (Tian et al., 2025) initialises the group for diversity\
+  \ and expertise before it runs. On coordination, assigning a persona in the system\
+  \ prompt does not raise accuracy on tasks with a verifiable answer (Zheng et al.,\
+  \ 2024), sampling more answers and voting improves with scale (Li et al., 2024),\
+  \ and controlled studies of multi-agent debate (Du et al., 2024) find that most\
+  \ of its gain comes from majority aggregation and that debate can suppress a correct\
+  \ minority (Choi et al., 2025); recent work recovers the gain by starting the debate\
+  \ from a more diverse set of answers (Zhu et al., 2026), and finds that agents which\
+  \ share information but decide independently adapt better in changing environments\
+  \ (Wu and Ito, 2025), while samples from one model collapse toward a mode (Zhang\
+  \ et al., 2026) and diversity helps where it changes what is considered (Wang et\
+  \ al., 2024).\nA12:  That an equal-weight combination of forecasts is hard to beat\
+  \ is a long-standing result in forecasting (Clemen, 1989). These studies ask what\
+  \ coordination buys once the group exists, on tasks that have a verifier, where\
+  \ a persona adds little because there is one answer to converge on. Trading has\
+  \ no verifier at decision time and no single right style. We therefore take the\
+  \ composition as the variable: we select named personas from a description of the\
+  \ task that contains no outcome information, hold the selection fixed, let each\
+  \ persona decide independently, and keep each agent’s record away from it, so that\
+  \ a long history on the stock does not press the panel’s styles into one.\n[S6]\
+  \ 3 FinPanel (https://arxiv.org/html/2611.18150v1#S3)\nA13: In a trading firm, a\
+  \ desk does not ask one trader to be right on every stock. A multi-manager platform\
+  \ runs many portfolio managers who trade independently, each in its own style, and\
+  \ allocates capital among them on the record each has earned (Goldman Sachs Asset\
+  \ Management, 2024); a desk staffs each book the same way, a trend follower on one\
+  \ name and a tail-risk trader on another, and keeps a track record of each trader\
+  \ that the head of the desk reads before committing the book. The traders are not\
+  \ asked to become one another: a trend follower who has been wrong for a quarter\
+  \ is still a trend follower, and it is the desk, not the trader, that decides how\
+  \ much that quarter should weigh. FinPanel is built on this organisation. It separates\
+  \ two decisions that existing LLM trading agents fix by design, who trades the stock\
+  \ and who keeps the record of how the trades turned out, and gives each to a role\
+  \ of its own. The second decision is what keeps the panel a panel. A memory returned\
+  \ to the trader, as in the self-reflective agents, reshapes the trader with its\
+  \ own history on the stock; a record kept for the manager is designed to leave each\
+  \ trader judging in the style it was selected for, and to leave to the manager how\
+  \ much weight that judgement has earned. The traders stay traders; the desk does\
+  \ the learning.\n\nFigure 1: Overview of FinPanel.\nA14:  The recruiter reads a\
+  \ direction-blind sketch of the stock and seats N named traders once per run; every\
+  \ day each trader reads the same brief and gives an independent call with an argument;\
+  \ the distiller settles each call against the market and maintains a hierarchical\
+  \ track record per trader; the manager reads the arguments and the records and commits\
+  \ the portfolio. The six names shown are the panel recruited for TSLA.\n[S7] 3.1\
+  \ Preliminaries (https://arxiv.org/html/2611.18150v1#S3.SS1)\nA15: We consider single-stock\
+  \ daily trading, the setting of the LLM trading agents we compare with (Yu et al.,\
+  \ 2025; Zhang et al., 2024; Xiao et al., 2024). On each trading day t the system\
+  \ reads what is known up to that day, prices, technical indicators, news and filings,\
+  \ and commits to one action a_{t}\\in\\mathcal{A}=\\{\\text{BUY},\\text{SELL},\\\
+  text{HOLD}\\} : the portfolio is either fully in the stock or fully in cash, and\
+  \ HOLD keeps it where it is. Execution, trading costs and the starting capital follow\
+  \ the benchmark (Appendix A).\n[S8] 3.2 Overview (https://arxiv.org/html/2611.18150v1#S3.SS2)\n\
+  A16: Figure 1 follows one stock through a run. Before the first trading day, the\
+  \ recruiter reads a sketch s of how the stock has traded and seats a panel P=\\\
+  {p_{1},\\dots,p_{N}\\} of N named real traders whose styles suit it; the panel then\
+  \ stands for the whole run. On each trading day the traders read the same brief\
+  \ b_{t} , prices, indicators, news and filings cut at the decision day, and each\
+  \ trader p_{i} argues the day in its own style and calls a^{i}_{t}\\in\\mathcal{A}\
+  \ with an argument e^{i}_{t} . The manager reads the N arguments together with the\
+  \ track record R^{i}_{t} the desk keeps on each trader and commits the portfolio\
+  \ to one action a_{t} . Once the next day’s open is known, the distiller settles\
+  \ every call against the realised move and updates each trader’s record, which the\
+  \ manager reads the next day. Nothing flows back to the traders: a trader’s call\
+  \ on day t is made under the same prompt as on day one. This is why the panel can\
+  \ start on a new stock with an empty record, and why every other component can be\
+  \ removed and evaluated on the same trader calls (§4).\n[S9] Recruiter. (https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px1)\n\
+  A17: The recruiter decides who trades the stock. Its input is a stock sketch s :\
+  \ direction-blind statistics of how the stock itself trades, unchanged if every\
+  \ return is negated, so the sketch says how the stock moves but not which way it\
+  \ went. From s the recruiter names N real, well-known traders or investors suited\
+  \ to the stock and varied in how they trade. A trader is a name, and the name alone\
+  \ carries the style: the recruiter writes no profile, so that the persona is not\
+  \ locked to a description of our making, and what the backbone already knows of\
+  \ the name is what it trades with. The sketch and the panel recruited for TSLA are\
+  \ given in Appendix D.\n[S10] Traders. (https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px2)\n\
+  A18: Each trader is one independent view of the day. All traders read the same brief,\
+  \ and each argues the day in its own style and calls BUY, SELL or HOLD. A trader\
+  \ sees neither the other traders nor the portfolio nor any record, so its call depends\
+  \ only on the brief and the name it trades under: a trader seated on two panels\
+  \ gives the same call on both, and a trader’s first day on a stock is as informed\
+  \ as its hundredth.\n[S11] Distiller. (https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px3)\n\
+  A19: The distiller keeps the desk’s record of each trader. Once the next day’s market\
+  \ is known, it settles every trader’s call of the previous day against the realised\
+  \ move and writes the outcome into that trader’s hierarchical track record: one\
+  \ bucket per month, quarter, half-year and year on the stock, each coarser bucket\
+  \ distilled from the finer ones into a characterisation of when the trader’s calls\
+  \ tracked the move and when they missed it. Unlike the self-reflection memory of\
+  \ Reflexion and FinMem (Shinn et al., 2023; Yu et al., 2025), the record is written\
+  \ about a trader and read only by the manager; nothing is returned to the trader.\
+  \ The record may therefore start empty: with no warm-up, the first bucket is written\
+  \ after the first settled day, and nothing in the system requires a trading record\
+  \ on the stock.\n[S12] Manager. (https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px4)\n\
+  A20: The manager commits the portfolio. Each day it reads the N arguments with their\
+  \ calls and the track record of each trader, and commits to one action a_{t} . It\
+  \ is asked to weigh the arguments against the records rather than to count the calls;\
+  \ how much this adds over the majority of the calls is measured in §4.5.\n[S13]\
+  \ 4 Experiments (https://arxiv.org/html/2611.18150v1#S4)\nA21: In this section we\
+  \ evaluate FinPanel to answer the following research questions. RQ1: How does a\
+  \ panel selected for the stock perform against prior LLM trading agents and classic\
+  \ baselines? RQ2: Does who is on the panel matter, and does it have to be selected\
+  \ for the stock? RQ3: Does the gain come from the selection or from history on the\
+  \ stock? RQ4: Can more seats or a stronger aggregator substitute for the selection?\n\
+  [S14] Benchmark and data. (https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px1)\n\
+  A22: We build on FINSABER (Li et al., 2026), a public backtesting benchmark for\
+  \ LLM trading strategies that enforces strict time ordering and charges trading\
+  \ costs on every order, and adopt its data, execution rules and cost model, so that\
+  \ every method runs on the same inputs. Its data run to the end of 2025, so we take\
+  \ the most recent full year, 2025, as the test period, after a two-year training\
+  \ and warm-up segment. We evaluate on eight US stocks: TSLA, NFLX, AMZN and MSFT,\
+  \ the stocks of the FinMem and FinAgent papers, and GS, WMT, BA and XOM, one from\
+  \ each of four further sectors. Every method trades the full year, and we report\
+  \ two windows: 2025-H1, the first half, which contains the April 2025 tariff shock\
+  \ and the recovery that followed, and 2025-FY, the full calendar year. Data sources,\
+  \ the stock selection rule and the window definitions are given in Appendix A.\n\
+  [S15] Backbone. (https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px2)\nA23: With\
+  \ 2025 as the test period, we use a backbone whose knowledge cutoff precedes it:\
+  \ gpt-oss-120b (OpenAI, 2025), cutoff June 2024, run at temperature 0. Identical\
+  \ prompts return identical replies in over 99.8% of calls across independent runs\
+  \ (Appendix B), so every result in the paper is reproducible from its inputs. Every\
+  \ LLM method runs on this backbone.\n[S16] Baselines. (https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px3)\n\
+  A24: We compare with four groups of baselines, as in the single-stock agent papers;\
+  \ the first three are FINSABER’s implementations under its training protocol. Market:\
+  \ buy-and-hold. Rule-based: SMA crossover, WMA crossover, Bollinger bands, trend\
+  \ following, ATR band and turn-of-month. Predictor: ARIMA and XGBoost (Chen and\
+  \ Guestrin, 2016) as directional predictors. RL: A2C, PPO, SAC and TD3 (Mnih et\
+  \ al., 2016; Schulman et al., 2017; Haarnoja et al., 2018; Fujimoto et al., 2018).\
+  \ LLM agents: FinMem, FinAgent and TradingAgents, each re-implemented in our framework\
+  \ with the same inputs and cost model; FinMem and FinAgent are run with the two-year\
+  \ warm-up their papers prescribe and, for RQ3, with none. Unless stated otherwise,\
+  \ FinPanel seats N{=}6 traders and starts with the two-year record.\n[S17] Evaluation\
+  \ metrics. (https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px4)\nA25: We report\
+  \ cumulative return (CR, %), the annualised Sharpe (SR) and Sortino (SoR) ratios,\
+  \ and maximum drawdown (MDD, %); CR is the primary metric and MDD the secondary.\
+  \ Every result is reported per stock, with the mean over the eight stocks for summary.\n\
+  [S18] 4.2 Overall Performance Comparison (RQ1) (https://arxiv.org/html/2611.18150v1#S4.SS2)\n\
+  A26: Figure 2: Cumulative return over 2025-FY per stock for FinPanel, the three\
+  \ LLM agents run as their papers prescribe, and buy-and-hold.\n\nFinMem/FinAgent\
+  \ stocks\n\nAdded stocks\n\nMean over the eight stocks\n\nCategory\n\nMethod\n\n\
+  TSLA\n\nNFLX\n\nAMZN\n\nMSFT\n\nGS\n\nWMT\n\nBA\n\nXOM\n\nCR% \\uparrow\n\nSR \\\
+  uparrow\n\nSoR \\uparrow\n\nMDD% \\uparrow\n\nMarket\n\nBuy-and-hold\n\n19.2\n\n\
+  5.0\n\n4.5\n\n16.7\n\n55.8\n\n25.4\n\n27.4\n\n16.2\n\n21.3\n\n0.68\n\n0.96\n\n−28.3\n\
+  \nRule-based\n\nSMA cross\n\n16.1\n\n8.8\n\n−7.5\n\n13.8\n\n34.4\n\n−3.2\n\n1.7\n\
+  \n6.4\n\n8.8\n\n0.34\n\n0.48\n\n−21.0\n\nWMA cross\n\n26.8\n\n−4.5\n\n−9.2\n\n5.0\n\
+  \n41.4\n\n1.3\n\n17.4\n\n−8.6\n\n8.7\n\n0.25\n\n0.39\n\n−18.5\n\nBollinger\n\n5.3\n\
+  \n29.4\n\n9.2\n\n10.2\n\n6.2\n\n4.7\n\n35.9\n\n13.3\n\n14.3\n\n0.63\n\n1.16\n\n\
+  −15.2\n\nTrend following\n\n6.2\n\n6.1\n\n12.4\n\n16.0\n\n47.9\n\n10.1\n\n−9.7\n\
+  \n−28.3\n\n7.6\n\n0.16\n\n0.38\n\n−15.6\n\nATR band\n\n45.0\n\n14.6\n\n8.5\n\n5.1\n\
+  \n10.8\n\n27.3\n\n42.9\n\n23.8\n\n22.3\n\n0.79\n\n1.26\n\n−20.5\n\nTurn of month\n\
+  \n−28.4\n\n−18.2\n\n−16.0\n\n−7.7\n\n−13.6\n\n11.1\n\n−15.7\n\n−20.9\n\n−13.7\n\n\
+  −0.94\n\n−1.03\n\n−24.4\n\nPredictor\n\nARIMA\n\n7.0\n\n−7.8\n\n−4.6\n\n8.8\n\n\
+  49.5\n\n20.6\n\n44.3\n\n−0.1\n\n14.7\n\n0.55\n\n0.85\n\n−22.5\n\nXGBoost\n\n−9.2\n\
+  \n19.5\n\n13.3\n\n12.5\n\n−0.7\n\n21.9\n\n−0.6\n\n22.5\n\n9.9\n\n0.54\n\n1.08\n\n\
+  −18.3\n\nRL\n\nA2C\n\n2.6\n\n−0.1\n\n−1.0\n\n14.7\n\n28.6\n\n8.0\n\n19.4\n\n4.2\n\
+  \n9.6\n\n0.47\n\n0.67\n\n−14.6\n\nPPO\n\n14.3\n\n4.5\n\n15.6\n\n0.0\n\n43.2\n\n\
+  12.5\n\n17.5\n\n7.2\n\n14.3\n\n0.55\n\n0.77\n\n−16.7\n\nSAC\n\n19.2\n\n4.5\n\n4.5\n\
+  \n16.7\n\n55.4\n\n22.7\n\n27.3\n\n16.2\n\n20.8\n\n0.67\n\n0.95\n\n−27.8\n\nTD3\n\
+  \n19.2\n\n4.5\n\n4.5\n\n16.7\n\n55.4\n\n22.7\n\n27.3\n\n16.2\n\n20.8\n\n0.67\n\n\
+  0.95\n\n\nA27: −27.8\n\nLLM agents\n\nFinMem\n\n−0.6\n\n−4.6\n\n−6.4\n\n2.9\n\n\
+  46.6\n\n27.7\n\n−3.9\n\n1.3\n\n7.9\n\n0.15\n\n0.26\n\n−23.2\n\nFinAgent\n\n−35.7\n\
+  \n−14.2\n\n−27.9\n\n6.7\n\n8.1\n\n−4.0\n\n38.2\n\n−12.6\n\n−5.2\n\n−0.28\n\n−0.32\n\
+  \n−25.1\n\nTradingAgents\n\n7.7\n\n−26.7\n\n19.2\n\n−9.8\n\n−1.2\n\n−9.2\n\n22.2\n\
+  \n14.6\n\n2.1\n\n−0.05\n\n0.02\n\n−17.3\n\nOurs\n\nFinPanel\n\n14.5\n\n16.1\n\n\
+  5.3\n\n4.9\n\n37.2\n\n25.0\n\n12.5\n\n13.3\n\n16.1\n\n0.60\n\n0.82\n\n−20.7\n\n\
+  Table 1: Performance comparison on 2025-FY. Cumulative return (%) per stock and\
+  \ the mean CR, Sharpe ratio, Sortino ratio and maximum drawdown over the eight stocks\
+  \ (MDD: higher is shallower). Every method is in its published configuration, and\
+  \ Table 4 reports the LLM agents without their warm-up; all LLM methods run on gpt-oss-120b\
+  \ with the same inputs and costs. Among the LLM methods, the best per column is\
+  \ in bold and the second best underlined; the FinPanel row is shaded.\n\nFinMem/FinAgent\
+  \ stocks\n\nAdded stocks\n\nMean over the eight stocks\n\nCategory\n\nMethod\n\n\
+  TSLA\n\nNFLX\n\nAMZN\n\nMSFT\n\nGS\n\nWMT\n\nBA\n\nXOM\n\nCR% \\uparrow\n\nSR \\\
+  uparrow\n\nSoR \\uparrow\n\nMDD% \\uparrow\n\nMarket\n\nBuy-and-hold\n\n−15.2\n\n\
+  48.5\n\n0.4\n\n18.3\n\n20.2\n\n8.5\n\n25.1\n\n3.1\n\n13.6\n\n0.85\n\n1.20\n\n−26.9\n\
+  \nRule-based\n\nSMA cross\n\n−10.8\n\n28.9\n\n−0.6\n\n20.9\n\n3.9\n\n−6.8\n\n−0.7\n\
+  \n−1.1\n\n4.2\n\n0.54\n\n1.11\n\n−18.9\n\nWMA cross\n\n15.4\n\n11.3\n\n0.4\n\n4.7\n\
+  \n15.4\n\n−1.3\n\n10.5\n\n−13.0\n\n5.4\n\n0.38\n\n0.53\n\n−16.7\n\nBollinger\n\n\
+  −4.0\n\n36.5\n\n1.6\n\n11.8\n\n4.7\n\n4.7\n\n33.6\n\n13.3\n\n12.8\n\n1.07\n\n2.48\n\
+  \n−13.4\n\nTrend following\n\n3.3\n\n22.5\n\nA28: \n14.1\n\n19.2\n\n29.3\n\n8.4\n\
+  \n−4.0\n\n−16.6\n\n9.5\n\n0.90\n\n1.58\n\n−11.1\n\nATR band\n\n6.0\n\n23.5\n\n−2.3\n\
+  \n8.4\n\n1.0\n\n6.5\n\n29.1\n\n12.5\n\n10.6\n\n0.74\n\n1.25\n\n−20.2\n\nTurn of\
+  \ month\n\n−38.1\n\n−10.8\n\n−18.9\n\n−3.0\n\n−18.6\n\n−4.5\n\n−26.2\n\n−18.1\n\n\
+  −17.3\n\n−1.85\n\n−1.95\n\n−23.4\n\nPredictor\n\nARIMA\n\n−19.2\n\n8.1\n\n−7.2\n\
+  \n−0.3\n\n22.3\n\n3.6\n\n46.5\n\n−7.1\n\n5.8\n\n0.43\n\n0.91\n\n−20.6\n\nXGBoost\n\
+  \n−18.7\n\n19.5\n\n−14.1\n\n2.0\n\n−3.1\n\n21.9\n\n11.2\n\n11.6\n\n3.8\n\n0.46\n\
+  \n1.09\n\n−18.3\n\nRL\n\nA2C\n\n−12.9\n\n21.0\n\n−2.9\n\n15.6\n\n9.4\n\n−0.0\n\n\
+  18.2\n\n−1.9\n\n5.8\n\n0.68\n\n1.09\n\n−12.8\n\nPPO\n\n−9.0\n\n27.3\n\n7.4\n\n5.6\n\
+  \n15.7\n\n3.5\n\n16.0\n\n0.1\n\n8.3\n\n0.71\n\n0.98\n\n−17.3\n\nSAC\n\n−15.2\n\n\
+  43.2\n\n0.4\n\n18.3\n\n20.1\n\n7.6\n\n25.0\n\n3.1\n\n12.8\n\n0.85\n\n1.20\n\n−26.4\n\
+  \nTD3\n\n−15.2\n\n43.2\n\n0.4\n\n18.3\n\n20.1\n\n7.6\n\n25.0\n\n3.1\n\n12.8\n\n\
+  0.85\n\n1.20\n\n−26.4\n\nLLM agents\n\nFinMem\n\n−33.1\n\n30.6\n\n−6.1\n\n5.5\n\n\
+  19.3\n\n12.1\n\n0.0\n\n−12.7\n\n1.9\n\n0.15\n\n0.22\n\n−21.6\n\nFinAgent\n\n−27.0\n\
+  \n21.2\n\n−24.9\n\n13.9\n\n−2.8\n\n0.4\n\n38.3\n\n−13.8\n\n0.7\n\n−0.02\n\n0.13\n\
+  \n−21.3\n\nTradingAgents\n\n−11.1\n\n−0.8\n\n11.8\n\n−8.5\n\n−7.8\n\n−10.2\n\n11.7\n\
+  \n4.1\n\n−1.3\n\n−0.22\n\n−0.23\n\n−15.3\n\nOurs\n\nFinPanel\n\n5.5\n\n52.8\n\n\
+  −0.1\n\n10.2\n\n5.4\n\n8.0\n\n10.8\n\n1.1\n\n11.7\n\n0.86\n\n1.34\n\n−18.2\n\nTable\
+  \ 2: Performance comparison on 2025-H1 (the April 2025 tariff shock and the recovery\
+  \ that followed); columns as in Table 1, with the Sharpe and Sortino ratios annualised\
+  \ from the half-year.\n\n\nA29: Figure 2 shows the cumulative return paths of FinPanel,\
+  \ the three prior LLM agents and buy-and-hold over 2025-FY, and Tables 1 and 2 compare\
+  \ FinPanel with all baselines on 2025-FY and on 2025-H1. We have the following observations.\
+  \ 1) FinPanel outperforms the three prior LLM agents. It returns 16.1% on the mean\
+  \ of the eight stocks over 2025-FY against 7.9% for the best of them run as their\
+  \ papers prescribe, and is ahead of each of them on most stocks and on the mean\
+  \ Sharpe and Sortino ratios; the picture on 2025-H1 is the same. On the four stocks\
+  \ the prior agents were built on, all three end 2025-FY with a loss on the mean\
+  \ of these four, while FinPanel returns 10.2%, about a point behind buy-and-hold\
+  \ at a shallower drawdown on each, and in the stress window it is ahead of buy-and-hold\
+  \ on their mean. 2) Against buy-and-hold, FinPanel’s advantage is the drawdown,\
+  \ not the return. Its drawdown is shallower on every one of the eight stocks, on\
+  \ both windows (Appendix C.4), as the April paths in Figure 2 show.\nA30:  In return,\
+  \ no LLM method, FinPanel included, beats buy-and-hold over 2025-FY, and two technical\
+  \ rules do better than FinPanel on risk-adjusted return, in line with the benchmark’s\
+  \ finding that simple rules are hard for LLM strategies to beat (Li et al., 2026):\
+  \ in a year in which all eight stocks rose, every day spent in cash gives up part\
+  \ of the rise, and buy-and-hold gives up none. 3) The advantage over the prior agents\
+  \ is built in the stress window. The gap to the best of them is wider on 2025-H1\
+  \ than on 2025-FY, and the TSLA panel of Figure 2 shows how: the panel selected\
+  \ for TSLA, a tail-risk trader among its seats, steps aside in the February–April\
+  \ decline and re-enters in the recovery, while FinMem and FinAgent ride the decline.\n\
+  [S19] 4.3 Effect of Persona Selection (RQ2) (https://arxiv.org/html/2611.18150v1#S4.SS3)\n\
+  A31: 2025-H1\n\n2025-FY\n\nPanel\n\nCR \\uparrow\n\nSR \\uparrow\n\nMDD \\uparrow\n\
+  \nCR \\uparrow\n\nSR \\uparrow\n\nMDD \\uparrow\n\nFinPanel\n\n11.7\n\n0.86\n\n\
+  −18.2\n\n16.1\n\n0.60\n\n−20.7\n\nw/o selection\n\n2.6\n\n0.13\n\n−22.9\n\n7.2\n\
+  \n0.24\n\n−25.1\n\nw/o sketch\n\n4.7\n\n0.24\n\n−21.5\n\n7.9\n\n0.28\n\n−26.1\n\n\
+  Table 3: Effect of persona selection: mean cumulative return (%), Sharpe ratio and\
+  \ maximum drawdown (%) over the eight stocks on 2025-H1 and 2025-FY for the recruited\
+  \ panel (FinPanel), the fixed panel seated on every stock (w/o selection), and the\
+  \ panel recruited from the ticker alone (w/o sketch). Best per column in bold; per-stock\
+  \ values are in Appendix C.1.\n\nTable 3 compares the recruited panel with a fixed\
+  \ panel seated on every stock, the six names the recruiter seated most often across\
+  \ its recruited panels, and with the panel recruited from the ticker alone; a trader\
+  \ seated in more than one of these panels gives the same calls in each (§3.3), so\
+  \ the comparison is paired on the shared calls. We have the following observations.\
+  \ 1) The selection effect accounts for the gain. With the same six seats filled\
+  \ by the fixed panel, the mean return falls by about nine points on both windows\
+  \ and the drawdown deepens, and the recruited panel is ahead on most stocks. The\
+  \ two panels share most of their seats (Appendix D), so the effect is carried by\
+  \ the one or two seats filled differently for a stock.\nA32:  2) The gain comes\
+  \ from the sketch, not from the name of the stock. Given the ticker alone, the recruiter\
+  \ seats a panel that lands with the fixed panel on both windows, and the recruited\
+  \ panel is ahead of it on nearly every stock. 3) The gap is built in the stress\
+  \ window and carried through the calmer second half: the largest per-stock gaps\
+  \ are TSLA and AMZN on 2025-H1, and the gap at the end of 2025-FY is the 2025-H1\
+  \ gap carried through.\n[S20] 4.4 Effect of the Track Record and Warm-up (RQ3) (https://arxiv.org/html/2611.18150v1#S4.SS4)\n\
+  A33: 2025-H1\n\n2025-FY\n\nMethod\n\nCR \\uparrow\n\nSR \\uparrow\n\nMDD \\uparrow\n\
+  \nCR \\uparrow\n\nSR \\uparrow\n\nMDD \\uparrow\n\nFinPanel, 2-y\n\n11.7\n\n0.86\n\
+  \n−18.2\n\n16.1\n\n0.60\n\n−20.7\n\nFinPanel, zero\n\n11.5\n\n0.86\n\n−17.2\n\n\
+  15.6\n\n0.61\n\n−19.5\n\nFinPanel, no record\n\n13.1\n\n0.87\n\n−16.3\n\n16.2\n\n\
+  0.55\n\n−20.1\n\nFinMem, 2-y\n\n1.9\n\n0.15\n\n−21.6\n\n7.9\n\n0.15\n\n−23.2\n\n\
+  FinMem, zero\n\n10.5\n\n0.70\n\n−23.8\n\n18.6\n\n0.60\n\n−25.3\n\nFinAgent, 2-y\n\
+  \n0.7\n\n−0.02\n\n−21.3\n\n−5.2\n\n−0.28\n\n−25.1\n\nFinAgent, zero\n\n−0.2\n\n\
+  −0.06\n\n−20.7\n\n−0.9\n\n−0.03\n\n−25.5\n\nTradingAgents\n\n−1.3\n\n−0.22\n\n−15.3\n\
+  \n2.1\n\n−0.05\n\n−17.3\n\nTable 4: Effect of the warm-up: mean cumulative return\
+  \ (%), Sharpe ratio and maximum drawdown (%) over the eight stocks on 2025-H1 and\
+  \ 2025-FY for each LLM method with the two-year warm-up its paper prescribes (2-y)\
+  \ and with none (zero), and for FinPanel also with the record removed (no record).\
+  \ Best per column in bold and second best underlined; the FinPanel rows are shaded;\
+  \ TradingAgents is memoryless. Per-stock values are in Appendix C.2.\n\nTable 4\
+  \ reports each LLM method with its two-year warm-up and with none, and FinPanel\
+  \ also with no record at all, the manager reading the arguments alone. We have the\
+  \ following observations. 1) The gain is in the selection, not in the history on\
+  \ the stock: the panel keeps its performance without a warm-up, and without the\
+  \ record.\nA34:  The same six traders cast the same calls in every row and only\
+  \ what the manager reads differs; from the two-year record to an empty one the mean\
+  \ return moves by less than half a point, and with no record at all it is no lower.\
+  \ 2) The prior agents depend on their warm-up, and not in the way their papers intend.\
+  \ Without it FinMem’s mean return more than doubles on both windows, and FinAgent\
+  \ moves the same way on 2025-FY. We read this as the memory written on 2023–2024\
+  \ being a liability rather than an asset in a year whose first half carries the\
+  \ tariff shock. 3) Without its warm-up FinMem draws level with the panel in return,\
+  \ by a different route: it holds the stock on far more days and at a deeper drawdown\
+  \ (Appendix C.4), so in a rising year it takes more of buy-and-hold’s return and\
+  \ more of its drawdown; FinAgent and TradingAgents remain behind the panel in both\
+  \ regimes.\n[S21] 4.5 Effect of Panel Size and Aggregation (RQ4) (https://arxiv.org/html/2611.18150v1#S4.SS5)\n\
+  A35: Figure 3: Mean cumulative return and maximum drawdown against panel size N\\\
+  in\\{1,4,6,8\\} on 2025-H1 and 2025-FY, with recruited panels and the two-year record;\
+  \ the light markers are the eight per-stock values. Per-stock values are in Appendix\
+  \ C.3.\n\nFigure 3 varies the panel size, N\\in\\{1,4,6,8\\} , with everything else\
+  \ fixed, the recruiter seating one trader at N{=}1 . We have the following observations.\
+  \ 1) More seats do not substitute for the right ones: six seats are ahead of four\
+  \ and of eight on both windows, with a shallower drawdown than eight on every stock.\
+  \ 2) A single selected trader is a bet on its style. At N{=}1 the recruiter seats\
+  \ its single best fit for each stock; it trails the panel by several points on the\
+  \ mean, has the widest per-stock spread in Figure 3 on 2025-H1, and ends 2025-FY\
+  \ with a loss on three stocks where the panel has none. The trader that would have\
+  \ been best differs across stocks and windows (Appendix C.5), so it could not have\
+  \ been chosen in advance; the panel is a way not to have to. 3) The manager mostly\
+  \ counts, and earns a little by not always counting.\nA36:  Reconstructing on every\
+  \ day the majority vote of the same calls, the manager’s action equals it on most\
+  \ days, and the manager’s book is a few points ahead of the vote’s on both windows\
+  \ (Appendix C.5), a difference carried by TSLA and BA and far smaller than the selection\
+  \ effect, so a stronger aggregator does not substitute for the selection either.\n\
+  [S22] 5 Conclusion (https://arxiv.org/html/2611.18150v1#S5)\nA37: Who is on the\
+  \ panel decides the panel’s return; how long it has been there does not. These are\
+  \ the findings of this paper, obtained with FinPanel, which selects a panel of named\
+  \ trader personas for each stock from a direction-blind sketch and has a manager\
+  \ read their hierarchical track records. On eight US stocks over the out-of-knowledge\
+  \ year 2025, the selected panel returns 16.1% on the mean against 7.9% for the best\
+  \ of three prior LLM trading agents run as their papers prescribe, with a shallower\
+  \ drawdown than buy-and-hold on every stock; a fixed panel of the same size loses\
+  \ most of the gain, more seats and a stronger aggregator add little, and the panel\
+  \ keeps its performance without a warm-up or any record, whereas the memory-augmented\
+  \ agents’ returns swing with theirs. For the design of multi-agent LLM systems,\
+  \ the implication is that who is in the group is a decision to be made per task,\
+  \ before how the group coordinates, and that for a task without a verifier the members\
+  \ can be selected from a description of the task alone. The panel’s advantage lies\
+  \ in the floor rather than the ceiling: in a rising year no LLM method, ours included,\
+  \ beats buy-and-hold in return.\n[S23] Limitations (https://arxiv.org/html/2611.18150v1#Sx1)\n\
+  A38: Our evaluation covers eight US stocks over one calendar year, 2025, which was\
+  \ a rising year for all eight with one stress episode in its first half; results\
+  \ are reported per stock and as means over the eight stocks. All LLM methods run\
+  \ on a single backbone, gpt-oss-120b. The three prior agents are re-implemented\
+  \ on our backbone, inputs and position sizing (Appendix A), so their absolute returns\
+  \ are not those of their papers. Trading is simulated: single-stock, long-only and\
+  \ binary, under the benchmark’s execution and cost model, with the news and filings\
+  \ it supplies. The composition question is studied in one task, single-stock trading.\
+  \ Further stocks, years, backbones, tasks and a second stress window are left to\
+  \ future work.\n[S24] Ethics Statement (https://arxiv.org/html/2611.18150v1#Sx2)\n\
+  A39: The panel members are the names of real, well-known traders and investors,\
+  \ used only as labels for the trading styles the backbone associates with them;\
+  \ the trader prompt addresses the model as the named trader, which is how a style\
+  \ is invoked, and every call, argument and track record attributed to a name in\
+  \ this paper and its artefacts is generated by the model and is not a statement,\
+  \ view or performance of the person named. All data are the public prices, news\
+  \ and filings of the benchmark, and no personal data beyond the public names is\
+  \ used. The system trades a simulated portfolio on historical data; nothing in this\
+  \ paper is investment advice."
+record:
+  kind: paper
+  metadata:
+    title: Who Should Be on the Panel? Task-Conditioned Persona Selection for LLM
+      Trading Agents
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.18150
+    authors:
+    - Yang, Boming
+    - Wang, Yuquan
+    - Guo, Jiaxian
+    - Iwasawa, Yusuke
+    - Matsuo, Yutaka
+    published_at: '2026-11-13'
+    arxiv_id: '2611.18150'
+    source_version: v1
+  body_text: 'Multi-agent LLM systems are built by fixing a cast of roles and then
+    designing how the cast coordinates. Which agents should make up the group for
+    a given task is left to the designer, and the same cast is reused for every task.
+    Financial trading makes the cost of that choice visible: stocks trade differently,
+    and the trading styles suited to one need not suit another. We study task-conditioned
+    persona selection, composing the group from the characteristics of the task it
+    will face, and instantiate it with FinPanel, an LLM multi-agent trading system
+    in which a recruiter selects a panel of named trader personas for each stock from
+    a direction-blind statistical sketch of how the stock trades, each persona gives
+    an independent daily call in its own style, and a manager commits the trade after
+    reading the panel''s arguments and their desk-kept, hierarchical track records.
+    Because nothing is returned to the traders, the panel stays the panel that was
+    selected, and it can trade a new stock from an empty record. On eight US stocks
+    over the out-of-knowledge year 2025, against three prior LLM trading agents re-implemented
+    in the same framework and against rule-based, predictive and reinforcement-learning
+    baselines, the selected panel is ahead of a fixed panel of the same size and of
+    the prior agents run as their papers prescribe, with a shallower drawdown than
+    buy-and-hold on every stock; it keeps its performance with no warm-up and with
+    no record at all, whereas the memory-augmented agents'' returns swing with their
+    warm-up; and neither more seats nor the manager''s reading of the arguments substitutes
+    for selecting the right ones. Who is in the group is a design decision to be made
+    per task, before how the group coordinates.'
+  coverage: abstract_only
+  upstream_updated_at: '2026-11-13'
+  content_hash: 77793ba264432045267e5c80ab17dfb463e8265bda48e74a973430151f9bd9b0
+  discovery_mode: explicit_seed_fallback
+document:
+  sections:
+  - id: S1
+    title: Who Should Be on the Panel? Task-Conditioned Persona Selection for LLM
+      Trading Agents
+    text: 'Boming Yang*
+
+
+      Yuquan Wang*
+
+
+      Jiaxian Guo
+
+
+      Yusuke Iwasawa
+
+
+      Yutaka Matsuo
+
+
+      Affiliation: Graduate School of Engineering, The University of Tokyo
+
+
+      Email: boming.yang@weblab.t.u-tokyo.ac.jp'
+    location: https://arxiv.org/html/2611.18150v1
+  - id: S2
+    title: Abstract
+    text: 'Multi-agent LLM systems are built by fixing a cast of roles and then designing
+      how the cast coordinates. Which agents should make up the group for a given
+      task is left to the designer, and the same cast is reused for every task. Financial
+      trading makes the cost of that choice visible: stocks trade differently, and
+      the trading styles suited to one need not suit another. We study task-conditioned
+      persona selection, composing the group from the characteristics of the task
+      it will face, and instantiate it with FinPanel, an LLM multi-agent trading system
+      in which a recruiter selects a panel of named trader personas for each stock
+      from a direction-blind statistical sketch of how the stock trades, each persona
+      gives an independent daily call in its own style, and a manager commits the
+      trade after reading the panel’s arguments and their desk-kept, hierarchical
+      track records. Because nothing is returned to the traders, the panel stays the
+      panel that was selected, and it can trade a new stock from an empty record.
+      On eight US stocks over the out-of-knowledge year 2025, against three prior
+      LLM trading agents re-implemented in the same framework and against rule-based,
+      predictive and reinforcement-learning baselines, the selected panel is ahead
+      of a fixed panel of the same size and of the prior agents run as their papers
+      prescribe, with a shallower drawdown than buy-and-hold on every stock; it keeps
+      its performance with no warm-up and with no record at all, whereas the memory-augmented
+      agents’ returns swing with their warm-up; and neither more seats nor the manager’s
+      reading of the arguments substitutes for selecting the right ones. Who is in
+      the group is a design decision to be made per task, before how the group coordinates.11
+
+
+      1
+
+
+      Our code is available at
+
+
+      https://github.com/tinyrolls/FinPanel.
+
+
+      11footnotetext: Equal contribution.'
+    location: https://arxiv.org/html/2611.18150v1#abstract1
+  - id: S3
+    title: 1 Introduction
+    text: 'Autonomous agents built on large language models (LLMs) are increasingly
+      organised as groups: several agents with distinct roles that debate, vote or
+      hand work to one another (Du et al., 2024; Hong et al., 2024; Chen et al., 2024).
+      The design of such a group has two parts, who is in it and how it coordinates,
+      and research has concentrated on the second. A system fixes a cast, a set of
+      analysts, critics or debaters chosen by the designer, and then studies how the
+      cast should talk; which agents should make up the group for the task at hand
+      is seldom a decision the system makes.
+
+
+      Financial trading is a setting in which that decision has a visible price. A
+      trading decision has to be made every day from prices, technical indicators,
+      news and filings, under uncertainty, and stocks trade differently, so the style
+      that suits one need not suit another (Sharpe, 1992). The industry is organised
+      around this fact: a multi-manager platform runs many portfolio managers who
+      trade independently, each in its own style, and allocates capital among them
+      on the record each has earned (Goldman Sachs Asset Management, 2024). For a
+      stock such as TSLA, a desk would seat a tail-risk trader and a trend follower
+      rather than a value investor, and would judge each by what its calls earned.
+
+
+      Recent LLM agents for single-stock trading leave both parts of the design fixed.
+      Memory-augmented single agents such as FinMem (Yu et al., 2025) and FinAgent
+      (Zhang et al., 2024) give one agent a character chosen by the designer and a
+      self-reflective memory of its own trades; role-based multi-agent systems such
+      as TradingAgents (Xiao et al., 2024) and FinCon (Yu et al., 2024) model a trading
+      firm with a fixed cast of analysts, bull and bear researchers, a trader and
+      risk officers. In either case the same cast trades every stock, and no step
+      of the system asks which traders suit this stock. What composition there is
+      does not hold, either: following Reflexion (Shinn et al., 2023), what an agent
+      learns is returned to the agent that learned it, so the agent is reshaped by
+      its history on the stock, has to be warmed up on months or years of that history
+      before its memory holds anything, and starts a new stock from nothing. Neither
+      decision is made for the stock.
+
+
+      To address these limitations, we propose FinPanel, an LLM multi-agent trading
+      system that composes a panel of traders for each stock the way a desk does.
+      Our starting point is that the name of a well-known trader is a style the backbone
+      already holds: asked to trade as a tail-risk investor or as a trend follower,
+      the model behaves accordingly from the first day, without any history of the
+      stock. FinPanel exploits this through four roles. A recruiter reads a direction-blind
+      statistical sketch of how the stock trades and seats N named real traders suited
+      to it. Each trader reads the same daily information and gives an independent
+      call with an argument, in its own style. A distiller settles each call against
+      the next day’s market and maintains a hierarchical track record of each trader
+      over month, quarter, half-year and year, which is kept for the manager and never
+      returned to the trader, so that each trader keeps the style it was selected
+      for. A manager reads the arguments and the records and commits the portfolio
+      to one action. Because a trader’s call depends neither on the panel nor on any
+      record, the panel stays the panel that was selected, can start on a new stock
+      from an empty record, and can be taken apart and evaluated on the same trader
+      calls.
+
+
+      We evaluate FinPanel on eight US stocks over the full year 2025 and its first
+      half, a test period after the knowledge cutoff of the backbone we use, against
+      FinMem, FinAgent and TradingAgents re-implemented in the same framework and
+      against rule-based, predictive and reinforcement-learning baselines. Run as
+      their papers prescribe, the three prior systems trail FinPanel, which returns
+      16.1% on the mean of the eight stocks against 7.9% for the best of them, and
+      FinPanel has a shallower maximum drawdown than buy-and-hold on all eight stocks.
+      The ablations, each paired on identical trader calls, then ask where the gain
+      comes from. A fixed panel of the same six names loses most of it, so it is not
+      from having traders; a panel selected from the ticker alone lands with the fixed
+      panel, so it is from the sketch; eight seats do no better than six and the manager
+      adds only a few points over the majority of the same calls, so neither more
+      members nor a stronger aggregator substitutes for selecting the right ones;
+      and the panel keeps its performance with no warm-up and with no record at all,
+      so it is not from history on the stock, whereas the memory-augmented agents’
+      returns swing with their warm-up. We call the gain the selection effect.
+
+
+      Our contributions are summarised as follows:
+
+
+      •
+
+
+      We frame task-conditioned persona selection, choosing who is in a multi-agent
+      group from a description of the task that contains no outcome, as a design decision
+      in its own right, and instantiate it in financial trading with FinPanel.
+
+
+      •
+
+
+      Through controlled ablations on identical trader calls, we show that selecting
+      the traders for the stock accounts for the gain over a fixed panel, that neither
+      more seats nor the manager’s aggregation substitutes for it, and that the panel
+      keeps its performance from an empty record on a new stock, or with no record
+      at all.
+
+
+      •
+
+
+      We provide a controlled evaluation on a public backtesting benchmark over an
+      out-of-knowledge year, against three prior LLM trading agents re-implemented
+      in our framework and run under both warm-up regimes; the framework, the re-implementations
+      and all prompts are open-sourced.'
+    location: https://arxiv.org/html/2611.18150v1#S1
+  - id: S4
+    title: 2.1 LLM Agents for Financial Trading
+    text: 'LLM-based trading agents make daily decisions on a single stock from prices,
+      technical indicators, news and filings. One line of work equips a single agent
+      with memory and reflection. FinMem (Yu et al., 2025) layers a memory of market
+      events and the agent’s own reflections under a character whose risk preference
+      is set by the designer; FinAgent (Zhang et al., 2024) adds tool use and a two-level
+      reflection over past trades. These systems follow the Reflexion pattern (Shinn
+      et al., 2023), in which what the agent learns is returned to the agent that
+      learned it, so the memory has to be warmed up on the stock before it holds anything,
+      and the reported results include the warm-up. A second line organises several
+      agents in the roles of a trading firm. TradingAgents (Xiao et al., 2024) assigns
+      analyst, bull and bear researcher, trader and risk-management roles and lets
+      them debate to a decision; FinCon (Yu et al., 2024) coordinates a manager and
+      analysts with verbal reinforcement; QuantAgents (Li et al., 2025) fixes a cast
+      of specialised agents around a simulated desk. In these systems the views are
+      assigned by role, a bull and a bear researcher answer different questions by
+      construction, and the cast is designed once and reused for every stock. FinPanel
+      differs from both lines in who trades: its traders are named real traders selected
+      for the stock, every trader answers the same question in its own style, and
+      the record of each trader is kept for the manager rather than returned to the
+      trader. FINSABER (Li et al., 2026), a backtesting benchmark that re-evaluates
+      LLM trading strategies under strict time ordering and trading costs, finds that
+      their reported advantages shrink on longer windows and wider universes; we evaluate
+      under its protocol (§4.1).'
+    location: https://arxiv.org/html/2611.18150v1#S2.SS1
+  - id: S5
+    title: 2.2 Composition and Coordination in Multi-Agent LLM Systems
+    text: 'A large body of work studies how a group of LLM agents should be composed
+      and how it should coordinate. On composition, MetaGPT (Hong et al., 2024) encodes
+      roles as standard operating procedures, AgentVerse (Chen et al., 2024) has an
+      LLM write the expert descriptions for each task with the number of experts fixed
+      by hand, DyLAN (Liu et al., 2024) selects agents by an importance score measured
+      inside the task, and AgentInit (Tian et al., 2025) initialises the group for
+      diversity and expertise before it runs. On coordination, assigning a persona
+      in the system prompt does not raise accuracy on tasks with a verifiable answer
+      (Zheng et al., 2024), sampling more answers and voting improves with scale (Li
+      et al., 2024), and controlled studies of multi-agent debate (Du et al., 2024)
+      find that most of its gain comes from majority aggregation and that debate can
+      suppress a correct minority (Choi et al., 2025); recent work recovers the gain
+      by starting the debate from a more diverse set of answers (Zhu et al., 2026),
+      and finds that agents which share information but decide independently adapt
+      better in changing environments (Wu and Ito, 2025), while samples from one model
+      collapse toward a mode (Zhang et al., 2026) and diversity helps where it changes
+      what is considered (Wang et al., 2024). That an equal-weight combination of
+      forecasts is hard to beat is a long-standing result in forecasting (Clemen,
+      1989). These studies ask what coordination buys once the group exists, on tasks
+      that have a verifier, where a persona adds little because there is one answer
+      to converge on. Trading has no verifier at decision time and no single right
+      style. We therefore take the composition as the variable: we select named personas
+      from a description of the task that contains no outcome information, hold the
+      selection fixed, let each persona decide independently, and keep each agent’s
+      record away from it, so that a long history on the stock does not press the
+      panel’s styles into one.'
+    location: https://arxiv.org/html/2611.18150v1#S2.SS2
+  - id: S6
+    title: 3 FinPanel
+    text: 'In a trading firm, a desk does not ask one trader to be right on every
+      stock. A multi-manager platform runs many portfolio managers who trade independently,
+      each in its own style, and allocates capital among them on the record each has
+      earned (Goldman Sachs Asset Management, 2024); a desk staffs each book the same
+      way, a trend follower on one name and a tail-risk trader on another, and keeps
+      a track record of each trader that the head of the desk reads before committing
+      the book. The traders are not asked to become one another: a trend follower
+      who has been wrong for a quarter is still a trend follower, and it is the desk,
+      not the trader, that decides how much that quarter should weigh. FinPanel is
+      built on this organisation. It separates two decisions that existing LLM trading
+      agents fix by design, who trades the stock and who keeps the record of how the
+      trades turned out, and gives each to a role of its own. The second decision
+      is what keeps the panel a panel. A memory returned to the trader, as in the
+      self-reflective agents, reshapes the trader with its own history on the stock;
+      a record kept for the manager is designed to leave each trader judging in the
+      style it was selected for, and to leave to the manager how much weight that
+      judgement has earned. The traders stay traders; the desk does the learning.
+
+
+      Figure 1: Overview of FinPanel. The recruiter reads a direction-blind sketch
+      of the stock and seats N named traders once per run; every day each trader reads
+      the same brief and gives an independent call with an argument; the distiller
+      settles each call against the market and maintains a hierarchical track record
+      per trader; the manager reads the arguments and the records and commits the
+      portfolio. The six names shown are the panel recruited for TSLA.'
+    location: https://arxiv.org/html/2611.18150v1#S3
+  - id: S7
+    title: 3.1 Preliminaries
+    text: 'We consider single-stock daily trading, the setting of the LLM trading
+      agents we compare with (Yu et al., 2025; Zhang et al., 2024; Xiao et al., 2024).
+      On each trading day t the system reads what is known up to that day, prices,
+      technical indicators, news and filings, and commits to one action a_{t}\in\mathcal{A}=\{\text{BUY},\text{SELL},\text{HOLD}\}
+      : the portfolio is either fully in the stock or fully in cash, and HOLD keeps
+      it where it is. Execution, trading costs and the starting capital follow the
+      benchmark (Appendix A).'
+    location: https://arxiv.org/html/2611.18150v1#S3.SS1
+  - id: S8
+    title: 3.2 Overview
+    text: 'Figure 1 follows one stock through a run. Before the first trading day,
+      the recruiter reads a sketch s of how the stock has traded and seats a panel
+      P=\{p_{1},\dots,p_{N}\} of N named real traders whose styles suit it; the panel
+      then stands for the whole run. On each trading day the traders read the same
+      brief b_{t} , prices, indicators, news and filings cut at the decision day,
+      and each trader p_{i} argues the day in its own style and calls a^{i}_{t}\in\mathcal{A}
+      with an argument e^{i}_{t} . The manager reads the N arguments together with
+      the track record R^{i}_{t} the desk keeps on each trader and commits the portfolio
+      to one action a_{t} . Once the next day’s open is known, the distiller settles
+      every call against the realised move and updates each trader’s record, which
+      the manager reads the next day. Nothing flows back to the traders: a trader’s
+      call on day t is made under the same prompt as on day one. This is why the panel
+      can start on a new stock with an empty record, and why every other component
+      can be removed and evaluated on the same trader calls (§4).'
+    location: https://arxiv.org/html/2611.18150v1#S3.SS2
+  - id: S9
+    title: Recruiter.
+    text: 'The recruiter decides who trades the stock. Its input is a stock sketch
+      s : direction-blind statistics of how the stock itself trades, unchanged if
+      every return is negated, so the sketch says how the stock moves but not which
+      way it went. From s the recruiter names N real, well-known traders or investors
+      suited to the stock and varied in how they trade. A trader is a name, and the
+      name alone carries the style: the recruiter writes no profile, so that the persona
+      is not locked to a description of our making, and what the backbone already
+      knows of the name is what it trades with. The sketch and the panel recruited
+      for TSLA are given in Appendix D.'
+    location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px1
+  - id: S10
+    title: Traders.
+    text: 'Each trader is one independent view of the day. All traders read the same
+      brief, and each argues the day in its own style and calls BUY, SELL or HOLD.
+      A trader sees neither the other traders nor the portfolio nor any record, so
+      its call depends only on the brief and the name it trades under: a trader seated
+      on two panels gives the same call on both, and a trader’s first day on a stock
+      is as informed as its hundredth.'
+    location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px2
+  - id: S11
+    title: Distiller.
+    text: 'The distiller keeps the desk’s record of each trader. Once the next day’s
+      market is known, it settles every trader’s call of the previous day against
+      the realised move and writes the outcome into that trader’s hierarchical track
+      record: one bucket per month, quarter, half-year and year on the stock, each
+      coarser bucket distilled from the finer ones into a characterisation of when
+      the trader’s calls tracked the move and when they missed it. Unlike the self-reflection
+      memory of Reflexion and FinMem (Shinn et al., 2023; Yu et al., 2025), the record
+      is written about a trader and read only by the manager; nothing is returned
+      to the trader. The record may therefore start empty: with no warm-up, the first
+      bucket is written after the first settled day, and nothing in the system requires
+      a trading record on the stock.'
+    location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px3
+  - id: S12
+    title: Manager.
+    text: The manager commits the portfolio. Each day it reads the N arguments with
+      their calls and the track record of each trader, and commits to one action a_{t}
+      . It is asked to weigh the arguments against the records rather than to count
+      the calls; how much this adds over the majority of the calls is measured in
+      §4.5.
+    location: https://arxiv.org/html/2611.18150v1#S3.SS3.SSS0.Px4
+  - id: S13
+    title: 4 Experiments
+    text: 'In this section we evaluate FinPanel to answer the following research questions.
+      RQ1: How does a panel selected for the stock perform against prior LLM trading
+      agents and classic baselines? RQ2: Does who is on the panel matter, and does
+      it have to be selected for the stock? RQ3: Does the gain come from the selection
+      or from history on the stock? RQ4: Can more seats or a stronger aggregator substitute
+      for the selection?'
+    location: https://arxiv.org/html/2611.18150v1#S4
+  - id: S14
+    title: Benchmark and data.
+    text: 'We build on FINSABER (Li et al., 2026), a public backtesting benchmark
+      for LLM trading strategies that enforces strict time ordering and charges trading
+      costs on every order, and adopt its data, execution rules and cost model, so
+      that every method runs on the same inputs. Its data run to the end of 2025,
+      so we take the most recent full year, 2025, as the test period, after a two-year
+      training and warm-up segment. We evaluate on eight US stocks: TSLA, NFLX, AMZN
+      and MSFT, the stocks of the FinMem and FinAgent papers, and GS, WMT, BA and
+      XOM, one from each of four further sectors. Every method trades the full year,
+      and we report two windows: 2025-H1, the first half, which contains the April
+      2025 tariff shock and the recovery that followed, and 2025-FY, the full calendar
+      year. Data sources, the stock selection rule and the window definitions are
+      given in Appendix A.'
+    location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px1
+  - id: S15
+    title: Backbone.
+    text: 'With 2025 as the test period, we use a backbone whose knowledge cutoff
+      precedes it: gpt-oss-120b (OpenAI, 2025), cutoff June 2024, run at temperature
+      0. Identical prompts return identical replies in over 99.8% of calls across
+      independent runs (Appendix B), so every result in the paper is reproducible
+      from its inputs. Every LLM method runs on this backbone.'
+    location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px2
+  - id: S16
+    title: Baselines.
+    text: 'We compare with four groups of baselines, as in the single-stock agent
+      papers; the first three are FINSABER’s implementations under its training protocol.
+      Market: buy-and-hold. Rule-based: SMA crossover, WMA crossover, Bollinger bands,
+      trend following, ATR band and turn-of-month. Predictor: ARIMA and XGBoost (Chen
+      and Guestrin, 2016) as directional predictors. RL: A2C, PPO, SAC and TD3 (Mnih
+      et al., 2016; Schulman et al., 2017; Haarnoja et al., 2018; Fujimoto et al.,
+      2018). LLM agents: FinMem, FinAgent and TradingAgents, each re-implemented in
+      our framework with the same inputs and cost model; FinMem and FinAgent are run
+      with the two-year warm-up their papers prescribe and, for RQ3, with none. Unless
+      stated otherwise, FinPanel seats N{=}6 traders and starts with the two-year
+      record.'
+    location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px3
+  - id: S17
+    title: Evaluation metrics.
+    text: We report cumulative return (CR, %), the annualised Sharpe (SR) and Sortino
+      (SoR) ratios, and maximum drawdown (MDD, %); CR is the primary metric and MDD
+      the secondary. Every result is reported per stock, with the mean over the eight
+      stocks for summary.
+    location: https://arxiv.org/html/2611.18150v1#S4.SS1.SSS0.Px4
+  - id: S18
+    title: 4.2 Overall Performance Comparison (RQ1)
+    text: 'Figure 2: Cumulative return over 2025-FY per stock for FinPanel, the three
+      LLM agents run as their papers prescribe, and buy-and-hold.
+
+
+      FinMem/FinAgent stocks
+
+
+      Added stocks
+
+
+      Mean over the eight stocks
+
+
+      Category
+
+
+      Method
+
+
+      TSLA
+
+
+      NFLX
+
+
+      AMZN
+
+
+      MSFT
+
+
+      GS
+
+
+      WMT
+
+
+      BA
+
+
+      XOM
+
+
+      CR% \uparrow
+
+
+      SR \uparrow
+
+
+      SoR \uparrow
+
+
+      MDD% \uparrow
+
+
+      Market
+
+
+      Buy-and-hold
+
+
+      19.2
+
+
+      5.0
+
+
+      4.5
+
+
+      16.7
+
+
+      55.8
+
+
+      25.4
+
+
+      27.4
+
+
+      16.2
+
+
+      21.3
+
+
+      0.68
+
+
+      0.96
+
+
+      −28.3
+
+
+      Rule-based
+
+
+      SMA cross
+
+
+      16.1
+
+
+      8.8
+
+
+      −7.5
+
+
+      13.8
+
+
+      34.4
+
+
+      −3.2
+
+
+      1.7
+
+
+      6.4
+
+
+      8.8
+
+
+      0.34
+
+
+      0.48
+
+
+      −21.0
+
+
+      WMA cross
+
+
+      26.8
+
+
+      −4.5
+
+
+      −9.2
+
+
+      5.0
+
+
+      41.4
+
+
+      1.3
+
+
+      17.4
+
+
+      −8.6
+
+
+      8.7
+
+
+      0.25
+
+
+      0.39
+
+
+      −18.5
+
+
+      Bollinger
+
+
+      5.3
+
+
+      29.4
+
+
+      9.2
+
+
+      10.2
+
+
+      6.2
+
+
+      4.7
+
+
+      35.9
+
+
+      13.3
+
+
+      14.3
+
+
+      0.63
+
+
+      1.16
+
+
+      −15.2
+
+
+      Trend following
+
+
+      6.2
+
+
+      6.1
+
+
+      12.4
+
+
+      16.0
+
+
+      47.9
+
+
+      10.1
+
+
+      −9.7
+
+
+      −28.3
+
+
+      7.6
+
+
+      0.16
+
+
+      0.38
+
+
+      −15.6
+
+
+      ATR band
+
+
+      45.0
+
+
+      14.6
+
+
+      8.5
+
+
+      5.1
+
+
+      10.8
+
+
+      27.3
+
+
+      42.9
+
+
+      23.8
+
+
+      22.3
+
+
+      0.79
+
+
+      1.26
+
+
+      −20.5
+
+
+      Turn of month
+
+
+      −28.4
+
+
+      −18.2
+
+
+      −16.0
+
+
+      −7.7
+
+
+      −13.6
+
+
+      11.1
+
+
+      −15.7
+
+
+      −20.9
+
+
+      −13.7
+
+
+      −0.94
+
+
+      −1.03
+
+
+      −24.4
+
+
+      Predictor
+
+
+      ARIMA
+
+
+      7.0
+
+
+      −7.8
+
+
+      −4.6
+
+
+      8.8
+
+
+      49.5
+
+
+      20.6
+
+
+      44.3
+
+
+      −0.1
+
+
+      14.7
+
+
+      0.55
+
+
+      0.85
+
+
+      −22.5
+
+
+      XGBoost
+
+
+      −9.2
+
+
+      19.5
+
+
+      13.3
+
+
+      12.5
+
+
+      −0.7
+
+
+      21.9
+
+
+      −0.6
+
+
+      22.5
+
+
+      9.9
+
+
+      0.54
+
+
+      1.08
+
+
+      −18.3
+
+
+      RL
+
+
+      A2C
+
+
+      2.6
+
+
+      −0.1
+
+
+      −1.0
+
+
+      14.7
+
+
+      28.6
+
+
+      8.0
+
+
+      19.4
+
+
+      4.2
+
+
+      9.6
+
+
+      0.47
+
+
+      0.67
+
+
+      −14.6
+
+
+      PPO
+
+
+      14.3
+
+
+      4.5
+
+
+      15.6
+
+
+      0.0
+
+
+      43.2
+
+
+      12.5
+
+
+      17.5
+
+
+      7.2
+
+
+      14.3
+
+
+      0.55
+
+
+      0.77
+
+
+      −16.7
+
+
+      SAC
+
+
+      19.2
+
+
+      4.5
+
+
+      4.5
+
+
+      16.7
+
+
+      55.4
+
+
+      22.7
+
+
+      27.3
+
+
+      16.2
+
+
+      20.8
+
+
+      0.67
+
+
+      0.95
+
+
+      −27.8
+
+
+      TD3
+
+
+      19.2
+
+
+      4.5
+
+
+      4.5
+
+
+      16.7
+
+
+      55.4
+
+
+      22.7
+
+
+      27.3
+
+
+      16.2
+
+
+      20.8
+
+
+      0.67
+
+
+      0.95
+
+
+      −27.8
+
+
+      LLM agents
+
+
+      FinMem
+
+
+      −0.6
+
+
+      −4.6
+
+
+      −6.4
+
+
+      2.9
+
+
+      46.6
+
+
+      27.7
+
+
+      −3.9
+
+
+      1.3
+
+
+      7.9
+
+
+      0.15
+
+
+      0.26
+
+
+      −23.2
+
+
+      FinAgent
+
+
+      −35.7
+
+
+      −14.2
+
+
+      −27.9
+
+
+      6.7
+
+
+      8.1
+
+
+      −4.0
+
+
+      38.2
+
+
+      −12.6
+
+
+      −5.2
+
+
+      −0.28
+
+
+      −0.32
+
+
+      −25.1
+
+
+      TradingAgents
+
+
+      7.7
+
+
+      −26.7
+
+
+      19.2
+
+
+      −9.8
+
+
+      −1.2
+
+
+      −9.2
+
+
+      22.2
+
+
+      14.6
+
+
+      2.1
+
+
+      −0.05
+
+
+      0.02
+
+
+      −17.3
+
+
+      Ours
+
+
+      FinPanel
+
+
+      14.5
+
+
+      16.1
+
+
+      5.3
+
+
+      4.9
+
+
+      37.2
+
+
+      25.0
+
+
+      12.5
+
+
+      13.3
+
+
+      16.1
+
+
+      0.60
+
+
+      0.82
+
+
+      −20.7
+
+
+      Table 1: Performance comparison on 2025-FY. Cumulative return (%) per stock
+      and the mean CR, Sharpe ratio, Sortino ratio and maximum drawdown over the eight
+      stocks (MDD: higher is shallower). Every method is in its published configuration,
+      and Table 4 reports the LLM agents without their warm-up; all LLM methods run
+      on gpt-oss-120b with the same inputs and costs. Among the LLM methods, the best
+      per column is in bold and the second best underlined; the FinPanel row is shaded.
+
+
+      FinMem/FinAgent stocks
+
+
+      Added stocks
+
+
+      Mean over the eight stocks
+
+
+      Category
+
+
+      Method
+
+
+      TSLA
+
+
+      NFLX
+
+
+      AMZN
+
+
+      MSFT
+
+
+      GS
+
+
+      WMT
+
+
+      BA
+
+
+      XOM
+
+
+      CR% \uparrow
+
+
+      SR \uparrow
+
+
+      SoR \uparrow
+
+
+      MDD% \uparrow
+
+
+      Market
+
+
+      Buy-and-hold
+
+
+      −15.2
+
+
+      48.5
+
+
+      0.4
+
+
+      18.3
+
+
+      20.2
+
+
+      8.5
+
+
+      25.1
+
+
+      3.1
+
+
+      13.6
+
+
+      0.85
+
+
+      1.20
+
+
+      −26.9
+
+
+      Rule-based
+
+
+      SMA cross
+
+
+      −10.8
+
+
+      28.9
+
+
+      −0.6
+
+
+      20.9
+
+
+      3.9
+
+
+      −6.8
+
+
+      −0.7
+
+
+      −1.1
+
+
+      4.2
+
+
+      0.54
+
+
+      1.11
+
+
+      −18.9
+
+
+      WMA cross
+
+
+      15.4
+
+
+      11.3
+
+
+      0.4
+
+
+      4.7
+
+
+      15.4
+
+
+      −1.3
+
+
+      10.5
+
+
+      −13.0
+
+
+      5.4
+
+
+      0.38
+
+
+      0.53
+
+
+      −16.7
+
+
+      Bollinger
+
+
+      −4.0
+
+
+      36.5
+
+
+      1.6
+
+
+      11.8
+
+
+      4.7
+
+
+      4.7
+
+
+      33.6
+
+
+      13.3
+
+
+      12.8
+
+
+      1.07
+
+
+      2.48
+
+
+      −13.4
+
+
+      Trend following
+
+
+      3.3
+
+
+      22.5
+
+
+      14.1
+
+
+      19.2
+
+
+      29.3
+
+
+      8.4
+
+
+      −4.0
+
+
+      −16.6
+
+
+      9.5
+
+
+      0.90
+
+
+      1.58
+
+
+      −11.1
+
+
+      ATR band
+
+
+      6.0
+
+
+      23.5
+
+
+      −2.3
+
+
+      8.4
+
+
+      1.0
+
+
+      6.5
+
+
+      29.1
+
+
+      12.5
+
+
+      10.6
+
+
+      0.74
+
+
+      1.25
+
+
+      −20.2
+
+
+      Turn of month
+
+
+      −38.1
+
+
+      −10.8
+
+
+      −18.9
+
+
+      −3.0
+
+
+      −18.6
+
+
+      −4.5
+
+
+      −26.2
+
+
+      −18.1
+
+
+      −17.3
+
+
+      −1.85
+
+
+      −1.95
+
+
+      −23.4
+
+
+      Predictor
+
+
+      ARIMA
+
+
+      −19.2
+
+
+      8.1
+
+
+      −7.2
+
+
+      −0.3
+
+
+      22.3
+
+
+      3.6
+
+
+      46.5
+
+
+      −7.1
+
+
+      5.8
+
+
+      0.43
+
+
+      0.91
+
+
+      −20.6
+
+
+      XGBoost
+
+
+      −18.7
+
+
+      19.5
+
+
+      −14.1
+
+
+      2.0
+
+
+      −3.1
+
+
+      21.9
+
+
+      11.2
+
+
+      11.6
+
+
+      3.8
+
+
+      0.46
+
+
+      1.09
+
+
+      −18.3
+
+
+      RL
+
+
+      A2C
+
+
+      −12.9
+
+
+      21.0
+
+
+      −2.9
+
+
+      15.6
+
+
+      9.4
+
+
+      −0.0
+
+
+      18.2
+
+
+      −1.9
+
+
+      5.8
+
+
+      0.68
+
+
+      1.09
+
+
+      −12.8
+
+
+      PPO
+
+
+      −9.0
+
+
+      27.3
+
+
+      7.4
+
+
+      5.6
+
+
+      15.7
+
+
+      3.5
+
+
+      16.0
+
+
+      0.1
+
+
+      8.3
+
+
+      0.71
+
+
+      0.98
+
+
+      −17.3
+
+
+      SAC
+
+
+      −15.2
+
+
+      43.2
+
+
+      0.4
+
+
+      18.3
+
+
+      20.1
+
+
+      7.6
+
+
+      25.0
+
+
+      3.1
+
+
+      12.8
+
+
+      0.85
+
+
+      1.20
+
+
+      −26.4
+
+
+      TD3
+
+
+      −15.2
+
+
+      43.2
+
+
+      0.4
+
+
+      18.3
+
+
+      20.1
+
+
+      7.6
+
+
+      25.0
+
+
+      3.1
+
+
+      12.8
+
+
+      0.85
+
+
+      1.20
+
+
+      −26.4
+
+
+      LLM agents
+
+
+      FinMem
+
+
+      −33.1
+
+
+      30.6
+
+
+      −6.1
+
+
+      5.5
+
+
+      19.3
+
+
+      12.1
+
+
+      0.0
+
+
+      −12.7
+
+
+      1.9
+
+
+      0.15
+
+
+      0.22
+
+
+      −21.6
+
+
+      FinAgent
+
+
+      −27.0
+
+
+      21.2
+
+
+      −24.9
+
+
+      13.9
+
+
+      −2.8
+
+
+      0.4
+
+
+      38.3
+
+
+      −13.8
+
+
+      0.7
+
+
+      −0.02
+
+
+      0.13
+
+
+      −21.3
+
+
+      TradingAgents
+
+
+      −11.1
+
+
+      −0.8
+
+
+      11.8
+
+
+      −8.5
+
+
+      −7.8
+
+
+      −10.2
+
+
+      11.7
+
+
+      4.1
+
+
+      −1.3
+
+
+      −0.22
+
+
+      −0.23
+
+
+      −15.3
+
+
+      Ours
+
+
+      FinPanel
+
+
+      5.5
+
+
+      52.8
+
+
+      −0.1
+
+
+      10.2
+
+
+      5.4
+
+
+      8.0
+
+
+      10.8
+
+
+      1.1
+
+
+      11.7
+
+
+      0.86
+
+
+      1.34
+
+
+      −18.2
+
+
+      Table 2: Performance comparison on 2025-H1 (the April 2025 tariff shock and
+      the recovery that followed); columns as in Table 1, with the Sharpe and Sortino
+      ratios annualised from the half-year.
+
+
+      Figure 2 shows the cumulative return paths of FinPanel, the three prior LLM
+      agents and buy-and-hold over 2025-FY, and Tables 1 and 2 compare FinPanel with
+      all baselines on 2025-FY and on 2025-H1. We have the following observations.
+      1) FinPanel outperforms the three prior LLM agents. It returns 16.1% on the
+      mean of the eight stocks over 2025-FY against 7.9% for the best of them run
+      as their papers prescribe, and is ahead of each of them on most stocks and on
+      the mean Sharpe and Sortino ratios; the picture on 2025-H1 is the same. On the
+      four stocks the prior agents were built on, all three end 2025-FY with a loss
+      on the mean of these four, while FinPanel returns 10.2%, about a point behind
+      buy-and-hold at a shallower drawdown on each, and in the stress window it is
+      ahead of buy-and-hold on their mean. 2) Against buy-and-hold, FinPanel’s advantage
+      is the drawdown, not the return. Its drawdown is shallower on every one of the
+      eight stocks, on both windows (Appendix C.4), as the April paths in Figure 2
+      show. In return, no LLM method, FinPanel included, beats buy-and-hold over 2025-FY,
+      and two technical rules do better than FinPanel on risk-adjusted return, in
+      line with the benchmark’s finding that simple rules are hard for LLM strategies
+      to beat (Li et al., 2026): in a year in which all eight stocks rose, every day
+      spent in cash gives up part of the rise, and buy-and-hold gives up none. 3)
+      The advantage over the prior agents is built in the stress window. The gap to
+      the best of them is wider on 2025-H1 than on 2025-FY, and the TSLA panel of
+      Figure 2 shows how: the panel selected for TSLA, a tail-risk trader among its
+      seats, steps aside in the February–April decline and re-enters in the recovery,
+      while FinMem and FinAgent ride the decline.'
+    location: https://arxiv.org/html/2611.18150v1#S4.SS2
+  - id: S19
+    title: 4.3 Effect of Persona Selection (RQ2)
+    text: '2025-H1
+
+
+      2025-FY
+
+
+      Panel
+
+
+      CR \uparrow
+
+
+      SR \uparrow
+
+
+      MDD \uparrow
+
+
+      CR \uparrow
+
+
+      SR \uparrow
+
+
+      MDD \uparrow
+
+
+      FinPanel
+
+
+      11.7
+
+
+      0.86
+
+
+      −18.2
+
+
+      16.1
+
+
+      0.60
+
+
+      −20.7
+
+
+      w/o selection
+
+
+      2.6
+
+
+      0.13
+
+
+      −22.9
+
+
+      7.2
+
+
+      0.24
+
+
+      −25.1
+
+
+      w/o sketch
+
+
+      4.7
+
+
+      0.24
+
+
+      −21.5
+
+
+      7.9
+
+
+      0.28
+
+
+      −26.1
+
+
+      Table 3: Effect of persona selection: mean cumulative return (%), Sharpe ratio
+      and maximum drawdown (%) over the eight stocks on 2025-H1 and 2025-FY for the
+      recruited panel (FinPanel), the fixed panel seated on every stock (w/o selection),
+      and the panel recruited from the ticker alone (w/o sketch). Best per column
+      in bold; per-stock values are in Appendix C.1.
+
+
+      Table 3 compares the recruited panel with a fixed panel seated on every stock,
+      the six names the recruiter seated most often across its recruited panels, and
+      with the panel recruited from the ticker alone; a trader seated in more than
+      one of these panels gives the same calls in each (§3.3), so the comparison is
+      paired on the shared calls. We have the following observations. 1) The selection
+      effect accounts for the gain. With the same six seats filled by the fixed panel,
+      the mean return falls by about nine points on both windows and the drawdown
+      deepens, and the recruited panel is ahead on most stocks. The two panels share
+      most of their seats (Appendix D), so the effect is carried by the one or two
+      seats filled differently for a stock. 2) The gain comes from the sketch, not
+      from the name of the stock. Given the ticker alone, the recruiter seats a panel
+      that lands with the fixed panel on both windows, and the recruited panel is
+      ahead of it on nearly every stock. 3) The gap is built in the stress window
+      and carried through the calmer second half: the largest per-stock gaps are TSLA
+      and AMZN on 2025-H1, and the gap at the end of 2025-FY is the 2025-H1 gap carried
+      through.'
+    location: https://arxiv.org/html/2611.18150v1#S4.SS3
+  - id: S20
+    title: 4.4 Effect of the Track Record and Warm-up (RQ3)
+    text: '2025-H1
+
+
+      2025-FY
+
+
+      Method
+
+
+      CR \uparrow
+
+
+      SR \uparrow
+
+
+      MDD \uparrow
+
+
+      CR \uparrow
+
+
+      SR \uparrow
+
+
+      MDD \uparrow
+
+
+      FinPanel, 2-y
+
+
+      11.7
+
+
+      0.86
+
+
+      −18.2
+
+
+      16.1
+
+
+      0.60
+
+
+      −20.7
+
+
+      FinPanel, zero
+
+
+      11.5
+
+
+      0.86
+
+
+      −17.2
+
+
+      15.6
+
+
+      0.61
+
+
+      −19.5
+
+
+      FinPanel, no record
+
+
+      13.1
+
+
+      0.87
+
+
+      −16.3
+
+
+      16.2
+
+
+      0.55
+
+
+      −20.1
+
+
+      FinMem, 2-y
+
+
+      1.9
+
+
+      0.15
+
+
+      −21.6
+
+
+      7.9
+
+
+      0.15
+
+
+      −23.2
+
+
+      FinMem, zero
+
+
+      10.5
+
+
+      0.70
+
+
+      −23.8
+
+
+      18.6
+
+
+      0.60
+
+
+      −25.3
+
+
+      FinAgent, 2-y
+
+
+      0.7
+
+
+      −0.02
+
+
+      −21.3
+
+
+      −5.2
+
+
+      −0.28
+
+
+      −25.1
+
+
+      FinAgent, zero
+
+
+      −0.2
+
+
+      −0.06
+
+
+      −20.7
+
+
+      −0.9
+
+
+      −0.03
+
+
+      −25.5
+
+
+      TradingAgents
+
+
+      −1.3
+
+
+      −0.22
+
+
+      −15.3
+
+
+      2.1
+
+
+      −0.05
+
+
+      −17.3
+
+
+      Table 4: Effect of the warm-up: mean cumulative return (%), Sharpe ratio and
+      maximum drawdown (%) over the eight stocks on 2025-H1 and 2025-FY for each LLM
+      method with the two-year warm-up its paper prescribes (2-y) and with none (zero),
+      and for FinPanel also with the record removed (no record). Best per column in
+      bold and second best underlined; the FinPanel rows are shaded; TradingAgents
+      is memoryless. Per-stock values are in Appendix C.2.
+
+
+      Table 4 reports each LLM method with its two-year warm-up and with none, and
+      FinPanel also with no record at all, the manager reading the arguments alone.
+      We have the following observations. 1) The gain is in the selection, not in
+      the history on the stock: the panel keeps its performance without a warm-up,
+      and without the record. The same six traders cast the same calls in every row
+      and only what the manager reads differs; from the two-year record to an empty
+      one the mean return moves by less than half a point, and with no record at all
+      it is no lower. 2) The prior agents depend on their warm-up, and not in the
+      way their papers intend. Without it FinMem’s mean return more than doubles on
+      both windows, and FinAgent moves the same way on 2025-FY. We read this as the
+      memory written on 2023–2024 being a liability rather than an asset in a year
+      whose first half carries the tariff shock. 3) Without its warm-up FinMem draws
+      level with the panel in return, by a different route: it holds the stock on
+      far more days and at a deeper drawdown (Appendix C.4), so in a rising year it
+      takes more of buy-and-hold’s return and more of its drawdown; FinAgent and TradingAgents
+      remain behind the panel in both regimes.'
+    location: https://arxiv.org/html/2611.18150v1#S4.SS4
+  - id: S21
+    title: 4.5 Effect of Panel Size and Aggregation (RQ4)
+    text: 'Figure 3: Mean cumulative return and maximum drawdown against panel size
+      N\in\{1,4,6,8\} on 2025-H1 and 2025-FY, with recruited panels and the two-year
+      record; the light markers are the eight per-stock values. Per-stock values are
+      in Appendix C.3.
+
+
+      Figure 3 varies the panel size, N\in\{1,4,6,8\} , with everything else fixed,
+      the recruiter seating one trader at N{=}1 . We have the following observations.
+      1) More seats do not substitute for the right ones: six seats are ahead of four
+      and of eight on both windows, with a shallower drawdown than eight on every
+      stock. 2) A single selected trader is a bet on its style. At N{=}1 the recruiter
+      seats its single best fit for each stock; it trails the panel by several points
+      on the mean, has the widest per-stock spread in Figure 3 on 2025-H1, and ends
+      2025-FY with a loss on three stocks where the panel has none. The trader that
+      would have been best differs across stocks and windows (Appendix C.5), so it
+      could not have been chosen in advance; the panel is a way not to have to. 3)
+      The manager mostly counts, and earns a little by not always counting. Reconstructing
+      on every day the majority vote of the same calls, the manager’s action equals
+      it on most days, and the manager’s book is a few points ahead of the vote’s
+      on both windows (Appendix C.5), a difference carried by TSLA and BA and far
+      smaller than the selection effect, so a stronger aggregator does not substitute
+      for the selection either.'
+    location: https://arxiv.org/html/2611.18150v1#S4.SS5
+  - id: S22
+    title: 5 Conclusion
+    text: 'Who is on the panel decides the panel’s return; how long it has been there
+      does not. These are the findings of this paper, obtained with FinPanel, which
+      selects a panel of named trader personas for each stock from a direction-blind
+      sketch and has a manager read their hierarchical track records. On eight US
+      stocks over the out-of-knowledge year 2025, the selected panel returns 16.1%
+      on the mean against 7.9% for the best of three prior LLM trading agents run
+      as their papers prescribe, with a shallower drawdown than buy-and-hold on every
+      stock; a fixed panel of the same size loses most of the gain, more seats and
+      a stronger aggregator add little, and the panel keeps its performance without
+      a warm-up or any record, whereas the memory-augmented agents’ returns swing
+      with theirs. For the design of multi-agent LLM systems, the implication is that
+      who is in the group is a decision to be made per task, before how the group
+      coordinates, and that for a task without a verifier the members can be selected
+      from a description of the task alone. The panel’s advantage lies in the floor
+      rather than the ceiling: in a rising year no LLM method, ours included, beats
+      buy-and-hold in return.'
+    location: https://arxiv.org/html/2611.18150v1#S5
+  - id: S23
+    title: Limitations
+    text: 'Our evaluation covers eight US stocks over one calendar year, 2025, which
+      was a rising year for all eight with one stress episode in its first half; results
+      are reported per stock and as means over the eight stocks. All LLM methods run
+      on a single backbone, gpt-oss-120b. The three prior agents are re-implemented
+      on our backbone, inputs and position sizing (Appendix A), so their absolute
+      returns are not those of their papers. Trading is simulated: single-stock, long-only
+      and binary, under the benchmark’s execution and cost model, with the news and
+      filings it supplies. The composition question is studied in one task, single-stock
+      trading. Further stocks, years, backbones, tasks and a second stress window
+      are left to future work.'
+    location: https://arxiv.org/html/2611.18150v1#Sx1
+  - id: S24
+    title: Ethics Statement
+    text: The panel members are the names of real, well-known traders and investors,
+      used only as labels for the trading styles the backbone associates with them;
+      the trader prompt addresses the model as the named trader, which is how a style
+      is invoked, and every call, argument and track record attributed to a name in
+      this paper and its artefacts is generated by the model and is not a statement,
+      view or performance of the person named. All data are the public prices, news
+      and filings of the benchmark, and no personal data beyond the public names is
+      used. The system trades a simulated portfolio on historical data; nothing in
+      this paper is investment advice.
+    location: https://arxiv.org/html/2611.18150v1#Sx2
+  - id: S25
+    title: References
+    text: 'Chen and Guestrin (2016)
+
+
+      Tianqi Chen and Carlos Guestrin. 2016.
+
+
+      XGBoost: A
+
+
+      scalable tree boosting system.
+
+
+      In Proceedings of the 22nd ACM SIGKDD International Conference
+
+
+      on Knowledge Discovery and Data Mining (KDD), pages 785–794.
+
+
+      Chen et al. (2024)
+
+
+      Weize Chen, Yusheng Su, Jingwei Zuo, Cheng Yang, Chenfei Yuan, Chi-Min Chan,
+
+
+      Heyang Yu, Yaxi Lu, Yi-Hsin Hung, Chen Qian, Yujia Qin, Xin Cong, Ruobing
+
+
+      Xie, Zhiyuan Liu, Maosong Sun, and Jie Zhou. 2024.
+
+
+      AgentVerse: Facilitating multi-agent collaboration and exploring
+
+
+      emergent behaviors.
+
+
+      In The Twelfth International Conference on Learning
+
+
+      Representations (ICLR).
+
+
+      ArXiv:2308.10848.
+
+
+      Choi et al. (2025)
+
+
+      Hyeong Kyu Choi, Xiaojin Zhu, and Yixuan Li. 2025.
+
+
+      Debate or vote: Which yields better decisions in multi-agent large
+
+
+      language models?
+
+
+      In Advances in Neural Information Processing Systems 38
+
+
+      (NeurIPS).
+
+
+      ArXiv:2508.17536.
+
+
+      Clemen (1989)
+
+
+      Robert T. Clemen. 1989.
+
+
+      Combining forecasts: A review and annotated bibliography.
+
+
+      International Journal of Forecasting, 5(4):559–583.
+
+
+      Du et al. (2024)
+
+
+      Yilun Du, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum, and Igor Mordatch.
+
+
+      2024.
+
+
+      Improving factuality and reasoning in language models through
+
+
+      multiagent debate.
+
+
+      In Proceedings of the 41st International Conference on Machine
+
+
+      Learning, volume 235 of Proceedings of Machine Learning Research,
+
+
+      pages 11733–11763.
+
+
+      Fujimoto et al. (2018)
+
+
+      Scott Fujimoto, Herke van Hoof, and David Meger. 2018.
+
+
+      Addressing function approximation error in actor-critic methods.
+
+
+      In Proceedings of the 35th International Conference on Machine
+
+
+      Learning (ICML), volume 80 of Proceedings of Machine Learning
+
+
+      Research, pages 1587–1596.
+
+
+      Goldman Sachs Asset Management (2024)
+
+
+      Goldman Sachs Asset Management. 2024.
+
+
+      Industrializing alpha: A look at multi-manager hedge funds and modern
+
+
+      allocation strategies.
+
+
+      https://am.gs.com/en-lu/advisors/insights/article/2024/multi-manager-hedge-funds-modern-allocation-strategies.
+
+
+      Haarnoja et al. (2018)
+
+
+      Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel, and Sergey Levine. 2018.
+
+
+      Soft actor-critic: Off-policy maximum entropy deep reinforcement
+
+
+      learning with a stochastic actor.
+
+
+      In Proceedings of the 35th International Conference on Machine
+
+
+      Learning (ICML), volume 80 of Proceedings of Machine Learning
+
+
+      Research, pages 1861–1870.
+
+
+      Hong et al. (2024)
+
+
+      Sirui Hong, Mingchen Zhuge, Jiaqi Chen, Xiawu Zheng, Yuheng Cheng, Ceyao Zhang,
+
+
+      Jinlin Wang, Zili Wang, Steven Ka Shing Yau, Zijuan Lin, Liyang Zhou, Chenyu
+
+
+      Ran, Lingfeng Xiao, Chenglin Wu, and Jürgen Schmidhuber. 2024.
+
+
+      MetaGPT: Meta programming for a multi-agent collaborative
+
+
+      framework.
+
+
+      In The Twelfth International Conference on Learning
+
+
+      Representations (ICLR).
+
+
+      ArXiv:2308.00352.
+
+
+      Li et al. (2024)
+
+
+      Junyou Li, Qin Zhang, Yangbin Yu, Qiang Fu, and Deheng Ye. 2024.
+
+
+      More agents is all you need.
+
+
+      Transactions on Machine Learning Research.
+
+
+      ArXiv:2402.05120.
+
+
+      Li et al. (2026)
+
+
+      Weixian Waylon Li, Hyeonjun Kim, Mihai Cucuringu, and Tiejun Ma. 2026.
+
+
+      Can LLM-based
+
+
+      financial investing strategies outperform the market in long run?
+
+
+      In Proceedings of the 32nd ACM SIGKDD Conference on Knowledge
+
+
+      Discovery and Data Mining V.1 (KDD), pages 2711–2722.
+
+
+      ArXiv:2505.07078.
+
+
+      Li et al. (2025)
+
+
+      Xiangyu Li, Yawen Zeng, Xiaofen Xing, Jin Xu, and Xiangmin Xu. 2025.
+
+
+      QuantAgents: Towards multi-agent financial system via simulated trading.
+
+
+      In Findings of the Association for Computational Linguistics:
+
+
+      EMNLP 2025, pages 17438–17464.
+
+
+      Liu et al. (2024)
+
+
+      Zijun Liu, Yanzhe Zhang, Peng Li, Yang Liu, and Diyi Yang. 2024.
+
+
+      A dynamic LLM-powered agent network for task-oriented agent
+
+
+      collaboration.
+
+
+      In First Conference on Language Modeling (COLM).
+
+
+      ArXiv:2310.02170.
+
+
+      Mnih et al. (2016)
+
+
+      Volodymyr Mnih, Adrià Puigdomènech Badia, Mehdi Mirza, Alex Graves,
+
+
+      Timothy Lillicrap, Tim Harley, David Silver, and Koray Kavukcuoglu. 2016.
+
+
+      Asynchronous methods for deep reinforcement learning.
+
+
+      In Proceedings of the 33rd International Conference on Machine
+
+
+      Learning (ICML), volume 48 of Proceedings of Machine Learning
+
+
+      Research, pages 1928–1937.
+
+
+      OpenAI (2025)
+
+
+      OpenAI. 2025.
+
+
+      gpt-oss-120b & gpt-oss-20b model card.
+
+
+      arXiv preprint arXiv:2508.10925.
+
+
+      Schulman et al. (2017)
+
+
+      John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+
+
+      2017.
+
+
+      Proximal policy optimization algorithms.
+
+
+      arXiv preprint arXiv:1707.06347.
+
+
+      Sharpe (1992)
+
+
+      William F. Sharpe. 1992.
+
+
+      Asset allocation:
+
+
+      Management style and performance measurement.
+
+
+      The Journal of Portfolio Management, 18(2):7–19.
+
+
+      Shinn et al. (2023)
+
+
+      Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu
+
+
+      Yao. 2023.
+
+
+      Reflexion: Language agents with verbal reinforcement learning.
+
+
+      In Advances in Neural Information Processing Systems 36
+
+
+      (NeurIPS).
+
+
+      ArXiv:2303.11366.
+
+
+      Tian et al. (2025)
+
+
+      Chunhao Tian, Yutong Wang, Xuebo Liu, Zhexuan Wang, Liang Ding, Miao Zhang,
+      and
+
+
+      Min Zhang. 2025.
+
+
+      AgentInit: Initializing LLM-based multi-agent systems via
+
+
+      diversity and expertise orchestration for effective and efficient
+
+
+      collaboration.
+
+
+      In Findings of the Association for Computational Linguistics:
+
+
+      EMNLP 2025.
+
+
+      ArXiv:2509.19236.
+
+
+      Wang et al. (2024)
+
+
+      Zhenhailong Wang, Shaoguang Mao, Wenshan Wu, Tao Ge, Furu Wei, and Heng Ji.
+
+
+      2024.
+
+
+      Unleashing
+
+
+      the emergent cognitive synergy in large language models: A task-solving agent
+
+
+      through multi-persona self-collaboration.
+
+
+      In Proceedings of the 2024 Conference of the North American
+
+
+      Chapter of the Association for Computational Linguistics: Human Language
+
+
+      Technologies (Volume 1: Long Papers), pages 257–279.
+
+
+      Wu and Ito (2025)
+
+
+      Zengqing Wu and Takayuki Ito. 2025.
+
+
+      The hidden
+
+
+      strength of disagreement: Unraveling the consensus-diversity tradeoff in
+
+
+      adaptive multi-agent systems.
+
+
+      In Proceedings of the 2025 Conference on Empirical Methods in
+
+
+      Natural Language Processing, pages 15277–15297. Association for
+
+
+      Computational Linguistics.
+
+
+      Xiao et al. (2024)
+
+
+      Yijia Xiao, Edward Sun, Di Luo, and Wei Wang. 2024.
+
+
+      TradingAgents: Multi-agents LLM financial trading framework.
+
+
+      arXiv preprint arXiv:2412.20138.
+
+
+      Oral at the Multi-Agent AI in the Real World workshop, AAAI 2025.
+
+
+      Yu et al. (2025)
+
+
+      Yangyang Yu, Haohang Li, Zhi Chen, Yuechen Jiang, Yang Li, Denghui Zhang, Rong
+
+
+      Liu, Jordan W. Suchow, and Khaldoun Khashanah. 2025.
+
+
+      FinMem: A
+
+
+      performance-enhanced LLM trading agent with layered memory and character
+
+
+      design.
+
+
+      IEEE Transactions on Big Data, 11(6):3443–3459.
+
+
+      ArXiv:2311.13743; extended abstract in Proceedings of the AAAI
+
+
+      Symposium Series 3(1), 2024.
+
+
+      Yu et al. (2024)
+
+
+      Yangyang Yu, Zhiyuan Yao, Haohang Li, Zhiyang Deng, Yupeng Cao, Zhi Chen,
+
+
+      Jordan W. Suchow, Rong Liu, Zhenyu Cui, Zhaozhuo Xu, Denghui Zhang, Koduvayur
+
+
+      Subbalakshmi, Guojun Xiong, Yueru He, Jimin Huang, Dong Li, and Qianqian Xie.
+
+
+      2024.
+
+
+      FinCon: A synthesized LLM multi-agent system with conceptual
+
+
+      verbal reinforcement for enhanced financial decision making.
+
+
+      In Advances in Neural Information Processing Systems 37
+
+
+      (NeurIPS).
+
+
+      ArXiv:2407.06567.
+
+
+      Zhang et al. (2026)
+
+
+      Jiayi Zhang, Simon Yu, Derek Chong, Anthony Sicilia, Michael R. Tomz,
+
+
+      Christopher D. Manning, and Weiyan Shi. 2026.
+
+
+      Verbalized sampling: How to mitigate mode collapse and unlock LLM
+
+
+      diversity.
+
+
+      In Proceedings of the 43rd International Conference on Machine
+
+
+      Learning (ICML).
+
+
+      ArXiv:2510.01171.
+
+
+      Zhang et al. (2024)
+
+
+      Wentao Zhang, Lingxuan Zhao, Haochong Xia, Shuo Sun, Jiaze Sun, Molei Qin,
+
+
+      Xinyi Li, Yuqing Zhao, Yilei Zhao, Xinyu Cai, Longtao Zheng, Xinrun Wang, and
+
+
+      Bo An. 2024.
+
+
+      A multimodal
+
+
+      foundation agent for financial trading: Tool-augmented, diversified, and
+
+
+      generalist.
+
+
+      In Proceedings of the 30th ACM SIGKDD Conference on Knowledge
+
+
+      Discovery and Data Mining (KDD), pages 4314–4325.
+
+
+      Zheng et al. (2024)
+
+
+      Mingqian Zheng, Jiaxin Pei, Lajanugen Logeswaran, Moontae Lee, and David
+
+
+      Jurgens. 2024.
+
+
+      When “a
+
+
+      helpful assistant” is not really helpful: Personas in system prompts do not
+
+
+      improve performances of large language models.
+
+
+      In Findings of the Association for Computational Linguistics:
+
+
+      EMNLP 2024, pages 15126–15154.
+
+
+      Zhu et al. (2026)
+
+
+      Xiaochen Zhu, Caiqi Zhang, Yizhou Chi, Tom Stafford, Nigel Collier, and Andreas
+
+
+      Vlachos. 2026.
+
+
+      Demystifying multi-agent debate: The role of confidence and
+
+
+      diversity.
+
+
+      In Findings of the Association for Computational Linguistics:
+
+
+      ACL 2026, pages 33909–33930.
+
+
+      ArXiv:2601.19921.'
+    location: https://arxiv.org/html/2611.18150v1#bib
+  - id: S26
+    title: Data and windows.
+    text: Prices are FINSABER’s daily bars; news are the top five items per trading
+      day by embedding relevance over a seven-day window; filings are summaries of
+      the latest 10-K/10-Q; all are cut at the decision day and shared by every method.
+      The training and warm-up segment runs from 2023-01-01 to 2024-12-31 and the
+      test period, 2025-FY, from 2025-01-02 to 2025-12-30 (249 scored days); each
+      method holds one portfolio across the whole period, starting with $100k, with
+      orders filled at the next open under the benchmark’s commission and slippage.
+      2025-H1 is the first 121 scored days of the same run, reported as the short
+      window.
+    location: https://arxiv.org/html/2611.18150v1#A1.SS0.SSS0.Px1
+  - id: S27
+    title: Selection of the four added stocks.
+    text: 'The four stocks outside the FinMem/FinAgent set were chosen by a rule on
+      the training segment: for each GICS sector not already represented by the four,
+      take the benchmark stock with the most news items, then keep the four sectors
+      with the highest such counts, which gives GS, WMT, BA and XOM.'
+    location: https://arxiv.org/html/2611.18150v1#A1.SS0.SSS0.Px2
+  - id: S28
+    title: Baselines.
+    text: The six rules, the two predictors and the four RL agents are FINSABER’s
+      implementations on the same data and cost model; the RL agents train on the
+      two-year segment before the test period under its protocol, and SAC and TD3
+      both converge to an always-long policy on every stock, so their rows coincide
+      and track buy-and-hold.
+    location: https://arxiv.org/html/2611.18150v1#A1.SS0.SSS0.Px3
+  - id: S29
+    title: Re-implemented agents.
+    text: 'FinMem, FinAgent and TradingAgents are ported into our framework with their
+      public prompts and memory designs, on the same backbone and data as FinPanel.
+      Common to the three: gpt-oss-120b in place of the GPT-4-class backbones of their
+      papers, the shared top-five news and filing summaries in place of their own
+      feeds, and our single-stock, long-only, binary position. FinMem keeps its four-layer
+      memory, retrieval score, self-adaptive character, warm-up pass and prompts;
+      the per-article sentiment line of its prompt is omitted, as the benchmark’s
+      news carries no sentiment scores. FinAgent keeps its five-stage pipeline, three
+      memory stores and the benchmark’s verbatim prompt assembly; its price and trading
+      charts are rendered as text tables rather than images, the tool-augmentation
+      stage is omitted, and the warm-up runs the plain pipeline for two years rather
+      than three with teacher-forced reflections. TradingAgents keeps its analyst,
+      researcher, trader, risk and manager roles with their debate lengths, but not
+      its reflection memory, so it is memoryless and its two warm-up regimes coincide;
+      its analysts read the frozen inputs rather than live tools, and one model replaces
+      its deep- and quick-thinking pair.'
+    location: https://arxiv.org/html/2611.18150v1#A1.SS0.SSS0.Px4
+  - id: S30
+    title: Appendix B Reproducibility
+    text: All LLM calls run at temperature zero, and the backbone is served locally
+      under deterministic inference, so a reply does not depend on the other requests
+      in its batch. Across independent runs weeks apart, identical prompts returned
+      identical replies in over 99.8% of calls, so a run is reproducible from its
+      inputs; re-run on the same sketch, the recruiter returns the same panel. Because
+      a trader’s daily prompt carries no panel- or record-dependent input, a trader’s
+      calls are identical in every configuration that seats it, so every ablation
+      in the paper is paired on the same trader calls. FinMem and FinAgent retrieve
+      their memories with text-embedding-ada-002; three independent runs of FinMem’s
+      zero-warm-up year reproduce its mean CR within one point. The panel retrieves
+      nothing by embedding. The code, the prompts, the re-implemented baselines and
+      the run outputs behind every table and figure are released.
+    location: https://arxiv.org/html/2611.18150v1#A2
+  - id: S31
+    title: Appendix C Per-Stock Results
+    text: The tables of this section give, per stock and in the columns of Table 1,
+      the values behind the ablation tables and the figure of §4.
+    location: https://arxiv.org/html/2611.18150v1#A3
+  - id: S32
+    title: C.1 Persona Selection
+    text: 'Table 5 expands Table 3: the recruited panel, the fixed panel and the panel
+      recruited from the ticker alone.
+
+
+      FinMem/FinAgent stocks
+
+
+      Added stocks
+
+
+      Mean over the eight stocks
+
+
+      Window
+
+
+      Method
+
+
+      TSLA
+
+
+      NFLX
+
+
+      AMZN
+
+
+      MSFT
+
+
+      GS
+
+
+      WMT
+
+
+      BA
+
+
+      XOM
+
+
+      CR% \uparrow
+
+
+      SR \uparrow
+
+
+      SoR \uparrow
+
+
+      MDD% \uparrow
+
+
+      FinPanel
+
+
+      5.5
+
+
+      52.8
+
+
+      −0.1
+
+
+      10.2
+
+
+      5.4
+
+
+      8.0
+
+
+      10.8
+
+
+      1.1
+
+
+      11.7
+
+
+      0.86
+
+
+      1.34
+
+
+      −18.2
+
+
+      w/o selection
+
+
+      −16.9
+
+
+      39.7
+
+
+      −15.4
+
+
+      7.5
+
+
+      8.0
+
+
+      −4.9
+
+
+      1.1
+
+
+      1.3
+
+
+      2.6
+
+
+      0.13
+
+
+      0.16
+
+
+      −22.9
+
+
+      2025-H1
+
+
+      w/o sketch
+
+
+      −9.4
+
+
+      52.7
+
+
+      −10.4
+
+
+      3.3
+
+
+      −0.6
+
+
+      9.5
+
+
+      0.3
+
+
+      −7.4
+
+
+      4.7
+
+
+      0.24
+
+
+      0.44
+
+
+      −21.5
+
+
+      FinPanel
+
+
+      14.5
+
+
+      16.1
+
+
+      5.3
+
+
+      4.9
+
+
+      37.2
+
+
+      25.0
+
+
+      12.5
+
+
+      13.3
+
+
+      16.1
+
+
+      0.60
+
+
+      0.82
+
+
+      −20.7
+
+
+      w/o selection
+
+
+      −17.0
+
+
+      8.5
+
+
+      −10.4
+
+
+      4.3
+
+
+      44.9
+
+
+      10.3
+
+
+      −1.9
+
+
+      18.7
+
+
+      7.2
+
+
+      0.24
+
+
+      0.29
+
+
+      −25.1
+
+
+      2025-FY
+
+
+      w/o sketch
+
+
+      −6.6
+
+
+      10.8
+
+
+      −6.7
+
+
+      0.1
+
+
+      39.1
+
+
+      24.9
+
+
+      −4.7
+
+
+      6.3
+
+
+      7.9
+
+
+      0.28
+
+
+      0.38
+
+
+      −26.1
+
+
+      Table 5: Effect of persona selection per stock: cumulative return (%) per stock
+      and the mean CR, Sharpe ratio, Sortino ratio and maximum drawdown over the eight
+      stocks, on 2025-H1 and 2025-FY, for the rows of Table 3.'
+    location: https://arxiv.org/html/2611.18150v1#A3.SS1
+  - id: S33
+    title: C.2 Warm-up
+    text: 'Table 6 expands Table 4: each LLM method with its two-year warm-up and
+      with none.
+
+
+      FinMem/FinAgent stocks
+
+
+      Added stocks
+
+
+      Mean over the eight stocks
+
+
+      Window
+
+
+      Method
+
+
+      TSLA
+
+
+      NFLX
+
+
+      AMZN
+
+
+      MSFT
+
+
+      GS
+
+
+      WMT
+
+
+      BA
+
+
+      XOM
+
+
+      CR% \uparrow
+
+
+      SR \uparrow
+
+
+      SoR \uparrow
+
+
+      MDD% \uparrow
+
+
+      FinPanel, 2-y
+
+
+      5.5
+
+
+      52.8
+
+
+      −0.1
+
+
+      10.2
+
+
+      5.4
+
+
+      8.0
+
+
+      10.8
+
+
+      1.1
+
+
+      11.7
+
+
+      0.86
+
+
+      1.34
+
+
+      −18.2
+
+
+      FinPanel, zero
+
+
+      18.6
+
+
+      48.0
+
+
+      −4.9
+
+
+      8.5
+
+
+      3.7
+
+
+      8.5
+
+
+      7.2
+
+
+      2.3
+
+
+      11.5
+
+
+      0.86
+
+
+      1.50
+
+
+      −17.2
+
+
+      FinPanel, no record
+
+
+      9.3
+
+
+      54.0
+
+
+      −2.3
+
+
+      14.9
+
+
+      11.6
+
+
+      6.7
+
+
+      3.8
+
+
+      6.5
+
+
+      13.1
+
+
+      0.87
+
+
+      1.30
+
+
+      −16.3
+
+
+      FinMem, 2-y
+
+
+      −33.1
+
+
+      30.6
+
+
+      −6.1
+
+
+      5.5
+
+
+      19.3
+
+
+      12.1
+
+
+      0.0
+
+
+      −12.7
+
+
+      1.9
+
+
+      0.15
+
+
+      0.22
+
+
+      −21.6
+
+
+      FinMem, zero
+
+
+      −9.8
+
+
+      48.3
+
+
+      −0.1
+
+
+      7.1
+
+
+      19.3
+
+
+      7.7
+
+
+      12.9
+
+
+      −1.5
+
+
+      10.5
+
+
+      0.70
+
+
+      0.94
+
+
+      −23.8
+
+
+      FinAgent, 2-y
+
+
+      −27.0
+
+
+      21.2
+
+
+      −24.9
+
+
+      13.9
+
+
+      −2.8
+
+
+      0.4
+
+
+      38.3
+
+
+      −13.8
+
+
+      0.7
+
+
+      −0.02
+
+
+      0.13
+
+
+      −21.3
+
+
+      FinAgent, zero
+
+
+      −38.1
+
+
+      22.3
+
+
+      −17.6
+
+
+      7.6
+
+
+      −0.9
+
+
+      −1.0
+
+
+      26.3
+
+
+      −0.2
+
+
+      −0.2
+
+
+      −0.06
+
+
+      −0.02
+
+
+      −20.7
+
+
+      2025-H1
+
+
+      TradingAgents
+
+
+      −11.1
+
+
+      −0.8
+
+
+      11.8
+
+
+      −8.5
+
+
+      −7.8
+
+
+      −10.2
+
+
+      11.7
+
+
+      4.1
+
+
+      −1.3
+
+
+      −0.22
+
+
+      −0.23
+
+
+      −15.3
+
+
+      FinPanel, 2-y
+
+
+      14.5
+
+
+      16.1
+
+
+      5.3
+
+
+      4.9
+
+
+      37.2
+
+
+      25.0
+
+
+      12.5
+
+
+      13.3
+
+
+      16.1
+
+
+      0.60
+
+
+      0.82
+
+
+      −20.7
+
+
+      FinPanel, zero
+
+
+      15.3
+
+
+      16.6
+
+
+      6.9
+
+
+      7.1
+
+
+      33.4
+
+
+      20.9
+
+
+      4.0
+
+
+      20.9
+
+
+      15.6
+
+
+      0.61
+
+
+      0.86
+
+
+      −19.5
+
+
+      FinPanel, no record
+
+
+      10.1
+
+
+      16.8
+
+
+      3.1
+
+
+      17.2
+
+
+      50.0
+
+
+      19.1
+
+
+      −8.2
+
+
+      21.5
+
+
+      16.2
+
+
+      0.55
+
+
+      0.79
+
+
+      −20.1
+
+
+      FinMem, 2-y
+
+
+      −0.6
+
+
+      −4.6
+
+
+      −6.4
+
+
+      2.9
+
+
+      46.6
+
+
+      27.7
+
+
+      −3.9
+
+
+      1.3
+
+
+      7.9
+
+
+      0.15
+
+
+      0.26
+
+
+      −23.2
+
+
+      FinMem, zero
+
+
+      26.6
+
+
+      5.3
+
+
+      2.5
+
+
+      5.9
+
+
+      54.4
+
+
+      26.9
+
+
+      15.0
+
+
+      12.0
+
+
+      18.6
+
+
+      0.60
+
+
+      0.81
+
+
+      −25.3
+
+
+      FinAgent, 2-y
+
+
+      −35.7
+
+
+      −14.2
+
+
+      −27.9
+
+
+      6.7
+
+
+      8.1
+
+
+      −4.0
+
+
+      38.2
+
+
+      −12.6
+
+
+      −5.2
+
+
+      −0.28
+
+
+      −0.32
+
+
+      −25.1
+
+
+      FinAgent, zero
+
+
+      −39.4
+
+
+      −17.4
+
+
+      −13.9
+
+
+      5.0
+
+
+      14.7
+
+
+      12.0
+
+
+      22.1
+
+
+      10.1
+
+
+      −0.9
+
+
+      −0.03
+
+
+      −0.03
+
+
+      −25.5
+
+
+      2025-FY
+
+
+      TradingAgents
+
+
+      7.7
+
+
+      −26.7
+
+
+      19.2
+
+
+      −9.8
+
+
+      −1.2
+
+
+      −9.2
+
+
+      22.2
+
+
+      14.6
+
+
+      2.1
+
+
+      −0.05
+
+
+      0.02
+
+
+      −17.3
+
+
+      Table 6: Effect of the warm-up per stock: columns as in Table 5, for the rows
+      of Table 4.'
+    location: https://arxiv.org/html/2611.18150v1#A3.SS2
+  - id: S34
+    title: C.3 Panel Size
+    text: 'Table 7 gives the values behind Figure 3, at N\in\{1,4,6,8\} with recruited
+      panels and the two-year record.
+
+
+      FinMem/FinAgent stocks
+
+
+      Added stocks
+
+
+      Mean over the eight stocks
+
+
+      Window
+
+
+      Method
+
+
+      TSLA
+
+
+      NFLX
+
+
+      AMZN
+
+
+      MSFT
+
+
+      GS
+
+
+      WMT
+
+
+      BA
+
+
+      XOM
+
+
+      CR% \uparrow
+
+
+      SR \uparrow
+
+
+      SoR \uparrow
+
+
+      MDD% \uparrow
+
+
+      N{=}1
+
+
+      −19.1
+
+
+      64.7
+
+
+      −18.0
+
+
+      14.7
+
+
+      −1.8
+
+
+      9.5
+
+
+      20.7
+
+
+      −8.1
+
+
+      7.8
+
+
+      0.48
+
+
+      1.12
+
+
+      −20.8
+
+
+      N{=}4
+
+
+      −7.6
+
+
+      40.7
+
+
+      −3.6
+
+
+      2.8
+
+
+      12.1
+
+
+      3.2
+
+
+      −4.6
+
+
+      −9.7
+
+
+      4.2
+
+
+      0.12
+
+
+      0.22
+
+
+      −19.0
+
+
+      N{=}6
+
+
+      5.5
+
+
+      52.8
+
+
+      −0.1
+
+
+      10.2
+
+
+      5.4
+
+
+      8.0
+
+
+      10.8
+
+
+      1.1
+
+
+      11.7
+
+
+      0.86
+
+
+      1.34
+
+
+      −18.2
+
+
+      2025-H1
+
+
+      N{=}8
+
+
+      −13.0
+
+
+      39.8
+
+
+      −9.8
+
+
+      5.7
+
+
+      1.0
+
+
+      1.9
+
+
+      3.7
+
+
+      6.8
+
+
+      4.5
+
+
+      0.29
+
+
+      0.41
+
+
+      −21.3
+
+
+      N{=}1
+
+
+      −19.7
+
+
+      33.9
+
+
+      −14.7
+
+
+      13.0
+
+
+      26.4
+
+
+      25.7
+
+
+      13.6
+
+
+      −2.6
+
+
+      9.5
+
+
+      0.29
+
+
+      0.42
+
+
+      −24.1
+
+
+      N{=}4
+
+
+      −2.8
+
+
+      3.4
+
+
+      −2.1
+
+
+      3.2
+
+
+      50.0
+
+
+      21.9
+
+
+      −10.2
+
+
+      8.2
+
+
+      9.0
+
+
+      0.26
+
+
+      0.36
+
+
+      −22.5
+
+
+      N{=}6
+
+
+      14.5
+
+
+      16.1
+
+
+      5.3
+
+
+      4.9
+
+
+      37.2
+
+
+      25.0
+
+
+      12.5
+
+
+      13.3
+
+
+      16.1
+
+
+      0.60
+
+
+      0.82
+
+
+      −20.7
+
+
+      2025-FY
+
+
+      N{=}8
+
+
+      3.4
+
+
+      5.4
+
+
+      −2.9
+
+
+      7.4
+
+
+      39.0
+
+
+      17.5
+
+
+      −4.6
+
+
+      28.5
+
+
+      11.7
+
+
+      0.41
+
+
+      0.56
+
+
+      −24.2
+
+
+      Table 7: Panel size per stock: columns as in Table 5, at N\in\{1,4,6,8\} with
+      recruited panels and the two-year record, behind Figure 3.'
+    location: https://arxiv.org/html/2611.18150v1#A3.SS3
+  - id: S35
+    title: C.4 Sharpe Ratio, Drawdown and Exposure
+    text: 'Tables 8, 9 and 10 give, per stock, the Sharpe ratio, the maximum drawdown
+      and the exposure, the share of scored days on which the book holds the stock,
+      behind the risk statements of §4.2 and §4.4: buy-and-hold, the three prior agents
+      under both warm-up regimes, and FinPanel with the two-year record, with an empty
+      one and with none.
+
+
+      FinMem/FinAgent stocks
+
+
+      Added stocks
+
+
+      Window
+
+
+      Method
+
+
+      TSLA
+
+
+      NFLX
+
+
+      AMZN
+
+
+      MSFT
+
+
+      GS
+
+
+      WMT
+
+
+      BA
+
+
+      XOM
+
+
+      Mean
+
+
+      Buy-and-hold
+
+
+      −0.11
+
+
+      2.33
+
+
+      0.13
+
+
+      1.22
+
+
+      1.12
+
+
+      0.63
+
+
+      1.21
+
+
+      0.27
+
+
+      0.85
+
+
+      FinMem, 2-y
+
+
+      −1.64
+
+
+      1.79
+
+
+      −0.44
+
+
+      0.53
+
+
+      1.08
+
+
+      0.97
+
+
+      0.00
+
+
+      −1.12
+
+
+      0.15
+
+
+      FinMem, zero
+
+
+      0.03
+
+
+      2.59
+
+
+      −0.02
+
+
+      0.59
+
+
+      1.08
+
+
+      0.68
+
+
+      0.73
+
+
+      −0.09
+
+
+      0.70
+
+
+      FinAgent, 2-y
+
+
+      −1.42
+
+
+      1.64
+
+
+      −2.77
+
+
+      1.32
+
+
+      −0.32
+
+
+      −0.00
+
+
+      2.99
+
+
+      −1.64
+
+
+      −0.02
+
+
+      FinAgent, zero
+
+
+      −2.99
+
+
+      1.68
+
+
+      −1.60
+
+
+      0.70
+
+
+      −0.06
+
+
+      −0.19
+
+
+      2.07
+
+
+      −0.05
+
+
+      −0.06
+
+
+      TradingAgents
+
+
+      −0.69
+
+
+      −0.17
+
+
+      0.91
+
+
+      −1.17
+
+
+      −0.96
+
+
+      −1.47
+
+
+      1.40
+
+
+      0.40
+
+
+      −0.22
+
+
+      FinPanel, 2-y
+
+
+      0.41
+
+
+      2.72
+
+
+      0.09
+
+
+      0.77
+
+
+      0.40
+
+
+      0.61
+
+
+      1.85
+
+
+      0.07
+
+
+      0.86
+
+
+      FinPanel, zero
+
+
+      1.71
+
+
+      2.41
+
+
+      −0.31
+
+
+      0.65
+
+
+      0.31
+
+
+      0.64
+
+
+      1.25
+
+
+      0.19
+
+
+      0.86
+
+
+      2025-H1
+
+
+      FinPanel, no record
+
+
+      0.80
+
+
+      2.68
+
+
+      −0.05
+
+
+      1.10
+
+
+      0.75
+
+
+      0.53
+
+
+      0.60
+
+
+      0.56
+
+
+      0.87
+
+
+      Buy-and-hold
+
+
+      0.55
+
+
+      0.23
+
+
+      0.22
+
+
+      0.64
+
+
+      1.49
+
+
+      0.92
+
+
+      0.76
+
+
+      0.64
+
+
+      0.68
+
+
+      FinMem, 2-y
+
+
+      0.13
+
+
+      −0.11
+
+
+      −0.19
+
+
+      0.08
+
+
+      1.31
+
+
+      1.07
+
+
+      −1.12
+
+
+      0.03
+
+
+      0.15
+
+
+      FinMem, zero
+
+
+      0.64
+
+
+      0.23
+
+
+      0.10
+
+
+      0.24
+
+
+      1.47
+
+
+      1.10
+
+
+      0.48
+
+
+      0.52
+
+
+      0.60
+
+
+      FinAgent, 2-y
+
+
+      −1.14
+
+
+      −0.65
+
+
+      −1.39
+
+
+      0.29
+
+
+      0.35
+
+
+      −0.28
+
+
+      1.52
+
+
+      −0.91
+
+
+      −0.28
+
+
+      FinAgent, zero
+
+
+      −1.49
+
+
+      −0.80
+
+
+      −0.66
+
+
+      0.20
+
+
+      0.61
+
+
+      0.54
+
+
+      0.89
+
+
+      0.45
+
+
+      −0.03
+
+
+      TradingAgents
+
+
+      0.31
+
+
+      −1.70
+
+
+      0.84
+
+
+      −0.86
+
+
+      −0.19
+
+
+      −0.91
+
+
+      1.24
+
+
+      0.86
+
+
+      −0.05
+
+
+      FinPanel, 2-y
+
+
+      0.52
+
+
+      0.56
+
+
+      0.23
+
+
+      0.19
+
+
+      1.15
+
+
+      0.95
+
+
+      0.58
+
+
+      0.61
+
+
+      0.60
+
+
+      FinPanel, zero
+
+
+      0.79
+
+
+      0.56
+
+
+      0.28
+
+
+      0.28
+
+
+      1.08
+
+
+      0.80
+
+
+      0.14
+
+
+      0.91
+
+
+      0.61
+
+
+      2025-FY
+
+
+      FinPanel, no record
+
+
+      0.45
+
+
+      0.57
+
+
+      0.16
+
+
+      0.68
+
+
+      1.52
+
+
+      0.75
+
+
+      −0.67
+
+
+      0.96
+
+
+      0.55
+
+
+      Table 8: Sharpe ratio per stock and its mean over the eight stocks, on 2025-H1
+      and 2025-FY.
+
+
+      FinMem/FinAgent stocks
+
+
+      Added stocks
+
+
+      Window
+
+
+      Method
+
+
+      TSLA
+
+
+      NFLX
+
+
+      AMZN
+
+
+      MSFT
+
+
+      GS
+
+
+      WMT
+
+
+      BA
+
+
+      XOM
+
+
+      Mean
+
+
+      Buy-and-hold
+
+
+      −48.3
+
+
+      −19.3
+
+
+      −31.2
+
+
+      −20.6
+
+
+      −31.1
+
+
+      −21.9
+
+
+      −26.6
+
+
+      −16.1
+
+
+      −26.9
+
+
+      FinMem, 2-y
+
+
+      −44.3
+
+
+      −21.5
+
+
+      −25.5
+
+
+      −14.0
+
+
+      −31.0
+
+
+      −14.8
+
+
+      0.0
+
+
+      −21.5
+
+
+      −21.6
+
+
+      FinMem, zero
+
+
+      −40.2
+
+
+      −18.3
+
+
+      −17.8
+
+
+      −22.7
+
+
+      −31.0
+
+
+      −13.8
+
+
+      −30.8
+
+
+      −16.1
+
+
+      −23.8
+
+
+      FinAgent, 2-y
+
+
+      −30.6
+
+
+      −20.0
+
+
+      −34.8
+
+
+      −13.3
+
+
+      −20.0
+
+
+      −19.8
+
+
+      −8.6
+
+
+      −23.1
+
+
+      −21.3
+
+
+      FinAgent, zero
+
+
+      −39.1
+
+
+      −14.5
+
+
+      −32.7
+
+
+      −17.7
+
+
+      −22.2
+
+
+      −14.6
+
+
+      −9.0
+
+
+      −15.6
+
+
+      −20.7
+
+
+      TradingAgents
+
+
+      −27.5
+
+
+      −11.2
+
+
+      −13.6
+
+
+      −18.6
+
+
+      −16.3
+
+
+      −15.7
+
+
+      −10.9
+
+
+      −8.6
+
+
+      −15.3
+
+
+      FinPanel, 2-y
+
+
+      −19.4
+
+
+      −18.0
+
+
+      −29.0
+
+
+      −18.0
+
+
+      −29.6
+
+
+      −20.0
+
+
+      −3.1
+
+
+      −8.6
+
+
+      −18.2
+
+
+      FinPanel, zero
+
+
+      −4.0
+
+
+      −18.3
+
+
+      −29.9
+
+
+      −18.2
+
+
+      −31.1
+
+
+      −22.1
+
+
+      −4.6
+
+
+      −9.1
+
+
+      −17.2
+
+
+      2025-H1
+
+
+      FinPanel, no record
+
+
+      −7.3
+
+
+      −18.1
+
+
+      −28.3
+
+
+      −14.0
+
+
+      −27.3
+
+
+      −22.2
+
+
+      −3.6
+
+
+      −10.0
+
+
+      −16.3
+
+
+      Buy-and-hold
+
+
+      −48.3
+
+
+      −30.9
+
+
+      −31.2
+
+
+      −20.6
+
+
+      −31.1
+
+
+      −21.9
+
+
+      −26.6
+
+
+      −16.1
+
+
+      −28.3
+
+
+      FinMem, 2-y
+
+
+      −44.3
+
+
+      −29.5
+
+
+      −25.5
+
+
+      −14.0
+
+
+      −31.0
+
+
+      −14.8
+
+
+      −5.2
+
+
+      −21.5
+
+
+      −23.2
+
+
+      FinMem, zero
+
+
+      −40.2
+
+
+      −30.3
+
+
+      −17.8
+
+
+      −22.7
+
+
+      −31.0
+
+
+      −13.8
+
+
+      −30.8
+
+
+      −16.1
+
+
+      −25.3
+
+
+      FinAgent, 2-y
+
+
+      −40.0
+
+
+      −30.0
+
+
+      −39.0
+
+
+      −13.3
+
+
+      −20.0
+
+
+      −21.4
+
+
+      −13.7
+
+
+      −23.1
+
+
+      −25.1
+
+
+      FinAgent, zero
+
+
+      −49.9
+
+
+      −33.4
+
+
+      −32.7
+
+
+      −17.7
+
+
+      −22.2
+
+
+      −14.6
+
+
+      −18.0
+
+
+      −15.6
+
+
+      −25.5
+
+
+      TradingAgents
+
+
+      −27.5
+
+
+      −27.0
+
+
+      −13.6
+
+
+      −18.6
+
+
+      −16.3
+
+
+      −15.7
+
+
+      −10.9
+
+
+      −8.6
+
+
+      −17.3
+
+
+      FinPanel, 2-y
+
+
+      −19.4
+
+
+      −25.7
+
+
+      −29.0
+
+
+      −18.0
+
+
+      −29.6
+
+
+      −20.0
+
+
+      −15.4
+
+
+      −8.6
+
+
+      −20.7
+
+
+      FinPanel, zero
+
+
+      −5.8
+
+
+      −24.1
+
+
+      −29.9
+
+
+      −18.2
+
+
+      −31.1
+
+
+      −22.1
+
+
+      −15.2
+
+
+      −9.1
+
+
+      −19.5
+
+
+      2025-FY
+
+
+      FinPanel, no record
+
+
+      −12.9
+
+
+      −26.6
+
+
+      −28.3
+
+
+      −14.0
+
+
+      −27.3
+
+
+      −22.2
+
+
+      −20.0
+
+
+      −10.0
+
+
+      −20.1
+
+
+      Table 9: Maximum drawdown (%) per stock and its mean over the eight stocks,
+      on 2025-H1 and 2025-FY; the higher value is the shallower drawdown.
+
+
+      FinMem/FinAgent stocks
+
+
+      Added stocks
+
+
+      Window
+
+
+      Method
+
+
+      TSLA
+
+
+      NFLX
+
+
+      AMZN
+
+
+      MSFT
+
+
+      GS
+
+
+      WMT
+
+
+      BA
+
+
+      XOM
+
+
+      Mean
+
+
+      Buy-and-hold
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      FinMem, 2-y
+
+
+      61
+
+
+      80
+
+
+      57
+
+
+      47
+
+
+      98
+
+
+      84
+
+
+      0
+
+
+      84
+
+
+      64
+
+
+      FinMem, zero
+
+
+      80
+
+
+      84
+
+
+      45
+
+
+      89
+
+
+      98
+
+
+      64
+
+
+      88
+
+
+      81
+
+
+      79
+
+
+      FinAgent, 2-y
+
+
+      35
+
+
+      69
+
+
+      51
+
+
+      57
+
+
+      65
+
+
+      56
+
+
+      50
+
+
+      59
+
+
+      55
+
+
+      FinAgent, zero
+
+
+      33
+
+
+      68
+
+
+      48
+
+
+      54
+
+
+      65
+
+
+      63
+
+
+      50
+
+
+      66
+
+
+      56
+
+
+      TradingAgents
+
+
+      23
+
+
+      20
+
+
+      30
+
+
+      33
+
+
+      25
+
+
+      23
+
+
+      21
+
+
+      22
+
+
+      25
+
+
+      FinPanel, 2-y
+
+
+      22
+
+
+      82
+
+
+      86
+
+
+      68
+
+
+      73
+
+
+      83
+
+
+      11
+
+
+      59
+
+
+      60
+
+
+      FinPanel, zero
+
+
+      10
+
+
+      84
+
+
+      71
+
+
+      70
+
+
+      66
+
+
+      84
+
+
+      20
+
+
+      71
+
+
+      60
+
+
+      2025-H1
+
+
+      FinPanel, no record
+
+
+      12
+
+
+      78
+
+
+      86
+
+
+      65
+
+
+      73
+
+
+      72
+
+
+      12
+
+
+      62
+
+
+      58
+
+
+      Buy-and-hold
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      100
+
+
+      FinMem, 2-y
+
+
+      72
+
+
+      71
+
+
+      78
+
+
+      47
+
+
+      98
+
+
+      92
+
+
+      4
+
+
+      91
+
+
+      69
+
+
+      FinMem, zero
+
+
+      90
+
+
+      85
+
+
+      53
+
+
+      92
+
+
+      99
+
+
+      78
+
+
+      94
+
+
+      64
+
+
+      82
+
+
+      FinAgent, 2-y
+
+
+      37
+
+
+      59
+
+
+      51
+
+
+      68
+
+
+      67
+
+
+      60
+
+
+      52
+
+
+      58
+
+
+      57
+
+
+      FinAgent, zero
+
+
+      38
+
+
+      55
+
+
+      41
+
+
+      60
+
+
+      65
+
+
+      70
+
+
+      55
+
+
+      68
+
+
+      57
+
+
+      TradingAgents
+
+
+      23
+
+
+      21
+
+
+      27
+
+
+      33
+
+
+      25
+
+
+      22
+
+
+      25
+
+
+      24
+
+
+      25
+
+
+      FinPanel, 2-y
+
+
+      20
+
+
+      76
+
+
+      92
+
+
+      78
+
+
+      75
+
+
+      84
+
+
+      31
+
+
+      67
+
+
+      65
+
+
+      FinPanel, zero
+
+
+      9
+
+
+      80
+
+
+      77
+
+
+      80
+
+
+      72
+
+
+      80
+
+
+      38
+
+
+      73
+
+
+      64
+
+
+      2025-FY
+
+
+      FinPanel, no record
+
+
+      13
+
+
+      78
+
+
+      90
+
+
+      75
+
+
+      73
+
+
+      76
+
+
+      31
+
+
+      69
+
+
+      63
+
+
+      Table 10: Exposure per stock, the share (%) of scored days on which the book
+      holds the stock, and its mean over the eight stocks, on 2025-H1 and 2025-FY.'
+    location: https://arxiv.org/html/2611.18150v1#A3.SS4
+  - id: S36
+    title: C.5 Each Trader Alone
+    text: 'Table 11 replays each trader of the default panel as if it were the whole
+      panel, next to the manager’s actions and the majority vote of the same calls,
+      with ties between BUY and SELL resolved to HOLD.
+
+
+      Stock
+
+
+      Window
+
+
+      Manager
+
+
+      Majority
+
+
+      Best seat
+
+
+      best
+
+
+      median
+
+
+      worst
+
+
+      TSLA
+
+
+      2025-H1
+
+
+      5.0
+
+
+      −11.6
+
+
+      Buffett
+
+
+      4.2
+
+
+      −14.4
+
+
+      −26.5
+
+
+      TSLA
+
+
+      2025-FY
+
+
+      14.2
+
+
+      −9.2
+
+
+      Buffett
+
+
+      4.2
+
+
+      −8.1
+
+
+      −28.0
+
+
+      NFLX
+
+
+      2025-H1
+
+
+      54.6
+
+
+      57.0
+
+
+      Livermore
+
+
+      59.4
+
+
+      52.6
+
+
+      37.5
+
+
+      NFLX
+
+
+      2025-FY
+
+
+      16.0
+
+
+      28.0
+
+
+      Livermore
+
+
+      32.8
+
+
+      16.8
+
+
+      −0.8
+
+
+      AMZN
+
+
+      2025-H1
+
+
+      −1.9
+
+
+      −8.5
+
+
+      Dreman
+
+
+      3.2
+
+
+      −3.6
+
+
+      −7.3
+
+
+      AMZN
+
+
+      2025-FY
+
+
+      5.5
+
+
+      −2.7
+
+
+      Dreman
+
+
+      29.4
+
+
+      4.6
+
+
+      −1.4
+
+
+      MSFT
+
+
+      2025-H1
+
+
+      10.0
+
+
+      7.5
+
+
+      Lynch
+
+
+      17.9
+
+
+      8.4
+
+
+      −3.8
+
+
+      MSFT
+
+
+      2025-FY
+
+
+      4.5
+
+
+      6.7
+
+
+      Lynch
+
+
+      15.8
+
+
+      5.8
+
+
+      −5.6
+
+
+      GS
+
+
+      2025-H1
+
+
+      4.8
+
+
+      0.9
+
+
+      Jones
+
+
+      9.7
+
+
+      0.8
+
+
+      −6.4
+
+
+      GS
+
+
+      2025-FY
+
+
+      35.3
+
+
+      37.2
+
+
+      Jones
+
+
+      38.9
+
+
+      29.9
+
+
+      21.8
+
+
+      WMT
+
+
+      2025-H1
+
+
+      8.1
+
+
+      8.2
+
+
+      Shaw
+
+
+      12.7
+
+
+      10.1
+
+
+      −8.5
+
+
+      WMT
+
+
+      2025-FY
+
+
+      24.3
+
+
+      19.7
+
+
+      Simons
+
+
+      26.9
+
+
+      18.5
+
+
+      3.1
+
+
+      BA
+
+
+      2025-H1
+
+
+      10.7
+
+
+      3.8
+
+
+      Soros
+
+
+      23.2
+
+
+      8.1
+
+
+      0.0
+
+
+      BA
+
+
+      2025-FY
+
+
+      12.4
+
+
+      −4.2
+
+
+      Dennis
+
+
+      20.8
+
+
+      15.1
+
+
+      0.0
+
+
+      XOM
+
+
+      2025-H1
+
+
+      −0.6
+
+
+      4.8
+
+
+      Soros
+
+
+      12.0
+
+
+      6.1
+
+
+      −22.3
+
+
+      XOM
+
+
+      2025-FY
+
+
+      12.1
+
+
+      18.9
+
+
+      Soros
+
+
+      32.1
+
+
+      19.8
+
+
+      −16.0
+
+
+      Table 11: Each trader of the default N{=}6 panel replayed alone, cumulative
+      return (%) without costs, open to open, on 2025-H1 and 2025-FY: the manager’s
+      actions, the majority vote of the panel’s calls, and each trader as if it were
+      the whole panel (BUY = long from the next open, SELL = flat, HOLD = unchanged);
+      best, median and worst are over the six traders.'
+    location: https://arxiv.org/html/2611.18150v1#A3.SS5
+  - id: S37
+    title: The sketch and the panel for TSLA.
+    text: 'For TSLA over 2023–2024 the sketch reads: annualised volatility 58%, an
+      average absolute daily move of 2.7%, 34% of days moving 3% or more, an average
+      intraday range of 4.2% and overnight gap of 1.5%, and a one-day autocorrelation
+      of + 0.03. The six names the recruiter seats on it are those shown in Figure
+      1; the recruited panel of every stock is listed in Table 12.'
+    location: https://arxiv.org/html/2611.18150v1#A4.SS0.SSS0.Px1
+  - id: S38
+    title: Ballots.
+    text: The names trade differently. Over the 2025-H1 cells of the recruited N{=}6
+      panels, the six seats disagree on 77% of the scored days and cast all three
+      of BUY, SELL and HOLD on 30%; the share of BUY calls per seat ranges from 0%
+      to 93% with a median of 61%, 12 of the 48 seats saying BUY on fewer than 30%
+      of days and 1 on more than 90%. The fixed panel, whose names were not chosen
+      for the stock, disagrees more often, on 83% of days, and casts all three calls
+      on 35%.
+    location: https://arxiv.org/html/2611.18150v1#A4.SS0.SSS0.Px2
+  - id: S39
+    title: The fixed panel.
+    text: 'The w/o selection configuration seats the six names the recruiter seated
+      most often across its recruited panels: Jim Simons, Paul Tudor Jones, George
+      Soros, Richard Dennis, Jesse Livermore and Warren Buffett, in that order on
+      every stock. The recruited panel of each stock shares 4.0 of its six seats with
+      this panel on average (per stock in Table 12).
+
+
+      Stock
+
+
+      Recruited panel ( N{=}6 )
+
+
+      Fixed
+
+
+      TSLA
+
+
+      Paul Tudor Jones, Jesse Livermore, Jim Simons, George Soros, Nassim Nicholas
+      Taleb, Warren Buffett
+
+
+      5
+
+
+      NFLX
+
+
+      Ed Seykota, Paul Tudor Jones, Jesse Livermore, Jim Simons, William O’Neil, Richard
+      Dennis
+
+
+      4
+
+
+      AMZN
+
+
+      Paul Tudor Jones, David Dreman, Warren Buffett, Jim Simons, George Soros, Jesse
+      Livermore
+
+
+      5
+
+
+      MSFT
+
+
+      Paul Tudor Jones, Linda Bradford Raschke, Jim Simons, Peter Lynch, George Soros,
+      Nassim Nicholas Taleb
+
+
+      3
+
+
+      GS
+
+
+      Jesse Livermore, Paul Tudor Jones, Ed Thorp, Richard Dennis, George Soros, Jim
+      Simons
+
+
+      5
+
+
+      WMT
+
+
+      Warren Buffett, Jim Simons, John Paulson, Richard Dennis, David Shaw, Benjamin
+      Graham
+
+
+      3
+
+
+      BA
+
+
+      Richard Dennis, Jim Simons, Nassim Nicholas Taleb, Paul Tudor Jones, George
+      Soros, Linda Bradford Raschke
+
+
+      4
+
+
+      XOM
+
+
+      Paul Tudor Jones, Linda Bradford Raschke, Tom DeMark, Ed Seykota, George Soros,
+      Jim Simons
+
+
+      3
+
+
+      Table 12: Recruited N{=}6 panels per stock, and the number of seats shared with
+      the fixed panel.'
+    location: https://arxiv.org/html/2611.18150v1#A4.SS0.SSS0.Px3
+  - id: S40
+    title: Appendix E Prompts
+    text: The four FinPanel prompts, verbatim; the placeholders in braces are filled
+      with data.
+    location: https://arxiv.org/html/2611.18150v1#A5
+  format: html
+  coverage: full_text
+  source_url: https://arxiv.org/html/2611.18150v1
+  attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.18150v1
+    status: success
+    reason: extracted
+  text_sha256: 84ae6a2dde9b5a66ff9e57dd0d3518f2db2f7c269d9f04ddb0b296245f4cce64
+  total_chars: 57755
+  limitations:
+  - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  extraction_scope: complete extracted document text including available references
+  back_matter_sections:
+  - S25
+  - S26
+  - S27
+  - S28
+  - S29
+  - S30
+  - S31
+  - S32
+  - S33
+  - S34
+  - S35
+  - S36
+  - S37
+  - S38
+  - S39
+  - S40
+  http:
+    url: https://arxiv.org/html/2611.18150v1
+    requested_url: https://arxiv.org/html/2611.18150v1
+    content_type: text/html
+    fetched_at: '2026-12-21T07:15:31.005552+00:00'
+    sha256: e470024105fc4e791866fed77fa1d9a6d725f55f0410035fb90e514c184677c9
+responses:
+- url: https://arxiv.org/abs/2611.18150v1
+  requested_url: https://arxiv.org/abs/2611.18150v1
+  content_type: text/html
+  fetched_at: '2026-12-21T07:15:20.938542+00:00'
+  status: 200
+  redirects: []
+  sha256: 40bc229f0195439ffc48176d1f7d8e9c8a854abf0189151d8a2e8bbc517ce236
+- url: https://arxiv.org/html/2611.18150v1
+  requested_url: https://arxiv.org/html/2611.18150v1
+  content_type: text/html
+  fetched_at: '2026-12-21T07:15:31.005552+00:00'
+  status: 200
+  redirects: []
+  sha256: e470024105fc4e791866fed77fa1d9a6d725f55f0410035fb90e514c184677c9
+captured_at: '2026-12-21T07:16:03.783168+00:00'

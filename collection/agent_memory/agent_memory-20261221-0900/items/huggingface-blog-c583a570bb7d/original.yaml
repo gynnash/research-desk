@@ -1,0 +1,284 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: rss
+  id: huggingface-blog-c583a570bb7d
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  archive: true
+candidate:
+  key: huggingface-blog-c583a570bb7d
+  kind: blog
+  topic: agent_memory
+  metadata:
+    title: 'Extending Open-Source Agent Memory Frameworks in Enterprise Stacks: Architecture,
+      Dependencies, and Upgrade Risk'
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+    authors: []
+    published_at: '2026-12-18'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+    source_version: null
+    content_hash: f253aac60367cdd9f6c801f43f5ef648210e83babd6ac502b0b992285332b9a9
+    evidence_sha256: 267ab8f16ad6ab445f70a80009c0941765d1238df8e8601c639766168826715b
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e;
+        chars 1-1392
+      text_sha256: 25ff2053df62edae90502f86d652b10a3261a21d4ca827bdef605da8ec420fe8
+      quote: 'Back to Articles Extending Open-Source Agent Memory Frameworks in Enterprise
+        Stacks: Architecture, Dependencies, and Upgrade Risk Community Article Published
+        December 18, 2026 Upvote 2 MemT'
+    - id: A2
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e;
+        chars 1393-2774
+      text_sha256: 8e74596d32694ba17ab6b5dcd93544dabf306fef707af827e25316aae6e6cb7b
+      quote: ''
+    - id: A3
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e;
+        chars 2775-4094
+      text_sha256: 4af33861a84e58d63d32dd8e80b6ee52bf8b05bff884e60d557ba437bb838c86
+      quote: ''
+    - id: A4
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e;
+        chars 4095-5443
+      text_sha256: 4bd7533f8b78f18005b1f9ee791014cfc5bb084d28e91ddb5dc1932a2d35b763
+      quote: ''
+    - id: A5
+      section_id: S1
+      location: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e;
+        chars 5444-6422
+      text_sha256: 257d042100a2ecf65e0f62b77cf0df72ed0d3d2f3b56e9673ce01ea92b769b3c
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+    sections:
+    - id: S1
+      title: 'Extending Open-Source Agent Memory Frameworks in Enterprise Stacks:
+        Architecture, Dependencies, and Upgrade Risk'
+      location: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+      total_chars: 6422
+      selected_chars: 6422
+    total_chars: 6422
+    selected_chars: 6422
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  source_id: blog-37f3e626-3b26-4d71-8f73-184a22ce699b
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: f253aac60367cdd9f6c801f43f5ef648210e83babd6ac502b0b992285332b9a9
+  metadata_hash: 3fa7b9204a8e42668c3ab051ca025e2ebe276f87e51d58d470c95e88491339ec
+  upstream_updated_at: null
+material: '[S1] Extending Open-Source Agent Memory Frameworks in Enterprise Stacks:
+  Architecture, Dependencies, and Upgrade Risk (https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e)
+
+  A1: Back to Articles Extending Open-Source Agent Memory Frameworks in Enterprise
+  Stacks: Architecture, Dependencies, and Upgrade Risk Community Article Published
+  December 18, 2026 Upvote 2 MemT MemTensor-MemT Follow MemTensor Archie Ang angarchie
+  Follow MemTensor When graphiti-core 0.32.0 dropped the Kuzu driver, teams using
+  Kuzu had a database migration to plan. The next item in the release notes mattered
+  even if you were staying on Neo4j. In that release, a UUID lookup with a supplied
+  group_id returns a “not found” error if the node or edge belongs to another group.
+  Suppose your import job creates a new record whenever a lookup comes up empty. A
+  typo in a group ID could now trigger a write. Where would you fix that? If every
+  agent has its own import logic, a change to a single lookup could mean patches across
+  several codebases. If they share a memory service, you may be able to make the change
+  in one place. That’s a useful distinction to consider when choosing an open-source
+  agent memory framework, especially if you expect to customize it. Which framework
+  fits your existing stack? Some teams already have an agent runtime, a database,
+  and a well-established way to deploy both. Others want a framework that takes on
+  more of the work of managing what an agent remembers. The difference becomes clearer
+  when you look at what your team will maintain after the initial integration.
+
+  A2:  Framework Architecture and extension surface Infrastructure dependencies Upgrade
+  and parity watchouts Mem0 Open Source Embeddable extraction and vector or graph
+  retrieval, with user, session, and agent scope Selected vector backend, optional
+  graph store, embedding and extraction models Test scope filters on your backend
+  and confirm hosted features individually Graphiti 0.32.x Temporal graph ingestion
+  and group-aware lookup Supported graph database verified on your pinned release
+  (e.g., Neo4j) plus model services Migrate off Kuzu and verify backend support and
+  caller behavior on group mismatches Letta Stateful server, core memory blocks, and
+  archival storage Agent server and persistence, plus Git for Letta Code Context Repositories
+  Retest context assembly and approval handoffs if runtime or repository behavior
+  changes LangGraph PostgresStore Explicit namespaces and keys, with optional LangMem
+  primitives PostgreSQL and any team-owned enrichment workers Own migrations, extraction,
+  deduplication, and conflict resolution MemOS Open Source MOS orchestrates user and
+  session scope across portable MemCube containers Neo4j or PolarDB for tree memory,
+  with Redis Stream or Local Queue for scheduling Test queue replay, storage compatibility,
+  and managed-edition parity With MemOS Open Source , several agents can share a memory
+  service while keeping their existing runtimes.
+
+  A3:  MOS coordinates memory operations across users and sessions, while MemCube
+  containers organize the memories each agent works with. This gives developers a
+  choice about how far into the framework they need to go. Many integrations can start
+  with the FastAPI REST service . Teams that need different extraction or scheduling
+  behavior can work directly with those components. Which writes can wait? An IT help
+  desk might receive a hundred monitoring alerts before a technician finishes writing
+  the first incident report. You may want those alerts searchable right away. How
+  many of them need an LLM to extract facts before the technician can move on? In
+  MemOS, MemReader offers two ways to process incoming information. Fast Mode splits
+  text into chunks and generates embeddings without calling an LLM. Fine Mode uses
+  an LLM to extract structured knowledge. You can capture incoming alerts in Fast
+  Mode and refine selected records later. MemScheduler supports asynchronous processing
+  through a local queue or Redis Streams. A correction calls for a different approach.
+  If a colleague tells the assistant that someone else has taken over a supplier follow-up,
+  the next person who opens the ticket needs the new name. MemFeedback can interpret
+  that correction, identify the conflicting memory, and archive the previous fact.
+
+  A4:  How quickly the updated information becomes available is worth measuring separately
+  from how quickly the service acknowledges the request. Rehearse the upgrade with
+  two tickets numbered REQ-217 For a staging exercise, give IT and Procurement two
+  unrelated tickets with the same reference number and different UUIDs. IT’s ticket
+  concerns a laptop repair. Procurement’s says Alex will follow up with a supplier.
+  Pin the framework, database driver, and worker versions. Take a snapshot before
+  upgrading and keep a separate log of changes accepted during the exercise. Restart
+  a worker under load. Replay the same alerts at the same rate using each ingestion
+  policy. Measure p95 write acknowledgment time and how long it takes to retrieve
+  the correct information. Restart a worker while jobs are queued, then check for
+  missing or duplicate writes. Switch storage backends. For a Graphiti migration,
+  export the Kuzu data while the old driver is still available, then import it into
+  Neo4j. Confirm that each department can retrieve its own ticket. Pair IT’s group
+  ID with Procurement’s UUID. The lookup should fail, and the import job should leave
+  both records untouched. Roll back after a correction. Have an authorized Procurement
+  user tell the assistant, “Jordan is handling the supplier follow-up now.” Confirm
+  that a fresh session identifies Jordan.
+
+  A5:  Restore the earlier release and snapshot, replay the accepted changes in order,
+  and ask again. Procurement should still get Jordan. IT should still have its laptop
+  repair ticket. What will the next upgrade cost? For each framework, record how many
+  upstream files you had to modify, which additional services you deployed, and how
+  much engineering time the upgrade and recovery tests took. If you’re evaluating
+  MemOS, make that estimate separately for MemOS Open Source and MemOS Cloud . The
+  open-source edition gives you control over the implementation and infrastructure.
+  The managed API takes much of that operational work off your team’s plate. Then
+  revisit the import job from the beginning of this article. If the next release changes
+  how a lookup behaves, can one engineer update a shared adapter and rerun the two-ticket
+  test? Or will every team that uses the framework need to schedule a release? That
+  difference is worth knowing before you commit to maintaining a fork.'
+record:
+  kind: blog
+  metadata:
+    title: 'Extending Open-Source Agent Memory Frameworks in Enterprise Stacks: Architecture,
+      Dependencies, and Upgrade Risk'
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+    authors: []
+    published_at: '2026-12-18'
+  body_text: 'Back to Articles Extending Open-Source Agent Memory Frameworks in Enterprise
+    Stacks: Architecture, Dependencies, and Upgrade Risk Community Article Published
+    December 18, 2026 Upvote 2 MemT MemTensor-MemT Follow MemTensor Archie Ang angarchie
+    Follow MemTensor When graphiti-core 0.32.0 dropped the Kuzu driver, teams using
+    Kuzu had a database migration to plan. The next item in the release notes mattered
+    even if you were staying on Neo4j. In that release, a UUID lookup with a supplied
+    group_id returns a “not found” error if the node or edge belongs to another group.
+    Suppose your import job creates a new record whenever a lookup comes up empty.
+    A typo in a group ID could now trigger a write. Where would you fix that? If every
+    agent has its own import logic, a change to a single lookup could mean patches
+    across several codebases. If they share a memory service, you may be able to make
+    the change in one place. That’s a useful distinction to consider when choosing
+    an open-source agent memory framework, especially if you expect to customize it.
+    Which framework fits your existing stack? Some teams already have an agent runtime,
+    a database, and a well-established way to deploy both. Others want a framework
+    that takes on more of the work of managing what an agent remembers. The difference
+    becomes clearer when you look at what your team will maintain after the initial
+    integration. Framework Architecture and extension surface Infrastructure dependencies
+    Upgrade and parity watchouts Mem0 Open Source Embeddable extraction and vector
+    or graph retrieval, with user, session, and agent scope Selected vector backend,
+    optional graph store, embedding and extraction models Test scope filters on your
+    backend and confirm hosted features individually Graphiti 0.32.x Temporal graph
+    ingestion and group-aware lookup Supported graph database verified on your pinned
+    release (e.g., Neo4j) plus model services Migrate off Kuzu and verify backend
+    support and caller behavior on group mismatches Letta Stateful server, core memory
+    blocks, and archival storage Agent server and persistence, plus Git for Letta
+    Code Context Repositories Retest context assembly and approval handoffs if runtime
+    or repository behavior changes LangGraph PostgresStore Explicit namespaces and
+    keys, with optional LangMem primitives PostgreSQL and any team-owned enrichment
+    workers Own migrations, extraction, deduplication, and conflict resolution MemOS
+    Open Source MOS orchestrates user and session scope across portable MemCube containers
+    Neo4j or PolarDB for tree memory, with Redis Stream or Local Queue for scheduling
+    Test queue replay, storage compatibility, and managed-edition parity With MemOS
+    Open Source , several agents can share a memory service while keeping their existing
+    runtimes. MOS coordinates memory operations across users and sessions, while MemCube
+    containers organize the memories each agent works with. This gives developers
+    a choice about how far into the framework they need to go. Many integrations can
+    start with the FastAPI REST service . Teams that need different extraction or
+    scheduling behavior can work directly with those components. Which writes can
+    wait? An IT help desk might receive a hundred monitoring alerts before a technician
+    finishes writing the first incident report. You may want those alerts searchable
+    right away. How many of them need an LLM to extract facts before the technician
+    can move on? In MemOS, MemReader offers two ways to process incoming information.
+    Fast Mode splits text into chunks and generates embeddings without calling an
+    LLM. Fine Mode uses an LLM to extract structured knowledge. You can capture incoming
+    alerts in Fast Mode and refine selected records later. MemScheduler supports asynchronous
+    processing through a local queue or Redis Streams. A correction calls for a different
+    approach. If a colleague tells the assistant that someone else has taken over
+    a supplier follow-up, the next person who opens the ticket needs the new name.
+    MemFeedback can interpret that correction, identify the conflicting memory, and
+    archive the previous fact. How quickly the updated information becomes available
+    is worth measuring separately from how quickly the service acknowledges the request.
+    Rehearse the upgrade with two tickets numbered REQ-217 For a staging exercise,
+    give IT and Procurement two unrelated tickets with the same reference number and
+    different UUIDs. IT’s ticket concerns a laptop repair. Procurement’s says Alex
+    will follow up with a supplier. Pin the framework, database driver, and worker
+    versions. Take a snapshot before upgrading and keep a separate log of changes
+    accepted during the exercise. Restart a worker under load. Replay the same alerts
+    at the same rate using each ingestion policy. Measure p95 write acknowledgment
+    time and how long it takes to retrieve the correct information. Restart a worker
+    while jobs are queued, then check for missing or duplicate writes. Switch storage
+    backends. For a Graphiti migration, export the Kuzu data while the old driver
+    is still available, then import it into Neo4j. Confirm that each department can
+    retrieve its own ticket. Pair IT’s group ID with Procurement’s UUID. The lookup
+    should fail, and the import job should leave both records untouched. Roll back
+    after a correction. Have an authorized Procurement user tell the assistant, “Jordan
+    is handling the supplier follow-up now.” Confirm that a fresh session identifies
+    Jordan. Restore the earlier release and snapshot, replay the accepted changes
+    in order, and ask again. Procurement should still get Jordan. IT should still
+    have its laptop repair ticket. What will the next upgrade cost? For each framework,
+    record how many upstream files you had to modify, which additional services you
+    deployed, and how much engineering time the upgrade and recovery tests took. If
+    you’re evaluating MemOS, make that estimate separately for MemOS Open Source and
+    MemOS Cloud . The open-source edition gives you control over the implementation
+    and infrastructure. The managed API takes much of that operational work off your
+    team’s plate. Then revisit the import job from the beginning of this article.
+    If the next release changes how a lookup behaves, can one engineer update a shared
+    adapter and rerun the two-ticket test? Or will every team that uses the framework
+    need to schedule a release? That difference is worth knowing before you commit
+    to maintaining a fork.'
+  coverage: fulltext
+  upstream_updated_at: null
+  content_hash: f253aac60367cdd9f6c801f43f5ef648210e83babd6ac502b0b992285332b9a9
+  extraction:
+    kind: official_html
+    boundary: blog-content
+    url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  publication_date_basis: article
+document: null
+responses:
+- url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  requested_url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  content_type: text/html
+  fetched_at: '2026-12-21T07:10:10.890921+00:00'
+  status: 200
+  redirects: []
+  sha256: 31c8c44e2f555364f79d34d8503cf7b595e3d6b7f393e90ba50e497c8830e120
+captured_at: '2026-12-21T07:15:58.683294+00:00'

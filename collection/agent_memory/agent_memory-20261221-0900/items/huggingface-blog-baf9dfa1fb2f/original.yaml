@@ -1,0 +1,286 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: rss
+  id: huggingface-blog-baf9dfa1fb2f
+  kind: blog
+  url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts:
+  - huggingface.co
+  archive: true
+candidate:
+  key: huggingface-blog-baf9dfa1fb2f
+  kind: blog
+  topic: agent_memory
+  metadata:
+    title: Better Agent Memory Starts Before Retrieval
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+    authors: []
+    published_at: '2026-12-17'
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+    source_version: null
+    content_hash: 90239ae1b9ec5cfcebe81b4f98ca07c344c50f161666510454f27c5c6e271222
+    evidence_sha256: a5895af2f730df4db79b20630390fc90543d65c6de571823752a4b6994931044
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval;
+        chars 1-1374
+      text_sha256: cdf2ae58ecdda29e97a0a452786f1e60371d62cbe35f2a865b61e0150635eec4
+      quote: Back to Articles Better Agent Memory Starts Before Retrieval Community
+        Article Published December 17, 2026 Upvote 9 +3 Bargav Jagatha bargav025 Follow
+        adaptionlabs Sudip Roy
+    - id: A2
+      section_id: S1
+      location: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval;
+        chars 1375-2650
+      text_sha256: 8bfbd1812a3640e9a94936a1e40bf6bffbe3993da6777bb66f0378b8587a1dc1
+      quote: ''
+    - id: A3
+      section_id: S1
+      location: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval;
+        chars 2651-4010
+      text_sha256: 12b865fa9095a61668a3cb6b3db3c5738233d11f33955844e080d25835ca0b1a
+      quote: ''
+    - id: A4
+      section_id: S1
+      location: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval;
+        chars 4011-5384
+      text_sha256: 2674b37d073b2bc17cfb4ea9622ce579d749f619b17bec235f34a9b5a9a03220
+      quote: ''
+    - id: A5
+      section_id: S1
+      location: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval;
+        chars 5385-6684
+      text_sha256: cf69b3bcacdc9e5531f79847fa752561b50712c267ac53d13d623674ef92dea0
+      quote: ''
+    reading_profile: blog-fulltext-v1
+    format: html
+    document_url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+    sections:
+    - id: S1
+      title: Better Agent Memory Starts Before Retrieval
+      location: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+      total_chars: 6684
+      selected_chars: 6684
+    total_chars: 6684
+    selected_chars: 6684
+    truncated: false
+    extraction_scope: complete readable text within the explicit publisher article
+      body
+    limitations:
+    - Public HTML article text only; embedded images, video, interactive content,
+      external links, and inaccessible content are not verified.
+  identity_keys:
+  - url:https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  source_id: blog-fdbdc802-8e2f-47d6-9a8c-291be85b10ad
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 90239ae1b9ec5cfcebe81b4f98ca07c344c50f161666510454f27c5c6e271222
+  metadata_hash: 5754222db51f2001653ad99fb2d9869a6755c03b7ed9f327c803b5e4bd58cc43
+  upstream_updated_at: null
+material: '[S1] Better Agent Memory Starts Before Retrieval (https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval)
+
+  A1: Back to Articles Better Agent Memory Starts Before Retrieval Community Article
+  Published December 17, 2026 Upvote 9 +3 Bargav Jagatha bargav025 Follow adaptionlabs
+  Sudip Roy sudip-adaption Follow adaptionlabs Brittnee Anderson brittnee Follow adaptionlabs
+  A useful agent remembers across conversations, not just within them. What a user
+  explained last week should still shape the answer it gives today, and that continuity
+  is worth more the longer the relationship runs. It is also where the cost hides.
+  The simplest way to carry the past forward is to keep resending it, feeding prior
+  turns and prior sessions back to the model so nothing is forgotten. But that history
+  only grows. The tokens spent on a single turn come to track how long the agent has
+  known the user rather than how hard the current question is. Latency and inference
+  cost climb with the length of the relationship, so the users who engage the most,
+  the ones a product most wants to keep, become the most expensive and the slowest
+  to serve. The tokens also buy less than they appear to. Most of what an agent has
+  seen has nothing to do with the next question, so each turn asks the model to find
+  a shrinking fraction of signal in a growing volume of text. Past a certain length,
+  more context stops improving the answer. You continue paying for every token even
+  as the marginal value of that context falls.
+
+  A2:  Why agent memory fails at write time, not retrieval The standard response is
+  memory. Distill what matters from each conversation so it carries forward without
+  carrying every token forward. Retrieval is often treated as the central optimization
+  problem: given a large collection of memories, how do you find the right ones at
+  inference time? We started from a different hypothesis. Perhaps retrieval isn''t
+  the primary bottleneck. The bottleneck is what gets written into memory in the first
+  place. Retrieval can only search memories that exist. If important information is
+  never extracted, no retrieval strategy can recover it later. Conversely, if memory
+  captures the right information up front, retrieval becomes a much simpler problem.
+  The highest-leverage optimization happens at write time, when information is extracted
+  into memory rather than searched for. Narrative vs atomic memory: how to structure
+  agent memory Not all knowledge should be stored the same way. Some of it is narrative.
+  An account switched from monthly to annual billing after a new VP consolidated its
+  vendors, and the value is in the reasoning, not the switch itself. Some of it is
+  atomic. A renewal date of March 31, a contract worth $240,000, a hard requirement
+  that customer data stay in the EU.
+
+  A3:  Forcing both into a single representation always cost us something: rich summaries
+  lost the precise figures, and bare facts lost the context that made them matter.
+  So we stopped choosing. Our memory system writes in two forms. Narrative memories
+  preserve causal context, the reasoning behind a decision or a change. Atomic memories
+  preserve exact facts, the kind that has to survive verbatim. Retrieval draws on
+  whichever the question needs. Memory also has to change without losing its past.
+  Deleting or overwriting an old value discards the context that often explains a
+  later decision, so we default to appending. When something genuinely evolves, a
+  renewal date that slips, the primary contact on an account, a security requirement
+  that tightens, we add the new state and mark what it superseded, so retrieval can
+  favor what is true now while the earlier version stays on record. We expected to
+  need more structure than that, knowledge graphs included, and found we didn''t.
+  With the two representations in place, improving what we wrote mattered more than
+  improving how we searched it. Agent memory benchmarks: LongMemEval, LoCoMo, and
+  BEAM We evaluated on LongMemEval, LoCoMo, and BEAM, all multi-session benchmarks,
+  against two baselines. The first is full-history inference: put the whole conversation
+  in the prompt and let the model find what matters.
+
+  A4:  It is the brute-force alternative to memory, and it only runs while the history
+  fits, so we use it as a reference on LongMemEval but not on long conversations like
+  BEAM. The second is our own evaluation of Mem0 OSS , run under the same per-benchmark
+  answering model and evaluation harness as our system. Extraction and judging use
+  the same model throughout, with judge prompts matching Mem0’s. Holding these fixed
+  makes the comparison more attributable to the memory system itself. Even where it
+  fits, full history is not the ceiling you might expect. On LongMemEval it scored
+  60.6% against our 90.6% with the same model, while we processed a fraction of the
+  context. Having every fact in the prompt is not the same as using it, and a focused
+  memory beat the whole conversation. Across benchmarks, the answering model processed
+  far less: 97% fewer tokens on long conversations, 57% fewer on standard ones, with
+  mean latency down 45% and p95 down 67% on long conversations. Memory breaks the
+  link between history length and answer cost Cost of answering relative to full-history
+  inference (=100), same answering model. Long conversations are ~ BEAM (100K) haystacks;
+  standard conversations are LongMemEval (~5K) Against our Mem0 OSS baseline, the
+  gains were in accuracy. On LongMemEval we scored 90.6 against 71.6, on LoCoMo 88.2
+  against 82.2, and on BEAM 61.3 against 39.7.
+
+  A5:  Accuracy on three multi-session memory benchmarks: our system versus our own
+  reproduction of Mem0 OSS, run under the same evaluation harness. The largest gains
+  appeared in knowledge updates and preference retention, categories that depend heavily
+  on what the system chooses to preserve and how it represents the current state.
+  Knowledge-update accuracy improved from 75.6% to 94.9%, and preference retention
+  from 76.7% to 96.7%. These results pointed us toward a problem upstream of retrieval.
+  The information had been shared, but it still needed to be represented precisely
+  enough to remain useful sessions later. Memory should reduce context Long context
+  is a brute-force way to preserve experience. Adaptive memory offers a different
+  trade-off: spend a small amount once to shape what was learned, then reuse it without
+  repeatedly processing the full history. Our results suggest that matching full-history
+  performance does not require full-history inference. The largest gains came not
+  from retrieving more, but from writing better representations of what mattered.
+  An agent should become more useful the longer it knows you, not slower and more
+  expensive. Source: https://adaptionlabs.ai/blog/agent-memory-write-time By Bargav
+  Jagatha , Member of Technical Staff, & Sudip Roy , Co-founder & CTO'
+record:
+  kind: blog
+  metadata:
+    title: Better Agent Memory Starts Before Retrieval
+    source: Hugging Face Blog
+    source_url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+    authors: []
+    published_at: '2026-12-17'
+  body_text: 'Back to Articles Better Agent Memory Starts Before Retrieval Community
+    Article Published December 17, 2026 Upvote 9 +3 Bargav Jagatha bargav025 Follow
+    adaptionlabs Sudip Roy sudip-adaption Follow adaptionlabs Brittnee Anderson brittnee
+    Follow adaptionlabs A useful agent remembers across conversations, not just within
+    them. What a user explained last week should still shape the answer it gives today,
+    and that continuity is worth more the longer the relationship runs. It is also
+    where the cost hides. The simplest way to carry the past forward is to keep resending
+    it, feeding prior turns and prior sessions back to the model so nothing is forgotten.
+    But that history only grows. The tokens spent on a single turn come to track how
+    long the agent has known the user rather than how hard the current question is.
+    Latency and inference cost climb with the length of the relationship, so the users
+    who engage the most, the ones a product most wants to keep, become the most expensive
+    and the slowest to serve. The tokens also buy less than they appear to. Most of
+    what an agent has seen has nothing to do with the next question, so each turn
+    asks the model to find a shrinking fraction of signal in a growing volume of text.
+    Past a certain length, more context stops improving the answer. You continue paying
+    for every token even as the marginal value of that context falls. Why agent memory
+    fails at write time, not retrieval The standard response is memory. Distill what
+    matters from each conversation so it carries forward without carrying every token
+    forward. Retrieval is often treated as the central optimization problem: given
+    a large collection of memories, how do you find the right ones at inference time?
+    We started from a different hypothesis. Perhaps retrieval isn''t the primary bottleneck.
+    The bottleneck is what gets written into memory in the first place. Retrieval
+    can only search memories that exist. If important information is never extracted,
+    no retrieval strategy can recover it later. Conversely, if memory captures the
+    right information up front, retrieval becomes a much simpler problem. The highest-leverage
+    optimization happens at write time, when information is extracted into memory
+    rather than searched for. Narrative vs atomic memory: how to structure agent memory
+    Not all knowledge should be stored the same way. Some of it is narrative. An account
+    switched from monthly to annual billing after a new VP consolidated its vendors,
+    and the value is in the reasoning, not the switch itself. Some of it is atomic.
+    A renewal date of March 31, a contract worth $240,000, a hard requirement that
+    customer data stay in the EU. Forcing both into a single representation always
+    cost us something: rich summaries lost the precise figures, and bare facts lost
+    the context that made them matter. So we stopped choosing. Our memory system writes
+    in two forms. Narrative memories preserve causal context, the reasoning behind
+    a decision or a change. Atomic memories preserve exact facts, the kind that has
+    to survive verbatim. Retrieval draws on whichever the question needs. Memory also
+    has to change without losing its past. Deleting or overwriting an old value discards
+    the context that often explains a later decision, so we default to appending.
+    When something genuinely evolves, a renewal date that slips, the primary contact
+    on an account, a security requirement that tightens, we add the new state and
+    mark what it superseded, so retrieval can favor what is true now while the earlier
+    version stays on record. We expected to need more structure than that, knowledge
+    graphs included, and found we didn''t. With the two representations in place,
+    improving what we wrote mattered more than improving how we searched it. Agent
+    memory benchmarks: LongMemEval, LoCoMo, and BEAM We evaluated on LongMemEval,
+    LoCoMo, and BEAM, all multi-session benchmarks, against two baselines. The first
+    is full-history inference: put the whole conversation in the prompt and let the
+    model find what matters. It is the brute-force alternative to memory, and it only
+    runs while the history fits, so we use it as a reference on LongMemEval but not
+    on long conversations like BEAM. The second is our own evaluation of Mem0 OSS
+    , run under the same per-benchmark answering model and evaluation harness as our
+    system. Extraction and judging use the same model throughout, with judge prompts
+    matching Mem0’s. Holding these fixed makes the comparison more attributable to
+    the memory system itself. Even where it fits, full history is not the ceiling
+    you might expect. On LongMemEval it scored 60.6% against our 90.6% with the same
+    model, while we processed a fraction of the context. Having every fact in the
+    prompt is not the same as using it, and a focused memory beat the whole conversation.
+    Across benchmarks, the answering model processed far less: 97% fewer tokens on
+    long conversations, 57% fewer on standard ones, with mean latency down 45% and
+    p95 down 67% on long conversations. Memory breaks the link between history length
+    and answer cost Cost of answering relative to full-history inference (=100), same
+    answering model. Long conversations are ~ BEAM (100K) haystacks; standard conversations
+    are LongMemEval (~5K) Against our Mem0 OSS baseline, the gains were in accuracy.
+    On LongMemEval we scored 90.6 against 71.6, on LoCoMo 88.2 against 82.2, and on
+    BEAM 61.3 against 39.7. Accuracy on three multi-session memory benchmarks: our
+    system versus our own reproduction of Mem0 OSS, run under the same evaluation
+    harness. The largest gains appeared in knowledge updates and preference retention,
+    categories that depend heavily on what the system chooses to preserve and how
+    it represents the current state. Knowledge-update accuracy improved from 75.6%
+    to 94.9%, and preference retention from 76.7% to 96.7%. These results pointed
+    us toward a problem upstream of retrieval. The information had been shared, but
+    it still needed to be represented precisely enough to remain useful sessions later.
+    Memory should reduce context Long context is a brute-force way to preserve experience.
+    Adaptive memory offers a different trade-off: spend a small amount once to shape
+    what was learned, then reuse it without repeatedly processing the full history.
+    Our results suggest that matching full-history performance does not require full-history
+    inference. The largest gains came not from retrieving more, but from writing better
+    representations of what mattered. An agent should become more useful the longer
+    it knows you, not slower and more expensive. Source: https://adaptionlabs.ai/blog/agent-memory-write-time
+    By Bargav Jagatha , Member of Technical Staff, & Sudip Roy , Co-founder & CTO'
+  coverage: fulltext
+  upstream_updated_at: null
+  content_hash: 90239ae1b9ec5cfcebe81b4f98ca07c344c50f161666510454f27c5c6e271222
+  extraction:
+    kind: official_html
+    boundary: blog-content
+    url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  publication_date_basis: article
+document: null
+responses:
+- url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  requested_url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  content_type: text/html
+  fetched_at: '2026-12-21T07:07:50.716572+00:00'
+  status: 200
+  redirects: []
+  sha256: 39b910a95c94998def09100e3202e3e1f4a6b426e64227a47cabe95aa75a31df
+captured_at: '2026-12-21T07:16:08.936092+00:00'

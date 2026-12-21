@@ -1,0 +1,778 @@
+candidate:
+  key: arxiv-d6bebde3bbfc
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: 'Forget the Lineage: Forward-Secure, Lineage-Complete Cryptographic Erasure
+      for LLM-Agent Memory'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.18133
+    authors:
+    - Ameur, Yulliwas
+    - Mokhtari, Billal
+    - Bouzefrane, Samia
+    published_at: '2026-11-13'
+    arxiv_id: '2611.18133'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2611.18133
+    source_version: v1
+    content_hash: 43bcc60a765450eb849fc12683b6b6fa8e69ffe107a9cbd1df2b8635dc8df232
+    evidence_sha256: 0af13f1bbb4e1748ec6a2a5e95d62d1005cb90c9311e3c7660e56989cbbddeaa
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2611.18133v1; chars 1-630
+      text_sha256: 33678b01d76841ca72e43073c45eddb54e766a5b83eadd151612c797507fd5fa
+      quote: 'Yulliwas Ameur Email: yulliwas.ameur@efrei.fr Corresponding author:
+        Corresponding author. Affiliation: Efrei Research Lab, Université Paris-Panthéon-Assas,
+        30–32 avenue de la République, 94800, Villejuif, France Affiliation: Cédric
+        laboratory,'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2611.18133v1#abstract1; chars 1-1371
+      text_sha256: bdd958a42b9677df7f4eeb41ba45445b5c972dafd00f831a3d0406bbf2a9ce62
+      quote: ''
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/html/2611.18133v1#abstract1; chars 1372-1607
+      text_sha256: bf54448006e69802d692739ae81828403c09faf6499f2260ebe1c207f6904908
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2611.18133v1; chars 1-142
+      text_sha256: a1e6ef36473a70b84edb7d984891c43f05896cf18f60a9a4aa2df3c39721a0d1
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/html/2611.18133v1#S1; chars 1-1399
+      text_sha256: cb0ddfc67290969c0be82c66366421830c781ebd77a6e55590558c053e3b16c1
+      quote: ''
+    - id: A6
+      section_id: S4
+      location: https://arxiv.org/html/2611.18133v1#S1; chars 1400-1734
+      text_sha256: 900774ba03026c4e4141c7100d0e1073d1b0650c4a0544114c98801f08135b37
+      quote: ''
+    - id: A7
+      section_id: S5
+      location: https://arxiv.org/html/2611.18133v1#S1.SS0.SSS0.Px1; chars 1-640
+      text_sha256: 4a646388243d99747390897503366a502368bf815e6e236253d9e88b71fdac7a
+      quote: ''
+    - id: A8
+      section_id: S6
+      location: https://arxiv.org/html/2611.18133v1#S1.SS0.SSS0.Px2; chars 1-1269
+      text_sha256: 179d61d203152a86bc7bcf09680cdbf3f9630660e7169ca71c7c5690e2f2cd79
+      quote: ''
+    - id: A9
+      section_id: S7
+      location: https://arxiv.org/html/2611.18133v1#S1.SS0.SSS0.Px3; chars 1-961
+      text_sha256: 9d53c5e551fdd7249b4e9a86f2dbea9963606dac507feca87d551b66cdeda360
+      quote: ''
+    - id: A10
+      section_id: S8
+      location: https://arxiv.org/html/2611.18133v1#S2; chars 1-1246
+      text_sha256: d3135f6fda241631bb3a307485d871e8cd9ae45cbb5f58516b0c1e01fd63bd9c
+      quote: ''
+    - id: A11
+      section_id: S9
+      location: https://arxiv.org/html/2611.18133v1#S3.SS0.SSS0.Px1; chars 1-622
+      text_sha256: d861e3fffc6d8dff2e71cd9b0461a42685da87010c04f97a6e424abba0ce7e31
+      quote: ''
+    - id: A12
+      section_id: S10
+      location: https://arxiv.org/html/2611.18133v1#S3.SS0.SSS0.Px2; chars 1-510
+      text_sha256: 5d42851c122061def3f7b02284faa5cb9c8728f4d3caa8ab1dde422bb278f5de
+      quote: ''
+    - id: A13
+      section_id: S11
+      location: https://arxiv.org/html/2611.18133v1#S3.SS0.SSS0.Px3; chars 1-1295
+      text_sha256: 04e0504f44861d2d3bd35572fd9cf28a5b207557d648e7435733d8a5d18a4e74
+      quote: ''
+    - id: A14
+      section_id: S12
+      location: https://arxiv.org/html/2611.18133v1#S3.SS0.SSS0.Px4; chars 1-389
+      text_sha256: facb23ddb92b943b43206a3e795a8845e285e60ebd81c37a740e4911d9dde3aa
+      quote: ''
+    - id: A15
+      section_id: S13
+      location: https://arxiv.org/html/2611.18133v1#S4.SS1; chars 1-1124
+      text_sha256: 9b7c3f0a09be68a9a25165c30b63b5b57f782524ae5d5b72498826764858d44e
+      quote: ''
+    - id: A16
+      section_id: S14
+      location: https://arxiv.org/html/2611.18133v1#S4.SS2; chars 1-721
+      text_sha256: 2fac7864056efec336e63b71d5079b98b212432b0dd6d03f24516312e436802d
+      quote: ''
+    - id: A17
+      section_id: S15
+      location: https://arxiv.org/html/2611.18133v1#Thmlemma1; chars 1-417
+      text_sha256: e8ca6589eacea2a75748a1265e9433b1b1320ac1e0a883bc80539e61374f20a7
+      quote: ''
+    - id: A18
+      section_id: S16
+      location: https://arxiv.org/html/2611.18133v1#S4.SS2.2; chars 1-936
+      text_sha256: 511caa271bbe843c73fb9f75600a227e3c601a7982b4726c47beb0677b4245d9
+      quote: ''
+    - id: A19
+      section_id: S17
+      location: https://arxiv.org/html/2611.18133v1#S4.SS3; chars 1-734
+      text_sha256: 573c9ff2d2ee5e5bad69c55399c880cc5241bad4fabb6b7150ca6463ade1a0dd
+      quote: ''
+    - id: A20
+      section_id: S18
+      location: https://arxiv.org/html/2611.18133v1#Thmdefinition1; chars 1-1384
+      text_sha256: 63069902addf8cf8867818943acbfe8215be9f0450908ee88ca483130973a0b1
+      quote: ''
+    - id: A21
+      section_id: S18
+      location: https://arxiv.org/html/2611.18133v1#Thmdefinition1; chars 1385-2026
+      text_sha256: f7f497a0125d24f1ebcd27fc99efcd458bf198a38a5d67f33cce586d4ee19177
+      quote: ''
+    - id: A22
+      section_id: S19
+      location: https://arxiv.org/html/2611.18133v1#S5.SS1; chars 1-1145
+      text_sha256: d670bf03eb878ce3690870ebca03d0bc9dc527e9295b810be119ef90d1ea08c4
+      quote: ''
+    - id: A23
+      section_id: S20
+      location: https://arxiv.org/html/2611.18133v1#S5.SS2; chars 1-1335
+      text_sha256: 789d66859a4f929d5b7a036ff338f55d1174f01fcdc1767669a5a70a11f4e0b1
+      quote: ''
+    - id: A24
+      section_id: S20
+      location: https://arxiv.org/html/2611.18133v1#S5.SS2; chars 1336-2396
+      text_sha256: ff532ff27f84a3c9a0b2faf0729c12f43096c47a0839b5e4245c568d8b3d0c91
+      quote: ''
+    - id: A25
+      section_id: S21
+      location: https://arxiv.org/html/2611.18133v1#S5.SS3; chars 1-476
+      text_sha256: 528d9ffb315d1f31c5a8485779c623a6170b3cce05403717f895d74596a2aa71
+      quote: ''
+    - id: A26
+      section_id: S22
+      location: https://arxiv.org/html/2611.18133v1#S5.SS4; chars 1-1086
+      text_sha256: 8ce917fbf0ac9afd27090de3a00f8b399b46a3c780764afb06d51d1ab7bc044e
+      quote: ''
+    - id: A27
+      section_id: S23
+      location: https://arxiv.org/html/2611.18133v1#S5.SS5; chars 1-901
+      text_sha256: 993364e98dbdcef226295a2b63b6b64cdeb0203fdf33e5b4f0886c004ffaf4d3
+      quote: ''
+    - id: A28
+      section_id: S24
+      location: https://arxiv.org/html/2611.18133v1#S5.SS6; chars 1-847
+      text_sha256: 077e9e6a7b88d4a72db5030e2cc3788c56f9cfd5c5cb5a87f54993501e1a285b
+      quote: ''
+    - id: A29
+      section_id: S25
+      location: https://arxiv.org/html/2611.18133v1#S6; chars 1-183
+      text_sha256: f0299ede7326605e6c7d4d0936abba74247ebbfadb2a7bf8050cc7cbbc59a8b0
+      quote: ''
+    - id: A30
+      section_id: S26
+      location: https://arxiv.org/html/2611.18133v1#Thmtheorem1; chars 1-1336
+      text_sha256: 9eb01d4d455bdc610cedbd753cc2730f8f900eb4f7f2e6c3df48e99d7c1f89de
+      quote: ''
+    - id: A31
+      section_id: S26
+      location: https://arxiv.org/html/2611.18133v1#Thmtheorem1; chars 1337-1568
+      text_sha256: d9b8c2a0e16d4c6e581209533ab27734f7f21b3a3362a49887356cb5ba5c1cbe
+      quote: ''
+    - id: A32
+      section_id: S27
+      location: https://arxiv.org/html/2611.18133v1#Thmremark1; chars 1-569
+      text_sha256: 1c23f7accd93a6ffd3fb05cc007bcb8aa5564cfc0c7399d4f5df865d9dff6ad2
+      quote: ''
+    - id: A33
+      section_id: S28
+      location: https://arxiv.org/html/2611.18133v1#Thmtheorem2; chars 1-321
+      text_sha256: 7d31e310beb7911687819eec12acf657c5e4998747cae364eaf9041f8c212659
+      quote: ''
+    - id: A34
+      section_id: S29
+      location: https://arxiv.org/html/2611.18133v1#S6.2; chars 1-340
+      text_sha256: 0ffe9d6b5fa97bd9088642393ce855360fa8bbe0bb124008f05ddb2108242f82
+      quote: ''
+    - id: A35
+      section_id: S30
+      location: https://arxiv.org/html/2611.18133v1#S6.SS0.SSS0.Px1; chars 1-492
+      text_sha256: c71780e08a357b41cadc93a2e284e97797a0e667103e317af4077f37bbc1ec6a
+      quote: ''
+    - id: A36
+      section_id: S31
+      location: https://arxiv.org/html/2611.18133v1#S6.SS0.SSS0.Px2; chars 1-494
+      text_sha256: 0cba897f77869e33558c1be85bdad43facffafcb170b7b372fdc8020b9671bb9
+      quote: ''
+    - id: A37
+      section_id: S32
+      location: https://arxiv.org/html/2611.18133v1#S7; chars 1-1318
+      text_sha256: ca4ead5ac9df25ec50021c5cf78c2d845b7f646b06e380779f78d96e3b85543c
+      quote: ''
+    - id: A38
+      section_id: S32
+      location: https://arxiv.org/html/2611.18133v1#S7; chars 1319-1406
+      text_sha256: baea7816feafa6cc99170b6f299cd92ba7865c8b9be59ed964514cb2137293c4
+      quote: ''
+    - id: A39
+      section_id: S33
+      location: https://arxiv.org/html/2611.18133v1#S8; chars 1-302
+      text_sha256: 684842a941f786c44d4505f6b307a016bf7861aae4e10369defc087fa0e4c0d8
+      quote: ''
+    - id: A40
+      section_id: S34
+      location: https://arxiv.org/html/2611.18133v1#S8.SS1.SSS0.Px1; chars 1-935
+      text_sha256: c85fd56be78a9e1a32a6a56f27b8859098f18366c349469a8fbfcc1f61b126f8
+      quote: ''
+    - id: A41
+      section_id: S35
+      location: https://arxiv.org/html/2611.18133v1#S8.SS1.SSS0.Px2; chars 1-757
+      text_sha256: ca3b8a5412d3687e8c396f74bc57be0af2632db86030dd240bf394ebb16adffb
+      quote: ''
+    - id: A42
+      section_id: S36
+      location: https://arxiv.org/html/2611.18133v1#S8.SS1.SSS0.Px3; chars 1-609
+      text_sha256: 206091e08a67b752799110061f33d7de5c97ba6e5c8f92a5fb30759d848c0868
+      quote: ''
+    - id: A43
+      section_id: S37
+      location: https://arxiv.org/html/2611.18133v1#S8.SS1.SSS0.Px4; chars 1-236
+      text_sha256: 8c9c94ee7fb0a683af534166ca36d7079e5c4adbb9ba3a4b4a37be43b785e132
+      quote: ''
+    - id: A44
+      section_id: S38
+      location: https://arxiv.org/html/2611.18133v1#S8.SS2; chars 1-1400
+      text_sha256: ab8fb9f3ed5aec9311482027245c0b66e0622fa895aa3b5f3a78ff324eb25b01
+      quote: ''
+    - id: A45
+      section_id: S38
+      location: https://arxiv.org/html/2611.18133v1#S8.SS2; chars 1401-2309
+      text_sha256: 90473f70e63023bc1d09831017ee08e20882a06f4b85c80e0e97e0c95ceffcad
+      quote: ''
+    - id: A46
+      section_id: S39
+      location: https://arxiv.org/html/2611.18133v1#S8.SS3; chars 1-1385
+      text_sha256: 8d4a9cbfc4e749c842b9e650822e510cb54f4ef27d6dfdce2342c25c4132a542
+      quote: ''
+    - id: A47
+      section_id: S39
+      location: https://arxiv.org/html/2611.18133v1#S8.SS3; chars 1386-2729
+      text_sha256: 50916f3518cda23d2793d8e75918df3c1a6ddb853bd73c78d81addbb3e1c8805
+      quote: ''
+    - id: A48
+      section_id: S40
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4; chars 1-892
+      text_sha256: 33ec0c378d310f2c4fc683212c81e900f411bbb2f8614ac8ec2fc873f82f6fa3
+      quote: ''
+    - id: A49
+      section_id: S41
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px1; chars 1-1304
+      text_sha256: a1a54484cca3e93a3c1aa772ceae850c005fd710be59c7a654b7a27a21916049
+      quote: ''
+    - id: A50
+      section_id: S42
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px2; chars 1-893
+      text_sha256: 129164baae16e706fac528ffc9d7fb5ed6884358c5e268e56209f43f30ce4130
+      quote: ''
+    - id: A51
+      section_id: S43
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px3; chars 1-596
+      text_sha256: 140690a497a87779587c8436736347f766b3177197077045c7777cfad1e512a8
+      quote: ''
+    - id: A52
+      section_id: S44
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px4; chars 1-757
+      text_sha256: 6294b8ee8ca178c3a79f54bebdfcb1eca07bd24b09fa9bf79f7326dce990b36e
+      quote: ''
+    - id: A53
+      section_id: S45
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px5; chars 1-1392
+      text_sha256: 66714f2d1f587f6fbd010729a03849606d25bfeca090e0c0edfd31f24b501235
+      quote: ''
+    - id: A54
+      section_id: S45
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px5; chars 1393-2005
+      text_sha256: 48267eeb2a5c32aa842dda12100e8308c286688dfd058111d0516f8f9724aef5
+      quote: ''
+    - id: A55
+      section_id: S46
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px6; chars 1-663
+      text_sha256: df187f28da772a8a812315650e2701184a7617866d16c89922ed642b224a90e3
+      quote: ''
+    - id: A56
+      section_id: S47
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5; chars 1-1339
+      text_sha256: 700bb76a10e84975bdceb9a8697ca583a1ca137f29d8217988e7e884e2c9c6d7
+      quote: ''
+    - id: A57
+      section_id: S47
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5; chars 1340-1464
+      text_sha256: 6ec8dc788f2a020564d87d338a0d50ff9201ad48b01a1aa0f409449c6bf7f5c4
+      quote: ''
+    - id: A58
+      section_id: S48
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5.SSS0.Px1; chars 1-459
+      text_sha256: baa9e166c9d2be30856d45913408b109c585238db831bb9d0a85c090eaf5fe9e
+      quote: ''
+    - id: A59
+      section_id: S49
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5.SSS0.Px2; chars 1-409
+      text_sha256: 9822d9f8947b4db63cb992a9962a1e08ae73cea054df6defc440571c92c8b5bf
+      quote: ''
+    - id: A60
+      section_id: S50
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5.SSS0.Px3; chars 1-1077
+      text_sha256: 32dadf20799eaa4347559da9a876b8e1e40ace534a1ff9d46b896e70b2a6754b
+      quote: ''
+    - id: A61
+      section_id: S51
+      location: https://arxiv.org/html/2611.18133v1#S8.SS6; chars 1-311
+      text_sha256: e158e9fc6660dc92fbf9f6a74f0e66289584914315fba268d4d14cda0c5dddc6
+      quote: ''
+    - id: A62
+      section_id: S52
+      location: https://arxiv.org/html/2611.18133v1#S8.SS6.SSS0.Px1; chars 1-518
+      text_sha256: 13cb070fd1c6305c373aab4e7a67401faabccee8917c7b754e76c72b20ac5af6
+      quote: ''
+    - id: A63
+      section_id: S53
+      location: https://arxiv.org/html/2611.18133v1#S8.SS6.SSS0.Px2; chars 1-572
+      text_sha256: 56aa0237bbd9fcf5cc31e0f1ad2f951c97a010f475c461cd55624cd12aea019a
+      quote: ''
+    - id: A64
+      section_id: S54
+      location: https://arxiv.org/html/2611.18133v1#S8.SS6.SSS0.Px3; chars 1-366
+      text_sha256: 9724edf7b41b822bc1800d56222fc810ab0f7e09ed0180112471fd49a0d77567
+      quote: ''
+    - id: A65
+      section_id: S55
+      location: https://arxiv.org/html/2611.18133v1#S8.SS7; chars 1-1399
+      text_sha256: 1e40fcb5a17699a9545548f6a9705fbd7c564f42bec0f56faf34e38f688e72fc
+      quote: ''
+    - id: A66
+      section_id: S55
+      location: https://arxiv.org/html/2611.18133v1#S8.SS7; chars 1400-2019
+      text_sha256: 092cdaf7905c142f236447d0852b00cc5fbd3d64aada9880ece9a56e23b2c34e
+      quote: ''
+    - id: A67
+      section_id: S56
+      location: https://arxiv.org/html/2611.18133v1#S9.SS0.SSS0.Px1; chars 1-725
+      text_sha256: 2343eec18d24239197d7abab2e12f8b3f0674f10b47ace3af51a4658122538fb
+      quote: ''
+    - id: A68
+      section_id: S57
+      location: https://arxiv.org/html/2611.18133v1#S9.SS0.SSS0.Px2; chars 1-680
+      text_sha256: c62d2d4b3a59f666716078394c2a88b188a7470160cf95dcb4e92c1a11776657
+      quote: ''
+    - id: A69
+      section_id: S58
+      location: https://arxiv.org/html/2611.18133v1#S9.SS0.SSS0.Px3; chars 1-454
+      text_sha256: 55a149d04ed23c6f962c1339acaf619d95fc92963f89688ef3a9e2f610e856c1
+      quote: ''
+    - id: A70
+      section_id: S59
+      location: https://arxiv.org/html/2611.18133v1#S9.SS0.SSS0.Px4; chars 1-973
+      text_sha256: 26cb23aa101a59e2786066628042a71b3964e43136f434b071f7470857bd205f
+      quote: ''
+    - id: A71
+      section_id: S60
+      location: https://arxiv.org/html/2611.18133v1#S10; chars 1-744
+      text_sha256: 8eee85034aff019e198d78af591ced4bc89067af3dba2d61efe6db886393f764
+      quote: ''
+    - id: A72
+      section_id: S61
+      location: https://arxiv.org/html/2611.18133v1#Sx1; chars 1-619
+      text_sha256: c0989994f5e981840ca88f2368f87582b6c06570bcbc48c999fc4258097aeb7f
+      quote: ''
+    - id: A73
+      section_id: S62
+      location: https://arxiv.org/html/2611.18133v1#Sx2; chars 1-281
+      text_sha256: fc249874aa7a1176ffa2f1b8692abea87dfc489fe4ade3cea505d07bc1bec723
+      quote: ''
+    - id: A74
+      section_id: S63
+      location: https://arxiv.org/html/2611.18133v1#Sx3; chars 1-332
+      text_sha256: eb5cce04f1cebd89f0f67547224d12c3489ad79572ead2f7f5c877fab67e955e
+      quote: ''
+    - id: A75
+      section_id: S64
+      location: https://arxiv.org/html/2611.18133v1#Sx4; chars 1-171
+      text_sha256: 06940d060687c084aba222f64bba86cd5597b7353f16c1bd8a91feac7918cfe8
+      quote: ''
+    - id: A76
+      section_id: S65
+      location: https://arxiv.org/html/2611.18133v1#Sx5; chars 1-453
+      text_sha256: d5f91c8d992feadeed0235ad039af4189ed11f448df031d453215a73635ba175
+      quote: ''
+    - id: A77
+      section_id: S67
+      location: https://arxiv.org/html/2611.18133v1#Sx7; chars 1-469
+      text_sha256: 935dd384429962efde1380dc10a8e332afc632b9208b716448bfbc12ac2d5f28
+      quote: ''
+    abstract_content_hash: 3211c563c833dc03a014517112f5e961a2bc6e3e890d8bb3d5a53bc6fd295acf
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2611.18133v1
+    sections:
+    - id: S1
+      title: 'Forget the Lineage: Forward-Secure, Lineage-Complete Cryptographic Erasure
+        for LLM-Agent Memory'
+      location: https://arxiv.org/html/2611.18133v1
+      total_chars: 630
+      selected_chars: 630
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2611.18133v1#abstract1
+      total_chars: 1607
+      selected_chars: 1607
+    - id: S3
+      title: 'Keywords:'
+      location: https://arxiv.org/html/2611.18133v1
+      total_chars: 142
+      selected_chars: 142
+    - id: S4
+      title: 1 Introduction
+      location: https://arxiv.org/html/2611.18133v1#S1
+      total_chars: 1734
+      selected_chars: 1734
+    - id: S5
+      title: Our approach
+      location: https://arxiv.org/html/2611.18133v1#S1.SS0.SSS0.Px1
+      total_chars: 640
+      selected_chars: 640
+    - id: S6
+      title: Findings
+      location: https://arxiv.org/html/2611.18133v1#S1.SS0.SSS0.Px2
+      total_chars: 1269
+      selected_chars: 1269
+    - id: S7
+      title: Contributions
+      location: https://arxiv.org/html/2611.18133v1#S1.SS0.SSS0.Px3
+      total_chars: 961
+      selected_chars: 961
+    - id: S8
+      title: '2 Background: How Agent Memories Grow'
+      location: https://arxiv.org/html/2611.18133v1#S2
+      total_chars: 1246
+      selected_chars: 1246
+    - id: S9
+      title: Puncturable primitives and forward security
+      location: https://arxiv.org/html/2611.18133v1#S3.SS0.SSS0.Px1
+      total_chars: 622
+      selected_chars: 622
+    - id: S10
+      title: Secure and cryptographic deletion
+      location: https://arxiv.org/html/2611.18133v1#S3.SS0.SSS0.Px2
+      total_chars: 510
+      selected_chars: 510
+    - id: S11
+      title: Forgetting in LLM agents
+      location: https://arxiv.org/html/2611.18133v1#S3.SS0.SSS0.Px3
+      total_chars: 1295
+      selected_chars: 1295
+    - id: S12
+      title: Revocation in agent memory
+      location: https://arxiv.org/html/2611.18133v1#S3.SS0.SSS0.Px4
+      total_chars: 389
+      selected_chars: 389
+    - id: S13
+      title: 4.1 Memory objects and their lineage
+      location: https://arxiv.org/html/2611.18133v1#S4.SS1
+      total_chars: 1124
+      selected_chars: 1124
+    - id: S14
+      title: 4.2 Which parents? The lineage rule
+      location: https://arxiv.org/html/2611.18133v1#S4.SS2
+      total_chars: 721
+      selected_chars: 721
+    - id: S15
+      title: Lemma 1 (Context confinement) .
+      location: https://arxiv.org/html/2611.18133v1#Thmlemma1
+      total_chars: 417
+      selected_chars: 417
+    - id: S16
+      title: Proof.
+      location: https://arxiv.org/html/2611.18133v1#S4.SS2.2
+      total_chars: 936
+      selected_chars: 936
+    - id: S17
+      title: 4.3 Adversary
+      location: https://arxiv.org/html/2611.18133v1#S4.SS3
+      total_chars: 734
+      selected_chars: 734
+    - id: S18
+      title: Definition 1 (LC-FS security) .
+      location: https://arxiv.org/html/2611.18133v1#Thmdefinition1
+      total_chars: 2026
+      selected_chars: 2026
+    - id: S19
+      title: '5.1 Building block: a puncturable PRF'
+      location: https://arxiv.org/html/2611.18133v1#S5.SS1
+      total_chars: 1145
+      selected_chars: 1145
+    - id: S20
+      title: 5.2 Key derivation along the lineage graph
+      location: https://arxiv.org/html/2611.18133v1#S5.SS2
+      total_chars: 2396
+      selected_chars: 2396
+    - id: S21
+      title: 5.3 Forgetting, crash consistency and compaction
+      location: https://arxiv.org/html/2611.18133v1#S5.SS3
+      total_chars: 476
+      selected_chars: 476
+    - id: S22
+      title: 5.4 An encrypted vector index whose keys follow the lineage
+      location: https://arxiv.org/html/2611.18133v1#S5.SS4
+      total_chars: 1086
+      selected_chars: 1086
+    - id: S23
+      title: 5.5 Capturing lineage in a real memory framework
+      location: https://arxiv.org/html/2611.18133v1#S5.SS5
+      total_chars: 901
+      selected_chars: 901
+    - id: S24
+      title: 5.6 Two ways to pay less for the guarantee
+      location: https://arxiv.org/html/2611.18133v1#S5.SS6
+      total_chars: 847
+      selected_chars: 847
+    - id: S25
+      title: 6 Security Analysis
+      location: https://arxiv.org/html/2611.18133v1#S6
+      total_chars: 183
+      selected_chars: 183
+    - id: S26
+      title: Theorem 1 ( LinEra is LC-FS secure) .
+      location: https://arxiv.org/html/2611.18133v1#Thmtheorem1
+      total_chars: 1568
+      selected_chars: 1568
+    - id: S27
+      title: Remark 1 (Standard model) .
+      location: https://arxiv.org/html/2611.18133v1#Thmremark1
+      total_chars: 569
+      selected_chars: 569
+    - id: S28
+      title: Theorem 2 (Lineage integrity) .
+      location: https://arxiv.org/html/2611.18133v1#Thmtheorem2
+      total_chars: 321
+      selected_chars: 321
+    - id: S29
+      title: Proof sketch.
+      location: https://arxiv.org/html/2611.18133v1#S6.2
+      total_chars: 340
+      selected_chars: 340
+    - id: S30
+      title: What leaks
+      location: https://arxiv.org/html/2611.18133v1#S6.SS0.SSS0.Px1
+      total_chars: 492
+      selected_chars: 492
+    - id: S31
+      title: Why the baselines fail the definition
+      location: https://arxiv.org/html/2611.18133v1#S6.SS0.SSS0.Px2
+      total_chars: 494
+      selected_chars: 494
+    - id: S32
+      title: 7 Implementation
+      location: https://arxiv.org/html/2611.18133v1#S7
+      total_chars: 1406
+      selected_chars: 1406
+    - id: S33
+      title: 8 Evaluation
+      location: https://arxiv.org/html/2611.18133v1#S8
+      total_chars: 302
+      selected_chars: 302
+    - id: S34
+      title: Machine and models
+      location: https://arxiv.org/html/2611.18133v1#S8.SS1.SSS0.Px1
+      total_chars: 935
+      selected_chars: 935
+    - id: S35
+      title: Memory pipeline
+      location: https://arxiv.org/html/2611.18133v1#S8.SS1.SSS0.Px2
+      total_chars: 757
+      selected_chars: 757
+    - id: S36
+      title: Planted secrets
+      location: https://arxiv.org/html/2611.18133v1#S8.SS1.SSS0.Px3
+      total_chars: 609
+      selected_chars: 609
+    - id: S37
+      title: Schemes
+      location: https://arxiv.org/html/2611.18133v1#S8.SS1.SSS0.Px4
+      total_chars: 236
+      selected_chars: 236
+    - id: S38
+      title: '8.2 E1–E2: do forgotten secrets survive?'
+      location: https://arxiv.org/html/2611.18133v1#S8.SS2
+      total_chars: 2309
+      selected_chars: 2309
+    - id: S39
+      title: '8.3 E5: how far does a forget request reach?'
+      location: https://arxiv.org/html/2611.18133v1#S8.SS3
+      total_chars: 2729
+      selected_chars: 2729
+    - id: S40
+      title: '8.4 E3: what does the guarantee cost in answer quality?'
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4
+      total_chars: 892
+      selected_chars: 892
+    - id: S41
+      title: Retrieval
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px1
+      total_chars: 1304
+      selected_chars: 1304
+    - id: S42
+      title: Answers
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px2
+      total_chars: 893
+      selected_chars: 893
+    - id: S43
+      title: Small-context writing
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px3
+      total_chars: 596
+      selected_chars: 596
+    - id: S44
+      title: LongMemEval
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px4
+      total_chars: 757
+      selected_chars: 757
+    - id: S45
+      title: Size of the writer context
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px5
+      total_chars: 2005
+      selected_chars: 2005
+    - id: S46
+      title: A second model family
+      location: https://arxiv.org/html/2611.18133v1#S8.SS4.SSS0.Px6
+      total_chars: 663
+      selected_chars: 663
+    - id: S47
+      title: 8.5 A larger writer on all conversations
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5
+      total_chars: 1464
+      selected_chars: 1464
+    - id: S48
+      title: Leaks
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5.SSS0.Px1
+      total_chars: 459
+      selected_chars: 459
+    - id: S49
+      title: Radius
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5.SSS0.Px2
+      total_chars: 409
+      selected_chars: 409
+    - id: S50
+      title: Answers
+      location: https://arxiv.org/html/2611.18133v1#S8.SS5.SSS0.Px3
+      total_chars: 1077
+      selected_chars: 1077
+    - id: S51
+      title: '8.6 Case study: mem0'
+      location: https://arxiv.org/html/2611.18133v1#S8.SS6
+      total_chars: 311
+      selected_chars: 311
+    - id: S52
+      title: Vanilla mem0
+      location: https://arxiv.org/html/2611.18133v1#S8.SS6.SSS0.Px1
+      total_chars: 518
+      selected_chars: 518
+    - id: S53
+      title: mem0 with LinEra
+      location: https://arxiv.org/html/2611.18133v1#S8.SS6.SSS0.Px2
+      total_chars: 572
+      selected_chars: 572
+    - id: S54
+      title: Longer run, larger extractor
+      location: https://arxiv.org/html/2611.18133v1#S8.SS6.SSS0.Px3
+      total_chars: 366
+      selected_chars: 366
+    - id: S55
+      title: '8.7 E4: system costs'
+      location: https://arxiv.org/html/2611.18133v1#S8.SS7
+      total_chars: 2019
+      selected_chars: 2019
+    - id: S56
+      title: Choice of lineage rule
+      location: https://arxiv.org/html/2611.18133v1#S9.SS0.SSS0.Px1
+      total_chars: 725
+      selected_chars: 725
+    - id: S57
+      title: Reading Article 17
+      location: https://arxiv.org/html/2611.18133v1#S9.SS0.SSS0.Px2
+      total_chars: 680
+      selected_chars: 680
+    - id: S58
+      title: Deployment
+      location: https://arxiv.org/html/2611.18133v1#S9.SS0.SSS0.Px3
+      total_chars: 454
+      selected_chars: 454
+    - id: S59
+      title: Limitations
+      location: https://arxiv.org/html/2611.18133v1#S9.SS0.SSS0.Px4
+      total_chars: 973
+      selected_chars: 973
+    - id: S60
+      title: 10 Conclusion
+      location: https://arxiv.org/html/2611.18133v1#S10
+      total_chars: 744
+      selected_chars: 744
+    - id: S61
+      title: Artifact availability
+      location: https://arxiv.org/html/2611.18133v1#Sx1
+      total_chars: 619
+      selected_chars: 619
+    - id: S62
+      title: Data availability
+      location: https://arxiv.org/html/2611.18133v1#Sx2
+      total_chars: 281
+      selected_chars: 281
+    - id: S63
+      title: CRediT authorship contribution statement
+      location: https://arxiv.org/html/2611.18133v1#Sx3
+      total_chars: 332
+      selected_chars: 332
+    - id: S64
+      title: Declaration of competing interest
+      location: https://arxiv.org/html/2611.18133v1#Sx4
+      total_chars: 171
+      selected_chars: 171
+    - id: S65
+      title: Funding
+      location: https://arxiv.org/html/2611.18133v1#Sx5
+      total_chars: 453
+      selected_chars: 453
+    - id: S67
+      title: Declaration of generative AI and AI-assisted technologies in the manuscript
+        preparation process
+      location: https://arxiv.org/html/2611.18133v1#Sx7
+      total_chars: 469
+      selected_chars: 469
+    total_chars: 57310
+    selected_chars: 57310
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2611.18133
+  - url:https://arxiv.org/abs/2611.18133
+  source_id: paper-3eb66507-5264-41b5-bee1-e6db9b801a34
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 43bcc60a765450eb849fc12683b6b6fa8e69ffe107a9cbd1df2b8635dc8df232
+  metadata_hash: 575d7946eda109503cbbac45b4f1f9cdfd25f22e114b08e37f0f5ee4be63c6d1
+  upstream_updated_at: '2026-11-13'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.18133v1
+    status: success
+    reason: extracted
+  archive:
+    path: collection/agent_memory/agent_memory-20261221-0900/items/arxiv-d6bebde3bbfc/original.yaml
+    sha256: e9340a060e07836521f9335a3f59dbc49b2d5d4a62c13b15df6e17ad6aababd8
+    markdown_path: collection/agent_memory/agent_memory-20261221-0900/items/arxiv-d6bebde3bbfc/original.md
+    markdown_sha256: 90e8f14a68f8408bcb2c95227dee6f5434acf57ef717bd4c003815b7a9c1b64b
+material_sha256: 0af13f1bbb4e1748ec6a2a5e95d62d1005cb90c9311e3c7660e56989cbbddeaa
+action: research
+reason: no_completed_real_research
