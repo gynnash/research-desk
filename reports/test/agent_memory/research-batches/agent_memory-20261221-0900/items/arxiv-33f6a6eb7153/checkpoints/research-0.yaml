@@ -1,0 +1,73 @@
+binding: 5b9d80a353ac2c2e335944e95ff990602bd96bec50e689c9ca8e0e4ef6ee60a0
+result:
+  text: '{"claims":[{"section":"overview","kind":"author_claim","text":"作者研究的是：给代码智能体预先提供多少、什么样的示例，才能降低生成可验证硬件内核的搜索成本。这里的内核是面向
+    Trainium 加速器的计算程序，“课程记忆”则是任务开始前放入上下文的示例代码、证明模式和笔记。作者报告，在四个留出目标上，任务相关课程优于无课程和通用已验证代码；教师筛选课程最高带来约
+    2.9 倍输出 token 加速，最低求解费用下降 52%。这些结果来自固定搜索流程和特定 Rust/Verus 到 NKI 的实现体系，不是任意智能体记忆系统的普遍规律。","evidence":[{"evidence_id":"A31","quote":"We
+    studied how curriculum size and composition affect the cost of reaching a\n\nverified
+    solution in Trainium kernel generation."},{"evidence_id":"A7","quote":"2.9\\times
+    output-token speedup and 52\\% lower solve cost, including\n\nprefill"}]},{"section":"problem","kind":"author_claim","text":"作者认为，在有验证器的代码生成中，关键不只是模型能否生成正确答案，而是找到首个合格答案需要多少搜索。常见语言模型缩放规律预测的是未见文本上的预测损失，不能直接回答这个问题：理论上，只要搜索时间无限且模型具有足够的生成支持，较弱模型也可能最终找到正确程序。因此，本文要检验的是上下文规模与内容怎样改变求解成本。作者选择新硬件内核，也是为了减少训练数据已包含目标解的混淆，但这不等于证明训练污染完全不存在。","evidence":[{"evidence_id":"A4","quote":"What
+    distinguishes agents is the time to a correct solution, and how it varies with
+    the resources available to them"},{"evidence_id":"A5","quote":"Kernels for new
+    hardware provide a natural\n\nchoice"}]},{"section":"method","kind":"fact","text":"实验将实现与证明放进同一个迭代循环。输入包含固定的
+    Rust 操作库、尚未实现的内核函数，以及不可修改的正确性契约；操作库对应 NKI，即 Trainium 的内核编程接口。AutoHelix 智能体反复编写函数体与证明注解、调用工具检查，并跨迭代保留笔记。候选程序只有通过
+    Verus 证明和额外验收检查才被接受，随后可转译为 NKI 内核进行计时。证明保证的是 Rust 模型满足契约，不是硬件浮点执行本身的正确性。","evidence":[{"evidence_id":"A9","quote":"These
+    proofs establish correctness of the Rust model, not of\n\nfloating-point execution
+    on hardware."},{"evidence_id":"A9","quote":"that repeatedly proposes a candidate
+    kernel, checks it, and keeps notes across\n\niterations"}]},{"section":"method","kind":"fact","text":"课程记忆通过任务开始前准备好的文件夹提供，而不是在求解过程中动态检索或更新。文件可以包含示例内核、证明模式和笔记，大小按文件夹内全部
+    token 计量；无课程基线只获得固定任务输入。所有报告实验都在启动目标任务前固定课程，运行中追加示例留待未来研究。因此，本文操纵的是预置上下文的内容与规模，迭代笔记虽然存在，却不是主要实验变量。正文没有进一步展开笔记如何写入、压缩、检索或解决冲突。","evidence":[{"evidence_id":"A11","quote":"In
+    all reported experiments, C is fixed before the\n\nagent begins the target task."},{"evidence_id":"A11","quote":"We
+    measure curriculum size N as the total number\n\nof tokens across all files in
+    the supplied curriculum folder."}]},{"section":"method","kind":"fact","text":"对照设计区分了“多给代码”和“给相关知识”。课程池包含
+    18 种训练内核，留出测试目标是 layernorm、max、batchnorm2d 和 depthwise_conv；普通课程通常由零到十个示例逐级累积。比较条件包括无课程、随机抽取训练内核、由语言模型教师筛选训练内核，以及无关但通过验证的
+    Rust/Verus 代码。这里的课程“顺序”指增加预算时按什么规则加入示例，不是固定预算下在提示中调换示例位置；教师筛选的详细流程主要指向未提供的附录。","evidence":[{"evidence_id":"A13","quote":"We
+    evaluate on the following held-out target kernels:\n\nlayernorm, max, batchnorm2d,
+    and\n\ndepthwise_conv."},{"evidence_id":"A14","quote":"Unrelated verified Rust/Verus
+    snippets; tests whether gains come from\n\ngeneric proof context rather than task-relevant
+    kernels."}]},{"section":"method","kind":"author_claim","text":"作者还提出 spec lift，即“规格似然提升”，用来在求解前挑选课程。方法让参考模型分别在有、无候选课程时，为同一份目标规格计算对数似然，再将差值按规格
+    token 数归一化；规格包含函数签名、正确性契约及其定义，不含已完成的目标实现。实验使用 GLM 5.3 Flash 打分，因为无法取得搜索模型的 logits。贪心选择从空课程开始，每轮加入使当前组合得分最高的剩余训练内核，再按预算取前缀；它无需先生成目标解或观察目标搜索轨迹。","evidence":[{"evidence_id":"A23","quote":"No
+    generated target implementation or search trajectory is used to compute the\n\nscore."},{"evidence_id":"A24","quote":"we
+    repeatedly add x^{\\star}=\\arg\\max_{x\\in R}s(C\\cup\\{x\\})"}]},{"section":"results","kind":"fact","text":"主要实验使用高推理强度的
+    Opus 4.6，并补充 Haiku 4.5。每个目标、每种课程条件采集十条独立轨迹，每条最多运行两轮智能体循环；一轮可以包含多次模型调用、编辑和验证。核心指标
+    T(N) 是到首个被接受解为止生成的输出 token，包括推理及工具调用 token，因此它是搜索时间的代理，不是实际耗时。未成功轨迹以预期输出 token
+    估计保留，具体算法位于未提供的附录。聚合时先对每个目标计算平均成本之比的对数，再跨四个目标等权平均，避免困难目标凭更大的 token 数主导结果。","evidence":[{"evidence_id":"A12","quote":"For
+    each target and curriculum condition, we collect n=10 independent\n\ntrajectories,
+    each with a budget of two iterations of the agent loop."},{"evidence_id":"A15","quote":"Non-terminating
+    trajectories are retained by\n\nreplacing their output-token count with an expected
+    output-token estimate;"}]},{"section":"results","kind":"author_claim","text":"作者报告，课程内容而非长度本身决定收益：相关内核课程随着规模增大降低搜索成本，教师筛选课程表现最好，而通用已验证
+    Rust 代码帮助有限。Opus 4.6 的最佳教师课程点约达到 2.9 倍输出 token 加速。作者用“对数加速逐渐接近上限、剩余差距按课程规模的负幂下降”描述曲线；教师课程的拟合指数为
+    0.41，随机内核课程为 0.26，前者在测量区间内更快接近平台。该规律最多测到约六万上下文 token，上限又依据已测最好结果及全部训练内核参考估计，因此不应把它理解为已知的理论极限。","evidence":[{"evidence_id":"A20","quote":"0.41
+    for the teacher-curated curriculum versus 0.26 for the random-kernel curriculum."},{"evidence_id":"A16","quote":"we
+    estimate T_{\\infty,j}\n\nas the smaller of the reference from all 18 training
+    kernels"}]},{"section":"results","kind":"author_claim","text":"spec lift 的结果支持它作为候选课程筛选信号，但不能证明它解释了全部加速机制。作者报告，不同课程的该分数与
+    Opus 4.6 下游对数加速的相关系数为 r=0.95；按分数贪心构造课程后，其对数加速曲线下面积在每个所测预算上都超过随机内核课程，这个指标奖励较早获得较大收益。另一个分析发现，输出节省主要来自推理
+    token，初步主题分析将大量节省归于证明开发；主题分析每个目标、每种条件仅抽取三条轨迹，不能视为完整因果解释。","evidence":[{"evidence_id":"A24","quote":"spec
+    lift is strongly correlated with downstream\n\nOpus 4.6 log speedup ( r=0.95 )"},{"evidence_id":"A24","quote":"exceeding\n\nthe
+    random kernel curriculum at every budget."},{"evidence_id":"A17","quote":"estimated
+    from three randomly selected trajectories per target and\n\ncondition"}]},{"section":"results","kind":"author_claim","text":"经济收益存在最优课程规模，而不是记忆越大越便宜。作者报告，教师课程最低展示成本约为无课程的
+    0.48 倍，即下降 52%；费用包含目标求解时的课程预填充和生成，但不包含一次性构建课程池的成本。小课程可用搜索节省抵消输入费用，继续扩张则可能得不偿失。模型强弱也改变收益性质：Opus
+    4.6 的成功率始终接近 1，主要获益是效率；Haiku 4.5 更依赖相关课程才能在预算内成功，无关 Rust 上下文不能弥补这一差距。","evidence":[{"evidence_id":"A26","quote":"about
+    0.48\\times the no-curriculum cost, or 52\\% lower."},{"evidence_id":"A26","quote":"It
+    does not include the\n\none-time cost of constructing the curriculum pool."},{"evidence_id":"A26","quote":"Opus
+    4.6 stays near 1.0 solve-rate uniformly across curriculum length"}]},{"section":"results","kind":"author_claim","text":"课程的收益还延伸到生成内核的运行性能，但正文没有给出可独立核验的具体延迟数值。作者先以计时模拟器作为搜索中的运行时间目标，再把同一批已接受实现转译成
+    Python NKI 内核，在 Neuron 栈上测量。报告称，在相同搜索费用下，课程能更早找到运行更快的内核，直到各目标在本实验中达到的平台；实测排序也支持模拟器作为有用代理。这是搜索费用与内核运行性能之间的比较，不能与输出
+    token 加速混为一个指标。","evidence":[{"evidence_id":"A27","quote":"at the same search
+    cost, it reaches better\n\nsimulated kernel performance until the target-specific
+    frontier saturates."},{"evidence_id":"A27","quote":"The measured NKI results in
+    Figure 5 show that the simulator preserves enough of the\n\nruntime ordering to
+    be useful as a proxy."}]},{"section":"results","kind":"author_claim","text":"作者发现，证明通过并不保证智能体完成了实验真正想要的硬件任务，因此验收规则是结果解释的重要组成部分。例如，逐元素
+    get/set 的行最大值实现能满足 Verus 契约，却绕过预期的数据搬运、分块和向量引擎路径。强化后的规则拒绝这种实现，并通过冻结契约与可信基础、禁止证明逃逸和假指令、检查无效操作与读取覆盖等机械门槛筛选候选；剩余语义问题才交给语言模型裁判。因此，本文的“成功”依赖证明器与额外验收共同定义，而非单纯证明通过。","evidence":[{"evidence_id":"A28","quote":"Passing
+    the Verus contract is necessary, but it does not always mean\n\nthe agent solved
+    the task we intended."},{"evidence_id":"A29","quote":"The LLM judge is\n\nreserved
+    for residual semantic cases"}]},{"section":"limits","kind":"author_claim","text":"作者明确指出，幂律不能完整描述弱模型从失败到成功的变化。Haiku
+    4.5 在无课程时只对 max 和 batchnorm2d 偶尔求解成功，另两个目标没有成功记录，因而这些目标的基线加速没有定义；假设一个很小的成功概率虽可继续分析，指数大小却依赖该假设。实验也仅覆盖现有操作库和四个留出目标，固定课程与搜索流程。更复杂的融合内核、动态追加课程、课程构建成本摊销、多分支搜索和多智能体共享，都仍属于待验证方向。","evidence":[{"evidence_id":"A21","quote":"On
+    the other two, Haiku 4.5 never solves, so the baseline is undefined;"},{"evidence_id":"A31","quote":"Future
+    work can test whether\n\nthese gains persist on harder kernels"}]},{"section":"limits","kind":"inference","text":"从智能体记忆研究的角度，更稳妥的结论是：本文提供了“如何选择预置任务经验以降低搜索成本”的证据，而没有验证完整的长期记忆生命周期。课程在任务前固定，实验也未专门操纵跨会话状态、遗忘、冲突处理或个性化，因此不宜将结果外推到这些能力。当前材料覆盖抽取正文，但未包含附录，也未独立核验图表和公式呈现；教师筛选细节、失败轨迹估计、具体计时形状和完整消融仍需原始附录支持，以上数值应理解为作者报告而非独立复现。","evidence":[{"evidence_id":"A11","quote":"Adaptive
+    curricula that add examples during\n\nthe solve attempt are left to future work."},{"evidence_id":"A31","quote":"Our
+    experiments isolate the effect of curriculum size and composition while\n\nkeeping
+    the search procedure fixed"}]}]}'
+  model: gpt-6.1-sol
+  response_id: resp_0917ba36a6b97e94016b2aa0d4757887d09a61a85b56448797
+  usage:
+    input_tokens: 12982
+    output_tokens: 3276
+    total_tokens: 16258

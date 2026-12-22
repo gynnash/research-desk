@@ -1,0 +1,115 @@
+binding: d488a66d10eb6c4860c2eba61f32e6c4a39002051fb852d66fdc4f68702cc362
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"We studied how curriculum size and composition\
+    \ affect the cost of reaching a\\n\\nverified solution in Trainium kernel generation.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A7\",\n          \"quote\": \"2.9\\\\times output-token speedup and 52\\\\\
+    % lower solve cost, including\\n\\nprefill\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"What distinguishes agents is the time to a correct\
+    \ solution, and how it varies with the resources available to them\",\n      \
+    \    \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A5\",\n          \"quote\": \"Kernels for new hardware provide a natural\\\
+    n\\nchoice\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 2,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A9\",\n          \"quote\"\
+    : \"These proofs establish correctness of the Rust model, not of\\n\\nfloating-point\
+    \ execution on hardware.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A9\",\n          \"quote\": \"that repeatedly\
+    \ proposes a candidate kernel, checks it, and keeps notes across\\n\\niterations\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 3,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A11\",\n          \"quote\": \"In\
+    \ all reported experiments, C is fixed before the\\n\\nagent begins the target\
+    \ task.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A11\",\n          \"quote\": \"We measure curriculum\
+    \ size N as the total number\\n\\nof tokens across all files in the supplied curriculum\
+    \ folder.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A13\",\n          \"quote\"\
+    : \"We evaluate on the following held-out target kernels:\\n\\nlayernorm, max,\
+    \ batchnorm2d, and\\n\\ndepthwise_conv.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A14\",\n          \"quote\"\
+    : \"Unrelated verified Rust/Verus snippets; tests whether gains come from\\n\\\
+    ngeneric proof context rather than task-relevant kernels.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A23\",\n          \"quote\": \"No generated target implementation\
+    \ or search trajectory is used to compute the\\n\\nscore.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A24\",\n\
+    \          \"quote\": \"we repeatedly add x^{\\\\star}=\\\\arg\\\\max_{x\\\\in\
+    \ R}s(C\\\\cup\\\\{x\\\\})\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 6,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A12\",\n   \
+    \       \"quote\": \"For each target and curriculum condition, we collect n=10\
+    \ independent\\n\\ntrajectories, each with a budget of two iterations of the agent\
+    \ loop.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A15\",\n          \"quote\": \"Non-terminating trajectories\
+    \ are retained by\\n\\nreplacing their output-token count with an expected output-token\
+    \ estimate;\",\n          \"verdict\": \"supported\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"claim_index\": 7,\n      \"verdict\": \"supported\",\n  \
+    \    \"evidence\": [\n        {\n          \"evidence_id\": \"A20\",\n       \
+    \   \"quote\": \"0.41 for the teacher-curated curriculum versus 0.26 for the random-kernel\
+    \ curriculum.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A16\",\n          \"quote\": \"we estimate T_{\\\
+    \\infty,j}\\n\\nas the smaller of the reference from all 18 training kernels\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 8,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A24\",\n          \"quote\": \"spec\
+    \ lift is strongly correlated with downstream\\n\\nOpus 4.6 log speedup ( r=0.95\
+    \ )\",\n          \"verdict\": \"supported\"\n        },\n        {\n        \
+    \  \"evidence_id\": \"A24\",\n          \"quote\": \"exceeding\\n\\nthe random\
+    \ kernel curriculum at every budget.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A17\",\n          \"quote\"\
+    : \"estimated from three randomly selected trajectories per target and\\n\\ncondition\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 9,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"about\
+    \ 0.48\\\\times the no-curriculum cost, or 52\\\\% lower.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A26\",\n\
+    \          \"quote\": \"It does not include the\\n\\none-time cost of constructing\
+    \ the curriculum pool.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"Opus 4.6\
+    \ stays near 1.0 solve-rate uniformly across curriculum length\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 10,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n \
+    \         \"evidence_id\": \"A27\",\n          \"quote\": \"at the same search\
+    \ cost, it reaches better\\n\\nsimulated kernel performance until the target-specific\
+    \ frontier saturates.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A27\",\n          \"quote\": \"The measured\
+    \ NKI results in Figure 5 show that the simulator preserves enough of the\\n\\\
+    nruntime ordering to be useful as a proxy.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A28\",\n          \"quote\": \"Passing the Verus contract is necessary, but\
+    \ it does not always mean\\n\\nthe agent solved the task we intended.\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"The LLM judge is\\n\\nreserved for residual\
+    \ semantic cases\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A21\",\n     \
+    \     \"quote\": \"On the other two, Haiku 4.5 never solves, so the baseline is\
+    \ undefined;\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A31\",\n          \"quote\": \"Future work can test\
+    \ whether\\n\\nthese gains persist on harder kernels\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A11\",\n          \"quote\": \"Adaptive curricula that\
+    \ add examples during\\n\\nthe solve attempt are left to future work.\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"Our experiments isolate the effect of curriculum\
+    \ size and composition while\\n\\nkeeping the search procedure fixed\",\n    \
+    \      \"verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\"\
+    : \"pass\",\n  \"quality_issues\": [\n    \"第8段已清楚解释幂律的经验形态，但可补充作者赋予指数的理论解释：它被视为课程与目标之间算法互信息增长率的经验估计；同时注明理想信息未必能被实际智能体利用，不能将拟合直接视为该理论解释的证明。\"\
+    ,\n    \"第9段将比较指标简称为“对数加速曲线下面积”，建议明确原文使用的是按预算 N 归一化的面积，即 (1/N)∫₀ᴺ log S(n)dn，以便读者准确理解不同预算下的比较。\"\
+    ,\n    \"第4段建议将“不是在求解过程中动态检索或更新”收窄为“课程内容不在求解过程中追加或更新”；固定课程文件仍可在工具调用中被读取，这样可更清楚地区分课程构建与运行时文件访问。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_026e26963e3ca76d016b2aa120b0ac87d0b20a0860b7abf161
+  usage:
+    input_tokens: 15988
+    output_tokens: 2094
+    total_tokens: 18082

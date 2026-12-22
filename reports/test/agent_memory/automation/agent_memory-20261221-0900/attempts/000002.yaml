@@ -1,0 +1,48 @@
+schema_version: 1
+topic: agent_memory
+cycle_id: agent_memory-20261221-0900
+status: insight_incomplete
+terminal: false
+receipt_path: null
+writing_started: false
+publish_authorized: false
+production_accepted: false
+config_fingerprint: 873877d314724bc68262fce9f1192237b3040de63b88b4b457e6811506e7c019
+stages:
+  collection:
+    status: collected
+    count: 8
+    source_failures: 3
+  research:
+    status: complete
+    count: 8
+  insight:
+    status: failed
+    receipt_path: null
+    failure_phase: revision
+    failure_code: interrupted
+    gateway_observation:
+      phase: stream
+      code: response_stream_interrupted
+      request_id: baf3ffb6-78de-4e68-92be-a5612f8b3dbc
+collection_count: 8
+summary_count: 8
+context_path: reports/test/agent_memory/automation/agent_memory-20261221-0900/context.yaml
+context_sha256: 10b7b5b3e40f675af4a65f00947ceb5f051b896c46fd0fcb81c46b1dad54b7a6
+health:
+  membership_authorized: true
+  configured_models_available: true
+  sdk_live_ready: true
+  model_calls: 0
+research_reserved_calls: 16
+research_completed_calls: 16
+simulation: false
+insight_model_request_count: 28
+reserved_model_requests: 44
+reason: codex_turn_interrupted
+research_reserved_requests: 16
+weekly_budget:
+  slot: 20261221-0900
+  reserved_calls: 66
+  limit: 100
+attempt: 2

@@ -1,0 +1,91 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: agent_memory
+topics_file: config/local/automation/agent_memory-20261221-0900/topics.yaml
+models:
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+budget:
+  max_documents: 8
+  max_calls_per_item: 100
+  max_calls_per_batch: 100
+  month_max_calls: 100
+  max_input_chars: 600000
+  max_output_chars: 24000
+  timeout_seconds: 240
+  max_revisions: 1
+prompts:
+  version: research-batch-v10
+sources:
+- adapter: arxiv
+  id: arxiv-33f6a6eb7153
+  kind: paper
+  url: https://arxiv.org/abs/2612.04978v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-d9f7a53b0999
+  kind: paper
+  url: https://arxiv.org/abs/2612.21492v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: rss
+  id: huggingface-blog-c583a570bb7d
+  kind: blog
+  url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: &id001
+  - huggingface.co
+  archive: true
+- adapter: arxiv
+  id: arxiv-f7cc7ff83113
+  kind: paper
+  url: https://arxiv.org/abs/2611.17068v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-5b1155d17503
+  kind: paper
+  url: https://arxiv.org/abs/2611.18150v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: arxiv
+  id: arxiv-d6bebde3bbfc
+  kind: paper
+  url: https://arxiv.org/abs/2611.18133v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+- adapter: rss
+  id: huggingface-blog-baf9dfa1fb2f
+  kind: blog
+  url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: *id001
+  archive: true
+- adapter: rss
+  id: huggingface-blog-52ef2894f4d1
+  kind: blog
+  url: https://huggingface.co/blog/javadtaghia/atmem-2310-bounded-evidence-discovery-for-persiste
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  publisher: Hugging Face Blog
+  allowed_hosts: *id001
+  archive: true

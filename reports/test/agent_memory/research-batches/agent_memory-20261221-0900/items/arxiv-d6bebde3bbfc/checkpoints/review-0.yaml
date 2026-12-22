@@ -1,0 +1,135 @@
+binding: 35c870e408e6ee4f8877e9cdd1eb48f5dfa1976ce19572f35cc7f0dd5a457a16
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A71\",\n          \"quote\": \"The\\n\\nprice is a larger forgetting radius,\
+    \ which follows a simple fan-in law and which small-context writing and re-derivation\
+    \ bring down sharply.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A70\",\n          \"quote\": \"Lineage\
+    \ capture assumes that\\n\\nthe hook sees the whole prompt; tools that read memory\
+    \ outside the framework would bypass it.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A10\",\n          \"quote\": \"Later\\n\\nretrievals bring these memories\
+    \ back into new prompts, so memories are written from memories.\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A6\",\n          \"quote\": \"erases the targeted object but not the memories\
+    \ that the model derived from it.\",\n          \"verdict\": \"supported\"\n \
+    \       },\n        {\n          \"evidence_id\": \"A13\",\n          \"quote\"\
+    : \"Machine unlearning removes the influence of training data from model weights\
+    \ [19]; it is\\n\\ncomplementary to our work, which concerns external memory.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 2,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A15\",\n          \"quote\": \"A\
+    \ source object is an input that the agent received: a user\\n\\nmessage, a tool\
+    \ result, a document chunk.\",\n          \"verdict\": \"supported\"\n       \
+    \ },\n        {\n          \"evidence_id\": \"A16\",\n          \"quote\": \"\
+    P(d) is every object whose plaintext is in the writer’s context when d is written:\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A16\",\n          \"quote\": \"the\\n\\nthree context objects whose embeddings\
+    \ are closest to d\",\n          \"verdict\": \"supported\"\n        }\n     \
+    \ ]\n    },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A22\",\n   \
+    \       \"quote\": \"It returns a new key K_{\\\\{x\\\\}} that still\\n\\ncomputes\
+    \ F(K,y) for every y\\\\neq x , but reveals nothing about F(K,x) .\",\n      \
+    \    \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A23\",\n          \"quote\": \"The tags and the parent lists are stored in\\\
+    n\\nclear next to the ciphertext.\",\n          \"verdict\": \"supported\"\n \
+    \       },\n        {\n          \"evidence_id\": \"A23\",\n          \"quote\"\
+    : \"Forgetting a wrong fact punctures the fact and its descendants only.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"Search\
+    \ decrypts and caches\\n\\nthe shards in RAM and scans them;\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A25\",\n          \"quote\": \"A forget request is durable as soon as the new\
+    \ state is on disk;\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A37\",\n          \"quote\": \"Object keys\
+    \ are memoised in RAM; a forget request drops the cached\\n\\nkeys of its closure.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 5,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A27\",\n          \"quote\": \"every\
+    \ memory that mem0 then inserts or updates receives\\n\\nthe context as parents.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A27\",\n          \"quote\": \"The wrapper therefore keeps that history in\
+    \ RAM only.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A28\",\n          \"quote\": \"The new memories\
+    \ get sound parents.\",\n          \"verdict\": \"supported\"\n        }\n   \
+    \   ]\n    },\n    {\n      \"claim_index\": 6,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A41\",\n   \
+    \       \"quote\": \"128 sessions and 2,795 turns.\",\n          \"verdict\":\
+    \ \"supported\"\n        },\n        {\n          \"evidence_id\": \"A41\",\n\
+    \          \"quote\": \"only the recorded parents and the cryptography differ.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A40\",\n          \"quote\": \"Qwen2.5-7B-Instruct in 16-bit precision\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 7,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A45\",\n          \"quote\": \"In\
+    \ total 22 of the 35 forgotten\\n\\ncanaries leak.\",\n          \"verdict\":\
+    \ \"supported\"\n        },\n        {\n          \"evidence_id\": \"A45\",\n\
+    \          \"quote\": \"LinEra with the sound rule leaks nothing through any channel.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A45\",\n          \"quote\": \"526 objects to do so, against 56 for the attributed\
+    \ rule:\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A46\",\n          \"quote\"\
+    : \"167.1\\n\\nsource ancestors.\",\n          \"verdict\": \"supported\"\n  \
+    \      },\n        {\n          \"evidence_id\": \"A47\",\n          \"quote\"\
+    : \"a memory survives a random forget\\n\\nrate p with probability about (1-p)^{f}\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A47\",\n          \"quote\": \"64.4% to 3.9%\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 9,\n  \
+    \    \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A49\",\n          \"quote\": \"from 63.2% to\\n\\n18.9% at\
+    \ 1%\",\n          \"verdict\": \"supported\"\n        },\n        {\n       \
+    \   \"evidence_id\": \"A51\",\n          \"quote\": \"F1 24.1\\n\\nagainst 12.9\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A48\",\n          \"quote\": \"score only the questions whose\\n\\nevidence\
+    \ turns all survive\",\n          \"verdict\": \"supported\"\n        }\n    \
+    \  ]\n    },\n    {\n      \"claim_index\": 10,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A58\",\n   \
+    \       \"quote\": \"The sound rule leaks\\n\\nnone in either setting.\",\n  \
+    \        \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A60\",\n          \"quote\": \"Over 1,323 LoCoMo questions\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A60\",\n          \"quote\": \"On LongMemEval-S\\n\\n(77 eligible questions, standard\
+    \ deviation about 3.6 points)\",\n          \"verdict\": \"supported\"\n     \
+    \   }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A64\",\n          \"quote\": \"only 3 of the 130 memories survived\",\n  \
+    \        \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A65\",\n          \"quote\": \"9.05 ms (median) at 10^{6} objects.\",\n  \
+    \        \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A66\",\n          \"quote\": \"all shards (326 ms at 10^{6} ) is the main\
+    \ cost\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A19\",\n          \"quote\"\
+    : \"It does not see the secret\\n\\nstate S of the store before the forget requests.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"Let the sources be independent random variables\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A18\",\n          \"quote\": \"forgetting one message does not forget the\
+    \ code\",\n          \"verdict\": \"supported\"\n        },\n        {\n     \
+    \     \"evidence_id\": \"A35\",\n          \"quote\": \"The lineage graph, object\
+    \ sizes and creation times are in clear:\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A70\",\n          \"quote\": \"Our LLM experiments use open models of at most\
+    \ 7B parameters:\",\n          \"verdict\": \"supported\"\n        },\n      \
+    \  {\n          \"evidence_id\": \"A70\",\n          \"quote\": \"we compare conditions\
+    \ only within a table computed on one machine.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A71\",\n          \"quote\"\
+    : \"Two questions remain\\n\\nopen: hiding the shape of the lineage graph, and\
+    \ connecting storage-level erasure with the unlearning of model\\n\\nweights.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"\
+    article_quality\": \"pass\",\n  \"quality_issues\": [\n    \"第8段可进一步明确“暴露”的统计口径：任一渠道命中即计入，其中后代主题暴露不等同于恢复完整秘密；向量识别是已知模板下从100个候选句中识别真句，而非无条件恢复原文。\"\
+    ,\n    \"第10段建议在检索下降数字前明确写出“LinEra 完整规则下”，并补充检索评测覆盖760道问题、排除对抗类别，以免读者误将其理解为全部方案的共同结果。\"\
+    ,\n    \"第11段对 LongMemEval-S 仅保留趋势，可补充7B模型的关键 token F1：无遗忘27.8%，遗忘1%后26.9%、重新生成后28.7%；遗忘10%后12.4%、重新生成后29.7%。同时注明77道合格问题的标准差约3.6个百分点，使跨数据集结论的强度更清楚。\"\
+    ,\n    \"第12段系统性能数字建议补上硬件与统计条件：双核2.1 GHz Xeon、Python单进程，遗忘耗时是100次随机源消息遗忘的中位数。这样更便于读者判断这些时延的可迁移性。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_046a58e97e5ae3fd016b2aa3bb4a3c87d09cabe777acc537f0
+  usage:
+    input_tokens: 31220
+    output_tokens: 2608
+    total_tokens: 33828

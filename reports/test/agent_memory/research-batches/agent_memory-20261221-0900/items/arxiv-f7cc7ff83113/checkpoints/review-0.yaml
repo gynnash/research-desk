@@ -1,0 +1,170 @@
+binding: f57c9dc1e4144c34078d4f378c18e5cb79bc2148f275e225282546bd027e093e
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"We introduce MAPE, a framework that evolves\
+    \ whole memory programs from minimal seeds through a standardized lifecycle interface\
+    \ and an iterative diagnosis–proposal loop.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A40\",\n          \"quote\"\
+    : \"Under the evaluated workloads, incorporating serving cost into the search\
+    \ objective favors selective query-time processing over LLM-based memory construction,\
+    \ while retaining competitive accuracy.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"These approaches often constrain the search\
+    \ space to selected components or start from established memory architectures,\
+    \ and primarily emphasize accuracy.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A6\",\n          \"quote\"\
+    : \"Retaining raw evidence helps preserve details omitted from extracted memories,\
+    \ while error attribution across human-designed systems identifies incomplete\
+    \ retrieved information as a major bottleneck.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A9\",\n          \"quote\": \"Memory construction is performed once for each\
+    \ history, followed by retrieval, composition, and answering for each associated\
+    \ query.\",\n          \"verdict\": \"supported\"\n        },\n        {\n   \
+    \       \"evidence_id\": \"A10\",\n          \"quote\": \"This state comprises\
+    \ retained content and the data structures used to organize and index it.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A14\",\n          \"quote\": \"Within each evaluation setting, the answering\
+    \ model, prompt, and evaluation protocol are held constant, enabling comparisons\
+    \ among the discovered memory designs under shared evaluation conditions.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 3,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A19\",\n          \"quote\": \"All\
+    \ evaluated candidates are retained, including dominated designs, allowing later\
+    \ proposals to revisit earlier implementations rather than extend only the current\
+    \ best program.\",\n          \"verdict\": \"supported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A21\",\n          \"quote\": \"The shortlisted\
+    \ programs are frozen and evaluated on a larger evaluation set that remains inaccessible\
+    \ during evolution.\",\n          \"verdict\": \"supported\"\n        }\n    \
+    \  ]\n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A18\",\n   \
+    \       \"quote\": \"Its Pareto frontier contains programs for which no other\
+    \ evaluated candidate achieves at least equal accuracy and no greater cost, with\
+    \ a strict improvement in at least one objective (Deb et al., 2002).\",\n    \
+    \      \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"This metric includes LLM and embedding calls\
+    \ but excludes judge and search-agent calls, local computation, and storage. It\
+    \ does not measure latency.\",\n          \"verdict\": \"supported\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A27\",\n          \"quote\": \"Retrieve combines dense and sparse rankings through\
+    \ reciprocal rank fusion (RRF) and returns relevant notes and raw conversational\
+    \ evidence.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A32\",\n          \"quote\": \"At retrieval time,\
+    \ item-level scores are aggregated to rank sessions, and the system returns session-level\
+    \ note bundles alongside up to five highest-ranked raw conversation rounds.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A33\",\n          \"quote\": \"A final deliberation call applies intent-specific\
+    \ instructions to produce a draft answer, which is passed alongside the evidence\
+    \ to the fixed QA model for final answer generation.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 6,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A24\",\n          \"quote\": \"We evaluate on LoCoMo (Maharana\
+    \ et al., 2024) and LongMemEval-S (Wu et al., 2025), using fixed 20% search and\
+    \ 80% evaluation partitions.\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A25\",\n          \"quote\": \"\
+    We also evaluate five human-designed memory systems: Mem0 (Chhikara et al., 2025),\
+    \ A-Mem (Xu et al., 2025), LightMem (Fang et al., 2025), SimpleMem (Liu et al.,\
+    \ 2026a), and Zep (Rasmussen et al., 2025).\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\"\
+    : \"GPT-5 mini evaluates answer correctness using benchmark-specific rubrics (Zheng\
+    \ et al., 2023).\",\n          \"verdict\": \"supported\"\n        },\n      \
+    \  {\n          \"evidence_id\": \"A16\",\n          \"quote\": \"For the search\
+    \ objective, we first average correctness judgments within each history and then\
+    \ take an unweighted mean across histories\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A21\",\n          \"quote\": \"MAPE-ALCM\\n\\n83.68\\n\\n65.06\\n\\n94.91\\\
+    n\\n79.84\\n\\n87.94\\n\\n7.21\\n\\nMAPE-PLCM\\n\\n79.49\\n\\n59.03\\n\\n91.47\\\
+    n\\n79.84\\n\\n85.18\\n\\n2.03\",\n          \"verdict\": \"supported\"\n    \
+    \    },\n        {\n          \"evidence_id\": \"A23\",\n          \"quote\":\
+    \ \"MAPE-ALME\\n\\n80.19\\n\\n58.49\\n\\n88.89\\n\\n89.29\\n\\n93.33\\n\\n54.17\\\
+    n\\n77.00\\n\\n52.84\",\n          \"verdict\": \"supported\"\n        },\n  \
+    \      {\n          \"evidence_id\": \"A23\",\n          \"quote\": \"MAPE-PLME\\\
+    n\\n70.75\\n\\n57.55\\n\\n84.13\\n\\n85.71\\n\\n91.11\\n\\n45.83\\n\\n72.25\\\
+    n\\n5.76\",\n          \"verdict\": \"supported\"\n        },\n        {\n   \
+    \       \"evidence_id\": \"A22\",\n          \"quote\": \"RAG\\n\\n43.40\\n\\\
+    n53.77\\n\\n85.71\\n\\n94.64\\n\\n97.78\\n\\n41.67\\n\\n66.00\\n\\n2.62\",\n \
+    \         \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n    \
+    \  \"claim_index\": 8,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A28\",\n          \"quote\": \"Under\
+    \ this backbone, MAPE-PLCM achieves 81.33% accuracy, an absolute gain of 12.01%\
+    \ over SimpleMem at 35% of its serving cost.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A28\",\n          \"quote\"\
+    : \"MAPE-ALCM leaves the final date-resolution step to the QA model, while MAPE-PLCM\
+    \ explicitly converts relative time expressions into absolute dates before answering,\
+    \ which may help preserve temporal accuracy across backbones.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 9,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A29\",\n          \"quote\": \"MAPE-ALCM and MAPE-PLCM\
+    \ achieve 65.50% and 64.25% accuracy on LongMemEval, respectively.\",\n      \
+    \    \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"Both transferred programs outperform the five\
+    \ evaluated memory systems, while RAG achieves 66.00% accuracy.\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"MAPE-ALME and MAPE-PLME achieve 75.90% and\
+    \ 74.67% accuracy on LoCoMo, respectively, exceeding all baselines in Table 7.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 10,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A33\",\n          \"quote\": \"We\
+    \ remove the retrieved raw rounds from the answer context while retaining them\
+    \ in the index and leaving the remaining pipeline unchanged.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A33\",\n          \"quote\": \"This reduces accuracy by an absolute 12.17% on\
+    \ LoCoMo and 6.50% on LongMemEval, as shown in Table 3.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A34\",\n\
+    \          \"quote\": \"Removing RQS from MAPE-ALME reduces accuracy by an absolute\
+    \ 4.44% on LoCoMo and 6.25% on LongMemEval, with the largest declines on temporal\
+    \ questions\",\n          \"verdict\": \"supported\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"claim_index\": 11,\n      \"verdict\": \"supported\",\n \
+    \     \"evidence\": [\n        {\n          \"evidence_id\": \"A35\",\n      \
+    \    \"quote\": \"Across the five systems, RQS yields absolute accuracy gains\
+    \ of 2.75–9.25% on LongMemEval under the paired evaluation protocol, as shown\
+    \ in Figure 3.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A35\",\n          \"quote\": \"Our error analysis\
+    \ suggests that its failures are dominated by missing retrieved information, whereas\
+    \ RQS primarily addresses cases in which sufficient evidence is available but\
+    \ the QA model fails to identify or use it effectively.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 12,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A31\",\n          \"quote\": \"MAPE-ALME extracts atomic\
+    \ notes from each session at build time, which accounts for about 92% of its serving\
+    \ cost.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A31\",\n          \"quote\": \"These designs use 90%\
+    \ and 40% fewer serving calls than their counterparts on LongMemEval and LoCoMo,\
+    \ respectively.\",\n          \"verdict\": \"supported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A31\",\n          \"quote\": \"each history\
+    \ serves a single query, so memory construction costs cannot be shared across\
+    \ multiple queries.\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A30\",\n          \"quote\": \"The illustrated\
+    \ joint accuracy–cost trajectory maintains lower serving costs and exhibits a\
+    \ more branched lineage\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A41\",\n   \
+    \       \"quote\": \"Our findings concern conversational memory on two QA benchmarks,\
+    \ with detailed component analysis centered on one representative program.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A41\",\n          \"quote\": \"Evolutionary trajectories and resulting programs\
+    \ can vary across runs, and program selection and design interpretation involve\
+    \ empirical judgment.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A24\",\n          \"quote\": \"The evaluation\
+    \ partition is used afterward for program selection and performance reporting.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A20\",\n          \"quote\": \"Appendix B.1 provides the initialization, search\
+    \ budgets, and execution settings.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A41\",\n          \"quote\"\
+    : \"Our cost comparisons cover serving token charges for LLM and embedding calls,\
+    \ excluding search expenses, local computation, and latency.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\"\
+    : \"pass\",\n  \"quality_issues\": [\n    \"第6段首次出现 MAPE-ALME 时，建议直接解释为“在 LongMemEval\
+    \ 上按准确率优先目标进化出的程序”，避免读者必须根据后文猜测后缀含义。\",\n    \"第13段“两个基准……分别少用 90% 和 40%”没有在该句明确基准顺序。建议改为“在\
+    \ LongMemEval 和 LoCoMo 上，服务调用次数分别减少 90% 和 40%”，防止读者沿用前文 LoCoMo、LongMemEval 的排列顺序。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0220cf6a21c18a58016b2aa2a1dd2c87d09178c66ab6e3ae95
+  usage:
+    input_tokens: 17852
+    output_tokens: 3016
+    total_tokens: 20868

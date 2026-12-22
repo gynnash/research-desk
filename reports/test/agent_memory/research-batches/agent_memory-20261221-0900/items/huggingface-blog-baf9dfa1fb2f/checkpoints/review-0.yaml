@@ -1,0 +1,100 @@
+binding: 111b99835866061758716a69e4b1114b4d132ec9e69f052bc91d6730848dddd4
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"The highest-leverage optimization happens at\
+    \ write time, when information is extracted into memory rather than searched for.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A3\",\n          \"quote\": \"Our memory system writes in two forms.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"Against our Mem0 OSS baseline, the gains were\
+    \ in accuracy.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A1\",\n      \
+    \    \"quote\": \"The tokens spent on a single turn come to track how long the\
+    \ agent has known the user rather than how hard the current question is.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A1\",\n          \"quote\": \"Past a certain length, more context stops improving\
+    \ the answer.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n \
+    \   },\n    {\n      \"claim_index\": 2,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A2\",\n      \
+    \    \"quote\": \"If important information is never extracted, no retrieval strategy\
+    \ can recover it later.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A3\",\n          \"quote\": \"rich summaries\
+    \ lost the precise figures, and bare facts lost the context that made them matter.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 3,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A3\",\n          \"quote\": \"Narrative\
+    \ memories preserve causal context, the reasoning behind a decision or a change.\
+    \ Atomic memories preserve exact facts, the kind that has to survive verbatim.\
+    \ Retrieval draws on whichever the question needs.\",\n          \"verdict\":\
+    \ \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 4,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A3\",\n          \"quote\": \"we add the new state and\
+    \ mark what it superseded, so retrieval can favor what is true now while the earlier\
+    \ version stays on record.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A3\",\n          \"quote\": \"We expected\
+    \ to need more structure than that, knowledge graphs included, and found we didn't.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 5,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A3\",\n          \"quote\": \"We\
+    \ evaluated on LongMemEval, LoCoMo, and BEAM, all multi-session benchmarks, against\
+    \ two baselines.\",\n          \"verdict\": \"supported\"\n        },\n      \
+    \  {\n          \"evidence_id\": \"A4\",\n          \"quote\": \"we use it as\
+    \ a reference on LongMemEval but not on long conversations like BEAM.\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"The second is our own evaluation of Mem0 OSS\
+    \ , run under the same per-benchmark answering model and evaluation harness as\
+    \ our system.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n \
+    \   },\n    {\n      \"claim_index\": 6,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A4\",\n      \
+    \    \"quote\": \"On LongMemEval it scored 60.6% against our 90.6% with the same\
+    \ model, while we processed a fraction of the context.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A4\",\n \
+    \         \"quote\": \"On LongMemEval we scored 90.6 against 71.6, on LoCoMo 88.2\
+    \ against 82.2, and on BEAM 61.3 against 39.7.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"Across benchmarks, the answering model processed\
+    \ far less: 97% fewer tokens on long conversations, 57% fewer on standard ones,\
+    \ with mean latency down 45% and p95 down 67% on long conversations.\",\n    \
+    \      \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"Cost of answering relative to full-history inference\
+    \ (=100), same answering model.\",\n          \"verdict\": \"supported\"\n   \
+    \     },\n        {\n          \"evidence_id\": \"A4\",\n          \"quote\":\
+    \ \"Long conversations are ~ BEAM (100K) haystacks; standard conversations are\
+    \ LongMemEval (~5K)\",\n          \"verdict\": \"supported\"\n        }\n    \
+    \  ]\n    },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A5\",\n    \
+    \      \"quote\": \"The largest gains appeared in knowledge updates and preference\
+    \ retention, categories that depend heavily on what the system chooses to preserve\
+    \ and how it represents the current state.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A5\",\n          \"quote\"\
+    : \"Knowledge-update accuracy improved from 75.6% to 94.9%, and preference retention\
+    \ from 76.7% to 96.7%.\",\n          \"verdict\": \"supported\"\n        }\n \
+    \     ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A5\",\n    \
+    \      \"quote\": \"These results pointed us toward a problem upstream of retrieval.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A5\",\n          \"quote\": \"The largest gains came not from retrieving more,\
+    \ but from writing better representations of what mattered.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 10,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A3\",\n          \"quote\": \"When something genuinely\
+    \ evolves, a renewal date that slips, the primary contact on an account, a security\
+    \ requirement that tightens, we add the new state and mark what it superseded\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 11,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A5\",\n          \"quote\": \"Adaptive\
+    \ memory offers a different trade-off: spend a small amount once to shape what\
+    \ was learned, then reuse it without repeatedly processing the full history.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A3\",\n          \"quote\": \"so we default to appending.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\"\
+    : \"pass\",\n  \"quality_issues\": []\n}"
+  model: gpt-6-astra
+  response_id: resp_0f27fbeb5ae3a41c016b2aa42e78f487d08977ec1aed8cf18d
+  usage:
+    input_tokens: 5378
+    output_tokens: 1664
+    total_tokens: 7042
