@@ -1,0 +1,162 @@
+binding: f7cf0303d6360470b2ecbbff6e91c78aadbd31e18ed8a265627f817419a4280e
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A7\",\n          \"quote\": \"We formulate the framework as a cognitive agentic\
+    \ loop consisting of Perception, Action, Reflection, and Memory, as illustrated\
+    \ in Fig. 1.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A35\",\n          \"quote\": \"we focus on benign–malicious\
+    \ pairs where semantics-preserving perturbations are feasible and attacks are\
+    \ successful, ensuring effective learning and evaluation.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A6\",\n          \"quote\": \"current attacks against LLM-based\
+    \ RSs often operate at inference time through prompt perturbations in the open-ended\
+    \ language space\",\n          \"verdict\": \"supported\"\n        },\n      \
+    \  {\n          \"evidence_id\": \"A7\",\n          \"quote\": \"either overwhelmingly\
+    \ favoring benign predictions or achieving high detection rates at the cost of\
+    \ excessive false alarms\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A12\",\n          \"quote\": \"the adversary\
+    \ operates exclusively at the input level\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"we instantiate the input x_{t} as a pair of\
+    \ candidate contents\",\n          \"verdict\": \"supported\"\n        },\n  \
+    \      {\n          \"evidence_id\": \"A18\",\n          \"quote\": \"step-wise\
+    \ pattern identification (Step 1) and rule alignment (Step 2) prior to classification\
+    \ and justification (Step 3)\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A20\",\n          \"quote\": \"\
+    rather than relying on reward-driven optimization\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n  \
+    \    \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A21\",\n          \"quote\": \"GuardAgent learns decision\
+    \ policies over a batch of failure cases accumulated across multiple interactive\
+    \ detection episodes.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A22\",\n          \"quote\": \"Patterns\
+    \ that consistently appear in omitted adversarial content are strengthened, while\
+    \ patterns frequently observed in benign content are suppressed or qualified.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A23\",\n          \"quote\": \"revision is prioritized to avoid memory explosion\
+    \ and ensure stable adaptation.\",\n          \"verdict\": \"supported\"\n   \
+    \     }\n      ]\n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A24\",\n          \"quote\": \"initializes its memory \\\\mathcal{M}_{0} with\
+    \ a small set of pre-defined detection policies induced by prompting LLMs.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A25\",\n          \"quote\": \"the memory consists of three complementary\
+    \ components: 1) episodic evidence, 2) explicit reasoning traces, and 3) textual\
+    \ decision policies\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A27\",\n          \"quote\": \"LTM is extended\
+    \ with the validated knowledge from STM.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A28\",\n          \"quote\": \"Since some components (e.g., reasoning traces)\
+    \ are inherently time-dependent and reflect past decision contexts that may no\
+    \ longer be consistent with the current policies, they are not directly suitable\
+    \ for retrieval at inference time.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A29\",\n          \"quote\"\
+    : \"we rely on example–label pairs as stable retrieval units to provide concrete\
+    \ evidence to complement the abstract policies.\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 6,\n  \
+    \    \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A30\",\n          \"quote\": \"Amazon Products\\n\\n27,530\\\
+    n\\n10,620\\n\\n231,392\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A30\",\n          \"quote\": \"Yelp Business\\\
+    n\\n1,599\\n\\n1,318\\n\\n30,120\",\n          \"verdict\": \"supported\"\n  \
+    \      },\n        {\n          \"evidence_id\": \"A33\",\n          \"quote\"\
+    : \"we randomly select ten percent of items as targets in Amazon, while retaining\
+    \ the full item set in the Yelp.\",\n          \"verdict\": \"supported\"\n  \
+    \      },\n        {\n          \"evidence_id\": \"A36\",\n          \"quote\"\
+    : \"We use a 7:3 train–test split while maintaining balanced sample sizes across\
+    \ all attack categories\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A41\",\n   \
+    \       \"quote\": \"we employ it to instantiate the critical components of GuardAgent,\
+    \ namely f_{r} and f_{d} .\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A41\",\n          \"quote\": \"both the\
+    \ number of retrieved memories and the batch size are set to 3.\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A41\",\n          \"quote\": \"all LLM baselines and GuardAgent are instantiated\
+    \ with the same underlying LLMs and identical prompt templates, except for method-specific\
+    \ components.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A40\",\n          \"quote\": \"we adopt RoBERTa-base\
+    \ as a representative supervised discriminative detector.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 8,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A38\",\n          \"quote\": \"GuardAgent\\n\\n0.93\\n\\\
+    n0.88\\n\\n0.03\\n\\n0.12\\n\\n0.97\\n\\n0.92\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A37\",\n          \"quote\"\
+    : \"Retrieval-based ICL\\n\\n0.87∗\\n\\n0.79∗\\n\\n0.05\\n\\n0.21∗\\n\\n0.94\\\
+    n\\n0.86∗\",\n          \"verdict\": \"supported\"\n        },\n        {\n  \
+    \        \"evidence_id\": \"A38\",\n          \"quote\": \"Retrieval-based ICL\\\
+    n\\n0.80∗\\n\\n0.65∗\\n\\n0.04\\n\\n0.35∗\\n\\n0.94\\n\\n0.77∗\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A38\",\n          \"quote\": \"GuardAgent\\n\\n0.84\\n\\n0.68\\n\\n0.01∗\\n\\\
+    n0.32\\n\\n0.99∗\\n\\n0.81\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A38\",\n          \"quote\": \"Zero-shot\
+    \ LLM\\n\\n0.59\\n\\n0.17\\n\\n0.00\\n\\n0.83\\n\\n1.00\\n\\n0.30\",\n       \
+    \   \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 9,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A45\",\n          \"quote\": \"0.82\\n\\n0.67\\n\\\
+    n0.03\\n\\n0.96\\n\\n0.79\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A45\",\n          \"quote\": \"0.73\\\
+    n\\n0.49\\n\\n0.03\\n\\n0.95\\n\\n0.64\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A47\",\n          \"quote\"\
+    : \"where the reflection-based policy update is removed.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A48\",\n\
+    \          \"quote\": \"replacing GPT-5 with Qwen-3 at inference leads to a moderate\
+    \ performance drop\",\n          \"verdict\": \"supported\"\n        },\n    \
+    \    {\n          \"evidence_id\": \"A49\",\n          \"quote\": \"increasing\
+    \ the batch size leads to initial performance improvements, followed by saturation.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 10,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A46\",\n          \"quote\": \"GuardAgent\
+    \ is optimized on those six existing attacks, whereas testing is performed exclusively\
+    \ on the previously unseen agentic RS attacks.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A46\",\n          \"quote\"\
+    : \"GuardAgent achieves a 100% detection rate with negligible false positives\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A43\",\n          \"quote\": \"performance on word-level attacks is relatively\
+    \ lower\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A43\",\n          \"quote\": \"This challenge is amplified\
+    \ on Yelp, where business names exhibit higher variability\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A45\",\n          \"quote\": \"We randomly sample a detection\
+    \ case from the test set, as shown in Fig. 4.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A45\",\n          \"quote\"\
+    : \"the detector explicitly highlights which linguistic rules are activated via\
+    \ observed patterns, such as promotional wording and abnormal punctuation\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A54\",\n          \"quote\": \"Future work will further improve explanation\
+    \ faithfulness, robustness under weaker supervision, and deployment scalability.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A13\",\n          \"quote\": \"After\
+    \ receiving the ground-truth feedback y_{t} from the environment\",\n        \
+    \  \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"where x_{t_{b}} denotes the benign candidate\
+    \ and x_{t_{m}} represents the adversarial one.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A35\",\n    \
+    \      \"quote\": \"we focus on benign–malicious pairs where semantics-preserving\
+    \ perturbations are feasible and attacks are successful\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A54\",\n\
+    \          \"quote\": \"robustness under weaker supervision, and deployment scalability.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 13,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A27\",\n          \"quote\": \"LTM\
+    \ is extended with the validated knowledge from STM.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A23\",\n\
+    \          \"quote\": \"revision is prioritized to avoid memory explosion and\
+    \ ensure stable adaptation.\",\n          \"verdict\": \"supported\"\n       \
+    \ },\n        {\n          \"evidence_id\": \"A54\",\n          \"quote\": \"\
+    Future work will further improve explanation faithfulness, robustness under weaker\
+    \ supervision, and deployment scalability.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\",\n  \"quality_issues\"\
+    : []\n}"
+  model: gpt-6-astra
+  response_id: resp_009923d8f7901059016b2bcad186c487d092a997876c74f864
+  usage:
+    input_tokens: 23713
+    output_tokens: 2797
+    total_tokens: 26510

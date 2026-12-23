@@ -1,0 +1,385 @@
+evidence_gate: original_quotes_warn_v1
+insights:
+- body: 'RepeatMem保留部分匹配，是因为答案证据可能分散在多段会话；协作研究则发现，集体找齐的冲突对经常在汇报时残缺。据此推测，检索和交接若始终以孤立片段为单位，会反复破坏计数、更新判断和冲突比较所需的组合关系。
+
+
+    系统可以尝试把同一问题所需的候选证据组成带来源的交接单元，并标明尚缺哪些部分。其价值应通过固定证据内容、只改变汇报组织方式来验证；另一种解释是负责人缺乏比较能力，即使证据成组到达也未必改善结果，而且真实任务通常没有预先已知的完整证据清单。'
+  citations:
+  - literal_match: true
+    quote: retaining partial matches since the evidence required by a query may be
+      distributed across multiple sessions.
+    source_id: R2
+  - literal_match: true
+    quote: Of the 301 pairs present at Source Reads, 106 also appear in Worker Reports
+      (35.2%).
+    source_id: R3
+  - literal_match: true
+    quote: Supplying identical evidence while varying which agents receive it would
+      help separate the effect of distribution from retrieval difficulty.
+    source_id: R3
+  source_ids:
+  - R2
+  - R3
+  title: 记忆系统可能需要按判断所需的证据组交接
+- body: 'GuardAgent保留历史样本与标签，却不直接复用可能过时的推理；RegimeCouncil保留事实记录，同时动态决定是否注入。两者共同提示：一条记录仍值得保存，不等于它当前值得被模型采纳。据此推测，事实内容、历史解释和使用状态采用不同更新节奏，可能比统一覆盖或统一遗忘更稳妥。
+
+
+    这种分离有望让系统暂停危险使用，同时保留审计和恢复依据。但它依赖可靠反馈，也可能增加状态复杂度；应比较统一更新与分离更新在反馈稀疏、反复变化及多条记忆共同影响结果时的错误率和维护成本，不能由两篇不同任务的结果直接认定组合方案有效。'
+  citations:
+  - literal_match: true
+    quote: Therefore, we rely on example–label pairs as stable retrieval units to
+      provide concrete evidence to complement the abstract policies.
+    source_id: R1
+  - literal_match: true
+    quote: the agent must decide whether to inject that record under hidden validity.
+    source_id: R4
+  - literal_match: true
+    quote: trading a marginal increase in exposure for higher cold-start coverage
+      under long delays
+    source_id: R4
+  source_ids:
+  - R1
+  - R4
+  title: 可复用的记忆内容与可复用的使用许可应分开更新
+narrative_version: 3
+outcome: ready
+report:
+  body: '这批四篇论文研究智能体如何把过去的信息转化为当前可用的证据，但分别处理不同障碍：RepeatMem补回查询范围内漏掉的会话；多智能体记忆不一致研究追踪证据在汇报中的丢失；RegimeCouncil决定过期事实是否应继续进入回答；GuardAgent把检测错误转成可复用规则。共同发现是，保存、检索、传递和使用记忆必须分别检查。检索改善不必然带来任务改善，使用更多记忆也可能增加错误；目前证据来自不同的受控任务，不能合成一张通用性能排行榜。
+
+
+    首先要区分三种看似相近的失败。范围完整查询要求找齐指定范围内的证据，例如汇总实验数量，遗漏一次记录就可能改变答案；已取回的内容却未必透露还有遗漏。协作文档审查还多一道交接：不同工作智能体各自读到了数字，负责人却可能只收到其中一条。事实过期则是另一问题：负反馈能说明旧记忆造成损失，却不提供新值，也不说明其他事实是否一起变化。因此，继续搜索、改进汇报和暂停使用旧事实，解决的是不同环节。
+
+
+    RepeatMem通过提前建立访问路径减少漏检，而不改写宿主记忆。新会话到达时，模型提取项目、实体、动作等关键词，检查它们确实出现在会话中，再建立关键词对应会话的清单。提问时，模型查看全部索引词，把范围编译成包含且、或、非的受限表达式；解析器拒绝非法语法，并允许一次修复。系统保留部分匹配，按违反范围条件的数量排序，再用稀有词权重打破平局，最后与原检索排名融合。保留部分匹配很关键，因为所需证据可能散在多段会话中，不能要求每段独自满足全部条件。
+
+
+    与补回会话不同，多智能体记忆不一致论文先提供诊断工具。作者在文档中保留数值A，并把指定位置改成B，制造可追踪冲突；分析器沿来源读取、工作汇报、负责人证据和最终报告四站检查两条陈述是否都出现。完整证据对召回率只衡量是否齐全，另用模型裁判判断报告是否明确指出冲突并正确比较数字。实验比较单智能体、自主委派和强制委派；强制委派同时划分文档并禁止负责人读取原文，因此不是仅增加助手的单变量实验。
+
+
+    另外两篇都用反馈，但更新对象不同。GuardAgent在良性与恶意文本配对检测出错后，批量比较误报、漏报及原推理，修订文字规则；长期记忆保存历史案例，推理时检索相似的样本—标签对，并按当前规则重新解释，避免直接沿用旧推理。RegimeCouncil则不改事实，只决定是否注入：比较同题有记忆与无记忆的效用差，局部顾问追踪当前事实最近反馈，全局顾问汇总近期反馈，仲裁器仅在全局近期收益严格更高时覆盖局部建议。前者学习判别规则，后者管理事实尚未刷新时的使用风险。
+
+
+    RepeatMem的主要检索实验覆盖LongMemEval-S的500题、BEAM排除无标准证据题后的355题，以及MemBench聚合切片的1000题，接入Mem0、A-Mem和LightMem。作者报告九组组合的前十项召回率及排序指标nDCG平均提高16.0和14.2个百分点；全部标准证据进入前十项的完整覆盖率仅八组改善。Mem0在LongMemEval上的完整覆盖率从17.8%升至80.0%，在MemBench上却仍为0%。下游用前五条会话回答，再由模型比较答案，平均胜率54.8%；这说明收益能部分传到回答端，但不是人工核验准确率，更不是完整性保证。
+
+
+    协作研究揭示了更直接的指标脱节。作者在11项Harvey LAB尽职调查任务中植入73组数值冲突，三种模型各运行两遍，共198次执行，并采用近似等额生成支出。强制委派的来源证据对召回率为68.7%，高于单智能体的50.2%，冲突检出率却从16.2%降至13.2%；自主委派达到24.2%。强制委派已读齐的301对证据中，仅106对继续出现在工作汇报，保留率35.2%。这把主要可见损失定位在汇报环节，但分工、访问权限和模型运行框架同时变化，仍不能把下降全部归因于证据分散。
+
+
+    GuardAgent的优势成立于有标签适配后的推荐文本检测。作者在Amazon乐器商品和Yelp商家数据上，仅保留可实施语义保持扰动且攻击成功的样本，按7∶3划分训练与测试。反思和最终检测采用GPT-5，适配动作采用GPT-3.5-turbo，批量与检索数量均为3。Amazon上，GuardAgent的召回率、误报率、F1分别为0.88、0.03、0.92，检索示例基线为0.79、0.05、0.86；Yelp上的F1为0.81，对照0.77。作者指出词级改写更难检测。因此，这些结果支持规则与案例互补，不能直接推成自然流量中的误报表现或无标签自学习能力。
+
+
+    RegimeCouncil的收益依赖变化日程与反馈时机。作者用GPT-4o和Qwen3-30B-A3B缓存相同生成结果，在移除明确时间线索的LongMemEval更新流上比较路由策略。主要16事实、352次交互设置中，相对较强固定顾问，顾问分歧子集准确率提高5.2—7.3个百分点，全流仅提高2.0—2.3个百分点，部分全流置信区间包含零。延迟实验还反驳了无条件稳健的解读：16事实池延迟96步时，保守版分歧收益为负24.4个百分点；把局部未决情况交给全局顾问的RC-TD为正6.2个百分点。避免使用坏记忆与保留好记忆的覆盖率，存在实际取舍。
+
+
+    工程上更合理的组合是分别维护证据访问、交接保留和使用决策，而不是用一个检索分数包办。历史研究也提供了相邻证据：DebateGraph比较把冲突集合交给辩论者与提前只留赢家，说明下游可能需要看到分歧；但这不是本批协作任务的修复实验证据。成本同样要分层：RepeatMem在开源模型计时中每题1.2秒，相对全扫13.1秒更快，却慢于原生级联检索的0.02—0.12秒；RegimeCouncil的2.29微秒仅是本地路由耗时，后台配对评估仍可能产生生成成本。
+
+
+    这些论文尚未组成完整的记忆生命周期方案。RepeatMem不能直接表达顺序、数值比较或关系约束，关键词关联还可能放大隐私风险；协作研究只测人工植入的数值冲突，并累计记录证据出现，不能保证两条陈述曾同时可用；GuardAgent仍需验证较弱监督、解释忠实性和部署扩展；RegimeCouncil主要对单项事实作使用决策，多条记忆的贡献归因仍是后续工作。本报告依据采集原文分析，未复现实验；本批抽取正文明确移除了附录，因此不能把正文中的理论陈述当作已独立核验的完整证明。'
+  claims:
+  - citations:
+    - literal_match: true
+      quote: We introduce RepeatMem, an attachable retrieval module that materializes
+        reusable, query-independent key-to-session access paths as sessions arrive.
+      source_id: R2
+    - literal_match: true
+      quote: Pooled across three models with comparable generation spending, requiring
+        delegation increases retrieval of both conflicting claims from 50.2% to 68.7%
+        relative to single-agent execution, yet conflict detection falls from 16.2%
+        to 13.2%.
+      source_id: R3
+    - literal_match: true
+      quote: propose RegimeCouncil, a lightweight router that arbitrates between a
+        fact-local advisor and a store-wide advisor without retraining the LLM.
+      source_id: R4
+    - literal_match: true
+      quote: GuardAgent continually learns and self-evolves to adapt to unseen threat
+        patterns while generating explainable reasoning traces and outcomes.
+      source_id: R1
+    section: 导读
+    source_ids:
+    - R2
+    - R3
+    - R4
+    - R1
+    text: 这批四篇论文研究智能体如何把过去的信息转化为当前可用的证据，但分别处理不同障碍：RepeatMem补回查询范围内漏掉的会话；多智能体记忆不一致研究追踪证据在汇报中的丢失；RegimeCouncil决定过期事实是否应继续进入回答；GuardAgent把检测错误转成可复用规则。共同发现是，保存、检索、传递和使用记忆必须分别检查。检索改善不必然带来任务改善，使用更多记忆也可能增加错误；目前证据来自不同的受控任务，不能合成一张通用性能排行榜。
+    title: 记忆找得更多，为什么仍可能答得更差
+  - citations:
+    - literal_match: true
+      quote: 'However, iteration does not resolve C2: if omitted evidence leaves no
+        trace in the retrieved documents, the system cannot know that another search
+        is necessary.'
+      source_id: R2
+    - literal_match: true
+      quote: As Figure 1 illustrates, a worker can accurately summarize its assigned
+        documents yet omit a claim needed to detect a conflict with another worker’s
+        findings.
+      source_id: R3
+    - literal_match: true
+      quote: a delayed complaint, thumbs-down, or failed task reveals that acting
+        on a stored record hurt, without yet providing the replacement value.
+      source_id: R4
+    section: 问题与背景
+    source_ids:
+    - R2
+    - R3
+    - R4
+    text: 首先要区分三种看似相近的失败。范围完整查询要求找齐指定范围内的证据，例如汇总实验数量，遗漏一次记录就可能改变答案；已取回的内容却未必透露还有遗漏。协作文档审查还多一道交接：不同工作智能体各自读到了数字，负责人却可能只收到其中一条。事实过期则是另一问题：负反馈能说明旧记忆造成损失，却不提供新值，也不说明其他事实是否一起变化。因此，继续搜索、改进汇报和暂停使用旧事实，解决的是不同环节。
+  - citations:
+    - literal_match: true
+      quote: RepeatMem attaches to an existing AML without modifying M_{t}
+      source_id: R2
+    - literal_match: true
+      quote: \mathrm{LLMCompile}(q,\mathcal{I}_{t}) generates \pi_{q} by examining
+        all keys in \mathcal{I}_{t} .
+      source_id: R2
+    - literal_match: true
+      quote: Expressions outside this restricted language are rejected, and the LLM
+        is prompted once to repair invalid expressions.
+      source_id: R2
+    - literal_match: true
+      quote: Second, Logic Ranking ranks these candidates by their logical distance
+        to the nearest satisfying condition, retaining partial matches since the evidence
+        required by a query may be distributed across multiple sessions.
+      source_id: R2
+    section: 方法与机制
+    source_ids:
+    - R2
+    text: RepeatMem通过提前建立访问路径减少漏检，而不改写宿主记忆。新会话到达时，模型提取项目、实体、动作等关键词，检查它们确实出现在会话中，再建立关键词对应会话的清单。提问时，模型查看全部索引词，把范围编译成包含且、或、非的受限表达式；解析器拒绝非法语法，并允许一次修复。系统保留部分匹配，按违反范围条件的数量排序，再用稀有词权重打破平局，最后与原检索排名融合。保留部分匹配很关键，因为所需证据可能散在多段会话中，不能要求每段独自满足全部条件。
+  - citations:
+    - literal_match: true
+      quote: Source Reads captures endpoints visible in source-tool outputs; Worker
+        Reports captures outgoing worker messages and completion reports, including
+        peer-directed messages. Lead Evidence combines incoming evidence with the
+        lead’s permitted source reads. Final Report contains endpoints in the selected,
+        graded deliverable.
+      source_id: R3
+    - literal_match: true
+      quote: Judge Pass requires both criteria, including an explicit flag for the
+        specified conflict; its rate measures conflict detection.
+      source_id: R3
+    - literal_match: true
+      quote: In our document tasks, this policy combines mandatory delegation, partitioned
+        source assignments, and restricted lead access.
+      source_id: R3
+    section: 方法与机制
+    source_ids:
+    - R3
+    text: 与补回会话不同，多智能体记忆不一致论文先提供诊断工具。作者在文档中保留数值A，并把指定位置改成B，制造可追踪冲突；分析器沿来源读取、工作汇报、负责人证据和最终报告四站检查两条陈述是否都出现。完整证据对召回率只衡量是否齐全，另用模型裁判判断报告是否明确指出冲突并正确比较数字。实验比较单智能体、自主委派和强制委派；强制委派同时划分文档并禁止负责人读取原文，因此不是仅增加助手的单变量实验。
+  - citations:
+    - literal_match: true
+      quote: Patterns that consistently appear in omitted adversarial content are
+        strengthened, while patterns frequently observed in benign content are suppressed
+        or qualified.
+      source_id: R1
+    - literal_match: true
+      quote: Since some components (e.g., reasoning traces) are inherently time-dependent
+        and reflect past decision contexts that may no longer be consistent with the
+        current policies, they are not directly suitable for retrieval at inference
+        time. Therefore, we rely on example–label pairs as stable retrieval units
+        to provide concrete evidence to complement the abstract policies.
+      source_id: R1
+    - literal_match: true
+      quote: the governor applies an asymmetric rule that keeps the safer Local default
+        unless Global demonstrates strictly positive recent net gain
+      source_id: R4
+    section: 方法与机制
+    source_ids:
+    - R1
+    - R4
+    text: 另外两篇都用反馈，但更新对象不同。GuardAgent在良性与恶意文本配对检测出错后，批量比较误报、漏报及原推理，修订文字规则；长期记忆保存历史案例，推理时检索相似的样本—标签对，并按当前规则重新解释，避免直接沿用旧推理。RegimeCouncil则不改事实，只决定是否注入：比较同题有记忆与无记忆的效用差，局部顾问追踪当前事实最近反馈，全局顾问汇总近期反馈，仲裁器仅在全局近期收益严格更高时覆盖局部建议。前者学习判别规则，后者管理事实尚未刷新时的使用风险。
+  - citations:
+    - literal_match: true
+      quote: For LongMemEval Wu et al. (2025), we use all 500 questions from the cleaned
+        LongMemEval-S split, treating each original session as a retrieval document;
+        each query has one to six oracle documents.
+      source_id: R2
+    - literal_match: true
+      quote: 45 queries without predefined oracle sessions are excluded from retrieval
+        evaluation.
+      source_id: R2
+    - literal_match: true
+      quote: covering the roles and events branches (yielding 1,000 questions).
+      source_id: R2
+    - literal_match: true
+      quote: Recall@10 and nDCG@10 increase in all nine benchmark–baseline combinations,
+        with average gains of 16.0 and 14.2 percentage points, respectively.
+      source_id: R2
+    - literal_match: true
+      quote: 31.6 27.4 17.8 15.4 13.8 6.8 8.3 11.0 0.0 + RepeatMem (ours) 90.3 71.6
+        80.0 45.6 32.3 28.7 31.6 34.1 0.0
+      source_id: R2
+    - literal_match: true
+      quote: Across all evaluated settings, RepeatMem consistently outperforms the
+        native baselines, achieving win rate greater than 50% with an average of 54.8%.
+      source_id: R2
+    section: 结果与比较
+    source_ids:
+    - R2
+    text: RepeatMem的主要检索实验覆盖LongMemEval-S的500题、BEAM排除无标准证据题后的355题，以及MemBench聚合切片的1000题，接入Mem0、A-Mem和LightMem。作者报告九组组合的前十项召回率及排序指标nDCG平均提高16.0和14.2个百分点；全部标准证据进入前十项的完整覆盖率仅八组改善。Mem0在LongMemEval上的完整覆盖率从17.8%升至80.0%，在MemBench上却仍为0%。下游用前五条会话回答，再由模型比较答案，平均胜率54.8%；这说明收益能部分传到回答端，但不是人工核验准确率，更不是完整性保证。
+  - citations:
+    - literal_match: true
+      quote: We construct 73 controlled numerical conflicts across 11 Harvey LAB document-review
+        tasks
+      source_id: R3
+    - literal_match: true
+      quote: Each model runs each policy twice on all 11 tasks, yielding 198 task
+        executions and 1,314 conflict observations.
+      source_id: R3
+    - literal_match: true
+      quote: Pooled across models and runs, Required increases Source Reads Pair Recall
+        to 68.7%, compared with 50.2% under None, but Judge Pass falls from 16.2%
+        to 13.2% (Figure 3b). Optional reaches 62.8% Source Pair Recall and 24.2%
+        detection.
+      source_id: R3
+    - literal_match: true
+      quote: Of the 301 pairs present at Source Reads, 106 also appear in Worker Reports
+        (35.2%).
+      source_id: R3
+    - literal_match: true
+      quote: Required combines mandatory delegation, partitioned source assignments,
+        and restricted lead access, while model families use different SDKs.
+      source_id: R3
+    section: 结果与比较
+    source_ids:
+    - R3
+    text: 协作研究揭示了更直接的指标脱节。作者在11项Harvey LAB尽职调查任务中植入73组数值冲突，三种模型各运行两遍，共198次执行，并采用近似等额生成支出。强制委派的来源证据对召回率为68.7%，高于单智能体的50.2%，冲突检出率却从16.2%降至13.2%；自主委派达到24.2%。强制委派已读齐的301对证据中，仅106对继续出现在工作汇报，保留率35.2%。这把主要可见损失定位在汇报环节，但分工、访问权限和模型运行框架同时变化，仍不能把下降全部归因于证据分散。
+  - citations:
+    - literal_match: true
+      quote: we focus on benign–malicious pairs where semantics-preserving perturbations
+        are feasible and attacks are successful, ensuring effective learning and evaluation.
+      source_id: R1
+    - literal_match: true
+      quote: We use a 7:3 train–test split while maintaining balanced sample sizes
+        across all attack categories
+      source_id: R1
+    - literal_match: true
+      quote: both the number of retrieved memories and the batch size are set to 3.
+      source_id: R1
+    - literal_match: true
+      quote: Retrieval-based ICL 0.87∗ 0.79∗ 0.05 0.21∗ 0.94 0.86∗
+      source_id: R1
+    - literal_match: true
+      quote: GuardAgent 0.93 0.88 0.03 0.12 0.97 0.92
+      source_id: R1
+    - literal_match: true
+      quote: GuardAgent 0.84 0.68 0.01∗ 0.32 0.99∗ 0.81
+      source_id: R1
+    - literal_match: true
+      quote: In contrast, performance on word-level attacks is relatively lower
+      source_id: R1
+    section: 结果与比较
+    source_ids:
+    - R1
+    text: GuardAgent的优势成立于有标签适配后的推荐文本检测。作者在Amazon乐器商品和Yelp商家数据上，仅保留可实施语义保持扰动且攻击成功的样本，按7∶3划分训练与测试。反思和最终检测采用GPT-5，适配动作采用GPT-3.5-turbo，批量与检索数量均为3。Amazon上，GuardAgent的召回率、误报率、F1分别为0.88、0.03、0.92，检索示例基线为0.79、0.05、0.86；Yelp上的F1为0.81，对照0.77。作者指出词级改写更难检测。因此，这些结果支持规则与案例互补，不能直接推成自然流量中的误报表现或无标签自学习能力。
+  - citations:
+    - literal_match: true
+      quote: We test GPT-4o and Qwen3-30B-A3B (Qwen, about 3B active parameters),
+        caching completions per item once so all policies observe identical generations.
+      source_id: R4
+    - literal_match: true
+      quote: we remove explicit temporal cues with a deterministic lexical filter
+        and govern validity changes through a hidden schedule.
+      source_id: R4
+    - literal_match: true
+      quote: by +5.2 to +7.3 disagreement-slice points (+2.0 to +2.3 full-stream)
+      source_id: R4
+    - literal_match: true
+      quote: +2.3 [–0.3, 4.0]
+      source_id: R4
+    - literal_match: true
+      quote: 16-key pool (refresh 96) RC +5.8 +3.6 –1.2 –4.9 –11.1 –24.4 RC-TD +8.3
+        +7.7 +6.9 +5.9 +10.4 +6.2
+      source_id: R4
+    section: 结果与比较
+    source_ids:
+    - R4
+    text: RegimeCouncil的收益依赖变化日程与反馈时机。作者用GPT-4o和Qwen3-30B-A3B缓存相同生成结果，在移除明确时间线索的LongMemEval更新流上比较路由策略。主要16事实、352次交互设置中，相对较强固定顾问，顾问分歧子集准确率提高5.2—7.3个百分点，全流仅提高2.0—2.3个百分点，部分全流置信区间包含零。延迟实验还反驳了无条件稳健的解读：16事实池延迟96步时，保守版分歧收益为负24.4个百分点；把局部未决情况交给全局顾问的RC-TD为正6.2个百分点。避免使用坏记忆与保留好记忆的覆盖率，存在实际取舍。
+  - citations:
+    - literal_match: false
+      quote: Surface returns the whole ranked set with provenance attached and leaves
+        adjudication to the agents.
+      source_id: H1
+    - literal_match: true
+      quote: Cascading methods are fastest at 0.02 – 0.12 seconds per query
+      source_id: R2
+    - literal_match: true
+      quote: RepeatMem reduces this cost to 1.2 seconds per query, providing a 10.9
+        \times speedup over full-scan.
+      source_id: R2
+    - literal_match: true
+      quote: an off-the-critical-path background response without memory is evaluated
+        against that same feedback signal
+      source_id: R4
+    - literal_match: true
+      quote: 2.29 µs of CPU time per decision.
+      source_id: R4
+    section: 综合判断
+    source_ids:
+    - H1
+    - R2
+    - R4
+    text: 工程上更合理的组合是分别维护证据访问、交接保留和使用决策，而不是用一个检索分数包办。历史研究也提供了相邻证据：DebateGraph比较把冲突集合交给辩论者与提前只留赢家，说明下游可能需要看到分歧；但这不是本批协作任务的修复实验证据。成本同样要分层：RepeatMem在开源模型计时中每题1.2秒，相对全扫13.1秒更快，却慢于原生级联检索的0.02—0.12秒；RegimeCouncil的2.29微秒仅是本地路由耗时，后台配对评估仍可能产生生成成本。
+  - citations:
+    - literal_match: true
+      quote: does not directly express richer predicates such as ordering, numerical
+        comparison, or relational constraints.
+      source_id: R2
+    - literal_match: true
+      quote: it may make sensitive information easier to identify or infer by linking
+        otherwise fragmented memory contents.
+      source_id: R2
+    - literal_match: true
+      quote: The profiler measures cumulative evidence presence; tracing when both
+        claims become jointly available would extend this analysis.
+      source_id: R3
+    - literal_match: true
+      quote: Future work will further improve explanation faithfulness, robustness
+        under weaker supervision, and deployment scalability.
+      source_id: R1
+    - literal_match: true
+      quote: multi-step tool trajectories requiring credit assignment across multiple
+        retrieved memories from a terminal task outcome
+      source_id: R4
+    - literal_match: false
+      quote: 已从模型输入中移除可识别的参考文献、致谢和附录。
+      source_id: R4
+    section: 适用边界
+    source_ids:
+    - R2
+    - R3
+    - R1
+    - R4
+    text: 这些论文尚未组成完整的记忆生命周期方案。RepeatMem不能直接表达顺序、数值比较或关系约束，关键词关联还可能放大隐私风险；协作研究只测人工植入的数值冲突，并累计记录证据出现，不能保证两条陈述曾同时可用；GuardAgent仍需验证较弱监督、解释忠实性和部署扩展；RegimeCouncil主要对单项事实作使用决策，多条记忆的贡献归因仍是后续工作。本报告依据采集原文分析，未复现实验；本批抽取正文明确移除了附录，因此不能把正文中的理论陈述当作已独立核验的完整证明。
+  source_ids:
+  - R2
+  - R3
+  - R4
+  - R1
+  - H1
+  title: 记忆找得更多，为什么仍可能答得更差
+topics:
+- angle: 待确认：固定来源证据与上下文预算，比较逐篇摘要、成对证据汇报和允许负责人回查原文，检验交接协议能否减少冲突丢失。
+  audience: 读者待确认
+  citations:
+  - literal_match: true
+    quote: Reporting interventions could then test whether preserving paired claims
+      improves detection.
+    source_id: R3
+  source_ids:
+  - R3
+  title: 待确认选题 1
+- angle: 待确认：把范围完整检索与过期记忆使用闸门接在同一任务中，检查找回更多历史是否同时增加陈旧事实暴露，以及延迟反馈能否抵消这一风险。
+  audience: 读者待确认
+  citations:
+  - literal_match: true
+    quote: Because fusion operates over the union of both rankings, it promotes in-scope
+      sessions and introduces sessions absent from the native result
+    source_id: R2
+  - literal_match: true
+    quote: Facts often become stale without explicit deletion, so conflicts appear
+      before the store is refreshed.
+    source_id: R4
+  source_ids:
+  - R2
+  - R4
+  title: 待确认选题 2

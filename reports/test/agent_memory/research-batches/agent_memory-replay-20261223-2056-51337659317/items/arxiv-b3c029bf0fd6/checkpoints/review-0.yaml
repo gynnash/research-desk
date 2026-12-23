@@ -1,0 +1,164 @@
+binding: a3a2e674a401d87d9039f36a2b31754882bbb997cedf2c754c6504815dbfedfa
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"We introduce RepeatMem, an attachable retrieval\
+    \ module that materializes reusable, query-independent key-to-session access paths\
+    \ as sessions arrive.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A7\",\n          \"quote\": \"Across all\
+    \ nine benchmark–baseline combinations, augmenting the native system with RepeatMem\
+    \ consistently improves both Recall@10 and nDCG@10.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A5\",\n          \"quote\": \"However, iteration does not\
+    \ resolve C2: if omitted evidence leaves no trace in the retrieved documents,\
+    \ the system cannot know that another search is necessary.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A4\",\n \
+    \         \"quote\": \"This avoids candidate omission but incurs prohibitive cost\
+    \ by repeatedly scanning the entire sessions for every query.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 2,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A13\",\n          \"quote\": \"RepeatMem attaches\
+    \ to an existing AML without modifying M_{t}\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A14\",\n          \"quote\"\
+    : \"a key generator G(s_{t}) extracts short phrases that may serve as retrieval\
+    \ anchors, including named entities, projects, objects, actions, preferences,\
+    \ dates, and technical concepts.\",\n          \"verdict\": \"supported\"\n  \
+    \      },\n        {\n          \"evidence_id\": \"A15\",\n          \"quote\"\
+    : \"Because it depends only on s_{t} and \\\\mathcal{I}_{t-1} , it runs in parallel\
+    \ with the AML update.\",\n          \"verdict\": \"supported\"\n        }\n \
+    \     ]\n    },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A17\",\n   \
+    \       \"quote\": \"\\\\mathrm{LLMCompile}(q,\\\\mathcal{I}_{t}) generates \\\
+    \\pi_{q} by examining all keys in \\\\mathcal{I}_{t} .\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A18\",\n\
+    \          \"quote\": \"Expressions outside this restricted language are rejected,\
+    \ and the LLM is prompted once to repair invalid expressions.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A18\",\n          \"quote\": \"key(\\\"Exp\\\") and key(\\\"PA\\\") and not key(\\\
+    \"PB\\\")\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A19\",\n          \"quote\"\
+    : \"Second, Logic Ranking ranks these candidates by their logical distance to\
+    \ the nearest satisfying condition, retaining partial matches since the evidence\
+    \ required by a query may be distributed across multiple sessions.\",\n      \
+    \    \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A21\",\n          \"quote\": \"The distance d(s,q) measures the minimum number\
+    \ of required or forbidden key conditions violated by a session.\",\n        \
+    \  \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A23\",\n          \"quote\": \"Because fusion operates over the union of both\
+    \ rankings, it promotes in-scope sessions and introduces\\n\\nsessions absent\
+    \ from the native result, reducing scope-level noise while retaining the native\
+    \ relevance signal.\",\n          \"verdict\": \"supported\"\n        }\n    \
+    \  ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A26\",\n   \
+    \       \"quote\": \"For LongMemEval Wu et al. (2025), we use all 500 questions\
+    \ from the cleaned LongMemEval-S split, treating each original session as a retrieval\
+    \ document; each query has one to six oracle documents.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A26\",\n\
+    \          \"quote\": \"45 queries without predefined oracle sessions are excluded\
+    \ from retrieval evaluation.\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A11\",\n          \"quote\": \"\
+    When an AML retrieves \\\\hat{M}_{q} , we map it back to the corresponding source\
+    \ sessions for evaluation.\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 6,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A25\",\n   \
+    \       \"quote\": \"RepeatMem uses gpt-5-mini for both key generation G(s_{t})\
+    \ and query compilation \\\\textsc{LLMCompile}(q,\\\\mathcal{I}_{t}) ; full-scan\
+    \ uses gpt-5-mini; AMLs use gpt-5-nano as the LLM with minimal reasoning effort.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A27\",\n          \"quote\": \"To avoid giving RepeatMem additional output\
+    \ slots when a native retriever returns fewer than ten sessions, the final budget\
+    \ for query q is determined as B_{q}\\\\!=\\\\!\\\\min(10,\\\\!|\\\\hat{S}_{q}^{\\\
+    \\mathrm{native}}|) .\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A24\",\n          \"quote\": \"For RepeatMem\
+    \ and full-scan, we only use user messages as observed sessions, and the native\
+    \ AMLs follow their input protocols.\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"Recall@10 and nDCG@10 increase in all nine\
+    \ benchmark–baseline combinations, with average gains of 16.0 and 14.2 percentage\
+    \ points, respectively.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A28\",\n          \"quote\": \"RepeatMem\
+    \ improves FC@10 in eight of the nine benchmark–baseline combinations.\",\n  \
+    \        \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"Notably, in terms of nDCG@10, RepeatMem-augmented\
+    \ A-Mem and LightMem outperform full-scan on all three benchmarks, showing that\
+    \ exhaustive access alone does not ensure accurate ranking.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 8,\n\
+    \      \"verdict\": \"unsupported\",\n      \"evidence\": [\n        {\n     \
+    \     \"evidence_id\": \"A35\",\n          \"quote\": \"Table 6 shows that Index-only\
+    \ improves native retrieval in eight of the nine settings, although its gains\
+    \ remain smaller than those of RepeatMem.\",\n          \"verdict\": \"unsupported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A36\",\n          \"quote\"\
+    : \"As shown in Table 7, Hamming increases nDCG@10 from 51.1% to 58.6% and FC@10\
+    \ from 28.1% to 35.4%, even without IDF.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A36\",\n          \"quote\"\
+    : \"Adding IDF further improves nDCG@10 to 61.4%.\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 9,\n  \
+    \    \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A37\",\n          \"quote\": \"Table 8 shows that BM25 is\
+    \ competitive with RepeatMem on BEAM, but RepeatMem achieves higher nDCG@10 on\
+    \ LongMemEval and substantially higher performance on MemBench.\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A37\",\n          \"quote\": \"As shown in Table 9, RepeatMem achieves a 2.6–29.5\
+    \ \\\\times higher new-gold ratio than BM25 across all nine settings.\",\n   \
+    \       \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 10,\n      \"verdict\": \"unsupported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A25\",\n          \"quote\": \"For the\
+    \ computation time analysis in Section 5.2, we use Qwen2.5-3B-Instruct with two\
+    \ NVIDIA A100 80GB GPUs as the LLM, and bge-m3 with a single NVIDIA A100 80GB\
+    \ GPU as the embedding model, respectively.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A31\",\n          \"quote\"\
+    : \"RepeatMem reduces this cost to 1.2 seconds per query, providing a 10.9 \\\\\
+    times speedup over full-scan.\",\n          \"verdict\": \"supported\"\n     \
+    \   },\n        {\n          \"evidence_id\": \"A31\",\n          \"quote\": \"\
+    For measuring inference time, we exclude failed runs.\",\n          \"verdict\"\
+    : \"unsupported\"\n        },\n        {\n          \"evidence_id\": \"A33\",\n\
+    \          \"quote\": \"Table 4 shows the average per-corpus storage, measuring\
+    \ \\\\mathcal{I}_{t} for RepeatMem and M_{t} for the baselines.\",\n         \
+    \ \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 11,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n \
+    \         \"evidence_id\": \"A24\",\n          \"quote\": \"For downstream generation,\
+    \ we use the top five retrieved sessions.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A27\",\n          \"quote\"\
+    : \"To eliminate positional bias, we run the baseline and the RepeatMem-attached\
+    \ baseline twice by swapping their positions, and report the results.\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A34\",\n          \"quote\": \"Across all evaluated settings, RepeatMem consistently\
+    \ outperforms the native baselines, achieving win rate greater than 50% with an\
+    \ average of 54.8%.\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A39\",\n          \"quote\": \"demonstrating\
+    \ win rates of 50.4% to 65.7% in LLM-as-a-Judge evaluations.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 12,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n \
+    \         \"evidence_id\": \"A40\",\n          \"quote\": \"This representation\
+    \ captures many entity-, attribute-, and exclusion-based scopes, but does not\
+    \ directly express richer predicates such as ordering, numerical comparison, or\
+    \ relational constraints.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A9\",\n          \"quote\": \"We exclude\
+    \ the case S_{q}=\\\\emptyset , meaning that the observed sessions contain no\
+    \ evidence sufficient to answer the query\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A41\",\n          \"quote\"\
+    : \"Therefore, RepeatMem should inherit the access-control, retention, and deletion\
+    \ policies of the host memory system.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"\\\\mathrm{LLMCompile}(q,\\\\mathcal{I}_{t})\
+    \ generates \\\\pi_{q} by examining all keys in \\\\mathcal{I}_{t} .\",\n    \
+    \      \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A18\",\n          \"quote\": \"We provide the complete parsing and validation\
+    \ rules in Appendix A.2.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A28\",\n          \"quote\": \"RepeatMem\
+    \ improves FC@10 in eight of the nine benchmark–baseline combinations.\",\n  \
+    \        \"verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\"\
+    : \"pass\",\n  \"quality_issues\": [\n    \"实验数据段可把“不同基准的检索文档粒度并不完全相同”具体化：LongMemEval\
+    \ 以原始会话为文档，BEAM 以相邻用户—助手轮次对为文档，MemBench 以记忆步骤为文档，便于读者理解跨基准指标的比较边界。\",\n    \"\
+    候选排序段建议明确：逻辑距离是在各组满足条件中取最小违规数，IDF 平局判定只累加匹配的必需关键词，而非所有匹配词。\",\n    \"消融段可补充 Index-only\
+    \ 与完整方法选择相同数量的关键词，帮助读者理解对照如何控制候选选词数量。\"\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0e859ee112102d13016b2bc930db0887d0ac2b0b2f292c52ca
+  usage:
+    input_tokens: 19924
+    output_tokens: 3022
+    total_tokens: 22946

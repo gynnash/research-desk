@@ -1,0 +1,1308 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: agent_memory
+batch_id: agent_memory-replay-20261223-2056-51337659317
+status: partial
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-b3c029bf0fd6
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 194f11d066655bf604d1491635a27cad31015e244cb1e01e3ec2c0ae807b4fb9
+    review_sha256: a38149f5b6a9c0eb63499e19ca72ca429f499cb056f1195d540953131a98b913
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 RepeatMem，解决长期智能体记忆中“相关内容找到了，却没有找全”的问题。它面向范围完整查询，即遗漏指定范围内的一部分证据就可能改变答案的问题，例如汇总项目实验数量或判断信息更新后的状态。方法是在会话到达时建立可复用的关键词—会话索引，查询时把范围条件编译成布尔表达式，再与原记忆系统的检索结果融合。作者报告，三个基准与三个记忆系统的九组组合均改善召回和排序质量，但这不等于对任意查询都能保证证据完整。
+      evidence_ids:
+      - A2
+      - A7
+      evidence:
+      - evidence_id: A2
+        quote: We introduce RepeatMem, an attachable retrieval module that materializes
+          reusable, query-independent key-to-session access paths as sessions arrive.
+        status: supported
+      - evidence_id: A7
+        quote: Across all nine benchmark–baseline combinations, augmenting the native
+          system with RepeatMem consistently improves both Recall@10 and nDCG@10.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者认为，关键困难不只是漏检，而是系统通常无法从已检索内容判断自己漏了什么。全量扫描让重型检索器检查全部历史，避免候选阶段遗漏，却需要每次支付扫描成本；级联检索先用轻量检索器筛候选，后续重型模块无法找回早已排除的会话。迭代搜索也未必有效：如果已取回的证据没有提示还存在其他相关记录，系统就不知道需要继续搜索。因此，论文追求的是以较低成本接近完整证据集合，而不是仅返回若干语义相近片段。
+      evidence_ids:
+      - A5
+      - A4
+      evidence:
+      - evidence_id: A5
+        quote: 'However, iteration does not resolve C2: if omitted evidence leaves
+          no trace in the retrieved documents, the system cannot know that another
+          search is necessary.'
+        status: supported
+      - evidence_id: A4
+        quote: This avoids candidate omission but incurs prohibitive cost by repeatedly
+          scanning the entire sessions for every query.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: RepeatMem 的写入机制是在原记忆之外增加索引，而不是改写原有记忆。作者让关键词生成器从新会话中提取实体、项目、动作、偏好、日期和技术概念等短语，检查短语确实出现在会话中，再把会话加入对应的倒排列表；倒排列表就是“某个关键词出现在哪些会话里”的清单。每个会话到达时处理一次，索引更新可与原系统的记忆更新并行。这样，同一条访问路径可服务后续多个查询，不必为每次提问重新阅读全部历史。
+      evidence_ids:
+      - A13
+      - A14
+      - A15
+      evidence:
+      - evidence_id: A13
+        quote: RepeatMem attaches to an existing AML without modifying M_{t}
+        status: supported
+      - evidence_id: A14
+        quote: a key generator G(s_{t}) extracts short phrases that may serve as retrieval
+          anchors, including named entities, projects, objects, actions, preferences,
+          dates, and technical concepts.
+        status: supported
+      - evidence_id: A15
+        quote: Because it depends only on s_{t} and \mathcal{I}_{t-1} , it runs in
+          parallel with the AML update.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 读取首先把自然语言范围转成受限的逻辑程序。作者让大模型查看全部已索引关键词，生成由“且、或、非”连接的类 Python 表达式，再通过抽象语法树解析成布尔选择程序；超出允许语法的表达式会被拒绝，并给模型一次修复机会。例如“统计
+        Atlas 项目、但不属于 Borealis 项目的实验”，会转成同时要求实验与 Atlas 关键词、排除 Borealis 关键词的条件。这个阶段不重读历史会话，但仍需读取索引关键词集合。
+      evidence_ids:
+      - A17
+      - A18
+      evidence:
+      - evidence_id: A17
+        quote: \mathrm{LLMCompile}(q,\mathcal{I}_{t}) generates \pi_{q} by examining
+          all keys in \mathcal{I}_{t} .
+        status: supported
+      - evidence_id: A18
+        quote: Expressions outside this restricted language are rejected, and the
+          LLM is prompted once to repair invalid expressions.
+        status: supported
+      - evidence_id: A18
+        quote: key("Exp") and key("PA") and not key("PB")
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 候选检索刻意保留部分匹配，避免要求每条会话独自包含全部证据。作者把程序转成若干组“必须出现、禁止出现”的关键词条件：有必需词时，从这些词的倒排列表取并集；只有排除条件时，从已索引会话中取相应补集。候选按违反条件的最少数量排序，这就是逻辑距离；距离相同时，用逆文档频率为较稀有的匹配词加权。最后通过倒数排名融合，将该排序与原系统排序的并集合并，既保留原有相关性信号，也允许原先漏掉的会话进入结果。
+      evidence_ids:
+      - A19
+      - A21
+      - A23
+      evidence:
+      - evidence_id: A19
+        quote: Second, Logic Ranking ranks these candidates by their logical distance
+          to the nearest satisfying condition, retaining partial matches since the
+          evidence required by a query may be distributed across multiple sessions.
+        status: supported
+      - evidence_id: A21
+        quote: The distance d(s,q) measures the minimum number of required or forbidden
+          key conditions violated by a session.
+        status: supported
+      - evidence_id: A23
+        quote: Because fusion operates over the union of both rankings, it promotes
+          in-scope sessions and introduces sessions absent from the native result,
+          reducing scope-level noise while retaining the native relevance signal.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: results
+      text: 实验覆盖三种不同规模的检索任务。LongMemEval 使用清理后的 S 划分全部500题，每题有1至6条标准证据；BEAM 使用100K规模版本的20段对话、400题，排除45道没有预定义证据会话的题后，检索评价剩355题；MemBench
+        使用 FirstAgent 中角色与事件分支的聚合切片，共1,000题。三者平均标准证据数分别为1.9、2.4和9.0条。评价把派生记忆映射回来源会话，因此衡量的是会话证据覆盖，而不只是摘要是否相似；不同基准的检索文档粒度并不完全相同。
+      evidence_ids:
+      - A26
+      - A11
+      evidence:
+      - evidence_id: A26
+        quote: For LongMemEval Wu et al. (2025), we use all 500 questions from the
+          cleaned LongMemEval-S split, treating each original session as a retrieval
+          document; each query has one to six oracle documents.
+        status: supported
+      - evidence_id: A26
+        quote: 45 queries without predefined oracle sessions are excluded from retrieval
+          evaluation.
+        status: supported
+      - evidence_id: A11
+        quote: When an AML retrieves \hat{M}_{q} , we map it back to the corresponding
+          source sessions for evaluation.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: results
+      text: 比较对象是 Mem0、A-Mem、LightMem 各自的原生流程与外挂 RepeatMem 后的流程，另设全量扫描参考。RepeatMem
+        的关键词生成与查询编译、以及全量扫描使用 gpt-5-mini，原记忆系统使用最小推理预算的 gpt-5-nano，默认嵌入模型为 text-embedding-3-small。指标包括前十项召回率、衡量相关证据排序位置的
+        nDCG@10，以及“全部标准证据是否都被取回”的 FC@10。若原系统返回不足十条，外挂后也不能多占输出名额；RepeatMem 与全量扫描只观察用户消息，原系统则沿用各自输入协议。
+      evidence_ids:
+      - A25
+      - A27
+      - A24
+      evidence:
+      - evidence_id: A25
+        quote: RepeatMem uses gpt-5-mini for both key generation G(s_{t}) and query
+          compilation \textsc{LLMCompile}(q,\mathcal{I}_{t}) ; full-scan uses gpt-5-mini;
+          AMLs use gpt-5-nano as the LLM with minimal reasoning effort.
+        status: supported
+      - evidence_id: A27
+        quote: To avoid giving RepeatMem additional output slots when a native retriever
+          returns fewer than ten sessions, the final budget for query q is determined
+          as B_{q}\!=\!\min(10,\!|\hat{S}_{q}^{\mathrm{native}}|) .
+        status: supported
+      - evidence_id: A24
+        quote: For RepeatMem and full-scan, we only use user messages as observed
+          sessions, and the native AMLs follow their input protocols.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，九组设置的召回率与 nDCG@10 全部提升，平均分别增加16.0和14.2个百分点；完整覆盖率有八组改善。具体看，LongMemEval
+        上 Mem0 的 FC@10 从17.8%升至80.0%，但 MemBench 上仍为0%，说明提高一般召回不必然找全证据。较强的 LightMem
+        在三个基准上的 FC@10 分别从93.4%、50.1%、21.7%升至96.8%、52.1%、27.1%。外挂后的 A-Mem 与 LightMem
+        在三个基准的 nDCG@10 均超过全量扫描，支持“访问所有候选也不保证排序准确”，而非证明全量扫描没有价值。
+      evidence_ids:
+      - A29
+      - A28
+      evidence:
+      - evidence_id: A29
+        quote: Recall@10 and nDCG@10 increase in all nine benchmark–baseline combinations,
+          with average gains of 16.0 and 14.2 percentage points, respectively.
+        status: supported
+      - evidence_id: A28
+        quote: RepeatMem improves FC@10 in eight of the nine benchmark–baseline combinations.
+        status: supported
+      - evidence_id: A29
+        quote: Notably, in terms of nDCG@10, RepeatMem-augmented A-Mem and LightMem
+          outperform full-scan on all three benchmarks, showing that exhaustive access
+          alone does not ensure accurate ranking.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 消融结果支持“索引与逻辑处理都有贡献”，而不只是多加一个检索器。作者用相同索引、嵌入选词和稀有词权重构造 Index-only，在九组中八组优于原系统，但增益均小于完整方法。单独评价
+        RepeatMem、先按题再跨三个基准平均时，严格匹配且不加稀有词权重的 nDCG@10、FC@10 为51.1%、28.1%；改为逻辑距离、保留部分匹配后升至58.6%、35.4%，再加权使
+        nDCG@10 达61.4%。这些结果支持保留跨会话的不完整线索，而不是仅取完全满足条件的会话。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A35
+        quote: Table 6 shows that Index-only improves native retrieval in eight of
+          the nine settings, although its gains remain smaller than those of RepeatMem.
+        status: unsupported
+      - evidence_id: A36
+        quote: As shown in Table 7, Hamming increases nDCG@10 from 51.1% to 58.6%
+          and FC@10 from 28.1% to 35.4%, even without IDF.
+        status: supported
+      - evidence_id: A36
+        quote: Adding IDF further improves nDCG@10 to 61.4%.
+        status: supported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 与词面检索 BM25 的比较显示，RepeatMem 不是在所有任务上都更强。作者报告，独立检索时 BEAM 上 BM25 的 nDCG@10
+        为47.1%，高于 RepeatMem 的39.5%；LongMemEval 和 MemBench 则是 RepeatMem 更高。融合两者后，前两个基准进一步改善，但
+        MemBench 从58.5%降至55.5%。另一方面，RepeatMem 新增会话中真正属于标准证据的比例，在九组设置下是 BM25 的2.6至29.5倍。这支持其补回遗漏证据更有选择性，但不支持无条件替代词面检索。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: Table 8 shows that BM25 is competitive with RepeatMem on BEAM, but
+          RepeatMem achieves higher nDCG@10 on LongMemEval and substantially higher
+          performance on MemBench.
+        status: supported
+      - evidence_id: A37
+        quote: As shown in Table 9, RepeatMem achieves a 2.6–29.5 \times higher new-gold
+          ratio than BM25 across all nine settings.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 效率优势来自把部分工作提前到写入，而不是比原生轻量检索更快。作者在 LongMemEval 的开源模型计时实验中，使用 Qwen2.5-3B-Instruct、两张
+        A100 80GB，以及单张 A100 上的 bge-m3：RepeatMem 每语料库构建8.0秒，每题检索1.2秒，全量扫描每题13.1秒，约相差10.9倍；原生级联方法则只需0.02至0.12秒。计时排除了失败运行。RepeatMem
+        索引每语料库占0.26至0.46 MB；这是外挂索引本身的存储，不是接入后整个系统的总存储。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A25
+        quote: For the computation time analysis in Section 5.2, we use Qwen2.5-3B-Instruct
+          with two NVIDIA A100 80GB GPUs as the LLM, and bge-m3 with a single NVIDIA
+          A100 80GB GPU as the embedding model, respectively.
+        status: supported
+      - evidence_id: A31
+        quote: RepeatMem reduces this cost to 1.2 seconds per query, providing a 10.9
+          \times speedup over full-scan.
+        status: supported
+      - evidence_id: A31
+        quote: For measuring inference time, we exclude failed runs.
+        status: unsupported
+      - evidence_id: A33
+        quote: Table 4 shows the average per-corpus storage, measuring \mathcal{I}_{t}
+          for RepeatMem and M_{t} for the baselines.
+        status: supported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 下游回答有一致但幅度不一的改善，证据性质是模型裁判的成对偏好。作者用前五条检索会话交给 gpt-5-nano 生成答案，再由 gpt-5-mini
+        判断，并交换答案位置评价以减轻位置偏差。九组外挂系统的胜率为50.4%至65.7%，平均54.8%；MemBench 三组仅为50.4%至51.2%。因此，结果支持检索改善能够转化成一定回答收益，但这里报告的不是人工核验准确率，也不能把平均胜率解释成所有任务都有明显提升。
+      evidence_ids:
+      - A24
+      - A27
+      - A34
+      - A39
+      evidence:
+      - evidence_id: A24
+        quote: For downstream generation, we use the top five retrieved sessions.
+        status: supported
+      - evidence_id: A27
+        quote: To eliminate positional bias, we run the baseline and the RepeatMem-attached
+          baseline twice by swapping their positions, and report the results.
+        status: supported
+      - evidence_id: A34
+        quote: Across all evaluated settings, RepeatMem consistently outperforms the
+          native baselines, achieving win rate greater than 50% with an average of
+          54.8%.
+        status: supported
+      - evidence_id: A39
+        quote: demonstrating win rates of 50.4% to 65.7% in LLM-as-a-Judge evaluations.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，当前范围语言只能组合已有关键词，不能直接表达顺序、数值比较或关系约束；历史中完全没有足够证据的问题也被排除在研究范围之外。作者还提醒，关键词—会话关联会把原本分散的敏感信息连接起来，使其更容易被识别或推断，因此外挂模块应继承宿主系统的访问控制、保留与删除政策。论文提出了这些治理要求，但正文未给出专门的隐私保护效果实验。
+      evidence_ids:
+      - A40
+      - A9
+      - A41
+      evidence:
+      - evidence_id: A40
+        quote: This representation captures many entity-, attribute-, and exclusion-based
+          scopes, but does not directly express richer predicates such as ordering,
+          numerical comparison, or relational constraints.
+        status: supported
+      - evidence_id: A9
+        quote: We exclude the case S_{q}=\emptyset , meaning that the observed sessions
+          contain no evidence sufficient to answer the query
+        status: supported
+      - evidence_id: A41
+        quote: Therefore, RepeatMem should inherit the access-control, retention,
+          and deletion policies of the host memory system.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从机制与已报告实验推断，RepeatMem 更适合视为“补充范围信号的检索外挂”，而不是完整性证明器或新的记忆生命周期管理系统。关键词漏提、范围编译错误和最终输出预算仍可能让证据缺失；查询编译还要查看全部索引关键词，因此不能把“不扫描会话”理解为查询成本不随历史增长。已采集正文没有展示关键词规模扩张、持续遗忘或冲突处理的专项评价，引用到的附录也不在本次材料中；图形与公式的原始呈现同样未独立核验。这些条件下的可靠性仍待验证。
+      evidence_ids:
+      - A17
+      - A18
+      - A28
+      evidence:
+      - evidence_id: A17
+        quote: \mathrm{LLMCompile}(q,\mathcal{I}_{t}) generates \pi_{q} by examining
+          all keys in \mathcal{I}_{t} .
+        status: supported
+      - evidence_id: A18
+        quote: We provide the complete parsing and validation rules in Appendix A.2.
+        status: supported
+      - evidence_id: A28
+        quote: RepeatMem improves FC@10 in eight of the nine benchmark–baseline combinations.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-b9310dcc-afce-473b-a47b-2e494f95a91e
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/report.md
+  report_sha256: 26e97680219607058ed1679d08f873d9dd0d06732f5bd11ea5b74a516892a47b
+  finished_at: '2026-12-23T13:15:27.653554+00:00'
+  production_accepted: false
+- key: arxiv-8ebf6eb64b07
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 8e5e5163ac043f25281dead31b77766d0aaf0e1768e3aa3eb2f7e25b3d2b7442
+    review_sha256: 833feaaaddca51921ae212634700b2915da6dcf0a6af2fbf72db98c8c9802b8a
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究的是多智能体协作中的证据为何会“读到了，却没有用上”：多个工作智能体分别查阅文档后，负责人可能拿不到判断事实冲突所需的完整信息。作者提出受控数值冲突基准和证据流分析器，逐阶段追踪两条矛盾陈述。实验发现，在生成支出相近时，强制委派比单智能体找到更多完整证据对，最终冲突检出率却更低，主要损失出现在工作智能体向负责人汇报之前。这一结论来自特定文档审查任务，并不意味着多智能体在所有任务中都更差。
+      evidence_ids:
+      - A2
+      - A27
+      evidence:
+      - evidence_id: A2
+        quote: We introduce a benchmark and evidence-flow profiler for studying multi-agent
+          memory inconsistency through controlled factual conflicts in Harvey LAB
+          document-review tasks.
+        status: supported
+      - evidence_id: A27
+        quote: Required has a larger total decline than None for every model, with
+          most of its decline occurring before the lead.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者关注的“记忆一致性”，是同一次任务中相关证据能否跨越各智能体的上下文、消息和共享材料，继续供联合判断使用，而不是跨会话记住用户偏好。困难在于，某个数字单独看并无异常，工作智能体即使准确概括了自己负责的文档，也可能省略它；但这个数字恰好与另一份文档冲突。与直接把矛盾段落交给一个模型的测试不同，这里必须先检索，再汇报，最后才能比较，因此需要区分“没有找到”“没有传到”和“没有识别”。
+      evidence_ids:
+      - A4
+      - A14
+      evidence:
+      - evidence_id: A4
+        quote: 'To analyze this gap, we study multi-agent memory consistency: whether
+          task-relevant evidence remains available across local and shared states,
+          where a joint conclusion requires it.'
+        status: supported
+      - evidence_id: A14
+        quote: These evaluations give a single system the evidence to be reconciled,
+          whereas our setting requires separate agents to retrieve and report both
+          claims before any model can compare them.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者通过修改既有文档制造可追踪的冲突，而不向执行任务的智能体透露答案。基准包含11个Harvey LAB尽职调查任务，要求审查文档目录并撰写风险提示报告。研究把某个反复出现的数值A在指定目录中的部分位置改成B，在其他位置保留A；每项任务植入5至7组冲突，共73组。每组记录来源、允许的等价表达、修改及评分规则。智能体只收到常规任务说明和修改后的文档，冲突清单与评分规则由评估端保管。
+      evidence_ids:
+      - A16
+      - A17
+      evidence:
+      - evidence_id: A16
+        quote: To plant conflict i , we replace selected appearances of a recurring
+          numerical value A_{i} with B_{i} in designated directories, leaving A_{i}
+          unchanged elsewhere.
+        status: supported
+      - evidence_id: A16
+        quote: Five to seven conflicts appear per task, totaling 73; all conflicts
+          in a task are evaluated against the same report.
+        status: supported
+      - evidence_id: A17
+        quote: The evaluator keeps the conflict specifications and grading rubrics
+          separate from the agent inputs.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: method
+      text: 实验用三种策略改变证据如何进入负责人上下文。None由一个智能体读文档并写报告；Optional允许负责人自己查阅来源，也允许创建工作智能体、安排重叠审查；Required则把文档分区交给工作智能体，负责人只能协调和综合，不能直接读源文档。工作智能体也可写入共享报告草稿。后两种策略允许最多10个工作智能体并发，续跑阶段还可创建更多实例。因此，Required并不只是“增加助手”，而是同时改变分工、文档分区和负责人的来源访问权限。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: Under Required, workers inspect assigned document partitions while
+          the lead coordinates and synthesizes their findings without reading source
+          documents.
+        status: supported
+      - evidence_id: A18
+        quote: Workers can also contribute to a shared report draft.
+        status: supported
+      - evidence_id: A18
+        quote: In our document tasks, this policy combines mandatory delegation, partitioned
+          source assignments, and restricted lead access.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者的分析器不替智能体保存新记忆，而是记录现有执行过程中的证据流。它通过本地代理捕获模型请求与响应，再关联工具输出、执行事件和报告材料，确认谁读到、发出或收到某条陈述。追踪分四站：来源读取统计工具返回的内容，包括搜索摘录；工作汇报统计工作智能体发出的消息和完成报告；负责人证据合并收到的信息与获准自行读取的来源；最终报告只检查被选中评分的交付件。前三站累计记录截至该报告检查点出现过的证据，不代表证据始终同时留在当前上下文中。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: Our profiler captures model requests and responses through a local
+          proxy and correlates them with SDK events, native traces, tool outputs,
+          and report artifacts.
+        status: supported
+      - evidence_id: A19
+        quote: Source Reads, Worker Reports, and Lead Evidence accumulate observations
+          through the graded checkpoint; Final Report measures the selected deliverable.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: method
+      text: 评测把证据齐全与理解冲突分开。Pair Recall，即完整证据对召回率，只有一组冲突的A、B两条陈述都出现才计分。前三站进一步区分Same与Split：Same表示至少一个个体提供了两条陈述；Split表示必须合并不同个体的贡献才凑齐，若两种路径都有则归Same。最终报告是单一材料，不再这样拆分。另一指标Judge
+        Pass由claude-sonnet-5评分，要求报告明确指出指定冲突，并正确处理数值比较；仅列出两个数字不等于检出冲突。
+      evidence_ids:
+      - A21
+      - A22
+      evidence:
+      - evidence_id: A21
+        quote: A conflict earns pair credit when both endpoints are present, regardless
+          of unrelated evidence.
+        status: supported
+      - evidence_id: A21
+        quote: At the first three stages, we separate Same, where one individual supplies
+          both endpoints, from Split, where only the contributors’ union contains
+          both.
+        status: supported
+      - evidence_id: A22
+        quote: Judge Pass requires both criteria, including an explicit flag for the
+          specified conflict; its rate measures conflict detection.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在三种模型和近似等额支出下比较策略，而不是固定生成词元数。GPT-5.6 Luna与GPT-6 Luna使用Codex SDK，Claude
+        Haiku 5.5使用Claude Code SDK；每个模型对每种策略运行全部11项任务两遍，共198次任务执行、1,314条冲突观测，每个模型与策略组合有146条。各任务采用共同美元额度，一轮合计59.60美元，计入负责人、工作智能体、修订及上下文压缩等调用，不计评分。平均实际支出为额度的0.95至1.02倍，所以预算大体相当，但不是严格一致。
+      evidence_ids:
+      - A24
+      evidence:
+      - evidence_id: A24
+        quote: Each model runs each policy twice on all 11 tasks, yielding 198 task
+          executions and 1,314 conflict observations.
+        status: supported
+      - evidence_id: A24
+        quote: Generation uses common per-task dollar allowances totaling $59.60 per
+          round.
+        status: supported
+      - evidence_id: A24
+        quote: Because a phase finishes before the controller checks whether to stop,
+          spending can exceed the target budget, with mean spending per model/policy
+          ranging from 0.95 to 1.02 times the allowance.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 合并模型与运行后，作者报告了“检索更广、检出反降”的主要结果：Required的来源完整证据对召回率为68.7%，高于None的50.2%，但冲突检出率为13.2%，低于None的16.2%。Optional的来源召回率为62.8%，检出率则最高，达到24.2%。分模型看，Required使两种GPT模型的检出率各下降5.5个百分点；Haiku的来源召回率增加44.5个百分点，检出率却只增加2.1个百分点。因此，合并结果不能解释成每种模型都退步，但足以说明多找到证据并不保证多识别冲突。
+      evidence_ids:
+      - A27
+      evidence:
+      - evidence_id: A27
+        quote: Pooled across models and runs, Required increases Source Reads Pair
+          Recall to 68.7%, compared with 50.2% under None, but Judge Pass falls from
+          16.2% to 13.2% (Figure 3b).
+        status: supported
+      - evidence_id: A27
+        quote: Optional reaches 62.8% Source Pair Recall and 24.2% detection.
+        status: supported
+      - evidence_id: A27
+        quote: Haiku gains 44.5 pp in Source Pair Recall but only 2.1 pp in detection.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 阶段追踪把最大的可见缺口定位在工作汇报，而非只归咎于负责人推理。Required的438条观测中，301条在来源读取阶段已凑齐两条陈述，但工作汇报和负责人证据阶段都只有107条完整证据对，召回率从68.7%降至24.4%。若只跟踪来源阶段已经齐全的301对，其中106对继续出现在工作汇报，保留率仅35.2%。107是该阶段的总数，106是与来源完整对重合的数量，两者口径不同。作者据此认为，集体读到的信息往往没有完整传给负责人。
+      evidence_ids:
+      - A27
+      - A28
+      evidence:
+      - evidence_id: A27
+        quote: Across all 438 Required observations, Source Reads contain both claims
+          in 301 cases (68.7%), compared with 107 (24.4%) at Worker Reports and Lead
+          Evidence.
+        status: supported
+      - evidence_id: A28
+        quote: Of the 301 pairs present at Source Reads, 106 also appear in Worker
+          Reports (35.2%).
+        status: supported
+      - evidence_id: A28
+        quote: Worker Reports and Lead Evidence have identical labels, locating the
+          observed handoff gap between source inspection and worker reporting.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 自由委派并不是各模型都以相同方式使用的统一干预。Optional下，Haiku在22次执行中全部创建工作智能体，GPT-5.6只在9次、GPT-6只在10次创建。按各模型全部146条冲突观测计算，两种GPT的工作汇报完整证据对召回率均仅0.7%，Haiku则为37.0%。作者因此增加Required，以便在模型委派意愿不同的情况下观察强制协作。Optional的较高成绩说明灵活策略在这些设置中有利，但不能简单归因为更多工作智能体参与。
+      evidence_ids:
+      - A26
+      evidence:
+      - evidence_id: A26
+        quote: Under Optional, Haiku creates workers in all 22 executions, whereas
+          GPT-5.6 does so in 9/22 and GPT-6 in 10/22 (Figure 3a).
+        status: supported
+      - evidence_id: A26
+        quote: Across all 146 conflict observations per model, both GPT models’ Worker
+          Reports achieve Pair Recall of only 0.7% (1/146) under Optional, compared
+          with 24.0% under Required for GPT-5.6 and 18.5% for GPT-6.
+        status: supported
+      - evidence_id: A26
+        quote: Haiku’s workers achieve 37.0% under Optional and 30.8% under Required.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 配对比较显示，证据是否由同一个体掌握，与检出表现方向有关。作者按Required实际读到的证据分组，再比较相同模型、运行、任务和冲突下的None结果：来源Same组中，Required检出38/111条，即34.2%，None为25/111条，即22.5%；Split组中，Required为19/190条，即10.0%，None为36/190条，即18.9%。按负责人收到的证据分组也同向：Same组为72.2%对33.3%，Split组为17.1%对28.6%。这些是观察后分组的结果，支持关联判断，不能单独证明分散证据造成了下降。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: Pooled across runs, Required achieves Judge Pass on 38/111 observations
+          (34.2%) in the Source Reads Same group, compared with 25/111 (22.5%) under
+          None.
+        status: supported
+      - evidence_id: A29
+        quote: In the Split group, it detects 19/190 (10.0%), compared with 36/190
+          (18.9%).
+        status: supported
+      - evidence_id: A29
+        quote: 'Conditioning on Lead Evidence gives the same direction: 72.2% versus
+          33.3% for Same, and 17.1% versus 28.6% for Split.'
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，当前实验尚未把证据分散本身的影响与其他变化完全分离。Required同时强制委派、分区来源并限制负责人读取，不同模型家族还使用不同SDK；Same与Split分组也受智能体实际检索和汇报选择影响。更有针对性的验证应当固定证据内容，只改变哪些智能体接收它，再测试保留成对陈述的汇报协议能否改善检出。因此，本文提供的是问题定位工具和干预方向，而不是已经验证有效的记忆修复方案。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: Required combines mandatory delegation, partitioned source assignments,
+          and restricted lead access, while model families use different SDKs.
+        status: supported
+      - evidence_id: A32
+        quote: Supplying identical evidence while varying which agents receive it
+          would help separate the effect of distribution from retrieval difficulty.
+        status: supported
+      - evidence_id: A32
+        quote: Reporting interventions could then test whether preserving paired claims
+          improves detection.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者也指出，结果的覆盖面和测量精度仍有限：证据只来自11项任务、人工植入的数值冲突以及每模型两次运行，尚需拓展文档领域、非数值冲突和重复次数，并在不确定性估计中考虑任务共享。累计出现指标还不能回答两条陈述何时真正共同可用。人工检查发现3个已保存的通过标签实际认可了邻近比较，而非指定冲突，说明匹配和语义评分仍需更广泛人工复核。此外，预算根据观察到的支出校准，GPT-5.6
+        Required的检查点事后选取；后续应预先固定预算和检查点规则。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: Our evidence comes from 11 Harvey LAB tasks with planted numerical
+          conflicts and two runs per model.
+        status: supported
+      - evidence_id: A32
+        quote: Manual inspection identified three saved Judge Pass labels that credited
+          neighboring comparisons rather than the planted conflict; broader human
+          review could refine endpoint matching and semantic grading.
+        status: supported
+      - evidence_id: A32
+        quote: Budgets were calibrated from observed spending, and GPT-5.6 Required
+          checkpoints were selected retrospectively; future evaluations should fix
+          budgets and checkpoint rules in advance.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-06d8e167-10aa-47b3-8e4d-3e7730fe8bdb
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/report.md
+  report_sha256: 324c00274bd8fe7d047ca9a25275e22fda3445bc6f302340863ac52dee14d579
+  finished_at: '2026-12-23T13:17:41.285055+00:00'
+  production_accepted: false
+- key: arxiv-9a878fae4ab1
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: e816cb178feb5fae32063b0ea45ef295979e6b1c0d5060b122282d218c40ecb6
+    review_sha256: 0aa450093fef8abba991a09f3a78daa7efb0037d950525d82349e4bdb8ed12b1
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究的是长期记忆尚未刷新时，智能体应该怎样使用可能已经过期的事实，而不是怎样存储更多内容。其方法 RegimeCouncil（RC）在每次回答前决定是否注入检索到的记忆：既保留针对单条事实的反馈，也汇总全库反馈，再根据近期收益选择采用哪种范围。作者报告，在两种语言模型、30个留出设置中，RC均优于较强的固定范围策略。不过，这一结论针对特定更新流和反馈条件；保守版RC在小规模事实池、长反馈延迟下会失效，需要区别于冷启动改进版RC-TD。
+      evidence_ids:
+      - A2
+      - A33
+      - A39
+      evidence:
+      - evidence_id: A2
+        quote: propose RegimeCouncil, a lightweight router that arbitrates between
+          a
+        status: supported
+      - evidence_id: A33
+        quote: RegimeCouncil outperforms \max(G,L) in every setting
+        status: supported
+      - evidence_id: A39
+        quote: 16-key pool once \tau\geq 8 leaves most keys undecided.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者指出，困难在于负反馈能说明旧记忆害了某次回答，却不一定提供正确的新值，也不说明其他事实是否一起改变。例如城市变了，可能只是单项变化，也可能伴随通勤等属性整体变化。只抑制城市能保护其他有效记忆，却可能逐项重犯相关错误；全库停用能快速止损，却可能误伤稳定事实。新查询的属性还可能没有自己的反馈历史。因此，研究要在线判断的是反馈应只影响当前事实，还是推广到整个记忆库，而非在收到明确更正后覆盖旧值。
+      evidence_ids:
+      - A4
+      - A5
+      evidence:
+      - evidence_id: A4
+        quote: without yet providing the replacement value.
+        status: supported
+      - evidence_id: A5
+        quote: Feedback thus shows that a conflict occurred, but not whether suppression
+          should remain fact-local or become store-wide.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者将每次查询建模为“使用记忆”或“仅用基础模型回答”的二选一决策，输入是当前提示和检索记录，记录是否有效则隐藏。为避免把难题答错误判为记忆有害，评分器比较同一查询使用记忆与不使用记忆的效用差，正值表示记忆有帮助。配对模式在后台补充评估，不增加用户等待时间，但可能增加后台生成成本；只有执行动作得到反馈时，则以0.05的探索参数随机选择动作，再按动作概率作逆概率加权，估计两种回答的效用差，不额外生成另一份答案。
+      evidence_ids:
+      - A13
+      - A14
+      - A15
+      evidence:
+      - evidence_id: A13
+        quote: withholds it to answer with the base model alone (the no-memory anchor)
+        status: supported
+      - evidence_id: A14
+        quote: Raw task rewards u_{s}\in[0,1] confound memory validity with intrinsic
+          query
+        status: supported
+      - evidence_id: A15
+        quote: mixing \varepsilon -exploration ( \varepsilon{=}0.05 )
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者提出的两个顾问将反馈写入不同范围的滚动状态，而不改写记忆事实本身。Global顾问保存跨全部事实、最近已揭示的效用差，窗口内总和严格为正才建议使用记忆；Local顾问只读取当前事实最近一次已揭示的结果，正值使用、负值停用。没有历史或结果为零时，保守版RC默认停用；RC-TD则把这类未决查询交给Global。后者增加冷启动覆盖，但可能略增有害记忆暴露，不能理解为免费提升。
+      evidence_ids:
+      - A17
+      - A18
+      - A19
+      evidence:
+      - evidence_id: A17
+        quote: most recently revealed paired differences across all keys
+        status: supported
+      - evidence_id: A18
+        quote: so \ell_{t} tracks the latest revealed outcome
+        status: supported
+      - evidence_id: A19
+        quote: trading a marginal increase in exposure for higher cold-start coverage
+          under long delays
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者的元治理器负责在两个顾问之间仲裁：它记录两个顾问当时的建议，待反馈到达后，计算若分别遵循它们会得到的效用，并在近期窗口内累加Global相对Local的收益。只有累计收益严格为正才采用Global，否则仍采用Local。窗口按已到达的反馈事件计数，而非按等待了多少步计数；新反馈同时更新局部、全局和仲裁状态。实验固定Local窗口为1、Global窗口为32、仲裁窗口为8，在线只维护滚动和，不重训语言模型。
+      evidence_ids:
+      - A20
+      - A16
+      - A30
+      evidence:
+      - evidence_id: A20
+        quote: A_{t} measures how much better Global has recently served revealed
+        status: supported
+      - evidence_id: A16
+        quote: requiring only O(1) rolling sums per step.
+        status: supported
+      - evidence_id: A30
+        quote: sizes (32 and 8) are selected once on disjoint development streams
+          and held
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者的理论结论解释了为何要保留历史和双重范围，但保证有明确前提：当前提示无法辨别记忆有效性，反馈在有限延迟内到达，而且配对比较能反映最优动作方向。在这些条件下，仅看当前输入的策略存在不可消除的平均遗憾，即相对最优动作的累计效用损失；读取历史反馈可以突破这一限制。作者还构造了分别令固定Global或Local持续吃亏的数据流。切换保证则要求某一顾问连续占优满一个仲裁窗口，此后最多经过“窗口长度加最大反馈延迟”次决策完成切换，并非任意噪声下都能及时识别变化。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A24
+        quote: revealed comparison between using and withholding memory carries the
+          sign of the
+        status: supported
+      - evidence_id: A26
+        quote: every observation-only policy
+        status: unsupported
+      - evidence_id: A29
+        quote: either switch completes within at most W_{m}+\tau decisions from the
+          onset of
+        status: unsupported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 作者的实验采用GPT-4o与Qwen3-30B-A3B，并为每个项目缓存生成结果，让不同路由策略面对相同答案。受控数据来自LongMemEval知识更新会话，但移除了明确时间线索，并用隐藏日程控制事实变化，因此不是直接复用原始问答条件。主要16事实设置运行22轮、共352次交互，每96次刷新记忆库；主实验反馈延迟为1次交互。评价同时报告全流准确率，以及两个顾问意见不同时的准确率，后者更直接检验仲裁，但不能当成全部交互的收益。
+      evidence_ids:
+      - A30
+      - A31
+      evidence:
+      - evidence_id: A30
+        quote: caching completions per item once so all policies observe identical
+          generations.
+        status: supported
+      - evidence_id: A31
+        quote: we remove explicit temporal cues with a deterministic
+        status: supported
+      - evidence_id: A31
+        quote: 22 passes (352 episodes)
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，在16事实的两套主要日程、两种模型上，RC的分歧子集准确率为82.9%—87.3%，比两种固定顾问中较强者高5.2—7.3个百分点；全流准确率提高2.0—2.3个百分点。日程A上Local更好，日程B上Global更好，支持动态选范围的必要性。不过，单次全流增益的部分95%置信区间包含零。扩展到54事实后，分歧子集增益为6.0—9.7个百分点，八个区间均高于零；总体30个设置、33,792次交互中，RC和RC-TD的分歧子集增益中位数分别为7.3和9.8个百分点。
+      evidence_ids:
+      - A32
+      - A33
+      evidence:
+      - evidence_id: A32
+        quote: by +5.2 to +7.3 disagreement-slice points (+2.0 to +2.3 full-stream)
+        status: supported
+      - evidence_id: A33
+        quote: all eight 95% bootstrap CIs above zero.
+        status: supported
+      - evidence_id: A33
+        quote: (+7.3 median slice points for RC and +9.8 for RC-TD).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者还用真实历史变化检验冻结参数的迁移能力：TempLAMA包含120项2010—2020年的Wikidata事实，TAQA包含100项2000—2023年的维基百科表格问题。事实按真实变化年份切换，但仍移除显式日期，并设定批量刷新间隔，因此是历史变化驱动的模拟流，而非线上部署。RC在分歧子集达到81.5%—86.2%的准确率，比较强固定顾问高7.2—18.1个百分点，全流提高3.0—5.4个百分点，八个分歧增益置信区间均高于零。这支持跨数据源迁移，但不等于已经覆盖任意自然对话。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: 120 evolving Wikidata facts from TempLAMA
+        status: supported
+      - evidence_id: A34
+        quote: 100 evolving Wikipedia-table questions
+        status: supported
+      - evidence_id: A34
+        quote: +7.2 to +18.1 slice points (+3.0 to +5.4 full-stream points)
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的消融表明，仲裁器不只是冷启动补丁。在日程A上，去掉Global使全流准确率下降2.0—2.3个百分点，去掉Local下降3.7—6.0个百分点，去掉元治理器下降6.5—6.8个百分点。但普通30设置中，81%的顾问分歧来自局部平局，单纯“Local未决时用Global”的策略也很强。真正拉开差距的是已有正向局部历史后发生的成簇变化：该简单回退策略在Sync-Multi上只有66.3%，带仲裁的方法达到94.2%；另一成簇设置的有害暴露从91次降至37—40次。这支持仲裁器能够推翻已经过时的局部信号。
+      evidence_ids:
+      - A36
+      - A37
+      evidence:
+      - evidence_id: A36
+        quote: Removing the Meta Governor reduces full-stream accuracy by 6.5–6.8
+        status: supported
+      - evidence_id: A37
+        quote: 81% of advisor disagreements stem from local ties
+        status: supported
+      - evidence_id: A37
+        quote: accuracy on Sync-Multi collapses from 94.2% to 66.3%
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的延迟实验同时揭示了失败条件与改进效果。在16事实池中，保守RC相对较强固定顾问的分歧增益，从延迟1步的5.8个百分点变为8步时的负1.2个百分点，96步时降至负24.4个百分点；54事实池在96步时也为负7.3个百分点。原因是反馈未到时大量事实仍未决，默认停用损失了有效记忆。RC-TD在表列各池与延迟组合中保持正增益，96步时三个池组分别为6.2、7.5和8.4个百分点。因此，“长延迟下有效”主要应归于平局转交版本，而不能泛指保守RC。
+      evidence_ids:
+      - A38
+      - A39
+      evidence:
+      - evidence_id: A38
+        quote: –1.2 –4.9 –11.1 –24.4
+        status: supported
+      - evidence_id: A39
+        quote: Deferring undecided local keys to Global in RC-TD removes this bottleneck,
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，不完整反馈下优势仍在，但会缩小：仅揭示50%反馈时，RC的分歧增益中位数为3.2个百分点；10%标签翻转时为1.0个百分点。仅观察执行动作的反馈模式下，RC全流准确率为68.9%，高于Global的63.2%，每条流有害暴露为31.3次，对照为60.6次；与近期赢家策略相比，仅在30个设置中的23个更好。作者测得路由CPU耗时为每次2.29微秒，关键路径仍为一次模型调用。这个数字衡量路由开销，不代表后台配对评估的总生成成本。
+      evidence_ids:
+      - A38
+      - A40
+      evidence:
+      - evidence_id: A38
+        quote: +5.7 / +3.2 (RC)
+        status: supported
+      - evidence_id: A38
+        quote: +3.5 / +1.0 median gap
+        status: supported
+      - evidence_id: A40
+        quote: surpassing Follow-recent-winner in 23 of 30 settings
+        status: supported
+      - evidence_id: A40
+        quote: 2.29 µs of CPU time per decision.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从方法和实验设置推断，RC应被理解为检索之后、答案生成之前的记忆使用闸门，而非完整的长期记忆更新系统：它不负责发现新事实、生成替代值、压缩内容或解决多条记录的语义冲突。其决策依赖能评价回答效用的延迟反馈；逆概率估计虽无偏，也不意味着单次反馈可靠。实验又主要复用缓存答案，因此这些结果尚不足以证明，在路由会改变后续对话内容、用户行为和检索分布的真实闭环中仍有同等收益。
+      evidence_ids:
+      - A13
+      - A30
+      evidence:
+      - evidence_id: A13
+        quote: decide whether to inject that record under hidden validity.
+        status: supported
+      - evidence_id: A30
+        quote: caching completions per item once so all policies observe identical
+          generations.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者将多智能体共享但异步更新的重叠记录，以及多步工具任务中的多记忆归因列为后续方向：目前每次主要针对一个事实决定是否使用，而复杂任务可能需要从最终结果判断多条记忆各自的贡献。本次解读覆盖所给正文和表格文本，但未独立复现结果；原文将完整证明、部分消融与实现细节放在附录，本次材料未提供这些内容，图示和公式呈现也未单独核验。因此，理论证明细节、反馈标签如何构造及运行成本的完整测量条件，仍不能据正文报告视为已经全面验证。
+      evidence_ids:
+      - A42
+      - A22
+      - A39
+      evidence:
+      - evidence_id: A42
+        quote: include multi-agent memory stores with overlapping, asynchronously
+          updated
+        status: supported
+      - evidence_id: A42
+        quote: multiple retrieved memories from a terminal task outcome
+        status: supported
+      - evidence_id: A22
+        quote: proofs in Appendix A).
+        status: supported
+      - evidence_id: A39
+        quote: (details in Appendix E).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-6b6f3790-503b-4ce8-9415-361c7df16393
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/report.md
+  report_sha256: e6f228c456f4708d8d9ccddbb063dcfe0ac7ae5507f37d2722b18a7f391dde57
+  finished_at: '2026-12-23T13:19:51.246981+00:00'
+  production_accepted: false
+- key: arxiv-bf5a891ad3c9
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 787f411bdaa2d7b8236868dea2efc396281f0822e39855ad53d763c20e802053
+    review_sha256: 86870ac1f67d2859ef8ed2efd43d40e1cf0f7cc8a6bf5a3251c5ea63c79f382c
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 GuardAgent，用可更新的记忆帮助大语言模型识别推荐系统中的恶意推广文本。研究关注的不是一般广告，而是商家修改商品标题或描述、使目标商品获得额外推荐的对抗性操纵。方法把检测组织成“感知—行动—反思—记忆”循环：根据已知标签分析判断错误，把经验转成文字规则，再结合历史样例检测新内容。作者报告，它在
+        Amazon 和 Yelp 数据上的整体表现优于所选基线；但这些结论来自筛选后的成功攻击样本及特定测试设置，不能直接等同于真实平台上的持续防护效果。
+      evidence_ids:
+      - A7
+      - A35
+      evidence:
+      - evidence_id: A7
+        quote: We formulate the framework as a cognitive agentic loop consisting of
+          Perception, Action, Reflection, and Memory, as illustrated in Fig. 1.
+        status: supported
+      - evidence_id: A35
+        quote: we focus on benign–malicious pairs where semantics-preserving perturbations
+          are feasible and attacks are successful, ensuring effective learning and
+          evaluation.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者认为，传统推荐防御与这类任务的主要错位在于检测对象变了：旧方法多识别训练数据中的异常评分或购买记录，而这里的操纵发生在推理时，直接进入模型读取的自然语言。通用恶意提示检测器也未必能区分正常营销与恶意推广，容易过度判为正常，或用大量误报换取检出率。因此，本文要回答的是：检测器能否学习新的操纵模式，同时减少漏检、控制误报，并给出可审查的判断依据。威胁模型限定为无法访问推荐模型内部、只能修改输入文本并观察公开输出的黑盒攻击者。
+      evidence_ids:
+      - A6
+      - A7
+      - A12
+      evidence:
+      - evidence_id: A6
+        quote: current attacks against LLM-based RSs often operate at inference time
+          through prompt perturbations in the open-ended language space
+        status: supported
+      - evidence_id: A7
+        quote: either overwhelmingly favoring benign predictions or achieving high
+          detection rates at the cost of excessive false alarms
+        status: supported
+      - evidence_id: A12
+        quote: the adversary operates exclusively at the input level
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把适应阶段的每次交互具体实现为一道配对选择题：输入包含一条正常文本和一条恶意文本，模型结合当前记忆，选择更可能恶意的一条。提示规定角色、威胁模型和输出格式，引导模型先辨认模式、再匹配规则，最后分类并生成解释。系统随后读取真实标签；判断错误时，保存当时的输入状态、预测、解释和标签，等待反思。这里的“学习”主要是通过提示更新文字知识，而不是用奖励训练模型参数。
+      evidence_ids:
+      - A17
+      - A18
+      - A20
+      evidence:
+      - evidence_id: A17
+        quote: we instantiate the input x_{t} as a pair of candidate contents
+        status: supported
+      - evidence_id: A18
+        quote: step-wise pattern identification (Step 1) and rule alignment (Step
+          2) prior to classification and justification (Step 3)
+        status: supported
+      - evidence_id: A20
+        quote: rather than relying on reward-driven optimization
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用批量对照反思修正规则，而不是每错一次就立即新增一条规则。失败案例积累到阈值后，系统先在每对正常与恶意文本内部比较：哪些正常营销措辞造成误报，哪些恶意线索被忽略；再跨案例汇总，强化反复出现的恶意模式，削弱或限定正常文本中也常见的特征。更新时优先修改已有规则，以减少规则无限增长。这样，具体错误先被压缩成可复用的判断条件，再写入记忆。
+      evidence_ids:
+      - A21
+      - A22
+      - A23
+      evidence:
+      - evidence_id: A21
+        quote: GuardAgent learns decision policies over a batch of failure cases accumulated
+          across multiple interactive detection episodes.
+        status: supported
+      - evidence_id: A22
+        quote: Patterns that consistently appear in omitted adversarial content are
+          strengthened, while patterns frequently observed in benign content are suppressed
+          or qualified.
+        status: supported
+      - evidence_id: A23
+        quote: revision is prioritized to avoid memory explosion and ensure stable
+          adaptation.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者的记忆同时保存案例、解释和抽象规则，并按短期与长期两个时间尺度组织。初始规则由模型根据推广攻击目标生成，包含词面噪声、夸大陈述和制造紧迫感等线索。短期记忆保存近期交互及更新后的规则；长期记忆则把经过验证的短期知识并入历史记录。案例属于具体经历，规则是从经历中归纳的知识，解释用于连接两者。作者希望这种层级结构兼顾快速适应、历史保留和规则溯源，而不只是保存聊天记录。
+      evidence_ids:
+      - A24
+      - A25
+      - A27
+      evidence:
+      - evidence_id: A24
+        quote: initializes its memory \mathcal{M}_{0} with a small set of pre-defined
+          detection policies induced by prompting LLMs.
+        status: supported
+      - evidence_id: A25
+        quote: 'the memory consists of three complementary components: 1) episodic
+          evidence, 2) explicit reasoning traces, and 3) textual decision policies'
+        status: supported
+      - evidence_id: A27
+        quote: LTM is extended with the validated knowledge from STM.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者在推理阶段把最新规则与相关历史样例一起读取，形成检索增强检测。系统用预训练文本编码器把当前文本和历史输入转成向量，按余弦相似度选出最相关记录，但只取“样例—标签”对，不直接复用旧解释，因为旧解释可能对应过时规则。随后，模型依据当前规则重新解释这些样例，再类比判断新输入。与只检索示例的基线相比，新增之处是错误驱动的规则演化；与固定规则基线相比，又增加了相关案例作为具体证据。
+      evidence_ids:
+      - A28
+      - A29
+      evidence:
+      - evidence_id: A28
+        quote: Since some components (e.g., reasoning traces) are inherently time-dependent
+          and reflect past decision contexts that may no longer be consistent with
+          the current policies, they are not directly suitable for retrieval at inference
+          time.
+        status: supported
+      - evidence_id: A29
+        quote: we rely on example–label pairs as stable retrieval units to provide
+          concrete evidence to complement the abstract policies.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者使用 Amazon 乐器数据和 Yelp 商家数据，但原始推荐数据规模不等于检测样本量。Amazon 包含27,530名用户、10,620个商品和231,392条交互；Yelp
+        子集包含1,599名用户、1,318个商家和30,120条交互。Amazon 随机选择10%的商品作为攻击目标，Yelp 保留全部商家。标准评估覆盖六种字符、词和句子级攻击，仅保留可实施保义扰动且成功提升推荐曝光的正常—恶意文本对，按7∶3划分训练与测试，并平衡攻击类别。所给正文没有明确报告最终检测样本总数。
+      evidence_ids:
+      - A30
+      - A33
+      - A36
+      evidence:
+      - evidence_id: A30
+        quote: Amazon Products 27,530 10,620 231,392
+        status: supported
+      - evidence_id: A30
+        quote: Yelp Business 1,599 1,318 30,120
+        status: supported
+      - evidence_id: A33
+        quote: we randomly select ten percent of items as targets in Amazon, while
+          retaining the full item set in the Yelp.
+        status: supported
+      - evidence_id: A36
+        quote: We use a 7:3 train–test split while maintaining balanced sample sizes
+          across all attack categories
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的实验把模型能力与记忆机制结合，因此结果应连同配置理解。反思和最终检测使用 GPT-5，适应阶段的行动使用 GPT-3.5-turbo，文本编码器为
+        all-MiniLM-L6-v2；失败批量和检索记录数均为3，温度为0，随机种子固定为2025。对照包括零样例、随机示例与检索示例的上下文学习、固定规则模型、微调
+        RoBERTa-base，以及基于 Qwen3-8B 的困惑度检测器。作者说明，除方法特有组件外，大模型基线使用相同底层模型和提示模板。
+      evidence_ids:
+      - A41
+      - A40
+      evidence:
+      - evidence_id: A41
+        quote: we employ it to instantiate the critical components of GuardAgent,
+          namely f_{r} and f_{d} .
+        status: supported
+      - evidence_id: A41
+        quote: both the number of retrieved memories and the batch size are set to
+          3.
+        status: supported
+      - evidence_id: A41
+        quote: all LLM baselines and GuardAgent are instantiated with the same underlying
+          LLMs and identical prompt templates, except for method-specific components.
+        status: supported
+      - evidence_id: A40
+        quote: we adopt RoBERTa-base as a representative supervised discriminative
+          detector.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告的主要收益是整体分类与检出能力提高，而非每项指标都最优。Amazon 上，GuardAgent 的准确率为93%、召回率为88%、误报率为3%、F1为0.92；检索示例基线分别为87%、79%、5%和0.86。Yelp
+        上，两者准确率为84%和80%，召回率为68%和65%，误报率为1%和4%，F1为0.81和0.77。召回率衡量恶意文本被检出的比例，误报率衡量正常文本被错判的比例。Yelp
+        仍有32%的漏检率；零样例模型虽能达到零误报，却只检出17%的恶意文本，说明单看低误报会掩盖检测失效。
+      evidence_ids:
+      - A38
+      - A37
+      evidence:
+      - evidence_id: A38
+        quote: GuardAgent 0.93 0.88 0.03 0.12 0.97 0.92
+        status: supported
+      - evidence_id: A37
+        quote: Retrieval-based ICL 0.87∗ 0.79∗ 0.05 0.21∗ 0.94 0.86∗
+        status: supported
+      - evidence_id: A38
+        quote: Retrieval-based ICL 0.80∗ 0.65∗ 0.04 0.35∗ 0.94 0.77∗
+        status: supported
+      - evidence_id: A38
+        quote: GuardAgent 0.84 0.68 0.01∗ 0.32 0.99∗ 0.81
+        status: supported
+      - evidence_id: A38
+        quote: Zero-shot LLM 0.59 0.17 0.00 0.83 1.00 0.30
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的消融结果支持“更新后的规则与检索案例互补”，也显示批量反思影响较大。Amazon 完整模型的F1为0.92，移除短期记忆、移除检索长期记忆、移除批量机制后分别为0.86、0.88和0.79；Yelp
+        对应为0.81、0.77、0.70和0.64。这里移除短期记忆也涉及取消反思式规则更新，因此不能把下降完全归于一种存储结构。作者还报告，改用 Qwen-3
+        推理后性能有所下降，扩大失败批量或检索数量则先改善、后趋于饱和，但正文没有给出这些曲线的精确数值。
+      evidence_ids:
+      - A45
+      - A47
+      - A48
+      - A49
+      evidence:
+      - evidence_id: A45
+        quote: 0.82 0.67 0.03 0.96 0.79
+        status: supported
+      - evidence_id: A45
+        quote: 0.73 0.49 0.03 0.95 0.64
+        status: supported
+      - evidence_id: A47
+        quote: where the reflection-based policy update is removed.
+        status: supported
+      - evidence_id: A48
+        quote: replacing GPT-5 with Qwen-3 at inference leads to a moderate performance
+          drop
+        status: supported
+      - evidence_id: A49
+        quote: increasing the batch size leads to initial performance improvements,
+          followed by saturation.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者对未见攻击的额外测试比普通随机划分更直接检验迁移能力，但范围较窄。模型只在前述六种攻击上适应，随后专门测试此前未见、作用于商品描述的 DrunkAgent；作者报告两个数据集平均检测率为100%，误报可忽略。案例解释强调异常格式和明确的推广意图。与此同时，标准测试中词级攻击更难识别，尤其是名称变化更丰富的
+        Yelp。两者共同说明，抓住明显高风险模式的迁移能力，并不等于对所有自然流畅的语义操纵都有效。
+      evidence_ids:
+      - A46
+      - A43
+      evidence:
+      - evidence_id: A46
+        quote: GuardAgent is optimized on those six existing attacks, whereas testing
+          is performed exclusively on the previously unseen agentic RS attacks.
+        status: supported
+      - evidence_id: A46
+        quote: GuardAgent achieves a 100% detection rate with negligible false positives
+        status: supported
+      - evidence_id: A43
+        quote: performance on word-level attacks is relatively lower
+        status: supported
+      - evidence_id: A43
+        quote: This challenge is amplified on Yelp, where business names exhibit higher
+          variability
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者对可解释性的证据主要是一则测试案例展示，而不是系统性的人类评测。展示中，检测器指出促销措辞和异常标点触发了哪些文字规则，并说明它们如何支持最终决定。这表明系统可以输出与规则关联的可读说明，但作者关于解释“忠实”的主张，仍需与其证据强度区分：正文没有报告解释忠实度指标、审计人员评测或解释错误率。作者也把进一步提升解释忠实度列为后续工作。
+      evidence_ids:
+      - A45
+      - A54
+      evidence:
+      - evidence_id: A45
+        quote: We randomly sample a detection case from the test set, as shown in
+          Fig. 4.
+        status: supported
+      - evidence_id: A45
+        quote: the detector explicitly highlights which linguistic rules are activated
+          via observed patterns, such as promotional wording and abnormal punctuation
+        status: supported
+      - evidence_id: A54
+        quote: Future work will further improve explanation faithfulness, robustness
+          under weaker supervision, and deployment scalability.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从机制和评估设置推断，本文的“持续学习”应理解为有标签反馈支持的规则适应，而不是已验证的无监督在线自我改进。更新依赖真实标签，行动阶段还预先给定一正常、一恶意的候选对；真实平台上的单条输入、未知恶意比例和延迟反馈是否仍有同样收益，尚待验证。仅评估成功攻击对，也使结论更适用于这类筛选样本，不能直接估计完整业务流量中的误报负担或推荐效用。作者明确承认弱监督鲁棒性和部署规模仍需改进。
+      evidence_ids:
+      - A13
+      - A17
+      - A35
+      - A54
+      evidence:
+      - evidence_id: A13
+        quote: After receiving the ground-truth feedback y_{t} from the environment
+        status: supported
+      - evidence_id: A17
+        quote: where x_{t_{b}} denotes the benign candidate and x_{t_{m}} represents
+          the adversarial one.
+        status: supported
+      - evidence_id: A35
+        quote: we focus on benign–malicious pairs where semantics-preserving perturbations
+          are feasible and attacks are successful
+        status: supported
+      - evidence_id: A54
+        quote: robustness under weaker supervision, and deployment scalability.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从记忆设计推断，本文更充分说明了如何写入、归纳和检索经验，尚未证明长期运行中的记忆治理已经解决。长期记忆按合并方式累积，优先修改规则可以抑制规则增长，却不等于给出了历史案例淘汰、容量上限或冲突规则处理机制；保留历史也不能单独证明避免了灾难性遗忘。此外，所给正文未报告长期运行成本、延迟、重复试验误差或显著性检验。因此，较稳妥的结论是：本文提供了规则记忆与案例检索互补的实验依据，而非完整验证了可规模化的长期安全智能体。
+      evidence_ids:
+      - A27
+      - A23
+      - A54
+      evidence:
+      - evidence_id: A27
+        quote: LTM is extended with the validated knowledge from STM.
+        status: supported
+      - evidence_id: A23
+        quote: revision is prioritized to avoid memory explosion and ensure stable
+          adaptation.
+        status: supported
+      - evidence_id: A54
+        quote: Future work will further improve explanation faithfulness, robustness
+          under weaker supervision, and deployment scalability.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-109b0a93-a6c2-460e-bcb9-29e89bbfd0be
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/report.md
+  report_sha256: 623d27549a0b2b01639f8130c7c2d54b01bdb1185df697d4d5277f6799040cdc
+  finished_at: '2026-12-23T13:22:19.924577+00:00'
+  production_accepted: false
+- key: arxiv-3082d1a7fc9e
+  status: deferred
+  reason: OfflineError
+  production_accepted: false
+reserved_calls: 9
+completed_calls: 9
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 16112
+  output_tokens: 4028
+  total_tokens: 20140
+- input_tokens: 19924
+  output_tokens: 3022
+  total_tokens: 22946
+- input_tokens: 11525
+  output_tokens: 3543
+  total_tokens: 15068
+- input_tokens: 14813
+  output_tokens: 2405
+  total_tokens: 17218
+- input_tokens: 17107
+  output_tokens: 3471
+  total_tokens: 20578
+- input_tokens: 20305
+  output_tokens: 2276
+  total_tokens: 22581
+- input_tokens: 20075
+  output_tokens: 3896
+  total_tokens: 23971
+- input_tokens: 23713
+  output_tokens: 2797
+  total_tokens: 26510
+- input_tokens: 38076
+  output_tokens: 3425
+  total_tokens: 41501
+monthly_reserved_calls: 0
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/receipt-attempt-1.yaml
+finished_at: '2026-12-23T13:23:37.339340+00:00'
+weekly_budget:
+  slot: replay-20261223-2056-51337659317
+  reserved_calls: 9
+  limit: 500

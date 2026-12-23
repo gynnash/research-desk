@@ -1,0 +1,408 @@
+candidate:
+  key: arxiv-9a878fae4ab1
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: 'RegimeCouncil: Paired-Evidence Routing For Memory Conflict Governance
+      In LLM Agents'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.22113
+    authors:
+    - Kang, Qingcan
+    - Liu, Mingyang
+    - Kai, Shixiong
+    - Zhong, Tao
+    - Yuan, Mingxuan
+    published_at: '2026-11-17'
+    arxiv_id: '2611.22113'
+    source_version: v4
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2611.22113
+    source_version: v4
+    content_hash: 5008d9b1dce64047950b37974723c58b19ef4741042265276276529f56e7457d
+    evidence_sha256: b118eca7b5bf7f2057484c2bfd5c7d8c6b6ee2b32c3ac88b50b85933b5164ef5
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2611.22113v4; chars 1-376
+      text_sha256: 6e21a7ab4a5ed8df37c1a6c5edaeacd81628ee66058e567b0ea925b4bf958240
+      quote: 'Qingcan Kang Email: kang.qingcan@huawei.com Mingyang LIU Email: kaishixiong@huawei.com
+        Shixiong Kai Affiliation: Huawei Noah’s Ark Lab, Hong Kong Email: zhongtao5@huawei.com
+        Tao Zhong Affiliation: Huawei Noah’s Ark'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2611.22113v4#abstract1; chars 1-1333
+      text_sha256: 4e6801dd3d40f8007b628136a8d31ab7e6e51a8d09e63df28f7615f442018304
+      quote: ''
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/html/2611.22113v4#abstract1; chars 1334-2001
+      text_sha256: 63a3e9217216614df7fef1ab04976cccb35aedc6d6937a9b3cc4e4d10e8e7c20
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/html/2611.22113v4#S1; chars 1-1380
+      text_sha256: 00a019f7d953884fba311fe1bf869eb6b42e7e63dad7b1013dbf9154cefa8ac2
+      quote: ''
+    - id: A5
+      section_id: S3
+      location: https://arxiv.org/html/2611.22113v4#S1; chars 1381-2750
+      text_sha256: 5d361f3fd488d86fb843a5807217b0f4e3a662e5e56b42806289d9360fe29060
+      quote: ''
+    - id: A6
+      section_id: S3
+      location: https://arxiv.org/html/2611.22113v4#S1; chars 2751-4132
+      text_sha256: 900505333a52953594115fef975af59aa5b3d248de6797ab60b9d9bede467b56
+      quote: ''
+    - id: A7
+      section_id: S3
+      location: https://arxiv.org/html/2611.22113v4#S1; chars 4133-5467
+      text_sha256: 4f7538a092b26070bcd2ec62c9e6ad44a730d871562fb36bc11b4cb950343600
+      quote: ''
+    - id: A8
+      section_id: S3
+      location: https://arxiv.org/html/2611.22113v4#S1; chars 5468-6007
+      text_sha256: 348aa5cbd16612ad81af7bc170c8f78d7b508b7dd5744c9a17caf5a0009f7081
+      quote: ''
+    - id: A9
+      section_id: S4
+      location: https://arxiv.org/html/2611.22113v4#S2.SS0.SSS0.Px1; chars 1-1070
+      text_sha256: 5961397146c8f778aea89bdb93059b4f9af5a9dca4de996784c006e140228c17
+      quote: ''
+    - id: A10
+      section_id: S5
+      location: https://arxiv.org/html/2611.22113v4#S2.SS0.SSS0.Px2; chars 1-669
+      text_sha256: ab6493bda14fbc84131053699e79bbb3db150bdcbb894ee2837cf883f3d3e46d
+      quote: ''
+    - id: A11
+      section_id: S6
+      location: https://arxiv.org/html/2611.22113v4#S2.SS0.SSS0.Px3; chars 1-735
+      text_sha256: d944e698ab637a21c54cea12f0647e989eca38dfbd6bfbec95c07b58cb9cde8a
+      quote: ''
+    - id: A12
+      section_id: S7
+      location: https://arxiv.org/html/2611.22113v4#S3; chars 1-596
+      text_sha256: 042d76b6e1c7d068a4fedcb60704b76c0dfb53542f3a512b56c06f27bebabd14
+      quote: ''
+    - id: A13
+      section_id: S8
+      location: https://arxiv.org/html/2611.22113v4#S3.SS1; chars 1-1393
+      text_sha256: 5035b20a331df9dd80ca0d64136e5b8d13f9b84b49b966499fc8420853c9ffa8
+      quote: ''
+    - id: A14
+      section_id: S9
+      location: https://arxiv.org/html/2611.22113v4#S3.SS2; chars 1-1398
+      text_sha256: 91834bee57f401f65e306a80fbd733b0eb0bd87ba5f0765fa260733f5e23531e
+      quote: ''
+    - id: A15
+      section_id: S9
+      location: https://arxiv.org/html/2611.22113v4#S3.SS2; chars 1399-2058
+      text_sha256: 3d188109cde0163fe0e303a388477d4c24ba2517c3a3552e5a4de5ef0db5791c
+      quote: ''
+    - id: A16
+      section_id: S10
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3; chars 1-266
+      text_sha256: c906f8b45ae9586c75309eeb1ffca1ce79d41f1c75af777f00934ed08a9c757e
+      quote: ''
+    - id: A17
+      section_id: S11
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3.SSS0.Px1; chars 1-615
+      text_sha256: 2315e1644fedc9c750f4e1f24e4226f94c0653715cff264ffce2d95cf14d50b9
+      quote: ''
+    - id: A18
+      section_id: S12
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3.SSS0.Px2; chars 1-1354
+      text_sha256: f6d2a8c57190d31e937f868e9ae3aa758774e3d63869955974e254021a70a5d5
+      quote: ''
+    - id: A19
+      section_id: S12
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3.SSS0.Px2; chars 1355-1716
+      text_sha256: e44b7bc232402a6c84149d3148f7a0f075d4d64993e3195c36c262b185fdd25a
+      quote: ''
+    - id: A20
+      section_id: S13
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3.SSS0.Px3; chars 1-1391
+      text_sha256: b3d3f481509194408e543577d63dc719e0adfffa372492bf4d06a58a5315e563
+      quote: ''
+    - id: A21
+      section_id: S13
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3.SSS0.Px3; chars 1392-1485
+      text_sha256: a4fee42bf2a7f4fe4f6a6811009b72cae370b6cdeed7e9b8d01ef865d5f0223d
+      quote: ''
+    - id: A22
+      section_id: S14
+      location: https://arxiv.org/html/2611.22113v4#S3.SS4; chars 1-249
+      text_sha256: 57a02c5309c4cd64eae64dfd7bd489613bf033012beabc0b9c041b15f4a22283
+      quote: ''
+    - id: A23
+      section_id: S15
+      location: https://arxiv.org/html/2611.22113v4#Thmassumption1; chars 1-114
+      text_sha256: 001587b430c9718d8b5d75f90ab2b4096a34cbde2a7b08595ebdbe10d9e43f46
+      quote: ''
+    - id: A24
+      section_id: S16
+      location: https://arxiv.org/html/2611.22113v4#Thmassumption2; chars 1-189
+      text_sha256: 252ada9346e91647bbbe0e2474a1aced61bdf47ab517c4b23f0702bd2397b189
+      quote: ''
+    - id: A25
+      section_id: S17
+      location: https://arxiv.org/html/2611.22113v4#Thmassumption3; chars 1-843
+      text_sha256: 6ae862a36453f21a73d09a5e4a92d93fa515323cad4b2c1cd4c6a0fecc30c8aa
+      quote: ''
+    - id: A26
+      section_id: S18
+      location: https://arxiv.org/html/2611.22113v4#Thmproposition1; chars 1-669
+      text_sha256: 8056f70cb718a359a80ce94fd241d0a39d389bffe121d1637dd529d805b9a7b6
+      quote: ''
+    - id: A27
+      section_id: S19
+      location: https://arxiv.org/html/2611.22113v4#Thmcorollary1; chars 1-150
+      text_sha256: 68d45af35397e5c1384991ff179c7e1dbb533e0380b267cf483d35981dc9e18d
+      quote: ''
+    - id: A28
+      section_id: S20
+      location: https://arxiv.org/html/2611.22113v4#Thmproposition2; chars 1-421
+      text_sha256: 2e248a31a388406b0a75cf7fbfe2cc8b00ea01f5967b569ea1d258826b083266
+      quote: ''
+    - id: A29
+      section_id: S21
+      location: https://arxiv.org/html/2611.22113v4#Thmproposition3; chars 1-367
+      text_sha256: f19beb0841cdad1a9c4e101ed8e7eea58818fa926d724d9abe2fd62ccbbd2888
+      quote: ''
+    - id: A30
+      section_id: S22
+      location: https://arxiv.org/html/2611.22113v4#S4; chars 1-938
+      text_sha256: 95b4a5188f86a7cb989ef4ac08047ba368c41158e954d3cfbf9766de705ecf1b
+      quote: ''
+    - id: A31
+      section_id: S23
+      location: https://arxiv.org/html/2611.22113v4#S4.SS1; chars 1-1375
+      text_sha256: 3767695175bf41cf05c39bb3b8089fc3e0b0af8e4be9976462921b3fcd76879c
+      quote: ''
+    - id: A32
+      section_id: S23
+      location: https://arxiv.org/html/2611.22113v4#S4.SS1; chars 1376-2730
+      text_sha256: c18ff1daf37e5bce8ca4104f5c9aa6588d2de7b843100c60e212e425ef593463
+      quote: ''
+    - id: A33
+      section_id: S23
+      location: https://arxiv.org/html/2611.22113v4#S4.SS1; chars 2731-3742
+      text_sha256: b095edaa362256131225d267a17b274a8920f6130fa0d13d7f6c4c35f6c7b47c
+      quote: ''
+    - id: A34
+      section_id: S24
+      location: https://arxiv.org/html/2611.22113v4#S4.SS2; chars 1-1397
+      text_sha256: 3037eb9fec857efc6f2534798ffa65f8d450d63828bb15f94e3f06cd8fc2ab0c
+      quote: ''
+    - id: A35
+      section_id: S24
+      location: https://arxiv.org/html/2611.22113v4#S4.SS2; chars 1398-1840
+      text_sha256: 45b2ed2e6f4d80c93b952a0a100ce9aeec5d5c5979f2d717dfb50af83259887f
+      quote: ''
+    - id: A36
+      section_id: S25
+      location: https://arxiv.org/html/2611.22113v4#S4.SS3; chars 1-1400
+      text_sha256: 1f32baac825950b8ea7775bfce00a99c40bf0e355df0fe1adb76423023b496d7
+      quote: ''
+    - id: A37
+      section_id: S25
+      location: https://arxiv.org/html/2611.22113v4#S4.SS3; chars 1401-2719
+      text_sha256: 24d7e0b5615b0e79cb05dfeae1aad9bffc67748963e6a01dd99c98a5ed010468
+      quote: ''
+    - id: A38
+      section_id: S26
+      location: https://arxiv.org/html/2611.22113v4#S4.SS4; chars 1-1386
+      text_sha256: a5d7677ecc868541468996ac9c889fb0c1303c4832aab5b678c5756ee7eeee79
+      quote: ''
+    - id: A39
+      section_id: S26
+      location: https://arxiv.org/html/2611.22113v4#S4.SS4; chars 1387-2748
+      text_sha256: e658dba5f1b316410fb804a74c0c43af92176a4423bd26f139b6c83de5c3c3b4
+      quote: ''
+    - id: A40
+      section_id: S26
+      location: https://arxiv.org/html/2611.22113v4#S4.SS4; chars 2749-3039
+      text_sha256: 0ad7a0c783b9564a4ce1a5176c340741ae1aa94a05f66b428fdedfc95f8e148f
+      quote: ''
+    - id: A41
+      section_id: S27
+      location: https://arxiv.org/html/2611.22113v4#S5; chars 1-1341
+      text_sha256: 46f0a3a8d8e98f48875418de8507f5782efadf9b1be0528d9f2f261652a80657
+      quote: ''
+    - id: A42
+      section_id: S27
+      location: https://arxiv.org/html/2611.22113v4#S5; chars 1342-2106
+      text_sha256: ff09d32771406ab9d80f31bf6e084c93585d313fe0fe32096504f4ff92ed29b9
+      quote: ''
+    abstract_content_hash: 3c07de3df02064669e072c69cd1213a6a24b6c715403a9bff948310d66dd6d96
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2611.22113v4
+    sections:
+    - id: S1
+      title: 'RegimeCouncil: Paired-Evidence Routing for Memory Conflict Governance
+        in LLM Agents'
+      location: https://arxiv.org/html/2611.22113v4
+      total_chars: 376
+      selected_chars: 376
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2611.22113v4#abstract1
+      total_chars: 2001
+      selected_chars: 2001
+    - id: S3
+      title: 1 Introduction
+      location: https://arxiv.org/html/2611.22113v4#S1
+      total_chars: 6007
+      selected_chars: 6007
+    - id: S4
+      title: Long-term agent memory and knowledge updates.
+      location: https://arxiv.org/html/2611.22113v4#S2.SS0.SSS0.Px1
+      total_chars: 1070
+      selected_chars: 1070
+    - id: S5
+      title: Non-stationarity and feedback sharing scope.
+      location: https://arxiv.org/html/2611.22113v4#S2.SS0.SSS0.Px2
+      total_chars: 669
+      selected_chars: 669
+    - id: S6
+      title: Expert advice and partial observability.
+      location: https://arxiv.org/html/2611.22113v4#S2.SS0.SSS0.Px3
+      total_chars: 735
+      selected_chars: 735
+    - id: S7
+      title: 3 Method
+      location: https://arxiv.org/html/2611.22113v4#S3
+      total_chars: 596
+      selected_chars: 596
+    - id: S8
+      title: 3.1 Problem setup
+      location: https://arxiv.org/html/2611.22113v4#S3.SS1
+      total_chars: 1393
+      selected_chars: 1393
+    - id: S9
+      title: '3.2 Evidence scoring: paired anchor and bandit feedback'
+      location: https://arxiv.org/html/2611.22113v4#S3.SS2
+      total_chars: 2058
+      selected_chars: 2058
+    - id: S10
+      title: 3.3 RegimeCouncil architecture
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3
+      total_chars: 266
+      selected_chars: 266
+    - id: S11
+      title: Global Advisor.
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3.SSS0.Px1
+      total_chars: 615
+      selected_chars: 615
+    - id: S12
+      title: Local Advisor and cold-start tie handling.
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3.SSS0.Px2
+      total_chars: 1716
+      selected_chars: 1716
+    - id: S13
+      title: Meta Governor and online deployment rule.
+      location: https://arxiv.org/html/2611.22113v4#S3.SS3.SSS0.Px3
+      total_chars: 1485
+      selected_chars: 1485
+    - id: S14
+      title: 3.4 Theoretical guarantees
+      location: https://arxiv.org/html/2611.22113v4#S3.SS4
+      total_chars: 249
+      selected_chars: 249
+    - id: S15
+      title: Assumption 1 (Decision-time unobservability) .
+      location: https://arxiv.org/html/2611.22113v4#Thmassumption1
+      total_chars: 114
+      selected_chars: 114
+    - id: S16
+      title: Assumption 2 (Delayed hindsight recoverability) .
+      location: https://arxiv.org/html/2611.22113v4#Thmassumption2
+      total_chars: 189
+      selected_chars: 189
+    - id: S17
+      title: Assumption 3 (Anchor-referenced evaluation) .
+      location: https://arxiv.org/html/2611.22113v4#Thmassumption3
+      total_chars: 843
+      selected_chars: 843
+    - id: S18
+      title: Proposition 1 (Observation floor and history separation) .
+      location: https://arxiv.org/html/2611.22113v4#Thmproposition1
+      total_chars: 669
+      selected_chars: 669
+    - id: S19
+      title: Corollary 1 (Model capacity cannot recover missing validity bits) .
+      location: https://arxiv.org/html/2611.22113v4#Thmcorollary1
+      total_chars: 150
+      selected_chars: 150
+    - id: S20
+      title: Proposition 2 (Neither fixed scope is uniformly sufficient) .
+      location: https://arxiv.org/html/2611.22113v4#Thmproposition2
+      total_chars: 421
+      selected_chars: 421
+    - id: S21
+      title: Proposition 3 (Finite-time switching under delayed feedback) .
+      location: https://arxiv.org/html/2611.22113v4#Thmproposition3
+      total_chars: 367
+      selected_chars: 367
+    - id: S22
+      title: 4 Experiments
+      location: https://arxiv.org/html/2611.22113v4#S4
+      total_chars: 938
+      selected_chars: 938
+    - id: S23
+      title: 4.1 Controlled knowledge-update streams
+      location: https://arxiv.org/html/2611.22113v4#S4.SS1
+      total_chars: 3742
+      selected_chars: 3742
+    - id: S24
+      title: 4.2 Transfer to real-world historical drift
+      location: https://arxiv.org/html/2611.22113v4#S4.SS2
+      total_chars: 1840
+      selected_chars: 1840
+    - id: S25
+      title: 4.3 Module ablations and necessity of the Meta Governor
+      location: https://arxiv.org/html/2611.22113v4#S4.SS3
+      total_chars: 2719
+      selected_chars: 2719
+    - id: S26
+      title: 4.4 Multi-step delays, imperfect supervision, and runtime cost
+      location: https://arxiv.org/html/2611.22113v4#S4.SS4
+      total_chars: 3039
+      selected_chars: 3039
+    - id: S27
+      title: 5 Conclusion
+      location: https://arxiv.org/html/2611.22113v4#S5
+      total_chars: 2106
+      selected_chars: 2106
+    total_chars: 36373
+    selected_chars: 36373
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2611.22113
+  - url:https://arxiv.org/abs/2611.22113
+  source_id: paper-6b6f3790-503b-4ce8-9415-361c7df16393
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 5008d9b1dce64047950b37974723c58b19ef4741042265276276529f56e7457d
+  metadata_hash: 9bcc8428034aa146e6b48d2a22aa132d64debedf2888e1660b0c67d39c652b9c
+  upstream_updated_at: '2026-11-27'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.22113v4
+    status: success
+    reason: extracted
+  archive:
+    path: collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.yaml
+    sha256: 524fa3498c0407f32452dc9401b18bfac3388cd6f3c56f217db63254e46efcf3
+    markdown_path: collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md
+    markdown_sha256: 6a743da8f32d605e6107fa17164a482bc17000822129c4c7a50cee620dc0899a
+material_sha256: b118eca7b5bf7f2057484c2bfd5c7d8c6b6ee2b32c3ac88b50b85933b5164ef5
+action: research
+reason: no_completed_real_research

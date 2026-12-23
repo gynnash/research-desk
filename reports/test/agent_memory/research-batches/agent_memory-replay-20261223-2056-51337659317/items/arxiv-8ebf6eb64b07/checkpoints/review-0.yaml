@@ -1,0 +1,144 @@
+binding: e062a84c96ebfa7d0171157b0730020e83dcc7dcd31f067bb204413c356e9eeb
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"We introduce a benchmark and evidence-flow profiler\
+    \ for studying multi-agent memory inconsistency through controlled factual conflicts\
+    \ in Harvey LAB document-review tasks.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A27\",\n          \"quote\"\
+    : \"Required has a larger total decline than None for every model, with most of\
+    \ its decline occurring before the lead.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"To analyze this gap, we study multi-agent memory\
+    \ consistency: whether task-relevant evidence remains available across local and\
+    \ shared states, where a joint conclusion requires it.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A14\",\n\
+    \          \"quote\": \"These evaluations give a single system the evidence to\
+    \ be reconciled, whereas our setting requires separate agents to retrieve and\
+    \ report both claims before any model can compare them.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 2,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A16\",\n          \"quote\": \"To plant conflict i , we\
+    \ replace selected appearances of a recurring numerical value A_{i} with B_{i}\
+    \ in designated directories, leaving A_{i} unchanged elsewhere.\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A16\",\n          \"quote\": \"Five to seven conflicts appear per task, totaling\
+    \ 73; all conflicts in a task are evaluated against the same report.\",\n    \
+    \      \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"The evaluator keeps the conflict specifications\
+    \ and grading rubrics separate from the agent inputs.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A18\",\n          \"quote\": \"Under Required, workers\
+    \ inspect assigned document partitions while the lead coordinates and synthesizes\
+    \ their findings without reading source documents.\",\n          \"verdict\":\
+    \ \"supported\"\n        },\n        {\n          \"evidence_id\": \"A18\",\n\
+    \          \"quote\": \"Workers can also contribute to a shared report draft.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A18\",\n          \"quote\": \"In our document tasks, this policy combines\
+    \ mandatory delegation, partitioned source assignments, and restricted lead access.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A19\",\n          \"quote\": \"Our\
+    \ profiler captures model requests and responses through a local proxy and correlates\
+    \ them with SDK events, native traces, tool outputs, and report artifacts.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A19\",\n          \"quote\": \"Source Reads, Worker Reports, and Lead Evidence\
+    \ accumulate observations through the graded checkpoint; Final Report measures\
+    \ the selected deliverable.\",\n          \"verdict\": \"supported\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A21\",\n          \"quote\": \"A conflict earns pair credit when both endpoints\
+    \ are present, regardless of unrelated evidence.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A21\",\n    \
+    \      \"quote\": \"At the first three stages, we separate Same, where one individual\
+    \ supplies both endpoints, from Split, where only the contributors’ union contains\
+    \ both.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A22\",\n          \"quote\": \"Judge Pass requires both\
+    \ criteria, including an explicit flag for the specified conflict; its rate measures\
+    \ conflict detection.\",\n          \"verdict\": \"supported\"\n        }\n  \
+    \    ]\n    },\n    {\n      \"claim_index\": 6,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A24\",\n   \
+    \       \"quote\": \"Each model runs each policy twice on all 11 tasks, yielding\
+    \ 198 task executions and 1,314 conflict observations.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A24\",\n\
+    \          \"quote\": \"Generation uses common per-task dollar allowances totaling\
+    \ $59.60 per round.\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A24\",\n          \"quote\": \"Because a\
+    \ phase finishes before the controller checks whether to stop, spending can exceed\
+    \ the target budget, with mean spending per model/policy ranging from 0.95 to\
+    \ 1.02 times the allowance.\",\n          \"verdict\": \"supported\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A27\",\n          \"quote\": \"Pooled across models and runs, Required increases\
+    \ Source Reads Pair Recall to 68.7%, compared with 50.2% under None, but Judge\
+    \ Pass falls from 16.2% to 13.2% (Figure 3b).\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A27\",\n          \"quote\"\
+    : \"Optional reaches 62.8% Source Pair Recall and 24.2% detection.\",\n      \
+    \    \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A27\",\n          \"quote\": \"Haiku gains 44.5 pp in Source Pair Recall but\
+    \ only 2.1 pp in detection.\",\n          \"verdict\": \"supported\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A27\",\n          \"quote\": \"Across all 438 Required observations, Source Reads\
+    \ contain both claims in 301 cases (68.7%), compared with 107 (24.4%) at Worker\
+    \ Reports and Lead Evidence.\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A28\",\n          \"quote\": \"\
+    Of the 301 pairs present at Source Reads, 106 also appear in Worker Reports (35.2%).\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A28\",\n          \"quote\": \"Worker Reports and Lead Evidence have identical\
+    \ labels, locating the observed handoff gap between source inspection and worker\
+    \ reporting.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n  \
+    \  },\n    {\n      \"claim_index\": 9,\n      \"verdict\": \"supported\",\n \
+    \     \"evidence\": [\n        {\n          \"evidence_id\": \"A26\",\n      \
+    \    \"quote\": \"Under Optional, Haiku creates workers in all 22 executions,\
+    \ whereas GPT-5.6 does so in 9/22 and GPT-6 in 10/22 (Figure 3a).\",\n       \
+    \   \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A26\",\n          \"quote\": \"Across all 146 conflict observations per model,\
+    \ both GPT models’ Worker Reports achieve Pair Recall of only 0.7% (1/146) under\
+    \ Optional, compared with 24.0% under Required for GPT-5.6 and 18.5% for GPT-6.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A26\",\n          \"quote\": \"Haiku’s workers achieve 37.0% under Optional\
+    \ and 30.8% under Required.\",\n          \"verdict\": \"supported\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"claim_index\": 10,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A29\",\n          \"quote\": \"Pooled across runs, Required achieves Judge Pass\
+    \ on 38/111 observations (34.2%) in the Source Reads Same group, compared with\
+    \ 25/111 (22.5%) under None.\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A29\",\n          \"quote\": \"\
+    In the Split group, it detects 19/190 (10.0%), compared with 36/190 (18.9%).\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"Conditioning on Lead Evidence gives the same\
+    \ direction: 72.2% versus 33.3% for Same, and 17.1% versus 28.6% for Split.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 11,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\": \"Required\
+    \ combines mandatory delegation, partitioned source assignments, and restricted\
+    \ lead access, while model families use different SDKs.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A32\",\n\
+    \          \"quote\": \"Supplying identical evidence while varying which agents\
+    \ receive it would help separate the effect of distribution from retrieval difficulty.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A32\",\n          \"quote\": \"Reporting interventions could then test whether\
+    \ preserving paired claims improves detection.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 12,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A32\",\n          \"quote\": \"Our evidence comes from 11 Harvey LAB tasks\
+    \ with planted numerical conflicts and two runs per model.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A32\",\n\
+    \          \"quote\": \"Manual inspection identified three saved Judge Pass labels\
+    \ that credited neighboring comparisons rather than the planted conflict; broader\
+    \ human review could refine endpoint matching and semantic grading.\",\n     \
+    \     \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A32\",\n          \"quote\": \"Budgets were calibrated from observed spending,\
+    \ and GPT-5.6 Required checkpoints were selected retrospectively; future evaluations\
+    \ should fix budgets and checkpoint rules in advance.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\"\
+    ,\n  \"quality_issues\": []\n}"
+  model: gpt-6-astra
+  response_id: resp_03434cb10d2a3bb1016b2bc9c2654087d0905b650ab0834272
+  usage:
+    input_tokens: 14813
+    output_tokens: 2405
+    total_tokens: 17218

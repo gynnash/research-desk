@@ -1,0 +1,84 @@
+binding: c9ea3222c3c08ac2cfb7665ec223c1c628bac9bdd7c2cccbccb790437a414c77
+result:
+  text: '{"claims":[{"section":"overview","kind":"author_claim","text":"作者研究的是编码智能体跨会话、跨项目工作时，人如何知道并决定它记住什么。作者将这种对记忆的理解与调节称为“元记忆”，提出
+    MemoSync，让智能体建议保存和使用哪些记忆，再由开发者审阅、修改并限定范围。作者报告，132 人对照研究中，该系统提高了任务得分，记忆一致性的平均值也最高，且未增加主观工作负荷。不过，这些结论来自两个结构相近的开发项目及短期部署，不能直接推广到所有长期开发场景。","evidence":[{"evidence_id":"A3","quote":"the
+    agent proposes memory candidates and reports which items it uses, and the developer
+    reviews, edits, and scopes them."},{"evidence_id":"A118","quote":"Second, our
+    cross-context findings are bounded by the task settings and study duration."}]},{"section":"problem","kind":"author_claim","text":"作者认为，核心困难不是单纯“记不住”，而是开发者预期与实际记忆状态之间存在不可见的偏差：该保留的上下文可能丢失，项目规则可能串入其他工作区，撤销的规则仍可能影响输出。手动重贴上下文需要反复劳动；静态
+    Markdown 配置虽然可编辑，却不显示每轮实际遵循了哪些规则；自动提取记忆减少操作，却削弱写入控制。因此，研究要回答的是如何把记忆变化、每轮选择、执行过程和输出效果连成可观察、可干预的闭环。","evidence":[{"evidence_id":"A7","quote":"essential
+    cross-session context may be dropped, project-specific rules may leak into unrelated
+    workspaces, and obsolete guidelines may continue to shape the agent’s outputs."},{"evidence_id":"A9","quote":"Which
+    rules the agent applied or ignored during a generation turn remains hidden"}]},{"section":"method","kind":"author_claim","text":"作者先用形成性研究确定界面应该暴露什么，而非直接假定用户需要更多记忆。12
+    名经常跨项目使用编码智能体的开发者参加约 60 分钟的远程访谈，并共同检查真实项目的对话日志、配置文件和自动记忆。作者报告，全部参与者希望直接查看、编辑智能体实际使用的记忆；11
+    人很少完整阅读不断增长的配置文件。由此得到的设计重点是：让记忆成为双方共享的可操作对象，并分别支持演化、选择、执行和影响四个环节。","evidence":[{"evidence_id":"A22","quote":"All
+    sessions were conducted remotely and lasted approximately 60 minutes."},{"evidence_id":"A26","quote":"Participants
+    wanted to directly view and edit the memory the agent was actually using (N=12)."},{"evidence_id":"A31","quote":"agent
+    memory should serve as a shared operable representation that both the developer
+    and the agent can read, modify, and act on."}]},{"section":"method","kind":"author_claim","text":"MemoSync
+    将长期状态保存为带范围和历史的独立条目，而不只是一份聊天摘要。记忆看板区分个人、项目和会话范围，支持编辑、移动范围、迁移和归档；归档条目可以恢复。开发者查看摘要与范围，智能体按需加载任务相关细节；Markdown
+    文件也可导入并同步。实现使用 SQLite 保存条目和历史，每轮提议、选择、引用、中断与审计另记入会话记录，保存在智能体上下文窗口之外，因此对话压缩后仍可查阅。","evidence":[{"evidence_id":"A108","quote":"developers
+    review summaries and scopes, while the agent loads task-relevant details on demand."},{"evidence_id":"A48","quote":"SQLite
+    storage for memory items and their histories."},{"evidence_id":"A47","quote":"It
+    persists outside the coding agent’s context window, so Ben and the agent can consult
+    it after the conversation has been compacted."}]},{"section":"method","kind":"author_claim","text":"写入与读取都安排在生成前审阅。用户提交提示后，系统通过共享当前上下文前缀的分支对话，并行提取新候选、提出迁移建议和检查冲突、重复及过时条目，再依次交给开发者处理；只有批准的修改才入库。跨项目迁移先从源规则抽出一般原则，再按目标项目改写，展示原文、抽象版本和本地版本供确认。随后系统列出本轮拟用记忆及预期用途，用户可以增删或用自然语言调整，确认后才作为记忆块与提示一起注入主对话。","evidence":[{"evidence_id":"A48","quote":"The
+    confirmed items are injected into the main conversation as a Memory Block alongside
+    the user prompt."},{"evidence_id":"A36","quote":"Only changes explicitly approved
+    by Ben are written to the store."},{"evidence_id":"A111","quote":"MemoSync first
+    abstracts a source memory into a principle, removing implementation details specific
+    to the source project, then rewrites it for the destination project"}]},{"section":"method","kind":"author_claim","text":"执行中和执行后的反馈用于把错误重新带回记忆管理。智能体流式输出条目引用，开发者可查看对应规则、停止执行并提交修正，再通过纠正提示继续运行；引用只是智能体自报，并不证明遵守。结束后，同一运行环境中的独立对话分支检查完整交互，对每条注入记忆判为违反、影响了行动、不适用或无可见效果，并区分审计发现与自报。用户可要求违规条目下轮必须纳入工作记忆；反复违规会触发改写建议。文中金额单位错误是机制示例，不是独立实验结果。","evidence":[{"evidence_id":"A44","quote":"A
+    separate conversation branch in the same coding-agent runtime reviews the full
+    exchange against the injected memories"},{"evidence_id":"A44","quote":"Repeated
+    violations trigger a proposal to revise the stored item"},{"evidence_id":"A49","quote":"corrective
+    prompts allow an interrupted run to continue."}]},{"section":"results","kind":"author_claim","text":"对照研究最终纳入
+    132 人，每组 44 人，完成 FullStack-Bench 的公寓租赁和汽车租赁两个全栈项目，每个项目分两次会话，共四次；项目顺序经过平衡，同项目第二次会话延续已有代码。两项目均使用
+    Next.js、NestJS 和 PostgreSQL，允许旧知识经适配后复用。三组使用相同工作台与智能体：Claude Code v2.1.170 经 Claude
+    Agent SDK 运行，底层为 DeepSeek V4 Flash，推理强度为 high。研究全程中位时长为 131 分钟。","evidence":[{"evidence_id":"A59","quote":"The
+    final sample comprised 132 participants (44 per condition)."},{"evidence_id":"A51","quote":"Each
+    project used a Next.js frontend, a NestJS backend, and a PostgreSQL database."},{"evidence_id":"A54","quote":"using
+    DeepSeek V4 Flash as the underlying model with high reasoning effort"},{"evidence_id":"A60","quote":"The
+    study took a median of 131 minutes end-to-end."}]},{"section":"results","kind":"author_claim","text":"两种基线代表不同管理方式，但记忆容量与迁移方式也不同。Auto
+    自动写入 SQLite，每轮注入当前项目全部活跃记忆，切换项目时复制一次旧项目记忆，最多保存 50 条；用户只能查看摘要或通过对话请求修改，不能直接编辑条目。Static
+    使用共享 MEMORY.md，每轮全文注入，用户或智能体均可修改，未设同样的容量上限。因而这项比较检验的是完整方案，而不是在完全相同的存储、压缩和检索设置下只更换界面。","evidence":[{"evidence_id":"A54","quote":"could
+    not directly edit individual entries"},{"evidence_id":"A55","quote":"allowing
+    up to 50 memory entries."},{"evidence_id":"A87","quote":"Static imposed no such
+    cap"}]},{"section":"results","kind":"author_claim","text":"作者将“记忆一致性”定义为实际存储内容及范围与用户希望保留的内容及范围是否相符，“监测准确性”则衡量用户是否正确了解实际记忆。内容评分归一化到
+    0—1，范围为二值，主要综合指标取二者乘积。“控制准确性”并非操作是否点对，而是用户期望是否落实到最终代码，由 GPT-5.6 Sol 评估；研究者复核的随机
+    200 条中，模型与裁定标签一致率为 97.5%。九人未提供可评估的期望内容，因此控制准确性、应用差距及中介分析只含 123 人。","evidence":[{"evidence_id":"A64","quote":"Content
+    scores are normalized to [0,1] , Scope scores are binary, and Content+Scope is
+    their product."},{"evidence_id":"A65","quote":"the evaluator agreed with the adjudicated
+    labels on 97.5% of these items."},{"evidence_id":"A69","quote":"these participants
+    were excluded only from Control Accuracy, Memory Application Gap and Mediation
+    Analysis."}]},{"section":"results","kind":"author_claim","text":"作者报告，MemoSync
+    的任务完成质量显著优于两种基线。四次冻结代码快照按官方前端、后端和数据库评分规则评估，总分上限 30 分；MemoSync 平均达到满分的 59.8%，Auto
+    为 47.7%，Static 为 51.1%，与两基线比较均 p<.001。优势并非只出现在跨项目迁移后，第一次会话已经存在。最后一次会话相对同任务均值的偏差提高
+    3.8 个百分点，Auto 下降 9.3 个百分点；但与 Static 的变化差异未达显著，不能说每次衔接都更好。","evidence":[{"evidence_id":"A84","quote":"MemoSync
+    participants scored 59.8\\% of the maximum"},{"evidence_id":"A85","quote":"MemoSync’s
+    advantage was already present at P1S1"},{"evidence_id":"A86","quote":"The first
+    two transitions did not differ by condition"}]},{"section":"results","kind":"author_claim","text":"记忆收益最明确地体现在内容理解，而不是所有范围判断。作者报告，内容一致性均值为
+    MemoSync 88.0%、Auto 77.6%、Static 66.2%，MemoSync 显著高于两者；内容与范围综合一致性为 69.0%，显著高于
+    Static 的 50.0%，但相对 Auto 未达显著。内容监测准确性分别为 93.6%、87.1% 和 76.2%。用户感知与评估出的实际应用程度之间，五点评分上的绝对差距为
+    0.19，低于 Auto 的 0.42 和 Static 的 0.38，支持系统帮助用户更准确判断记忆是否落实。","evidence":[{"evidence_id":"A75","quote":"MemoSync
+    was significantly higher than Static"},{"evidence_id":"A77","quote":"MemoSync
+    ( M=93.6\\% , SD=13.0 )"},{"evidence_id":"A81","quote":"The gap under MemoSync
+    ( M=0.19 on a 1–5 scale) was less than half of that under Auto"}]},{"section":"results","kind":"author_claim","text":"作者的探索性中介分析提示，一致性优势与更准确地了解记忆状态有关：通过监测准确性的间接效应，相对
+    Auto 为约 11.0 个百分点，相对 Static 为约 20.2 个百分点；通过控制准确性的间接效应不显著。这是统计关联路径，不能据此确定机制因果。操作成本方面，MemoSync
+    四次会话平均发生 70.3 次监测和 25.3 次控制操作，明显更多，但工作负荷、可用性和活跃任务时间未检出组间差异；工作负荷还通过了中等效应界限内的等效检验，这不等于证明额外模型调用没有成本。","evidence":[{"evidence_id":"A79","quote":"the
+    specific indirect effect through Monitoring Accuracy was significant for both
+    contrasts"},{"evidence_id":"A89","quote":"70.3 monitoring actions over the four
+    sessions"},{"evidence_id":"A89","quote":"Equivalence tests supported equivalence
+    within a medium effect for both monitoring and control workload against both baselines"}]},{"section":"results","kind":"author_claim","text":"九名开发者的一周部署补充了日常使用证据，但不是对性能优势的独立复现。作者结合日志和访谈发现，有人主要先检查本轮工作记忆，有人直接修改或强制下轮使用某条规则；共享记录也帮助用户离开后恢复监督。六人后期出现更长的连续智能体执行片段，另三人没有同样趋势。参与者还希望减少简单偏好和错误修复上的重复确认，说明“每次都批准”虽能保留控制，也可能打断实际工作节奏。","evidence":[{"evidence_id":"A92","quote":"Nine
+    developers participated in the deployment study"},{"evidence_id":"A95","quote":"P2,
+    P3, and P5 did not show the same trend."},{"evidence_id":"A97","quote":"wanted
+    fewer repeated confirmations for simple instructions, explicit preferences, and
+    error correction."}]},{"section":"limits","kind":"author_claim","text":"作者承认，整体对照无法拆出提取、迁移、选择、引用和审计各自的贡献，也未测试项目差异大到应当禁止迁移的情况；一周、九人的部署不足以验证长期积累后的稳定性。候选提取、迁移改写和审计都依赖底层模型判断，另开审计分支不等于独立可靠的正确性保证；由模型决定展示哪些记忆，也会影响用户注意到什么。本文解读依据已提供的正文抽取，未独立核验附录、图表呈现或完整实验实现，因此结论应限于作者报告的设置与结果。","evidence":[{"evidence_id":"A118","quote":"Our
+    comparison therefore cannot disentangle the contributions of individual mechanisms
+    and their interactions"},{"evidence_id":"A119","quote":"MemoSync’s candidate extraction,
+    transfer rewriting, and auditing all depend on the judgment of the underlying
+    model."},{"evidence_id":"A105","quote":"Selective oversight also allows the agent’s
+    selection to shape what developers see."}]}'
+  model: gpt-6.1-sol
+  response_id: resp_0db4614978d847c7016b2bcb11940087d089d665eeb2801e77
+  usage:
+    input_tokens: 38076
+    output_tokens: 3425
+    total_tokens: 41501

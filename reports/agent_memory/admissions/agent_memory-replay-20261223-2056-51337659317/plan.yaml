@@ -1,0 +1,1965 @@
+schema_version: 2
+mode: codex_insight_admission
+topic: agent_memory
+cycle_id: agent_memory-replay-20261223-2056-51337659317
+candidate:
+  evidence_gate: original_quotes_warn_v1
+  insights:
+  - body: 'RepeatMem保留部分匹配，是因为答案证据可能分散在多段会话；协作研究则发现，集体找齐的冲突对经常在汇报时残缺。据此推测，检索和交接若始终以孤立片段为单位，会反复破坏计数、更新判断和冲突比较所需的组合关系。
+
+
+      系统可以尝试把同一问题所需的候选证据组成带来源的交接单元，并标明尚缺哪些部分。其价值应通过固定证据内容、只改变汇报组织方式来验证；另一种解释是负责人缺乏比较能力，即使证据成组到达也未必改善结果，而且真实任务通常没有预先已知的完整证据清单。'
+    citations:
+    - literal_match: true
+      quote: retaining partial matches since the evidence required by a query may
+        be distributed across multiple sessions.
+      source_id: R2
+    - literal_match: true
+      quote: Of the 301 pairs present at Source Reads, 106 also appear in Worker Reports
+        (35.2%).
+      source_id: R3
+    - literal_match: true
+      quote: Supplying identical evidence while varying which agents receive it would
+        help separate the effect of distribution from retrieval difficulty.
+      source_id: R3
+    source_ids:
+    - R2
+    - R3
+    title: 记忆系统可能需要按判断所需的证据组交接
+  - body: 'GuardAgent保留历史样本与标签，却不直接复用可能过时的推理；RegimeCouncil保留事实记录，同时动态决定是否注入。两者共同提示：一条记录仍值得保存，不等于它当前值得被模型采纳。据此推测，事实内容、历史解释和使用状态采用不同更新节奏，可能比统一覆盖或统一遗忘更稳妥。
+
+
+      这种分离有望让系统暂停危险使用，同时保留审计和恢复依据。但它依赖可靠反馈，也可能增加状态复杂度；应比较统一更新与分离更新在反馈稀疏、反复变化及多条记忆共同影响结果时的错误率和维护成本，不能由两篇不同任务的结果直接认定组合方案有效。'
+    citations:
+    - literal_match: true
+      quote: Therefore, we rely on example–label pairs as stable retrieval units to
+        provide concrete evidence to complement the abstract policies.
+      source_id: R1
+    - literal_match: true
+      quote: the agent must decide whether to inject that record under hidden validity.
+      source_id: R4
+    - literal_match: true
+      quote: trading a marginal increase in exposure for higher cold-start coverage
+        under long delays
+      source_id: R4
+    source_ids:
+    - R1
+    - R4
+    title: 可复用的记忆内容与可复用的使用许可应分开更新
+  narrative_version: 3
+  outcome: ready
+  report:
+    body: '这批四篇论文研究智能体如何把过去的信息转化为当前可用的证据，但分别处理不同障碍：RepeatMem补回查询范围内漏掉的会话；多智能体记忆不一致研究追踪证据在汇报中的丢失；RegimeCouncil决定过期事实是否应继续进入回答；GuardAgent把检测错误转成可复用规则。共同发现是，保存、检索、传递和使用记忆必须分别检查。检索改善不必然带来任务改善，使用更多记忆也可能增加错误；目前证据来自不同的受控任务，不能合成一张通用性能排行榜。
+
+
+      首先要区分三种看似相近的失败。范围完整查询要求找齐指定范围内的证据，例如汇总实验数量，遗漏一次记录就可能改变答案；已取回的内容却未必透露还有遗漏。协作文档审查还多一道交接：不同工作智能体各自读到了数字，负责人却可能只收到其中一条。事实过期则是另一问题：负反馈能说明旧记忆造成损失，却不提供新值，也不说明其他事实是否一起变化。因此，继续搜索、改进汇报和暂停使用旧事实，解决的是不同环节。
+
+
+      RepeatMem通过提前建立访问路径减少漏检，而不改写宿主记忆。新会话到达时，模型提取项目、实体、动作等关键词，检查它们确实出现在会话中，再建立关键词对应会话的清单。提问时，模型查看全部索引词，把范围编译成包含且、或、非的受限表达式；解析器拒绝非法语法，并允许一次修复。系统保留部分匹配，按违反范围条件的数量排序，再用稀有词权重打破平局，最后与原检索排名融合。保留部分匹配很关键，因为所需证据可能散在多段会话中，不能要求每段独自满足全部条件。
+
+
+      与补回会话不同，多智能体记忆不一致论文先提供诊断工具。作者在文档中保留数值A，并把指定位置改成B，制造可追踪冲突；分析器沿来源读取、工作汇报、负责人证据和最终报告四站检查两条陈述是否都出现。完整证据对召回率只衡量是否齐全，另用模型裁判判断报告是否明确指出冲突并正确比较数字。实验比较单智能体、自主委派和强制委派；强制委派同时划分文档并禁止负责人读取原文，因此不是仅增加助手的单变量实验。
+
+
+      另外两篇都用反馈，但更新对象不同。GuardAgent在良性与恶意文本配对检测出错后，批量比较误报、漏报及原推理，修订文字规则；长期记忆保存历史案例，推理时检索相似的样本—标签对，并按当前规则重新解释，避免直接沿用旧推理。RegimeCouncil则不改事实，只决定是否注入：比较同题有记忆与无记忆的效用差，局部顾问追踪当前事实最近反馈，全局顾问汇总近期反馈，仲裁器仅在全局近期收益严格更高时覆盖局部建议。前者学习判别规则，后者管理事实尚未刷新时的使用风险。
+
+
+      RepeatMem的主要检索实验覆盖LongMemEval-S的500题、BEAM排除无标准证据题后的355题，以及MemBench聚合切片的1000题，接入Mem0、A-Mem和LightMem。作者报告九组组合的前十项召回率及排序指标nDCG平均提高16.0和14.2个百分点；全部标准证据进入前十项的完整覆盖率仅八组改善。Mem0在LongMemEval上的完整覆盖率从17.8%升至80.0%，在MemBench上却仍为0%。下游用前五条会话回答，再由模型比较答案，平均胜率54.8%；这说明收益能部分传到回答端，但不是人工核验准确率，更不是完整性保证。
+
+
+      协作研究揭示了更直接的指标脱节。作者在11项Harvey LAB尽职调查任务中植入73组数值冲突，三种模型各运行两遍，共198次执行，并采用近似等额生成支出。强制委派的来源证据对召回率为68.7%，高于单智能体的50.2%，冲突检出率却从16.2%降至13.2%；自主委派达到24.2%。强制委派已读齐的301对证据中，仅106对继续出现在工作汇报，保留率35.2%。这把主要可见损失定位在汇报环节，但分工、访问权限和模型运行框架同时变化，仍不能把下降全部归因于证据分散。
+
+
+      GuardAgent的优势成立于有标签适配后的推荐文本检测。作者在Amazon乐器商品和Yelp商家数据上，仅保留可实施语义保持扰动且攻击成功的样本，按7∶3划分训练与测试。反思和最终检测采用GPT-5，适配动作采用GPT-3.5-turbo，批量与检索数量均为3。Amazon上，GuardAgent的召回率、误报率、F1分别为0.88、0.03、0.92，检索示例基线为0.79、0.05、0.86；Yelp上的F1为0.81，对照0.77。作者指出词级改写更难检测。因此，这些结果支持规则与案例互补，不能直接推成自然流量中的误报表现或无标签自学习能力。
+
+
+      RegimeCouncil的收益依赖变化日程与反馈时机。作者用GPT-4o和Qwen3-30B-A3B缓存相同生成结果，在移除明确时间线索的LongMemEval更新流上比较路由策略。主要16事实、352次交互设置中，相对较强固定顾问，顾问分歧子集准确率提高5.2—7.3个百分点，全流仅提高2.0—2.3个百分点，部分全流置信区间包含零。延迟实验还反驳了无条件稳健的解读：16事实池延迟96步时，保守版分歧收益为负24.4个百分点；把局部未决情况交给全局顾问的RC-TD为正6.2个百分点。避免使用坏记忆与保留好记忆的覆盖率，存在实际取舍。
+
+
+      工程上更合理的组合是分别维护证据访问、交接保留和使用决策，而不是用一个检索分数包办。历史研究也提供了相邻证据：DebateGraph比较把冲突集合交给辩论者与提前只留赢家，说明下游可能需要看到分歧；但这不是本批协作任务的修复实验证据。成本同样要分层：RepeatMem在开源模型计时中每题1.2秒，相对全扫13.1秒更快，却慢于原生级联检索的0.02—0.12秒；RegimeCouncil的2.29微秒仅是本地路由耗时，后台配对评估仍可能产生生成成本。
+
+
+      这些论文尚未组成完整的记忆生命周期方案。RepeatMem不能直接表达顺序、数值比较或关系约束，关键词关联还可能放大隐私风险；协作研究只测人工植入的数值冲突，并累计记录证据出现，不能保证两条陈述曾同时可用；GuardAgent仍需验证较弱监督、解释忠实性和部署扩展；RegimeCouncil主要对单项事实作使用决策，多条记忆的贡献归因仍是后续工作。本报告依据采集原文分析，未复现实验；本批抽取正文明确移除了附录，因此不能把正文中的理论陈述当作已独立核验的完整证明。'
+    claims:
+    - citations:
+      - literal_match: true
+        quote: We introduce RepeatMem, an attachable retrieval module that materializes
+          reusable, query-independent key-to-session access paths as sessions arrive.
+        source_id: R2
+      - literal_match: true
+        quote: Pooled across three models with comparable generation spending, requiring
+          delegation increases retrieval of both conflicting claims from 50.2% to
+          68.7% relative to single-agent execution, yet conflict detection falls from
+          16.2% to 13.2%.
+        source_id: R3
+      - literal_match: true
+        quote: propose RegimeCouncil, a lightweight router that arbitrates between
+          a fact-local advisor and a store-wide advisor without retraining the LLM.
+        source_id: R4
+      - literal_match: true
+        quote: GuardAgent continually learns and self-evolves to adapt to unseen threat
+          patterns while generating explainable reasoning traces and outcomes.
+        source_id: R1
+      section: 导读
+      source_ids:
+      - R2
+      - R3
+      - R4
+      - R1
+      text: 这批四篇论文研究智能体如何把过去的信息转化为当前可用的证据，但分别处理不同障碍：RepeatMem补回查询范围内漏掉的会话；多智能体记忆不一致研究追踪证据在汇报中的丢失；RegimeCouncil决定过期事实是否应继续进入回答；GuardAgent把检测错误转成可复用规则。共同发现是，保存、检索、传递和使用记忆必须分别检查。检索改善不必然带来任务改善，使用更多记忆也可能增加错误；目前证据来自不同的受控任务，不能合成一张通用性能排行榜。
+      title: 记忆找得更多，为什么仍可能答得更差
+    - citations:
+      - literal_match: true
+        quote: 'However, iteration does not resolve C2: if omitted evidence leaves
+          no trace in the retrieved documents, the system cannot know that another
+          search is necessary.'
+        source_id: R2
+      - literal_match: true
+        quote: As Figure 1 illustrates, a worker can accurately summarize its assigned
+          documents yet omit a claim needed to detect a conflict with another worker’s
+          findings.
+        source_id: R3
+      - literal_match: true
+        quote: a delayed complaint, thumbs-down, or failed task reveals that acting
+          on a stored record hurt, without yet providing the replacement value.
+        source_id: R4
+      section: 问题与背景
+      source_ids:
+      - R2
+      - R3
+      - R4
+      text: 首先要区分三种看似相近的失败。范围完整查询要求找齐指定范围内的证据，例如汇总实验数量，遗漏一次记录就可能改变答案；已取回的内容却未必透露还有遗漏。协作文档审查还多一道交接：不同工作智能体各自读到了数字，负责人却可能只收到其中一条。事实过期则是另一问题：负反馈能说明旧记忆造成损失，却不提供新值，也不说明其他事实是否一起变化。因此，继续搜索、改进汇报和暂停使用旧事实，解决的是不同环节。
+    - citations:
+      - literal_match: true
+        quote: RepeatMem attaches to an existing AML without modifying M_{t}
+        source_id: R2
+      - literal_match: true
+        quote: \mathrm{LLMCompile}(q,\mathcal{I}_{t}) generates \pi_{q} by examining
+          all keys in \mathcal{I}_{t} .
+        source_id: R2
+      - literal_match: true
+        quote: Expressions outside this restricted language are rejected, and the
+          LLM is prompted once to repair invalid expressions.
+        source_id: R2
+      - literal_match: true
+        quote: Second, Logic Ranking ranks these candidates by their logical distance
+          to the nearest satisfying condition, retaining partial matches since the
+          evidence required by a query may be distributed across multiple sessions.
+        source_id: R2
+      section: 方法与机制
+      source_ids:
+      - R2
+      text: RepeatMem通过提前建立访问路径减少漏检，而不改写宿主记忆。新会话到达时，模型提取项目、实体、动作等关键词，检查它们确实出现在会话中，再建立关键词对应会话的清单。提问时，模型查看全部索引词，把范围编译成包含且、或、非的受限表达式；解析器拒绝非法语法，并允许一次修复。系统保留部分匹配，按违反范围条件的数量排序，再用稀有词权重打破平局，最后与原检索排名融合。保留部分匹配很关键，因为所需证据可能散在多段会话中，不能要求每段独自满足全部条件。
+    - citations:
+      - literal_match: true
+        quote: Source Reads captures endpoints visible in source-tool outputs; Worker
+          Reports captures outgoing worker messages and completion reports, including
+          peer-directed messages. Lead Evidence combines incoming evidence with the
+          lead’s permitted source reads. Final Report contains endpoints in the selected,
+          graded deliverable.
+        source_id: R3
+      - literal_match: true
+        quote: Judge Pass requires both criteria, including an explicit flag for the
+          specified conflict; its rate measures conflict detection.
+        source_id: R3
+      - literal_match: true
+        quote: In our document tasks, this policy combines mandatory delegation, partitioned
+          source assignments, and restricted lead access.
+        source_id: R3
+      section: 方法与机制
+      source_ids:
+      - R3
+      text: 与补回会话不同，多智能体记忆不一致论文先提供诊断工具。作者在文档中保留数值A，并把指定位置改成B，制造可追踪冲突；分析器沿来源读取、工作汇报、负责人证据和最终报告四站检查两条陈述是否都出现。完整证据对召回率只衡量是否齐全，另用模型裁判判断报告是否明确指出冲突并正确比较数字。实验比较单智能体、自主委派和强制委派；强制委派同时划分文档并禁止负责人读取原文，因此不是仅增加助手的单变量实验。
+    - citations:
+      - literal_match: true
+        quote: Patterns that consistently appear in omitted adversarial content are
+          strengthened, while patterns frequently observed in benign content are suppressed
+          or qualified.
+        source_id: R1
+      - literal_match: true
+        quote: Since some components (e.g., reasoning traces) are inherently time-dependent
+          and reflect past decision contexts that may no longer be consistent with
+          the current policies, they are not directly suitable for retrieval at inference
+          time. Therefore, we rely on example–label pairs as stable retrieval units
+          to provide concrete evidence to complement the abstract policies.
+        source_id: R1
+      - literal_match: true
+        quote: the governor applies an asymmetric rule that keeps the safer Local
+          default unless Global demonstrates strictly positive recent net gain
+        source_id: R4
+      section: 方法与机制
+      source_ids:
+      - R1
+      - R4
+      text: 另外两篇都用反馈，但更新对象不同。GuardAgent在良性与恶意文本配对检测出错后，批量比较误报、漏报及原推理，修订文字规则；长期记忆保存历史案例，推理时检索相似的样本—标签对，并按当前规则重新解释，避免直接沿用旧推理。RegimeCouncil则不改事实，只决定是否注入：比较同题有记忆与无记忆的效用差，局部顾问追踪当前事实最近反馈，全局顾问汇总近期反馈，仲裁器仅在全局近期收益严格更高时覆盖局部建议。前者学习判别规则，后者管理事实尚未刷新时的使用风险。
+    - citations:
+      - literal_match: true
+        quote: For LongMemEval Wu et al. (2025), we use all 500 questions from the
+          cleaned LongMemEval-S split, treating each original session as a retrieval
+          document; each query has one to six oracle documents.
+        source_id: R2
+      - literal_match: true
+        quote: 45 queries without predefined oracle sessions are excluded from retrieval
+          evaluation.
+        source_id: R2
+      - literal_match: true
+        quote: covering the roles and events branches (yielding 1,000 questions).
+        source_id: R2
+      - literal_match: true
+        quote: Recall@10 and nDCG@10 increase in all nine benchmark–baseline combinations,
+          with average gains of 16.0 and 14.2 percentage points, respectively.
+        source_id: R2
+      - literal_match: true
+        quote: 31.6 27.4 17.8 15.4 13.8 6.8 8.3 11.0 0.0 + RepeatMem (ours) 90.3 71.6
+          80.0 45.6 32.3 28.7 31.6 34.1 0.0
+        source_id: R2
+      - literal_match: true
+        quote: Across all evaluated settings, RepeatMem consistently outperforms the
+          native baselines, achieving win rate greater than 50% with an average of
+          54.8%.
+        source_id: R2
+      section: 结果与比较
+      source_ids:
+      - R2
+      text: RepeatMem的主要检索实验覆盖LongMemEval-S的500题、BEAM排除无标准证据题后的355题，以及MemBench聚合切片的1000题，接入Mem0、A-Mem和LightMem。作者报告九组组合的前十项召回率及排序指标nDCG平均提高16.0和14.2个百分点；全部标准证据进入前十项的完整覆盖率仅八组改善。Mem0在LongMemEval上的完整覆盖率从17.8%升至80.0%，在MemBench上却仍为0%。下游用前五条会话回答，再由模型比较答案，平均胜率54.8%；这说明收益能部分传到回答端，但不是人工核验准确率，更不是完整性保证。
+    - citations:
+      - literal_match: true
+        quote: We construct 73 controlled numerical conflicts across 11 Harvey LAB
+          document-review tasks
+        source_id: R3
+      - literal_match: true
+        quote: Each model runs each policy twice on all 11 tasks, yielding 198 task
+          executions and 1,314 conflict observations.
+        source_id: R3
+      - literal_match: true
+        quote: Pooled across models and runs, Required increases Source Reads Pair
+          Recall to 68.7%, compared with 50.2% under None, but Judge Pass falls from
+          16.2% to 13.2% (Figure 3b). Optional reaches 62.8% Source Pair Recall and
+          24.2% detection.
+        source_id: R3
+      - literal_match: true
+        quote: Of the 301 pairs present at Source Reads, 106 also appear in Worker
+          Reports (35.2%).
+        source_id: R3
+      - literal_match: true
+        quote: Required combines mandatory delegation, partitioned source assignments,
+          and restricted lead access, while model families use different SDKs.
+        source_id: R3
+      section: 结果与比较
+      source_ids:
+      - R3
+      text: 协作研究揭示了更直接的指标脱节。作者在11项Harvey LAB尽职调查任务中植入73组数值冲突，三种模型各运行两遍，共198次执行，并采用近似等额生成支出。强制委派的来源证据对召回率为68.7%，高于单智能体的50.2%，冲突检出率却从16.2%降至13.2%；自主委派达到24.2%。强制委派已读齐的301对证据中，仅106对继续出现在工作汇报，保留率35.2%。这把主要可见损失定位在汇报环节，但分工、访问权限和模型运行框架同时变化，仍不能把下降全部归因于证据分散。
+    - citations:
+      - literal_match: true
+        quote: we focus on benign–malicious pairs where semantics-preserving perturbations
+          are feasible and attacks are successful, ensuring effective learning and
+          evaluation.
+        source_id: R1
+      - literal_match: true
+        quote: We use a 7:3 train–test split while maintaining balanced sample sizes
+          across all attack categories
+        source_id: R1
+      - literal_match: true
+        quote: both the number of retrieved memories and the batch size are set to
+          3.
+        source_id: R1
+      - literal_match: true
+        quote: Retrieval-based ICL 0.87∗ 0.79∗ 0.05 0.21∗ 0.94 0.86∗
+        source_id: R1
+      - literal_match: true
+        quote: GuardAgent 0.93 0.88 0.03 0.12 0.97 0.92
+        source_id: R1
+      - literal_match: true
+        quote: GuardAgent 0.84 0.68 0.01∗ 0.32 0.99∗ 0.81
+        source_id: R1
+      - literal_match: true
+        quote: In contrast, performance on word-level attacks is relatively lower
+        source_id: R1
+      section: 结果与比较
+      source_ids:
+      - R1
+      text: GuardAgent的优势成立于有标签适配后的推荐文本检测。作者在Amazon乐器商品和Yelp商家数据上，仅保留可实施语义保持扰动且攻击成功的样本，按7∶3划分训练与测试。反思和最终检测采用GPT-5，适配动作采用GPT-3.5-turbo，批量与检索数量均为3。Amazon上，GuardAgent的召回率、误报率、F1分别为0.88、0.03、0.92，检索示例基线为0.79、0.05、0.86；Yelp上的F1为0.81，对照0.77。作者指出词级改写更难检测。因此，这些结果支持规则与案例互补，不能直接推成自然流量中的误报表现或无标签自学习能力。
+    - citations:
+      - literal_match: true
+        quote: We test GPT-4o and Qwen3-30B-A3B (Qwen, about 3B active parameters),
+          caching completions per item once so all policies observe identical generations.
+        source_id: R4
+      - literal_match: true
+        quote: we remove explicit temporal cues with a deterministic lexical filter
+          and govern validity changes through a hidden schedule.
+        source_id: R4
+      - literal_match: true
+        quote: by +5.2 to +7.3 disagreement-slice points (+2.0 to +2.3 full-stream)
+        source_id: R4
+      - literal_match: true
+        quote: +2.3 [–0.3, 4.0]
+        source_id: R4
+      - literal_match: true
+        quote: 16-key pool (refresh 96) RC +5.8 +3.6 –1.2 –4.9 –11.1 –24.4 RC-TD +8.3
+          +7.7 +6.9 +5.9 +10.4 +6.2
+        source_id: R4
+      section: 结果与比较
+      source_ids:
+      - R4
+      text: RegimeCouncil的收益依赖变化日程与反馈时机。作者用GPT-4o和Qwen3-30B-A3B缓存相同生成结果，在移除明确时间线索的LongMemEval更新流上比较路由策略。主要16事实、352次交互设置中，相对较强固定顾问，顾问分歧子集准确率提高5.2—7.3个百分点，全流仅提高2.0—2.3个百分点，部分全流置信区间包含零。延迟实验还反驳了无条件稳健的解读：16事实池延迟96步时，保守版分歧收益为负24.4个百分点；把局部未决情况交给全局顾问的RC-TD为正6.2个百分点。避免使用坏记忆与保留好记忆的覆盖率，存在实际取舍。
+    - citations:
+      - literal_match: false
+        quote: Surface returns the whole ranked set with provenance attached and leaves
+          adjudication to the agents.
+        source_id: H1
+      - literal_match: true
+        quote: Cascading methods are fastest at 0.02 – 0.12 seconds per query
+        source_id: R2
+      - literal_match: true
+        quote: RepeatMem reduces this cost to 1.2 seconds per query, providing a 10.9
+          \times speedup over full-scan.
+        source_id: R2
+      - literal_match: true
+        quote: an off-the-critical-path background response without memory is evaluated
+          against that same feedback signal
+        source_id: R4
+      - literal_match: true
+        quote: 2.29 µs of CPU time per decision.
+        source_id: R4
+      section: 综合判断
+      source_ids:
+      - H1
+      - R2
+      - R4
+      text: 工程上更合理的组合是分别维护证据访问、交接保留和使用决策，而不是用一个检索分数包办。历史研究也提供了相邻证据：DebateGraph比较把冲突集合交给辩论者与提前只留赢家，说明下游可能需要看到分歧；但这不是本批协作任务的修复实验证据。成本同样要分层：RepeatMem在开源模型计时中每题1.2秒，相对全扫13.1秒更快，却慢于原生级联检索的0.02—0.12秒；RegimeCouncil的2.29微秒仅是本地路由耗时，后台配对评估仍可能产生生成成本。
+    - citations:
+      - literal_match: true
+        quote: does not directly express richer predicates such as ordering, numerical
+          comparison, or relational constraints.
+        source_id: R2
+      - literal_match: true
+        quote: it may make sensitive information easier to identify or infer by linking
+          otherwise fragmented memory contents.
+        source_id: R2
+      - literal_match: true
+        quote: The profiler measures cumulative evidence presence; tracing when both
+          claims become jointly available would extend this analysis.
+        source_id: R3
+      - literal_match: true
+        quote: Future work will further improve explanation faithfulness, robustness
+          under weaker supervision, and deployment scalability.
+        source_id: R1
+      - literal_match: true
+        quote: multi-step tool trajectories requiring credit assignment across multiple
+          retrieved memories from a terminal task outcome
+        source_id: R4
+      - literal_match: false
+        quote: 已从模型输入中移除可识别的参考文献、致谢和附录。
+        source_id: R4
+      section: 适用边界
+      source_ids:
+      - R2
+      - R3
+      - R1
+      - R4
+      text: 这些论文尚未组成完整的记忆生命周期方案。RepeatMem不能直接表达顺序、数值比较或关系约束，关键词关联还可能放大隐私风险；协作研究只测人工植入的数值冲突，并累计记录证据出现，不能保证两条陈述曾同时可用；GuardAgent仍需验证较弱监督、解释忠实性和部署扩展；RegimeCouncil主要对单项事实作使用决策，多条记忆的贡献归因仍是后续工作。本报告依据采集原文分析，未复现实验；本批抽取正文明确移除了附录，因此不能把正文中的理论陈述当作已独立核验的完整证明。
+    source_ids:
+    - R2
+    - R3
+    - R4
+    - R1
+    - H1
+    title: 记忆找得更多，为什么仍可能答得更差
+  topics:
+  - angle: 待确认：固定来源证据与上下文预算，比较逐篇摘要、成对证据汇报和允许负责人回查原文，检验交接协议能否减少冲突丢失。
+    audience: 读者待确认
+    citations:
+    - literal_match: true
+      quote: Reporting interventions could then test whether preserving paired claims
+        improves detection.
+      source_id: R3
+    source_ids:
+    - R3
+    title: 待确认选题 1
+  - angle: 待确认：把范围完整检索与过期记忆使用闸门接在同一任务中，检查找回更多历史是否同时增加陈旧事实暴露，以及延迟反馈能否抵消这一风险。
+    audience: 读者待确认
+    citations:
+    - literal_match: true
+      quote: Because fusion operates over the union of both rankings, it promotes
+        in-scope sessions and introduces sessions absent from the native result
+      source_id: R2
+    - literal_match: true
+      quote: Facts often become stale without explicit deletion, so conflicts appear
+        before the store is refreshed.
+      source_id: R4
+    source_ids:
+    - R2
+    - R4
+    title: 待确认选题 2
+bundle:
+  topic: agent_memory
+  cycle_id: agent_memory-replay-20261223-2056-51337659317
+  sources:
+  - title: 'GuardAgent: A Memory-Augmented Agentic Framework for Adaptive Detection
+      of Adversarial Promotions in LLM-Based Recommendation'
+    url: https://arxiv.org/abs/2611.22274v1
+    source_id: paper-109b0a93-a6c2-460e-bcb9-29e89bbfd0be
+    summary_path: summary/agent_memory/2026-12-23_作者提出-RepeatMem~agent_memory-replay-20261223-2056-51337659317/作者提出-GuardAgent~arxiv-bf5a891ad3c9.md
+    original_path: collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md
+    published_at: '2026-11-17'
+    research_date: '2026-12-23'
+    coverage: full_text
+    id: R1
+    role: current
+  - title: 'RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon
+      Agent Memory'
+    url: https://arxiv.org/abs/2612.34253v1
+    source_id: paper-b9310dcc-afce-473b-a47b-2e494f95a91e
+    summary_path: summary/agent_memory/2026-12-23_作者提出-RepeatMem~agent_memory-replay-20261223-2056-51337659317/作者提出-RepeatMem~arxiv-b3c029bf0fd6.md
+    original_path: collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md
+    published_at: '2026-12-21'
+    research_date: '2026-12-23'
+    coverage: full_text
+    id: R2
+    role: current
+  - title: 'Multi-Agent Memory Inconsistency: Where Factual Conflicts Disappear in
+      LLM Agents'
+    url: https://arxiv.org/abs/2611.22245v3
+    source_id: paper-06d8e167-10aa-47b3-8e4d-3e7730fe8bdb
+    summary_path: summary/agent_memory/2026-12-23_作者提出-RepeatMem~agent_memory-replay-20261223-2056-51337659317/作者研究的是多智能体协作中的证据为何会读到了~arxiv-8ebf6eb64b07.md
+    original_path: collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md
+    published_at: '2026-11-17'
+    research_date: '2026-12-23'
+    coverage: full_text
+    id: R3
+    role: current
+  - title: 'RegimeCouncil: Paired-Evidence Routing For Memory Conflict Governance
+      In LLM Agents'
+    url: https://arxiv.org/abs/2611.22113v4
+    source_id: paper-6b6f3790-503b-4ce8-9415-361c7df16393
+    summary_path: summary/agent_memory/2026-12-23_作者提出-RepeatMem~agent_memory-replay-20261223-2056-51337659317/作者研究的是长期记忆尚未刷新时~arxiv-9a878fae4ab1.md
+    original_path: collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md
+    published_at: '2026-11-17'
+    research_date: '2026-12-23'
+    coverage: full_text
+    id: R4
+    role: current
+  - coverage: full_text
+    id: H1
+    original_path: collection/agent_memory/agent_memory-replay-20261223-0921-51217571558/items/arxiv-53d1888f4bc0/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-47cd6613-eaaa-4b33-b644-433bc81fa5e0
+    summary_path: summary/agent_memory/2026-12-23_作者研究多模态大语言模型智能体的记忆为何出错~agent_memory-replay-20261223-0921-51217571558/作者研究的是-多智能体共用的记忆出现矛盾时~arxiv-53d1888f4bc0.md
+    title: 'Surfacing Disagreement Beats Resolving It: A Gated Ablation Study of Provenance-Weighted
+      Memory for Multi-Agent Debate'
+    url: https://arxiv.org/abs/2611.22461v1
+  - coverage: full_text
+    id: H2
+    original_path: collection/agent_memory/agent_memory-replay-20261223-0921-51217571558/items/arxiv-30b7606ab970/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-4a6fde6f-cf30-44d8-a1e3-974320fa264a
+    summary_path: summary/agent_memory/2026-12-23_作者研究多模态大语言模型智能体的记忆为何出错~agent_memory-replay-20261223-0921-51217571558/作者研究多模态大语言模型智能体的记忆为何出错~arxiv-30b7606ab970.md
+    title: 'MemDoctor: Stage-wise Error Attribution and Repair for MLLM Agent Memory'
+    url: https://arxiv.org/abs/2611.21019v1
+  - coverage: full_text
+    id: H3
+    original_path: collection/agent_memory/agent_memory-replay-20261223-0921-51217571558/items/arxiv-410534c3cb07/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-77c9d80e-62e9-4f2a-bc75-5445de3a3182
+    summary_path: summary/agent_memory/2026-12-23_作者研究多模态大语言模型智能体的记忆为何出错~agent_memory-replay-20261223-0921-51217571558/作者提出-Jetriever~arxiv-410534c3cb07.md
+    title: 'Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility'
+    url: https://arxiv.org/abs/2611.21478v2
+  - coverage: full_text
+    id: H4
+    original_path: collection/agent_memory/agent_memory-replay-20261223-0921-51217571558/items/arxiv-1d921b8ef7a2/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-32354352-5027-475f-901d-53151c29180c
+    summary_path: summary/agent_memory/2026-12-23_作者研究多模态大语言模型智能体的记忆为何出错~agent_memory-replay-20261223-0921-51217571558/作者提出-EvoDisco~arxiv-1d921b8ef7a2.md
+    title: 'EvoDisco: Strategy Discovery for Evolving Agent Memory'
+    url: https://arxiv.org/abs/2611.22102v1
+  - coverage: full_text
+    id: H5
+    original_path: collection/agent_memory/agent_memory-replay-20261223-0921-51217571558/items/langchain-a0dc9458d142/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: blog-1c0b9751-e14f-4cb8-b67c-cf3ea9910558
+    summary_path: summary/agent_memory/2026-12-23_作者研究多模态大语言模型智能体的记忆为何出错~agent_memory-replay-20261223-0921-51217571558/作者在这篇技术博客中提出一套构建持久智能体的~langchain-a0dc9458d142.md
+    title: Patterns for building persistent agents
+    url: https://www.langchain.com/blog/patterns-for-building-persistent-agents
+  - coverage: full_text
+    id: H6
+    original_path: collection/agent_memory/agent_memory-20261221-0900/items/huggingface-blog-c583a570bb7d/original.md
+    published_at: null
+    research_date: '2026-12-22'
+    role: history
+    source_id: blog-37f3e626-3b26-4d71-8f73-184a22ce699b
+    summary_path: summary/agent_memory/作者研究的是-给代码智能体预先提供多少-什么~agent_memory-20261221-0900/这篇技术博客讨论的不是哪种智能体记忆算法更准~huggingface-blog-c583a570bb7d.md
+    title: 'Extending Open-Source Agent Memory Frameworks in Enterprise Stacks: Architecture,
+      Dependencies, and Upgrade Risk'
+    url: https://huggingface.co/blog/MemTensor/extending-open-source-agent-memory-frameworks-in-e
+  - coverage: full_text
+    id: H7
+    original_path: collection/agent_memory/agent_memory-20261221-0900/items/huggingface-blog-baf9dfa1fb2f/original.md
+    published_at: null
+    research_date: '2026-12-22'
+    role: history
+    source_id: blog-fdbdc802-8e2f-47d6-9a8c-291be85b10ad
+    summary_path: summary/agent_memory/作者研究的是-给代码智能体预先提供多少-什么~agent_memory-20261221-0900/这篇技术博客研究智能体如何跨会话保留用户信息~huggingface-blog-baf9dfa1fb2f.md
+    title: Better Agent Memory Starts Before Retrieval
+    url: https://huggingface.co/blog/adaptionlabs/better-agent-memory-starts-before-retrieval
+  - coverage: full_text
+    id: H8
+    original_path: collection/agent_memory/agent_memory-20261221-0900/items/huggingface-blog-52ef2894f4d1/original.md
+    published_at: null
+    research_date: '2026-12-22'
+    role: history
+    source_id: blog-e6b0d81a-ee6f-44ec-8598-47f629d7ff52
+    summary_path: summary/agent_memory/作者研究的是-给代码智能体预先提供多少-什么~agent_memory-20261221-0900/这篇技术博客介绍-AtMem-2-3-10~huggingface-blog-52ef2894f4d1.md
+    title: 'AtMem 2.3.10: Bounded Evidence Discovery for Persistent Agent Memory'
+    url: https://huggingface.co/blog/javadtaghia/atmem-2310-bounded-evidence-discovery-for-persiste
+  - coverage: full_text
+    id: H9
+    original_path: collection/agent_memory/agent_memory-20261221-0900/items/arxiv-d9f7a53b0999/original.md
+    published_at: null
+    research_date: '2026-12-22'
+    role: history
+    source_id: paper-b770ef67-ea59-4378-b543-8c2208a6e83a
+    summary_path: summary/agent_memory/作者研究的是-给代码智能体预先提供多少-什么~agent_memory-20261221-0900/作者研究的是智能体长期记忆中的按需遗忘~arxiv-d9f7a53b0999.md
+    title: 'Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting
+      in LLM Agent Memory'
+    url: https://arxiv.org/abs/2612.21492v1
+  - coverage: full_text
+    id: H10
+    original_path: collection/agent_memory/agent_memory-20261221-0900/items/arxiv-d6bebde3bbfc/original.md
+    published_at: null
+    research_date: '2026-12-22'
+    role: history
+    source_id: paper-3eb66507-5264-41b5-bee1-e6db9b801a34
+    summary_path: summary/agent_memory/作者研究的是-给代码智能体预先提供多少-什么~agent_memory-20261221-0900/作者研究的是智能体外部长期记忆如何真正忘记用~arxiv-d6bebde3bbfc.md
+    title: 'Forget the Lineage: Forward-Secure, Lineage-Complete Cryptographic Erasure
+      for LLM-Agent Memory'
+    url: https://arxiv.org/abs/2611.18133v1
+  - coverage: full_text
+    id: H11
+    original_path: collection/agent_memory/agent_memory-20261221-0900/items/arxiv-33f6a6eb7153/original.md
+    published_at: null
+    research_date: '2026-12-22'
+    role: history
+    source_id: paper-fef7577b-b2e2-45c5-aea8-90700f8a488d
+    summary_path: summary/agent_memory/作者研究的是-给代码智能体预先提供多少-什么~agent_memory-20261221-0900/作者研究的是-给代码智能体预先提供多少-什么~arxiv-33f6a6eb7153.md
+    title: Agent Memory Scaling Laws for Verified Trainium Kernel Generation
+    url: https://arxiv.org/abs/2612.04978v1
+  - coverage: full_text
+    id: H12
+    original_path: collection/agent_memory/agent_memory-20261221-0900/items/arxiv-5b1155d17503/original.md
+    published_at: null
+    research_date: '2026-12-22'
+    role: history
+    source_id: paper-d36a726a-3a16-40d6-95c7-085812beeb59
+    summary_path: summary/agent_memory/作者研究的是-给代码智能体预先提供多少-什么~agent_memory-20261221-0900/作者研究的是-多智能体系统能否先按任务挑选合~arxiv-5b1155d17503.md
+    title: Who Should Be on the Panel? Task-Conditioned Persona Selection for LLM
+      Trading Agents
+    url: https://arxiv.org/abs/2611.18150v1
+  - coverage: full_text
+    id: H13
+    original_path: collection/agent_memory/agent_memory-20261221-0900/items/arxiv-f7cc7ff83113/original.md
+    published_at: null
+    research_date: '2026-12-22'
+    role: history
+    source_id: paper-7fd4f78b-edc4-49ff-801c-9185e5d07fc5
+    summary_path: summary/agent_memory/作者研究的是-给代码智能体预先提供多少-什么~agent_memory-20261221-0900/作者提出-MAPE~arxiv-f7cc7ff83113.md
+    title: Discovering Effective Agent Memory Designs through Program Evolution
+    url: https://arxiv.org/abs/2611.17068v1
+  - coverage: full_text
+    id: H14
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/arxiv-2b1d8043acf5/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: paper-87ba1c47-ce6d-455b-a179-192f3a394e84
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/What-Is-This-Memory-Us~arxiv-2b1d8043acf5.md
+    title: What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term
+      Agent Memory
+    url: https://arxiv.org/abs/2611.03930v1
+  - coverage: full_text
+    id: H15
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/arxiv-249e0a7fe591/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: paper-1edbdfd7-44e3-4301-bbe3-b9e45e9a1454
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/Route-to-Remember~arxiv-249e0a7fe591.md
+    title: 'Route to Remember: Adaptive Memory Selection for LLM Agents'
+    url: https://arxiv.org/abs/2611.05636v1
+  - coverage: full_text
+    id: H16
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/huggingface-blog-a750d4b21ad5/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: blog-215e5984-a302-41b8-908b-39a677e15087
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/Production-Agent-Memor~huggingface-blog-a750d4b21ad5.md
+    title: 'Production Agent Memory Architecture in 2026: Six Core Modules for Multi-Agent
+      and Long-Running Workflows'
+    url: https://huggingface.co/blog/MemTensor/production-agent-memory-architecture-in-2026-six-c
+  - coverage: full_text
+    id: H17
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/huggingface-blog-dae62e7c34d3/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: blog-fbd2c6c2-b0fa-4c68-9c6c-746daa4d2ce0
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/Persistent-Agent-Memor~huggingface-blog-dae62e7c34d3.md
+    title: Persistent Agent Memory Should Make the Next Task Easier
+    url: https://huggingface.co/blog/MemTensor/persistent-agent-memory-should-make-the-next-task
+  - coverage: full_text
+    id: H18
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/arxiv-7f57e3575913/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: paper-6405a720-92b3-4cdc-8b29-b33583cc0906
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/EffiMem-Efficient-Mult~arxiv-7f57e3575913.md
+    title: 'EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and
+      Cache Optimization'
+    url: https://arxiv.org/abs/2612.08451v1
+  - coverage: full_text
+    id: H19
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/arxiv-ff342c373dca/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: paper-91711ebb-3be4-4893-a1d9-63010c6470c4
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/DC-Bench~arxiv-ff342c373dca.md
+    title: 'DC-Bench: Does Agent Memory Keep What Decisions Depend On?'
+    url: https://arxiv.org/abs/2612.01503v1
+  - coverage: full_text
+    id: H20
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/huggingface-blog-5b3121fe04c1/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: blog-f8883397-74d9-4e71-99d0-737ab8834648
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/Choosing-an-Agent-Memo~huggingface-blog-5b3121fe04c1.md
+    title: Choosing an Agent Memory Framework by the Code You Need to Own
+    url: https://huggingface.co/blog/MemTensor/choosing-an-agent-memory-framework-by-the-code-you
+  - coverage: full_text
+    id: H21
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/langchain-d1c642d093a0/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: blog-1e7e2436-55d4-4a29-b353-e06ff9a01258
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/Building-Persistent-Ag~langchain-d1c642d093a0.md
+    title: Building Persistent Agents
+    url: https://www.langchain.com/blog/building-persistent-agents
+  - coverage: full_text
+    id: H22
+    original_path: collection/agent_memory/agent_memory-20261214-0900/items/huggingface-blog-70255392cf56/original.md
+    published_at: null
+    research_date: '2026-12-14'
+    role: history
+    source_id: blog-32a2b322-c7f1-4c92-b4e9-a8f6dd3e6f69
+    summary_path: summary/agent_memory/EffiMem-Efficient-Mult~agent_memory-20261214-0900/Agent-Memory-Architect~huggingface-blog-70255392cf56.md
+    title: 'Agent Memory Architecture: Building Cross-Session Memory with MemOS'
+    url: https://huggingface.co/blog/MemTensor/agent-memory-architecture-building-cross-session-m
+  - coverage: full_text
+    id: H23
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/huggingface-blog-8d964d83dc35/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-6967c9e0-80cd-47e5-b9ec-f8bce72ef786
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/What-to-Log-and-Measur~huggingface-blog-8d964d83dc35.md
+    title: What to Log and Measure in a Production Agent Memory Service
+    url: https://huggingface.co/blog/MemTensor/what-to-log-and-measure-in-a-production-agent-memo
+  - coverage: full_text
+    id: H24
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/huggingface-blog-2fe91c5f7808/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-a3f2cd16-2a3f-4e0d-afd1-0d0b584f8869
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/What-Does-a-Production~huggingface-blog-2fe91c5f7808.md
+    title: What Does a Production Agent Memory Architecture Need?
+    url: https://huggingface.co/blog/MemTensor/what-does-a-production-agent-memory-architecture-n
+  - coverage: full_text
+    id: H25
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/hackernews-33ffc0c95511/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-87343125-73b5-4fea-8e2f-1d499e55ad59
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/The-components-of-agen~hackernews-33ffc0c95511.md
+    title: The components of agent memory
+    url: https://www.anthropic.com/research/components-of-agent-memory
+  - coverage: full_text
+    id: H26
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/huggingface-blog-eb2156511def/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-9b56087d-d389-49d2-b47f-4a78affd8228
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/Source-Agent-Memory-Fr~huggingface-blog-eb2156511def.md
+    title: Source Agent Memory Framework Your Team Can Extend
+    url: https://huggingface.co/blog/MemTensor/source-agent-memory-framework-your-team-can-extend
+  - coverage: full_text
+    id: H27
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/arxiv-3f5a35ba3308/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: paper-9c236030-8d34-4ccf-a4d8-9ab22e743e86
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/Quantifying-Local-and~arxiv-3f5a35ba3308.md
+    title: Quantifying Local and Global Fidelity of Nonlinear Embeddings
+    url: https://arxiv.org/abs/2611.00290v2
+  - coverage: full_text
+    id: H28
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/arxiv-3955a83954d8/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: paper-7b9ec318-af3d-4ad3-af55-6cfc8387b982
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/MEMIG-Self-evolving-Me~arxiv-3955a83954d8.md
+    title: 'MEMIG: Self-evolving Memory Construction for Antibody Optimization'
+    url: https://arxiv.org/abs/2610.41245v1
+  - coverage: full_text
+    id: H29
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/arxiv-a51b9b26e8de/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: paper-349401ae-2396-4eb9-baa0-710642faecfe
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/LongMemOS~arxiv-a51b9b26e8de.md
+    title: 'LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise
+      AI Agents'
+    url: https://arxiv.org/abs/2612.04831v1
+  - coverage: full_text
+    id: H30
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/arxiv-78f46d8ca029/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: paper-b694fcca-ea98-4e95-8a09-de6a6b30838c
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/Long-Term-Agent-Memory~arxiv-78f46d8ca029.md
+    title: Long-Term Agent Memory through Complementary Curation and Consolidation
+    url: https://arxiv.org/abs/2610.39790v1
+  - coverage: full_text
+    id: H31
+    original_path: collection/agent_memory/agent_memory-20261207-0900/items/letta-c22073607e80/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-5cb40a02-b9c2-423d-b605-872d5cd9b2ce
+    summary_path: summary/agent_memory/The-components-of-agen~agent_memory-20261207-0900/Is-trajectory-search-a~letta-c22073607e80.md
+    title: Is trajectory search all you need for agent memory?
+    url: https://www.letta.com/blog/is-search-all-you-need/
+  - coverage: full_text
+    id: H32
+    original_path: collection/agent_memory/agent_memory-20261130-0900/items/arxiv-1c7fb07f76b5/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-5c3e42e3-158e-4dcb-8efc-773aa14b025e
+    summary_path: summary/agent_memory/MGMem-An-Efficient-Det~agent_memory-20261130-0900/TrawMem-Reframing-Agen~arxiv-1c7fb07f76b5.md
+    title: 'TrawMem: Reframing Agent Memory as Task-Oriented Role-Adaptive Workspaces'
+    url: https://arxiv.org/abs/2610.36918v1
+  - coverage: full_text
+    id: H33
+    original_path: collection/agent_memory/agent_memory-20261130-0900/items/arxiv-14125afdd07c/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-0ab0c502-6cac-4dfd-86fc-7fcd2242c444
+    summary_path: summary/agent_memory/MGMem-An-Efficient-Det~agent_memory-20261130-0900/The-Right-Fact~arxiv-14125afdd07c.md
+    title: 'The Right Fact, the Wrong Decision: SciValidityBench for Scientific Agent
+      Memory'
+    url: https://arxiv.org/abs/2610.34767v1
+  - coverage: full_text
+    id: H34
+    original_path: collection/agent_memory/agent_memory-20261130-0900/items/arxiv-068b635c0b31/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-686bdf2c-fc3b-4077-8fc0-e43b0ed1fa8a
+    summary_path: summary/agent_memory/MGMem-An-Efficient-Det~agent_memory-20261130-0900/Semantic-Density-Does~arxiv-068b635c0b31.md
+    title: Semantic Density Does Not Predict Agent-Memory Collapse
+    url: https://arxiv.org/abs/2611.33184v1
+  - coverage: full_text
+    id: H35
+    original_path: collection/agent_memory/agent_memory-20261130-0900/items/arxiv-0b77705f52de/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-1b22c1cc-ce91-43f0-9203-db06ace67b7b
+    summary_path: summary/agent_memory/MGMem-An-Efficient-Det~agent_memory-20261130-0900/MGMem-An-Efficient-Det~arxiv-0b77705f52de.md
+    title: 'MGMem: An Efficient, Deterministic, and Provenance-Preserving Framework
+      for Long-Horizon Agent Memory'
+    url: https://arxiv.org/abs/2611.33174v1
+  - coverage: full_text
+    id: H36
+    original_path: collection/agent_memory/agent_memory-20261130-0900/items/arxiv-4833d8616c65/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-af802955-526f-4cff-82e9-742916d0111d
+    summary_path: summary/agent_memory/MGMem-An-Efficient-Det~agent_memory-20261130-0900/Adaptive-Memory-Index~arxiv-4833d8616c65.md
+    title: Adaptive Memory Index Evolution for Agents
+    url: https://arxiv.org/abs/2610.34977v1
+  - coverage: full_text
+    id: H37
+    original_path: collection/agent_memory/agent_memory-20261123-0900/items/langchain-015544c923ee/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: blog-f8a811f3-4616-41c3-ab3f-635dda9da865
+    summary_path: summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/这是一篇有实质实现细节的设计智能体工程博客~langchain-015544c923ee.md
+    title: How We Built Our Design Agent
+    url: https://www.langchain.com/blog/design-agent
+  - coverage: full_text
+    id: H38
+    original_path: collection/agent_memory/agent_memory-20261123-0900/items/langchain-64288aa5d653/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: blog-9843c7ed-c2b0-4924-b5ca-3f4d3e676690
+    summary_path: summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/这是一篇-LangChain-产品更新公告~langchain-64288aa5d653.md
+    title: 'New in LangSmith: Engine v2, Managed Deep Agents, Fine-Tuning, and More'
+    url: https://www.langchain.com/blog/langsmith-engine-agents-fine-tuning-trajectories
+  - coverage: full_text
+    id: H39
+    original_path: collection/agent_memory/agent_memory-20261123-0900/items/arxiv-fb78126285ad/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-2ed14cc8-9627-44f7-82c7-cb81c538a129
+    summary_path: summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/本文研究智能体记忆服务的读取边界~arxiv-fb78126285ad.md
+    title: 'Read Boundaries in Agent Memory: Consistency, Completeness, and Repair'
+    url: https://arxiv.org/abs/2611.19264v1
+  - coverage: full_text
+    id: H40
+    original_path: collection/agent_memory/agent_memory-20261123-0900/items/langchain-7017859e4508/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: blog-602d16c1-dd1b-4fac-8c3a-10a301280971
+    summary_path: summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/本文是一篇带合成语料实验的技术博客~langchain-7017859e4508.md
+    title: Building Evidence-Grounded Agent Memory with OpenWiki and Graphs
+    url: https://www.langchain.com/blog/building-agent-memory-openwiki-graphs
+  - coverage: full_text
+    id: H41
+    original_path: collection/agent_memory/agent_memory-20261123-0900/items/langchain-fb2f55573b1a/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: blog-99c9cd22-2b9a-43d4-937b-943278626d59
+    summary_path: summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/本文是-LangChain-的产品与活动通讯~langchain-fb2f55573b1a.md
+    title: 'October 2026: LangChain Newsletter'
+    url: https://www.langchain.com/blog/october-2026-langchain-newsletter
+  - coverage: full_text
+    id: H42
+    original_path: collection/agent_memory/agent_memory-20261123-0900/items/arxiv-40a9ee65c3e0/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-3e31bcb9-1548-40f1-a19f-d13854cca1ba
+    summary_path: summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/RSPM-Recursive-Self-Pr~arxiv-40a9ee65c3e0.md
+    title: 'Let Them Sleep: Recursive Self-Pruning Memory for Long-Horizon LLM Agents'
+    url: https://arxiv.org/abs/2610.25561v1
+  - coverage: full_text
+    id: H43
+    original_path: collection/agent_memory/agent_memory-20261123-0900/items/arxiv-4b1c2f5b3376/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-fed625a5-923f-4473-b492-5f024671b940
+    summary_path: summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/PACE-Mem-研究多模态智能体长期记忆的~arxiv-4b1c2f5b3376.md
+    title: 'PACE-Mem: Prefix-Aware Complementary Evidence for Multimodal Agents'
+    url: https://arxiv.org/abs/2610.24378v1
+  - coverage: full_text
+    id: H44
+    original_path: collection/agent_memory/agent_memory-20261123-0900/items/arxiv-83570f3e148f/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-6e5211cf-10a1-48af-8170-406fca53245c
+    summary_path: summary/agent_memory/本文研究智能体记忆服务的读取边界~agent_memory-20261123-0900/MemDerive-是面向演化历史中派生状态~arxiv-83570f3e148f.md
+    title: 'MemDerive: A Diagnostic Benchmark for Agent Memory over Evolving Data'
+    url: https://arxiv.org/abs/2610.25373v1
+  - coverage: full_text
+    id: H45
+    original_path: collection/agent_memory/agent_memory-20261116-0900/items/arxiv-5c6ba19e21f2/original.md
+    published_at: null
+    research_date: '2026-11-16'
+    role: history
+    source_id: paper-6399c18c-5d59-4775-8dee-b9774985901d
+    summary_path: summary/agent_memory/保留记录-整合索引~agent_memory-20261116-0900/隔离跨会话的记忆影响~arxiv-5c6ba19e21f2.md
+    title: 'MemoryDojo: Benchmarking Poisoning Through LLM Agent Memory'
+    url: https://arxiv.org/abs/2611.09721v1
+  - coverage: full_text
+    id: H46
+    original_path: collection/agent_memory/agent_memory-20261116-0900/items/arxiv-b26337f8b588/original.md
+    published_at: null
+    research_date: '2026-11-16'
+    role: history
+    source_id: paper-4db1ed76-e28a-465f-bd2c-34c1aae2218e
+    summary_path: summary/agent_memory/保留记录-整合索引~agent_memory-20261116-0900/保留记录-整合索引~arxiv-b26337f8b588.md
+    title: 'MIRIX-2.0: Multi-Agent Memory System'
+    url: https://arxiv.org/abs/2611.12068v1
+  - coverage: full_text
+    id: H47
+    original_path: collection/agent_memory/agent_memory-20261109-0900/items/arxiv-c9ee1ae11513/original.md
+    published_at: null
+    research_date: '2026-11-09'
+    role: history
+    source_id: paper-8db9e69d-271e-4c3c-97d1-3e2ea98dc602
+    summary_path: summary/agent_memory/先定位经历-再检查原始证据~agent_memory-20261109-0900/比较预先抽取与按需读取~arxiv-c9ee1ae11513.md
+    title: 'MemoryTax: The Bitter Lesson of Agent Memory'
+    url: https://arxiv.org/abs/2610.29823v1
+  - coverage: full_text
+    id: H48
+    original_path: collection/agent_memory/agent_memory-20261109-0900/items/arxiv-e05d9eb84420/original.md
+    published_at: null
+    research_date: '2026-11-09'
+    role: history
+    source_id: paper-0038cf95-bc43-4519-979f-d764269fb589
+    summary_path: summary/agent_memory/先定位经历-再检查原始证据~agent_memory-20261109-0900/按来源分配预算-再编译证据~arxiv-e05d9eb84420.md
+    title: 'From Memory Hits to Answerable Evidence: Query-Conditioned Memory Compilation
+      for Long-Term Agent Memory'
+    url: https://arxiv.org/abs/2610.23313v1
+  - coverage: full_text
+    id: H49
+    original_path: collection/agent_memory/agent_memory-20261109-0900/items/langchain-d55b0b25ce79/original.md
+    published_at: null
+    research_date: '2026-11-09'
+    role: history
+    source_id: blog-ced9b66c-bd58-4fcf-a08c-113913daa6ac
+    summary_path: summary/agent_memory/先定位经历-再检查原始证据~agent_memory-20261109-0900/共享知识与个人上下文分层保存~langchain-d55b0b25ce79.md
+    title: 'Managed Deep Agents v0.8: new auth, memory, and channels'
+    url: https://www.langchain.com/blog/langsmith-managed-deep-agents-whats-new
+  - coverage: full_text
+    id: H50
+    original_path: collection/agent_memory/agent_memory-20261109-0900/items/arxiv-6f0f57c922e8/original.md
+    published_at: null
+    research_date: '2026-11-09'
+    role: history
+    source_id: paper-9a0f0a87-ada0-4922-9f28-cd647e18d1f5
+    summary_path: summary/agent_memory/先定位经历-再检查原始证据~agent_memory-20261109-0900/先定位经历-再检查原始证据~arxiv-6f0f57c922e8.md
+    title: Multimodal Filesystem Memory For Long-Horizon Embodied Agents
+    url: https://arxiv.org/abs/2610.22686v2
+  - coverage: full_text
+    id: H51
+    original_path: collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-b3ecb03a2b96/original.md
+    published_at: null
+    research_date: '2026-11-08'
+    role: history
+    source_id: paper-42dd1732-5f39-43e7-9c83-e5797c4a0321
+    summary_path: summary/agent_memory/agent_memory-manual-20261108-145358/arxiv-b3ecb03a2b96.md
+    title: 'HABIT-Bench: Evaluating Habit Induction from Longitudinal Weak Evidence
+      in Agent Memory'
+    url: https://arxiv.org/abs/2610.24520v2
+  - coverage: full_text
+    id: H52
+    original_path: collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-347d26e2053b/original.md
+    published_at: null
+    research_date: '2026-11-08'
+    role: history
+    source_id: paper-05082adc-98f0-4720-9299-0c7262253b57
+    summary_path: summary/agent_memory/agent_memory-manual-20261108-145358/arxiv-347d26e2053b.md
+    title: 'MemComposer: Learning to Assemble Memories for LLM Agents via Reinforcement
+      Learning'
+    url: https://arxiv.org/abs/2610.21091v2
+  - coverage: full_text
+    id: H53
+    original_path: collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-244ddaafb793/original.md
+    published_at: null
+    research_date: '2026-11-08'
+    role: history
+    source_id: paper-bc2516cd-42b2-41d1-ace2-36b96b38f624
+    summary_path: summary/agent_memory/agent_memory-manual-20261108-145358/arxiv-244ddaafb793.md
+    title: 'Memory Tax: Dissecting the Net Value of Agent Memory'
+    url: https://arxiv.org/abs/2610.34073v1
+  - coverage: full_text
+    id: H54
+    original_path: collection/agent_memory/agent_memory-manual-20261108-145358/items/arxiv-1b2c6c25ca02/original.md
+    published_at: null
+    research_date: '2026-11-08'
+    role: history
+    source_id: paper-6b4bfd57-ab17-43ef-9ddf-167dd9640d96
+    summary_path: summary/agent_memory/agent_memory-manual-20261108-145358/arxiv-1b2c6c25ca02.md
+    title: 'MemSteer: Turning User Histories into Supervision for Agent Memory Optimization'
+    url: https://arxiv.org/abs/2610.39276v1
+models:
+  generation: gpt-6.1-sol
+  review: gpt-6-astra
+review_policy: advisory_review
+review:
+  checks:
+  - location: report.claims[0]
+    evidence_status: unsupported
+    citation_index: 0
+  - location: report.claims[0]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[0]
+    evidence_status: unsupported
+    citation_index: 2
+  - location: report.claims[0]
+    evidence_status: unsupported
+    citation_index: 3
+  - location: report.claims[0]
+    evidence_status: unsupported
+  - location: report.claims[1]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[1]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[1]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[1]
+    evidence_status: unsupported
+  - location: report.claims[2]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[2]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[2]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[2]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[2]
+    evidence_status: unsupported
+  - location: report.claims[3]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[3]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[3]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[3]
+    evidence_status: unsupported
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[4]
+    evidence_status: unsupported
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 5
+  - location: report.claims[5]
+    evidence_status: unsupported
+  - location: report.claims[6]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[6]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[6]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[6]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[6]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[6]
+    evidence_status: unsupported
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 5
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 6
+  - location: report.claims[7]
+    evidence_status: unsupported
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[8]
+    evidence_status: unsupported
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[9]
+    evidence_status: unsupported
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 5
+  - location: report.claims[10]
+    evidence_status: unsupported
+  - location: insights[0]
+    evidence_status: supported
+    citation_index: 0
+  - location: insights[0]
+    evidence_status: supported
+    citation_index: 1
+  - location: insights[0]
+    evidence_status: supported
+    citation_index: 2
+  - location: insights[0]
+    evidence_status: unsupported
+  - location: insights[1]
+    evidence_status: supported
+    citation_index: 0
+  - location: insights[1]
+    evidence_status: supported
+    citation_index: 1
+  - location: insights[1]
+    evidence_status: unsupported
+    citation_index: 2
+  - location: insights[1]
+    evidence_status: unsupported
+  - location: topics[0]
+    evidence_status: supported
+    citation_index: 0
+  - location: topics[1]
+    evidence_status: supported
+    citation_index: 0
+  - location: topics[1]
+    evidence_status: supported
+    citation_index: 1
+  report_quality: incomplete
+  quality_issues:
+  - 协作研究遗漏了影响核心结论的同案例对照。R3 §4.4报告：由同一工作智能体读到两条证据时，强制委派检出率为34.2%，对应单智能体为22.5%；证据分散时则为10.0%对18.9%。报告只给总体下降和汇报保留率，未呈现委派效果随证据分布反转的关键结果，也未说明这些分组来自观察到的行为而非随机分配。
+  - RegimeCouncil遗漏了区分动态仲裁与简单冷启动回退的关键对照。R4 §4.3表4显示，在54事实的Sync-Multi设置中，无仲裁器的局部顾问加冷启动回退准确率为66.3%，完整方案为94.2%；Sync-Switch中的有害暴露分别为91次与37—40次。缺少这项比较，读者难以理解为什么仅在局部未决时转交全局仍不够，以及仲裁器针对哪类变化发挥作用。
+  - RepeatMem强调部分匹配机制，却遗漏了直接验证该机制的关键对照和词法检索例外。R2表7中，不加IDF时，严格匹配改为Hamming部分匹配使nDCG@10从51.1%升至58.6%、完整覆盖率从28.1%升至35.4%；这是RepeatMem单独运行、跨三个基准平均的设置。表8还显示BEAM上单独BM25的nDCG@10为47.1%，高于单独RepeatMem的39.5%。这些结果有助于区分部分匹配的贡献、与宿主融合的收益及其适用边界。
+input_hashes:
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md: 5edf40d85cf7dd58d75d9aa502869992b47b5914ddf309b03830135c8ba38cf1
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.yaml: 0fd8a8e88279b47be0ba27e74b93f29fcbfe375a191dc83b77e5a9d70c1a5316
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.yaml.sha256: 5b72b8595f6dd74da660917f69b797c56a70a3928cdde44c1e11d63213d6f611
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md: 6a743da8f32d605e6107fa17164a482bc17000822129c4c7a50cee620dc0899a
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.yaml: 524fa3498c0407f32452dc9401b18bfac3388cd6f3c56f217db63254e46efcf3
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.yaml.sha256: cfd586828a1f99a9f28c9c9e8941dc52b1643f8e6220464f1fd1f249ebbdcc1e
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md: df46e40de6089e7a2b5cc39d5fe1dcf02a99812bdc65230c9b61926329716e3f
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.yaml: 7366e3362e60be7b3a28cae7f7380ca7b0d39e29a1106b1353b1e42e29179b25
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.yaml.sha256: bcc43bf62f9a1098515ba2f3c89b32f8a859904b4e6f1bb5511c3a332fde0230
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md: b3bbe9520914d7df6dbfffe20ea06a0e3912fc6b5a0deaf093c463e3d0795774
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.yaml: 18db643fe87923e534ba4963fbcd2e852f7b60d3d02b95168df326439d440561
+  collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.yaml.sha256: 28b7d31be25a89ca00cce86d862d4a9165329111b962eed7cbde5bbf40700b39
+  config/local/automation/agent_memory-replay-20261223-2056-51337659317/topics.yaml: a252b9013b241b2fcf83015269e4c28a9718c0575b62bd6f43b039f2da202c2b
+  reports/test/agent_memory/cycles/agent_memory-replay-20261223-2056-51337659317/configs/research.yaml: 9468061714c24dac766fee6cd1149a7e830e3e3531d45c753bd547b6d9f55ad3
+  reports/test/agent_memory/cycles/agent_memory-replay-20261223-2056-51337659317/configs/research.yaml.sha256: 539d888494811f91216c3a4feb95249350ef93fc0f8c534928ae8c99dbbae3a4
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000001.yaml: ee047f5f5a5c60123990c43d9d1edb171468cec21fad0eaef58686191f0fde60
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000001.yaml.sha256: 3db3cba01b57e7999288fd5b9600aa143ab40b36aae420b491af6f99f31a5398
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000002.yaml: e5b43a18f62e4880258011c2b9fc7d1ea7f1533d2d431c6289edc3939e022776
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000002.yaml.sha256: 3dde761023ab675f5eeb259ad1262a6c49ae1b41cf9a299073dd46340b8b42ff
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000003.yaml: 27e3d925c97e8da4f8526248acc83073b20fa2a4ac5ada1e7614a727ae5c5b57
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000003.yaml.sha256: 0d33aa8c3913982219879d70ea6b6386a7d40a987056ea0e9befa3dde03c1a0a
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000004.yaml: b02c58dea2aef349afa132dbd10bf673a1a5cc35eded13b07d1bd166d0a09aff
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000004.yaml.sha256: bf5f34de22b92030a37bd7e02e46430e9f271a8c96db18280dcd827b84e88656
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000005.yaml: 1e94c28990bc99ef8c381453b2fb044a77ebce45319322b938c77dfaf034d53d
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000005.yaml.sha256: 19d47677a854cc1f11b478ede1e35e22ab5fd03d39ac1ec7560b150c72fbf3fc
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000006.yaml: 8eb2b4fabc71057609081bedfcada2caf5b8615f04bab0da243e9d45a11625a0
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000006.yaml.sha256: 7889756aa803e2ec805f67689ca1837f16398632b01d78d48b80970b1ab0fb43
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000007.yaml: 24982634d6e6dc62e99f2a924fc841aadac54d60a092f8d98747546880bfe24f
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000007.yaml.sha256: fdbafb42eb7b14faa4df7ae2c74040820bbc1042e06a16e6d9c430156d246c5e
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000008.yaml: 0b054d8f9b80f8c84911cc12637b37bb73d8fe208c804c997a0cf2bd41815c80
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000008.yaml.sha256: 9295035e51c2a9ca23e12ee0c624622fb65392ac8c9f77a9cd9c9f89bbb38e6a
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000009.yaml: c62d5d770f2a708519329fa1ee54de3b37c2e9b62244b1077dcabe38166cc149
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000009.yaml.sha256: 5711abe95bf0b37de522e5c831d02f250e4e641c23a9f22f1bfd8d9e9bc7a6b4
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000010.yaml: 6b614fd7628ccdd1aeb7f719e8db43f24571a3faa4b4510741487fe14c6ea25e
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000010.yaml.sha256: 0282f07f418dd133b79e91f79afa4cdd97d37e1a32b8dbb3a8e72d641cfbd0d0
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000011.yaml: c928154560372f043209451766f0e581b322cdaa16e88e6b4ba8422fc1999ba1
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000011.yaml.sha256: beee5f84d1d482d243155c8796a31519bfc365f5369a635f97b0972c8213b035
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000012.yaml: 8fd5b438e1abb9d1a6d01cc0a7f8fdd8245c503958b014a56d30f937583700f3
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000012.yaml.sha256: 22d788e80629efb6f7dc849196cc5337d41f1a33e680b62c3f14920df62a3754
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000013.yaml: 832fc6350186dde9d7132263eb08e6a0314446f5f551e6313892a497be3339b7
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000013.yaml.sha256: 09588c417b866448be91958ad1cb632a58d2b34d2add8cae72322047099331d9
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000014.yaml: 82dc6368597a3053840a16b32393192a8c68804672b422e307fea3914fab78cb
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000014.yaml.sha256: 014d21ec195aa78d89d44e0fe1b46e0cea88d09bd8f84f7fff48607a918dc56d
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000015.yaml: a7069fc63a2409238ac504b01da3ef013e1e74c290b41c866287fc3bafe08241
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000015.yaml.sha256: 732806f3c248db8d6ee3c99ca7edbb6c0bd4e7dffd1412fdc59d705492367786
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000016.yaml: 95535bfe07962f98c754aeacdcf2d7b9455fdb892ed87c7d3cb42faa29778ba2
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000016.yaml.sha256: f3e9ca1b17aeea7144e5e63da29a0e70f36752520917e232fe3aa5c6bb97e0d6
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000017.yaml: 3d00579867582fa035c2ecdf82091ebf2092edc624a13a1b0c26dd98b41be91d
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000017.yaml.sha256: 45209dde04c54e36f9b762eb16ee4b2a20239d31078806a09ab9555161bc468b
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000018.yaml: 12fc69ed070b3f00df74647c383a8e99e6308cf984c6ea37b57759e4f13f39d4
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000018.yaml.sha256: c4dbcbe8639ba10b06ab76a309abdd5f53dfc25c1cb11a78b7eec0423bf5b5ac
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000019.yaml: 101060638e8431869385a8fd8bc8e84bd61ecb5cd40526ef4e5c1117a3fb1e8c
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000019.yaml.sha256: 236461197b71064a503353cbc2c67382ba22d919829e72bcec9aedd1cdb85e42
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000020.yaml: d5faebb55031d2e0235c41c821638e22d68f3b90666e1b855de2d5f2dafbca68
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000020.yaml.sha256: 4313c225a962d3265bf81b801ffc272e82d64c835fd4d68cbe0bbc61fa513cf2
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000021.yaml: de036d693a26690fcabbbcb9fc89e6d507cc1d717369ae3435d830f14d533814
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000021.yaml.sha256: 5883fbcbcb148de19c4f392e667c186703a1f5b3b7a0bdd71a1b9438333bbd1c
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000022.yaml: cf79facb020efb0649f138a36a3947e8561d26379ab0d75cef514222fbc90132
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/events/000022.yaml.sha256: 23553c4b07f6265ff6074358a569a074a81d056edcfc0b962c9c9e806e0661a6
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/candidate.yaml
+  : f46df15914647c2fa3826a5952d81d1548ffdd4e7081a1fdd382b005feafe660
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/candidate.yaml.sha256
+  : 687835386460f535b8d5af0544eee0d5cd705a0a47400f19eb0c0bc889d37d1c
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/checkpoints/research-0.yaml
+  : 275e9c496d9e72252978c54d783a1854ec2988c29e5a8e187a95c89b23fb53c0
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/checkpoints/research-0.yaml.sha256
+  : 08b647180d32782d65b70fed8f08adf2bb46e9d33b07bab041e5e53e83d50d30
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/checkpoints/review-0.yaml
+  : 4c4f6dee99d57400ccee12f51b22b725ef505f8212175beaaf1ddcdf943d7383
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/checkpoints/review-0.yaml.sha256
+  : 8fd5061ce5f1388225c7fe2f80e00e0ec9c5680e15c9451cefae181c1dbc1921
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/report.md
+  : 324c00274bd8fe7d047ca9a25275e22fda3445bc6f302340863ac52dee14d579
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/result.yaml
+  : 9f7a9619e770f53d926691348334840f4c2faa89f79edd2d977b1ad45ed6f126
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/result.yaml.sha256
+  : 6036ab36387f2595969c6e1e8c5453e4c97625696893502545641c38925b4045
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/summary.yaml
+  : 892d32306304b981f38b64feeda1ab733d3aa1862122d0478281c92b3780342c
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/summary.yaml.sha256
+  : 5a8ce2ae14f9ac730d6d9186cbd1607223484bdb99c024f0e917d528fdd8ee82
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/candidate.yaml
+  : b389e813795dfc3cd7aee735999728a1b4513b3c7e3b6680591fff2bb252c16e
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/candidate.yaml.sha256
+  : 2f98eda3ddf2dcf700be281b83d98ab3b23f244b1702ed100cc5002ea19b324f
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/checkpoints/research-0.yaml
+  : b1521eab013a21b5f2f86aa9741c01063d8785c8383c3a9654af5f87b4c2b47c
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/checkpoints/research-0.yaml.sha256
+  : 907fab4bd87cb400b653f390db0346e9d3d3b4dfb6b560ed9679ecfafa92ad85
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/checkpoints/review-0.yaml
+  : c082c2f8de7665ccb5f556f93f1ea314ae9cf198ab39aa68396749b201244934
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/checkpoints/review-0.yaml.sha256
+  : f8f6b59046763ada24d07e3e1cb20b544036031f89173533613aac71b44cc3bd
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/report.md
+  : e6f228c456f4708d8d9ccddbb063dcfe0ac7ae5507f37d2722b18a7f391dde57
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/result.yaml
+  : 7670df25692edabaffa2a25f29cb28d79135457ef39d1b220839d09b2b0468fb
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/result.yaml.sha256
+  : 97c90c027e32d7c01e71f69de3295e3335d8b5c8e1d9fe7adb9bae95a372e56d
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/summary.yaml
+  : 3499633a9566d3b5e6a12934182d5185e70879d352190212d7db1134a5c62568
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/summary.yaml.sha256
+  : 03e5de3826b71bf4ba6eb7ac4d93b1afc5af4ec9879bc7e0b1fb9900096aa8fa
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/candidate.yaml
+  : b1efd23f7b6dece58cedef7fd32c5938d802131e1eff7c9a7ea94c909f891faa
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/candidate.yaml.sha256
+  : 5db5cd61ec4b083cb2e8bb263f8dd7ba0554a13275eb5442b82d0348a6813d06
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/checkpoints/research-0.yaml
+  : 8055fcc74f47c8ca8a5c622c6276b3e1ccfb102bbd623ce3563702f6cee5a765
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/checkpoints/research-0.yaml.sha256
+  : 7550e4a4f4802db61bce6c4df8ea5dbe96c81d0656849eee4da05824edffe0b4
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/checkpoints/review-0.yaml
+  : 29d83cd652e44e5aa35034c66f5237c575f9a92072b0b79b2e839bcd5103da2c
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/checkpoints/review-0.yaml.sha256
+  : 018a6ec592b4417b1547b5477e42eba805a0f13426262f0a0e221b99d70f91d2
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/report.md
+  : 26e97680219607058ed1679d08f873d9dd0d06732f5bd11ea5b74a516892a47b
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/result.yaml
+  : 0772b6ae4a71c48d09a918c6af4a5a797b1e8e1ead54b4ce849956925ee0a01a
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/result.yaml.sha256
+  : feb301fcc077923c6123147d9b6fefead72a3496fa5b7314bf9fa6cd101c7afa
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/summary.yaml
+  : 6ecf5cf4305e60f04486eb64d64315bbe5aea7ed59ca26703558e02a903f7be8
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/summary.yaml.sha256
+  : 8dc2eaddec389fa88f5309e406c63af50911e8cbfa4e1e7e1be390f9a3456ebc
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/candidate.yaml
+  : 91a82ab5da2bb10c641a4efa6ee4c3cd2b32ac3c3963d471644c6c5d62cd0939
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/candidate.yaml.sha256
+  : 0a15212729eb1f01c74e15862a61b49a993b68577abbcfda9eb4ea076f31be41
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/checkpoints/research-0.yaml
+  : cb55aeebe1466b7671c700f4a65f818cd025075bf2ec57d09163f9419c7c8348
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/checkpoints/research-0.yaml.sha256
+  : 74ebe72a294b68d3bfea39c821bda19ced7c9347f1037eeea94e1410d5aa69ae
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/checkpoints/review-0.yaml
+  : b19a2b8a3fededacb30dc7ac4ec9fce5fae70a0906385d561b39dde7fd47f531
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/checkpoints/review-0.yaml.sha256
+  : 963deb96c2dc6d6c1468f546fc11252b3743426122aa3d2272921c6227c7dbb0
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/report.md
+  : 623d27549a0b2b01639f8130c7c2d54b01bdb1185df697d4d5277f6799040cdc
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/result.yaml
+  : d4a9c77e0226ffc9c64b8e91305c414d555b60f1d5a66de97cbfb8e9e0f6b4ec
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/result.yaml.sha256
+  : c071e34648ecca09e321d392983a712065eb55e9528f6c61486efaddd5b8e41e
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/summary.yaml
+  : 3b74bc6ed250fcaf8309032a1d4d5fc0c84d55a2c75cc5f00d65c509824d5355
+  ? reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/summary.yaml.sha256
+  : 5cdf84e9aef123357933485e138ef413ea5b869ecdd519cc6746f18ba718eacc
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/manifest.yaml: 66a646b7716e6b0b2d81409b6f7d8feab0e55033e47298029835371aba3f5110
+  reports/test/agent_memory/research-batches/agent_memory-replay-20261223-2056-51337659317/manifest.yaml.sha256: 8147873b56327ed9321812958511f69c16938ec700a27f56bcd6016da0fe2538
+  ? summary/agent_memory/2026-12-23_作者提出-RepeatMem~agent_memory-replay-20261223-2056-51337659317/作者提出-GuardAgent~arxiv-bf5a891ad3c9.md
+  : 7bf684152ad04b0391c047e9d67b5b9b1cce8ef776eb41d5d1c8cde4c6966f0a
+  ? summary/agent_memory/2026-12-23_作者提出-RepeatMem~agent_memory-replay-20261223-2056-51337659317/作者提出-RepeatMem~arxiv-b3c029bf0fd6.md
+  : b569e4cb65f5b23aa6d79bc80730b4ce2c7266bde069b390e1b3ffcb34ca180a
+  ? summary/agent_memory/2026-12-23_作者提出-RepeatMem~agent_memory-replay-20261223-2056-51337659317/作者研究的是多智能体协作中的证据为何会读到了~arxiv-8ebf6eb64b07.md
+  : 65a1b8733b6f4cc3992897a959c2464078b03f5c0abb84010343d9752178cccf
+  ? summary/agent_memory/2026-12-23_作者提出-RepeatMem~agent_memory-replay-20261223-2056-51337659317/作者研究的是长期记忆尚未刷新时~arxiv-9a878fae4ab1.md
+  : 3fa1a50738236b14effdf6295b5beb292902084333417fb657ee0e9ff15218fc
+sdk_output_hashes:
+  articles/test/agent_memory/agent_memory-replay-20261223-2056-51337659317/topic-1.md: 09ab661a9cae806df875e9166550a7b13d6b83e58a1af4b05d1ef34201d6e0af
+  articles/test/agent_memory/agent_memory-replay-20261223-2056-51337659317/topic-2.md: e8a5298bcd5168dff7c2060b7077067870c657c1eeeacf758da200e0e2599457
+  insights/test/agent_memory/agent_memory-replay-20261223-2056-51337659317/report.md: 4c50fcb97ec5a68ab6294a4d4ed29b75251cef732f5f1b3cc4e0a50ad6eba9dd
+  reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/candidate.yaml: dd62de2dec1d48d04d97a81ed8a7d94def6411e900f16353abb2ff3277765d06
+  reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/review.yaml: 404771a4573bcd56305d08e54e5429191e1d690292951db1f0b128a8d32428c4
+configuration_snapshots:
+  config/local/automation/agent_memory-replay-20261223-2056-51337659317/topics.yaml: "schema_version:\
+    \ 1\ntopics:\n  agent_memory:\n    name: Agent Memory\n    enabled: true\n   \
+    \ description: 研究 AI Agent 如何形成、检索、更新和使用记忆，解释具体机制、实验结果、工程取舍与适用边界。\n    scope:\n\
+    \    - 长期与短期记忆、情景与语义记忆、跨会话状态及个性化。\n    - 记忆写入、压缩、检索、更新、遗忘与冲突处理，以及这些机制与上下文管理和 RAG\
+    \ 的区别与联系。\n    - 基于原文分析方法、实现、实验设置、评测指标、基线和失败案例，区分作者结论与我们的推断。\n    - 优先原始论文和有实质技术细节的博客；排除无技术内容的产品宣传及仅凭摘要的全文研究。\n\
+    \    keywords:\n    - agent memory\n    - long-term agent memory\n    - episodic\
+    \ agent memory\n    - memory-augmented agent\n    - conversational agent memory\n\
+    \    - 智能体记忆\n    - 大模型长期记忆\n"
+sdk_accepted_path: reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/accepted.yaml
+sdk_proof_paths:
+- reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/accepted.yaml
+- reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/accepted.yaml.sha256
+- reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/candidate.yaml
+- reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/review.yaml
+path_scheme: dated-descriptive-v2
+saved_on: '2026-12-23'
+files:
+  insights/agent_memory/2026-12-23_记忆系统可能需要按判断所需的证据组交接~agent_memory-replay-20261223-2056-51337659317/记忆找得更多-为什么仍可能答得更差.md: '---
+
+    schema_version: 2
+
+    topic: agent_memory
+
+    topics:
+
+    - agent_memory
+
+    cycle_id: agent_memory-replay-20261223-2056-51337659317
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-12-23''
+
+    kind: insight_report
+
+    title: 记忆找得更多，为什么仍可能答得更差
+
+    outcome: ready
+
+    ---
+
+
+    # 记忆找得更多，为什么仍可能答得更差
+
+
+    ## 先看主要结论
+
+
+    这批四篇论文研究智能体如何把过去的信息转化为当前可用的证据，但分别处理不同障碍：RepeatMem补回查询范围内漏掉的会话；多智能体记忆不一致研究追踪证据在汇报中的丢失；RegimeCouncil决定过期事实是否应继续进入回答；GuardAgent把检测错误转成可复用规则。共同发现是，保存、检索、传递和使用记忆必须分别检查。检索改善不必然带来任务改善，使用更多记忆也可能增加错误；目前证据来自不同的受控任务，不能合成一张通用性能排行榜。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    > 证据提示：第1条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    > 证据提示：第3条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    > 证据提示：第4条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    ## 这些研究要解决什么问题
+
+
+    首先要区分三种看似相近的失败。范围完整查询要求找齐指定范围内的证据，例如汇总实验数量，遗漏一次记录就可能改变答案；已取回的内容却未必透露还有遗漏。协作文档审查还多一道交接：不同工作智能体各自读到了数字，负责人却可能只收到其中一条。事实过期则是另一问题：负反馈能说明旧记忆造成损失，却不提供新值，也不说明其他事实是否一起变化。因此，继续搜索、改进汇报和暂停使用旧事实，解决的是不同环节。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 方法怎样运作
+
+
+    RepeatMem通过提前建立访问路径减少漏检，而不改写宿主记忆。新会话到达时，模型提取项目、实体、动作等关键词，检查它们确实出现在会话中，再建立关键词对应会话的清单。提问时，模型查看全部索引词，把范围编译成包含且、或、非的受限表达式；解析器拒绝非法语法，并允许一次修复。系统保留部分匹配，按违反范围条件的数量排序，再用稀有词权重打破平局，最后与原检索排名融合。保留部分匹配很关键，因为所需证据可能散在多段会话中，不能要求每段独自满足全部条件。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    与补回会话不同，多智能体记忆不一致论文先提供诊断工具。作者在文档中保留数值A，并把指定位置改成B，制造可追踪冲突；分析器沿来源读取、工作汇报、负责人证据和最终报告四站检查两条陈述是否都出现。完整证据对召回率只衡量是否齐全，另用模型裁判判断报告是否明确指出冲突并正确比较数字。实验比较单智能体、自主委派和强制委派；强制委派同时划分文档并禁止负责人读取原文，因此不是仅增加助手的单变量实验。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    另外两篇都用反馈，但更新对象不同。GuardAgent在良性与恶意文本配对检测出错后，批量比较误报、漏报及原推理，修订文字规则；长期记忆保存历史案例，推理时检索相似的样本—标签对，并按当前规则重新解释，避免直接沿用旧推理。RegimeCouncil则不改事实，只决定是否注入：比较同题有记忆与无记忆的效用差，局部顾问追踪当前事实最近反馈，全局顾问汇总近期反馈，仲裁器仅在全局近期收益严格更高时覆盖局部建议。前者学习判别规则，后者管理事实尚未刷新时的使用风险。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 结果说明了什么
+
+
+    RepeatMem的主要检索实验覆盖LongMemEval-S的500题、BEAM排除无标准证据题后的355题，以及MemBench聚合切片的1000题，接入Mem0、A-Mem和LightMem。作者报告九组组合的前十项召回率及排序指标nDCG平均提高16.0和14.2个百分点；全部标准证据进入前十项的完整覆盖率仅八组改善。Mem0在LongMemEval上的完整覆盖率从17.8%升至80.0%，在MemBench上却仍为0%。下游用前五条会话回答，再由模型比较答案，平均胜率54.8%；这说明收益能部分传到回答端，但不是人工核验准确率，更不是完整性保证。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    协作研究揭示了更直接的指标脱节。作者在11项Harvey LAB尽职调查任务中植入73组数值冲突，三种模型各运行两遍，共198次执行，并采用近似等额生成支出。强制委派的来源证据对召回率为68.7%，高于单智能体的50.2%，冲突检出率却从16.2%降至13.2%；自主委派达到24.2%。强制委派已读齐的301对证据中，仅106对继续出现在工作汇报，保留率35.2%。这把主要可见损失定位在汇报环节，但分工、访问权限和模型运行框架同时变化，仍不能把下降全部归因于证据分散。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    GuardAgent的优势成立于有标签适配后的推荐文本检测。作者在Amazon乐器商品和Yelp商家数据上，仅保留可实施语义保持扰动且攻击成功的样本，按7∶3划分训练与测试。反思和最终检测采用GPT-5，适配动作采用GPT-3.5-turbo，批量与检索数量均为3。Amazon上，GuardAgent的召回率、误报率、F1分别为0.88、0.03、0.92，检索示例基线为0.79、0.05、0.86；Yelp上的F1为0.81，对照0.77。作者指出词级改写更难检测。因此，这些结果支持规则与案例互补，不能直接推成自然流量中的误报表现或无标签自学习能力。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    RegimeCouncil的收益依赖变化日程与反馈时机。作者用GPT-4o和Qwen3-30B-A3B缓存相同生成结果，在移除明确时间线索的LongMemEval更新流上比较路由策略。主要16事实、352次交互设置中，相对较强固定顾问，顾问分歧子集准确率提高5.2—7.3个百分点，全流仅提高2.0—2.3个百分点，部分全流置信区间包含零。延迟实验还反驳了无条件稳健的解读：16事实池延迟96步时，保守版分歧收益为负24.4个百分点；把局部未决情况交给全局顾问的RC-TD为正6.2个百分点。避免使用坏记忆与保留好记忆的覆盖率，存在实际取舍。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 放在一起如何理解
+
+
+    工程上更合理的组合是分别维护证据访问、交接保留和使用决策，而不是用一个检索分数包办。历史研究也提供了相邻证据：DebateGraph比较把冲突集合交给辩论者与提前只留赢家，说明下游可能需要看到分歧；但这不是本批协作任务的修复实验证据。成本同样要分层：RepeatMem在开源模型计时中每题1.2秒，相对全扫13.1秒更快，却慢于原生级联检索的0.02—0.12秒；RegimeCouncil的2.29微秒仅是本地路由耗时，后台配对评估仍可能产生生成成本。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    > 证据提示：第1条引文未在本批已采集原文中逐字找到，请核对出处或文字提取结果。
+
+
+    ## 哪些边界不能忽略
+
+
+    这些论文尚未组成完整的记忆生命周期方案。RepeatMem不能直接表达顺序、数值比较或关系约束，关键词关联还可能放大隐私风险；协作研究只测人工植入的数值冲突，并累计记录证据出现，不能保证两条陈述曾同时可用；GuardAgent仍需验证较弱监督、解释忠实性和部署扩展；RegimeCouncil主要对单项事实作使用决策，多条记忆的贡献归因仍是后续工作。本报告依据采集原文分析，未复现实验；本批抽取正文明确移除了附录，因此不能把正文中的理论陈述当作已独立核验的完整证明。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    > 证据提示：第6条引文未在本批已采集原文中逐字找到，请核对出处或文字提取结果。
+
+
+    ## 研究洞察：记忆系统可能需要按判断所需的证据组交接
+
+
+    RepeatMem保留部分匹配，是因为答案证据可能分散在多段会话；协作研究则发现，集体找齐的冲突对经常在汇报时残缺。据此推测，检索和交接若始终以孤立片段为单位，会反复破坏计数、更新判断和冲突比较所需的组合关系。
+
+
+    系统可以尝试把同一问题所需的候选证据组成带来源的交接单元，并标明尚缺哪些部分。其价值应通过固定证据内容、只改变汇报组织方式来验证；另一种解释是负责人缺乏比较能力，即使证据成组到达也未必改善结果，而且真实任务通常没有预先已知的完整证据清单。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 研究洞察：可复用的记忆内容与可复用的使用许可应分开更新
+
+
+    GuardAgent保留历史样本与标签，却不直接复用可能过时的推理；RegimeCouncil保留事实记录，同时动态决定是否注入。两者共同提示：一条记录仍值得保存，不等于它当前值得被模型采纳。据此推测，事实内容、历史解释和使用状态采用不同更新节奏，可能比统一覆盖或统一遗忘更稳妥。
+
+
+    这种分离有望让系统暂停危险使用，同时保留审计和恢复依据。但它依赖可靠反馈，也可能增加状态复杂度；应比较统一更新与分离更新在反馈稀疏、反复变化及多条记忆共同影响结果时的错误率和维护成本，不能由两篇不同任务的结果直接认定组合方案有效。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    > 证据提示：第3条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    ## 原文依据
+
+
+    <details>
+
+    <summary>展开查看引文及核验状态</summary>
+
+
+    - **导读第1段第1条（待核实）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：We
+    introduce RepeatMem, an attachable retrieval module that materializes reusable,
+    query-independent key-to-session access paths as sessions arrive.
+
+    - **导读第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Pooled
+    across three models with comparable generation spending, requiring delegation
+    increases retrieval of both conflicting claims from 50.2% to 68.7% relative to
+    single-agent execution, yet conflict detection falls from 16.2% to 13.2%.
+
+    - **导读第1段第3条（待核实）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：propose
+    RegimeCouncil, a lightweight router that arbitrates between a fact-local advisor
+    and a store-wide advisor without retraining the LLM.
+
+    - **导读第1段第4条（待核实）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：GuardAgent
+    continually learns and self-evolves to adapt to unseen threat patterns while generating
+    explainable reasoning traces and outcomes.
+
+    - **问题与背景第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：However,
+    iteration does not resolve C2: if omitted evidence leaves no trace in the retrieved
+    documents, the system cannot know that another search is necessary.
+
+    - **问题与背景第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：As
+    Figure 1 illustrates, a worker can accurately summarize its assigned documents
+    yet omit a claim needed to detect a conflict with another worker’s findings.
+
+    - **问题与背景第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：a
+    delayed complaint, thumbs-down, or failed task reveals that acting on a stored
+    record hurt, without yet providing the replacement value.
+
+    - **方法与机制第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：RepeatMem
+    attaches to an existing AML without modifying M\_\{t\}
+
+    - **方法与机制第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：\\mathrm\{LLMCompile\}\(q,\\mathcal\{I\}\_\{t\}\)
+    generates \\pi\_\{q\} by examining all keys in \\mathcal\{I\}\_\{t\} .
+
+    - **方法与机制第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：Expressions
+    outside this restricted language are rejected, and the LLM is prompted once to
+    repair invalid expressions.
+
+    - **方法与机制第1段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：Second,
+    Logic Ranking ranks these candidates by their logical distance to the nearest
+    satisfying condition, retaining partial matches since the evidence required by
+    a query may be distributed across multiple sessions.
+
+    - **方法与机制第2段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Source
+    Reads captures endpoints visible in source-tool outputs; Worker Reports captures
+    outgoing worker messages and completion reports, including peer-directed messages.
+    Lead Evidence combines incoming evidence with the lead’s permitted source reads.
+    Final Report contains endpoints in the selected, graded deliverable.
+
+    - **方法与机制第2段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Judge
+    Pass requires both criteria, including an explicit flag for the specified conflict;
+    its rate measures conflict detection.
+
+    - **方法与机制第2段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：In
+    our document tasks, this policy combines mandatory delegation, partitioned source
+    assignments, and restricted lead access.
+
+    - **方法与机制第3段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：Patterns
+    that consistently appear in omitted adversarial content are strengthened, while
+    patterns frequently observed in benign content are suppressed or qualified.
+
+    - **方法与机制第3段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：Since
+    some components \(e.g., reasoning traces\) are inherently time-dependent and reflect
+    past decision contexts that may no longer be consistent with the current policies,
+    they are not directly suitable for retrieval at inference time. Therefore, we
+    rely on example–label pairs as stable retrieval units to provide concrete evidence
+    to complement the abstract policies.
+
+    - **方法与机制第3段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：the
+    governor applies an asymmetric rule that keeps the safer Local default unless
+    Global demonstrates strictly positive recent net gain
+
+    - **结果与比较第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：For
+    LongMemEval Wu et al. \(2025\), we use all 500 questions from the cleaned LongMemEval-S
+    split, treating each original session as a retrieval document; each query has
+    one to six oracle documents.
+
+    - **结果与比较第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：45
+    queries without predefined oracle sessions are excluded from retrieval evaluation.
+
+    - **结果与比较第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：covering
+    the roles and events branches \(yielding 1,000 questions\).
+
+    - **结果与比较第1段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：Recall@10
+    and nDCG@10 increase in all nine benchmark–baseline combinations, with average
+    gains of 16.0 and 14.2 percentage points, respectively.
+
+    - **结果与比较第1段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：31.6
+    27.4 17.8 15.4 13.8 6.8 8.3 11.0 0.0 + RepeatMem \(ours\) 90.3 71.6 80.0 45.6
+    32.3 28.7 31.6 34.1 0.0
+
+    - **结果与比较第1段第6条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：Across
+    all evaluated settings, RepeatMem consistently outperforms the native baselines,
+    achieving win rate greater than 50% with an average of 54.8%.
+
+    - **结果与比较第2段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：We
+    construct 73 controlled numerical conflicts across 11 Harvey LAB document-review
+    tasks
+
+    - **结果与比较第2段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Each
+    model runs each policy twice on all 11 tasks, yielding 198 task executions and
+    1,314 conflict observations.
+
+    - **结果与比较第2段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Pooled
+    across models and runs, Required increases Source Reads Pair Recall to 68.7%,
+    compared with 50.2% under None, but Judge Pass falls from 16.2% to 13.2% \(Figure
+    3b\). Optional reaches 62.8% Source Pair Recall and 24.2% detection.
+
+    - **结果与比较第2段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Of
+    the 301 pairs present at Source Reads, 106 also appear in Worker Reports \(35.2%\).
+
+    - **结果与比较第2段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Required
+    combines mandatory delegation, partitioned source assignments, and restricted
+    lead access, while model families use different SDKs.
+
+    - **结果与比较第3段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：we
+    focus on benign–malicious pairs where semantics-preserving perturbations are feasible
+    and attacks are successful, ensuring effective learning and evaluation.
+
+    - **结果与比较第3段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：We
+    use a 7:3 train–test split while maintaining balanced sample sizes across all
+    attack categories
+
+    - **结果与比较第3段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：both
+    the number of retrieved memories and the batch size are set to 3.
+
+    - **结果与比较第3段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：Retrieval-based
+    ICL 0.87∗ 0.79∗ 0.05 0.21∗ 0.94 0.86∗
+
+    - **结果与比较第3段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：GuardAgent
+    0.93 0.88 0.03 0.12 0.97 0.92
+
+    - **结果与比较第3段第6条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：GuardAgent
+    0.84 0.68 0.01∗ 0.32 0.99∗ 0.81
+
+    - **结果与比较第3段第7条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：In
+    contrast, performance on word-level attacks is relatively lower
+
+    - **结果与比较第4段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：We
+    test GPT-4o and Qwen3-30B-A3B \(Qwen, about 3B active parameters\), caching completions
+    per item once so all policies observe identical generations.
+
+    - **结果与比较第4段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：we
+    remove explicit temporal cues with a deterministic lexical filter and govern validity
+    changes through a hidden schedule.
+
+    - **结果与比较第4段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：by
+    +5.2 to +7.3 disagreement-slice points \(+2.0 to +2.3 full-stream\)
+
+    - **结果与比较第4段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：+2.3
+    \[–0.3, 4.0\]
+
+    - **结果与比较第4段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：16-key
+    pool \(refresh 96\) RC +5.8 +3.6 –1.2 –4.9 –11.1 –24.4 RC-TD +8.3 +7.7 +6.9 +5.9
+    +10.4 +6.2
+
+    - **综合判断第1段第1条（待核实）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-0921-51217571558/items/arxiv-53d1888f4bc0/original.md)：Surface
+    returns the whole ranked set with provenance attached and leaves adjudication
+    to the agents.
+
+    - **综合判断第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：Cascading
+    methods are fastest at 0.02 – 0.12 seconds per query
+
+    - **综合判断第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：RepeatMem
+    reduces this cost to 1.2 seconds per query, providing a 10.9 \\times speedup over
+    full-scan.
+
+    - **综合判断第1段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：an
+    off-the-critical-path background response without memory is evaluated against
+    that same feedback signal
+
+    - **综合判断第1段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：2.29
+    µs of CPU time per decision.
+
+    - **适用边界第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：does
+    not directly express richer predicates such as ordering, numerical comparison,
+    or relational constraints.
+
+    - **适用边界第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：it
+    may make sensitive information easier to identify or infer by linking otherwise
+    fragmented memory contents.
+
+    - **适用边界第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：The
+    profiler measures cumulative evidence presence; tracing when both claims become
+    jointly available would extend this analysis.
+
+    - **适用边界第1段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：Future
+    work will further improve explanation faithfulness, robustness under weaker supervision,
+    and deployment scalability.
+
+    - **适用边界第1段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：multi-step
+    tool trajectories requiring credit assignment across multiple retrieved memories
+    from a terminal task outcome
+
+    - **适用边界第1段第6条（待核实）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：已从模型输入中移除可识别的参考文献、致谢和附录。
+
+    - **洞察：记忆系统可能需要按判断所需的证据组交接第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：retaining
+    partial matches since the evidence required by a query may be distributed across
+    multiple sessions.
+
+    - **洞察：记忆系统可能需要按判断所需的证据组交接第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Of
+    the 301 pairs present at Source Reads, 106 also appear in Worker Reports \(35.2%\).
+
+    - **洞察：记忆系统可能需要按判断所需的证据组交接第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Supplying
+    identical evidence while varying which agents receive it would help separate the
+    effect of distribution from retrieval difficulty.
+
+    - **洞察：可复用的记忆内容与可复用的使用许可应分开更新第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)：Therefore,
+    we rely on example–label pairs as stable retrieval units to provide concrete evidence
+    to complement the abstract policies.
+
+    - **洞察：可复用的记忆内容与可复用的使用许可应分开更新第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：the
+    agent must decide whether to inject that record under hidden validity.
+
+    - **洞察：可复用的记忆内容与可复用的使用许可应分开更新第3条（待核实）** · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：trading
+    a marginal increase in exposure for higher cold-start coverage under long delays
+
+
+    </details>
+
+
+    ## 参考资料
+
+
+    - [GuardAgent: A Memory-Augmented Agentic Framework for Adaptive Detection of
+    Adversarial Promotions in LLM-Based Recommendation](https://arxiv.org/abs/2611.22274v1)
+    · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-bf5a891ad3c9/original.md)
+
+    - [RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon
+    Agent Memory](https://arxiv.org/abs/2612.34253v1) · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)
+
+    - [Multi-Agent Memory Inconsistency: Where Factual Conflicts Disappear in LLM
+    Agents](https://arxiv.org/abs/2611.22245v3) · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)
+
+    - [RegimeCouncil: Paired-Evidence Routing For Memory Conflict Governance In LLM
+    Agents](https://arxiv.org/abs/2611.22113v4) · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)
+
+    - [Surfacing Disagreement Beats Resolving It: A Gated Ablation Study of Provenance-Weighted
+    Memory for Multi-Agent Debate](https://arxiv.org/abs/2611.22461v1) · [已采集原文](../../../collection/agent_memory/agent_memory-replay-20261223-0921-51217571558/items/arxiv-53d1888f4bc0/original.md)
+
+
+    ## 内容完整性提示
+
+
+    - 协作研究遗漏了影响核心结论的同案例对照。R3 §4.4报告：由同一工作智能体读到两条证据时，强制委派检出率为34.2%，对应单智能体为22.5%；证据分散时则为10.0%对18.9%。报告只给总体下降和汇报保留率，未呈现委派效果随证据分布反转的关键结果，也未说明这些分组来自观察到的行为而非随机分配。
+
+    - RegimeCouncil遗漏了区分动态仲裁与简单冷启动回退的关键对照。R4 §4.3表4显示，在54事实的Sync-Multi设置中，无仲裁器的局部顾问加冷启动回退准确率为66.3%，完整方案为94.2%；Sync-Switch中的有害暴露分别为91次与37—40次。缺少这项比较，读者难以理解为什么仅在局部未决时转交全局仍不够，以及仲裁器针对哪类变化发挥作用。
+
+    - RepeatMem强调部分匹配机制，却遗漏了直接验证该机制的关键对照和词法检索例外。R2表7中，不加IDF时，严格匹配改为Hamming部分匹配使nDCG@10从51.1%升至58.6%、完整覆盖率从28.1%升至35.4%；这是RepeatMem单独运行、跨三个基准平均的设置。表8还显示BEAM上单独BM25的nDCG@10为47.1%，高于单独RepeatMem的39.5%。这些结果有助于区分部分匹配的贡献、与宿主融合的收益及其适用边界。
+
+    '
+  articles/agent_memory/agent_memory-replay-20261223-2056-51337659317-topic-1.md: '---
+
+    schema_version: 2
+
+    topic: agent_memory
+
+    topics:
+
+    - agent_memory
+
+    cycle_id: agent_memory-replay-20261223-2056-51337659317
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-12-23''
+
+    kind: topic_proposal
+
+    id: formal-topic-agent_memory-agent_memory-replay-20261223-2056-51337659317-1
+
+    title: 待确认选题 1
+
+    status: proposed
+
+    evidence_ids:
+
+    - R3
+
+    approval_required: true
+
+    writing_started: false
+
+    publish_authorized: false
+
+    ---
+
+
+    # 待确认选题 1
+
+
+    待确认：固定来源证据与上下文预算，比较逐篇摘要、成对证据汇报和允许负责人回查原文，检验交接协议能否减少冲突丢失。
+
+
+    目标读者：读者待确认
+
+
+    ## 原文依据
+
+
+    - **选题第1条（逐字匹配且审阅支持）** · [已采集原文](../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)：Reporting
+    interventions could then test whether preserving paired claims improves detection.
+
+
+    ## 参考资料
+
+
+    - [Multi-Agent Memory Inconsistency: Where Factual Conflicts Disappear in LLM
+    Agents](https://arxiv.org/abs/2611.22245v3) · [已采集原文](../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-8ebf6eb64b07/original.md)
+
+    '
+  articles/agent_memory/agent_memory-replay-20261223-2056-51337659317-topic-2.md: '---
+
+    schema_version: 2
+
+    topic: agent_memory
+
+    topics:
+
+    - agent_memory
+
+    cycle_id: agent_memory-replay-20261223-2056-51337659317
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-12-23''
+
+    kind: topic_proposal
+
+    id: formal-topic-agent_memory-agent_memory-replay-20261223-2056-51337659317-2
+
+    title: 待确认选题 2
+
+    status: proposed
+
+    evidence_ids:
+
+    - R2
+
+    - R4
+
+    approval_required: true
+
+    writing_started: false
+
+    publish_authorized: false
+
+    ---
+
+
+    # 待确认选题 2
+
+
+    待确认：把范围完整检索与过期记忆使用闸门接在同一任务中，检查找回更多历史是否同时增加陈旧事实暴露，以及延迟反馈能否抵消这一风险。
+
+
+    目标读者：读者待确认
+
+
+    ## 原文依据
+
+
+    - **选题第1条（逐字匹配且审阅支持）** · [已采集原文](../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)：Because
+    fusion operates over the union of both rankings, it promotes in-scope sessions
+    and introduces sessions absent from the native result
+
+    - **选题第2条（逐字匹配且审阅支持）** · [已采集原文](../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)：Facts
+    often become stale without explicit deletion, so conflicts appear before the store
+    is refreshed.
+
+
+    ## 参考资料
+
+
+    - [RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon
+    Agent Memory](https://arxiv.org/abs/2612.34253v1) · [已采集原文](../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-b3c029bf0fd6/original.md)
+
+    - [RegimeCouncil: Paired-Evidence Routing For Memory Conflict Governance In LLM
+    Agents](https://arxiv.org/abs/2611.22113v4) · [已采集原文](../../collection/agent_memory/agent_memory-replay-20261223-2056-51337659317/items/arxiv-9a878fae4ab1/original.md)
+
+    '
+output_hashes:
+  insights/agent_memory/2026-12-23_记忆系统可能需要按判断所需的证据组交接~agent_memory-replay-20261223-2056-51337659317/记忆找得更多-为什么仍可能答得更差.md: d507a09664b66f78dbb346a3a75371b209a25b3c64ea6b189e5b0834609559f0
+  articles/agent_memory/agent_memory-replay-20261223-2056-51337659317-topic-1.md: ba9221967c7e635731bf43535aeb96a8d122b878401ced3815a65dca01f8dbd3
+  articles/agent_memory/agent_memory-replay-20261223-2056-51337659317-topic-2.md: 2d60b4fe3c8fed737da4c69151d536792943008eeddb1f7ca1b8495636908b6c
+proof_hashes:
+  reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/accepted.yaml: 526b56edcd99548f64739fd755c5120860fe98262e462837de74178f8050556f
+  reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/accepted.yaml.sha256: 207c2afaf693e4bfba39bcc234ed83f0e4972c62885833122909fc3ab548862b
+  reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/candidate.yaml: dd62de2dec1d48d04d97a81ed8a7d94def6411e900f16353abb2ff3277765d06
+  reports/test/agent_memory/codex-insight/agent_memory-replay-20261223-2056-51337659317/review.yaml: 404771a4573bcd56305d08e54e5429191e1d690292951db1f0b128a8d32428c4
