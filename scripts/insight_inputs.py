@@ -18,7 +18,7 @@ import offline as store
 import batch
 import batch_inputs as research_inputs
 from fulltext import paper_body_sections
-from note_paths import component_identity, summary_ids
+from note_paths import component_identity, folder_date, summary_ids
 
 
 HASH = re.compile(r'[0-9a-f]{64}\Z')
@@ -847,13 +847,89 @@ def _codex_summary(root, relative, topic, hashes, *, evidence_gated=False):
             'coverage': candidate['evidence']['coverage'], '_identities': set(store.identities(metadata)) | {'source:' + source_id}}
 
 
+def history_references(sources):
+    """Keep the citation index, not historical prose or execution proofs."""
+    return [{key: value for key, value in source.items()
+             if key not in {'summary_text', 'original_text', 'original_quote_blocks'}}
+            for source in sources if source['role'] == 'history']
+
+
+def current_input_hashes(bindings, topic, cycle):
+    """Legacy receipts may list historical inputs. They are not import prerequisites."""
+    result = {}
+    for relative, digest in bindings.items():
+        if not isinstance(relative, str):
+            raise store.OfflineError('Insight 输入路径无效')
+        parts = Path(relative).parts
+        summary = summary_ids(relative)
+        previous = (summary[1] if summary and summary[0] == topic else
+                    parts[2] if len(parts) > 3 and parts[:2] == ('collection', topic) else
+                    parts[4] if len(parts) > 5 and parts[:3] == ('reports', 'test', topic) else
+                    parts[3] if len(parts) == 5 and parts[:3] == ('config', 'local', 'automation')
+                    and parts[4] == 'topics.yaml' else cycle)
+        if previous == cycle:
+            result[relative] = digest
+    return result
+
+
+def checked_history_references(references, topic, cycle):
+    if not isinstance(references, list):
+        raise store.OfflineError('Insight 历史引用索引无效')
+    for number, item in enumerate(references, 1):
+        if not isinstance(item, dict) or not isinstance(item.get('summary_path'), str):
+            raise store.OfflineError('Insight 历史引用无效')
+        summary = summary_ids(item['summary_path'])
+        if (not summary or summary[0] != topic or summary[1] == cycle
+                or item.get('id') != 'H' + str(number) or item.get('role') != 'history'
+                or not isinstance(item.get('title'), str)
+                or not isinstance(item.get('url'), str)
+                or not item['url'].startswith(('https://', 'http://'))
+                or item.get('original_path') not in (item['summary_path'],
+                    'collection/%s/%s/items/%s/original.md' % summary)
+                or any(key in item for key in ('summary_text', 'original_text', 'original_quote_blocks'))):
+            raise store.OfflineError('Insight 历史引用不属于同主题的历史笔记')
+    return references
+
+
+def _reading_history(root, relative, topic):
+    """Read ordinary repository Markdown; old runs need not be replayable."""
+    path = _relative(root, relative, '历史总结')
+    identity = summary_ids(relative)
+    meta = store.frontmatter(path) or {}
+    if (not identity or identity[0] != topic or meta.get('kind') != 'research_summary'
+            or meta.get('topic') != topic or meta.get('cycle_id') != identity[1]):
+        raise store.OfflineError('历史总结缺少主题或日期元数据')
+    text = path.read_text(encoding='utf-8')
+    title, url = meta.get('title'), meta.get('source_url')
+    when = folder_date(path.parent.name) or _date(meta.get('generated_at'))
+    if not isinstance(title, str) or not title.strip() or not when:
+        raise store.OfflineError('历史总结缺少标题或日期')
+    identities = set(store.identities(meta))
+    source_id = meta.get('source_id')
+    if isinstance(source_id, str) and source_id:
+        identities.add('source:' + source_id)
+    original_path = 'collection/%s/%s/items/%s/original.md' % identity
+    original_text, quote_blocks = '', []
+    if original_path == meta.get('collection_original'):
+        try:
+            original_text = _relative(root, original_path, '历史原文').read_text(encoding='utf-8')
+        except (store.OfflineError, OSError, UnicodeError):
+            pass
+        _, heading, body = original_text.partition('\n## 抽取正文\n')
+        if heading:
+            quote_blocks = [paragraph for paragraph in body.split('\n\n')
+                            if paragraph.strip() and not paragraph.lstrip().startswith(('>', '#'))]
+    return {'title': title, 'url': url, 'source_id': source_id, 'summary_path': relative,
+            'original_path': original_path if original_text else relative,
+            'summary_text': text, 'original_text': original_text,
+            'original_quote_blocks': quote_blocks, 'published_at': _date(meta.get('published_at')),
+            'research_date': when, 'coverage': meta.get('coverage') if original_text else 'summary_only',
+            '_identities': identities}
+
+
 def prepare_codex_bundle(root, topic, cycle_id, as_of=None, lookback_days=180,
                          topics_file='config/research_topics.yaml', *, evidence_gated=False):
-    """Prepare verified local originals/summaries, with no input or count cap.
-
-    The caller freezes these exact bytes outside the vault. This function does
-    not fetch, instantiate a model/client, write files, or modify old inputs.
-    """
+    """Check current research; read earlier Markdown as optional context."""
     from datetime import timedelta
 
     root = Path(root).resolve()
@@ -879,13 +955,15 @@ def prepare_codex_bundle(root, topic, cycle_id, as_of=None, lookback_days=180,
         is_current = component_identity(path.parent.name) == cycle_id
         proof = {}
         try:
-            item = (_codex_summary(root, relative, topic, proof, evidence_gated=True) if evidence_gated
-                    else _codex_summary(root, relative, topic, proof))
+            if is_current:
+                item = (_codex_summary(root, relative, topic, proof, evidence_gated=True) if evidence_gated
+                        else _codex_summary(root, relative, topic, proof))
+            else:
+                item = _reading_history(root, relative, topic)
         except (store.OfflineError, OSError, UnicodeError, KeyError, TypeError) as exc:
             if is_current:
                 raise store.OfflineError('当前批次输入未通过验证: %s: %s' % (relative, exc)) from exc
-            omitted.append(relative + ('（原文或来源证明不可用，本轮不引用）' if evidence_gated
-                                       else '（无法核实已审阅绑定）'))
+            omitted.append(relative)
             continue
         if is_current or (item['research_date'] and start <= item['research_date'] <= end):
             item['_hashes'] = proof
@@ -908,8 +986,8 @@ def prepare_codex_bundle(root, topic, cycle_id, as_of=None, lookback_days=180,
             '按已保存的研究日期选择，同主题资料不因固定篇数或字符预算截断。' %
             (start, end, counts['history'], counts['current']))
     if not counts['history']:
-        note += '当前没有可核实的相关历史，不能据此声称跨时间趋势。'
+        note += '当前没有可核实的相关历史笔记，不能据此声称跨时间趋势。'
     if omitted:
-        note += '跳过未能验证的历史：' + '；'.join(omitted) + '。'
+        note += '跳过无法读取或缺少日期的历史：' + '；'.join(omitted) + '。'
     return {'topic': topic, 'cycle_id': cycle_id, 'sources': sources,
             'input_hashes': hashes, 'history_note': note}

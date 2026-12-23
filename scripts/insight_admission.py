@@ -80,7 +80,7 @@ def _snapshots(root, hashes, supplied=None):
     return result
 
 
-def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
+def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None, saved_history=None):
     """Validate portable evidence without consulting current private settings."""
     base_path(topic, cycle_id)
     prefix = 'reports/test/%s/codex-insight/%s/' % (topic, cycle_id)
@@ -104,8 +104,13 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     if (not isinstance(input_hashes, dict) or not isinstance(output_hashes, dict)
             or set(receipt.get('outputs', [])) != set(output_hashes)):
         raise store.OfflineError('Insight 输入输出未完整绑定')
+    references = receipt.get('history_references', saved_history)
+    current_hashes = inputs.current_input_hashes(input_hashes, topic, cycle_id)
+    # A pre-refactor SDK receipt may still need its old inputs to finish a
+    # never-admitted local draft. Already admitted plans supply just the index.
+    verified_hashes = input_hashes if references is None else current_hashes
     snapshots = _snapshots(root, input_hashes, supplied_snapshots)
-    _verify_bindings(root, input_hashes, snapshots)
+    _verify_bindings(root, verified_hashes, snapshots)
     _verify_bindings(root, output_hashes)
     if not {prefix + 'candidate.yaml', prefix + 'review.yaml'}.issubset(output_hashes):
         raise store.OfflineError('Insight 候选或独立审阅证明缺失')
@@ -145,7 +150,7 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     if review.get('observed_model') != observed[1]:
         raise store.OfflineError('Insight 审阅响应模型与回执不一致')
     current, historical = [], []
-    for relative in sorted(input_hashes):
+    for relative in sorted(verified_hashes):
         if relative.startswith('summary/' + topic + '/') and relative.endswith('.md'):
             proof = {}
             source = inputs._codex_summary(root, relative, topic, proof, evidence_gated=bool(gate))
@@ -159,8 +164,12 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     sources = [dict(source, id=('R' if role == 'current' else 'H') + str(number), role=role)
                for role, values in [('current', current), ('history', historical)]
                for number, source in enumerate(values, 1)]
+    if references is not None:
+        sources.extend(inputs.checked_history_references(references, topic, cycle_id))
     bundle = {'topic': topic, 'cycle_id': cycle_id, 'sources': sources}
-    if harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
+    # The generator validated quotations against its in-memory reading input.
+    # Never regrade a historical quotation from a later version of a note.
+    if not references and harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
                           evidence_gated=bool(gate), narrative_gated=narrative,
                           evidence_warning=evidence_warning, completeness_advisory=completeness_advisory) != candidate:
         raise store.OfflineError('Insight 候选不符合其固定原文集合')
@@ -226,10 +235,10 @@ def _render(value):
     return files
 
 
-def _plan(root, topic, cycle_id, configuration_snapshots=None, *, path_scheme=PATH_SCHEME, saved_on=None):
+def _plan(root, topic, cycle_id, configuration_snapshots=None, *, path_scheme=PATH_SCHEME, saved_on=None, saved_history=None):
     if path_scheme not in (None, DESCRIPTIVE_PATH_SCHEME, PATH_SCHEME):
         raise store.OfflineError('无法识别正式洞察文件命名方式')
-    verified = _verify_sdk(root, topic, cycle_id, configuration_snapshots)
+    verified = _verify_sdk(root, topic, cycle_id, configuration_snapshots, saved_history)
     # Originals already have a single canonical home in collection/. Keep the
     # portable plan small instead of duplicating six months of full text here.
     verified['bundle']['sources'] = [{key: field for key, field in source.items()
@@ -287,7 +296,8 @@ def load(root, topic, cycle_id):
     if saved.get('mode') != MODE or saved.get('schema_version') != 2:
         raise store.OfflineError('不是新版 Codex Insight 准入')
     expected = _plan(root, topic, cycle_id, saved.get('configuration_snapshots'),
-                     path_scheme=saved.get('path_scheme'), saved_on=saved.get('saved_on'))
+                     path_scheme=saved.get('path_scheme'), saved_on=saved.get('saved_on'),
+                     saved_history=inputs.history_references(saved['bundle']['sources']))
     if saved != expected:
         raise store.OfflineError('正式准入计划与固定原文、候选或独立审阅不一致')
     expected_receipt = _receipt(saved, plan_path, store.digest(_read(root, plan_path)))
@@ -299,7 +309,8 @@ def load(root, topic, cycle_id):
     bundle = {**saved['bundle'], 'sources': [dict(source,
         summary_text=_read(root, source['summary_path']).decode('utf-8'),
         original_text=_read(root, source['original_path']).decode('utf-8'))
-        for source in saved['bundle']['sources']]}
+        for source in saved['bundle']['sources'] if source['role'] == 'current']
+        + inputs.history_references(saved['bundle']['sources'])}
     return {**saved, 'bundle': bundle, 'accepted_path': accepted_path,
             'proof_paths': proof_paths, 'proof_hashes': proof_hashes}
 
@@ -328,7 +339,8 @@ def admit(root, topic, cycle_id):
         plan = _plan(root, topic, cycle_id)
     else:
         plan = _plan(root, topic, cycle_id, old_plan.get('configuration_snapshots'),
-                     path_scheme=old_plan.get('path_scheme'), saved_on=old_plan.get('saved_on'))
+                     path_scheme=old_plan.get('path_scheme'), saved_on=old_plan.get('saved_on'),
+                     saved_history=inputs.history_references(old_plan['bundle']['sources']))
         if old_plan != plan:
             raise store.OfflineError('未完成准入计划已有变化，保留现场')
     plan_text = yaml.safe_dump(plan, allow_unicode=True, sort_keys=False)

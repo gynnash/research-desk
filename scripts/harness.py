@@ -28,7 +28,7 @@ import yaml
 
 import codex
 from codex_gateway import safe_failure_observation
-from insight_inputs import prepare_codex_bundle
+from insight_inputs import current_input_hashes, history_references, prepare_codex_bundle
 import offline as store
 
 
@@ -301,7 +301,7 @@ def load_config(root, config_path):
 
 
 def _verify_inputs(root, bundle):
-    for relative, expected in bundle['input_hashes'].items():
+    for relative, expected in current_input_hashes(bundle['input_hashes'], bundle['topic'], bundle['cycle_id']).items():
         path = _inside(root, relative)
         if not path.is_file() or _sha(path.read_bytes()) != expected:
             raise store.OfflineError('输入已变化，保留原文与人工笔记: ' + relative)
@@ -762,7 +762,8 @@ def _warning_quote_lines(item, label, bundle, relative):
         prefix = '- **%s第%s条（%s）** · ' % (_warning_markdown(label), number, status)
         if source:
             original = posixpath.relpath(source['original_path'], posixpath.dirname(relative))
-            source_text = '[已采集原文](%s)' % original
+            label_text = '历史摘要（本地原文不可用）' if source.get('coverage') == 'summary_only' else '已采集原文'
+            source_text = '[%s](%s)' % (label_text, original)
         else:
             source_text = '来源编号未在本批资料中'
         quote = _warning_markdown(entry['quote']) if entry['quote'] else '未提供原文片段'
@@ -1111,7 +1112,8 @@ def _sources(bundle, target, identifiers=None):
         if identifiers is not None and source['id'] not in identifiers:
             continue
         original = posixpath.relpath(source['original_path'], posixpath.dirname(target))
-        lines.append('- [%s](%s) · [已采集原文](%s)' % (source['title'], source['url'], original))
+        label = '历史摘要' if source.get('coverage') == 'summary_only' else '已采集原文'
+        lines.append('- [%s](%s) · [%s](%s)' % (source['title'], source['url'], label, original))
     if len(lines) == 2:
         lines.append('未提供可核验的引用。')
     return '\n'.join(lines)
@@ -1464,6 +1466,7 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                                 for key in ('requested_model', 'observed_model')}
                           for role, task in [('generation', final_generation), ('review', final_review_task)]}
         receipt = result(status, input_hashes=bundle['input_hashes'], output_hashes=plan,
+                         history_references=history_references(bundle['sources']),
                          models=model_evidence,
             review_policy=policy, review_decision=_text(review.get('decision')) or None, outputs=list(plan),
             config_fingerprint=fingerprint,

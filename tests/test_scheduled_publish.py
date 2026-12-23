@@ -287,9 +287,10 @@ class ScheduledPublication(unittest.TestCase):
 
 
 class AutomaticPublishIntegration(unittest.TestCase):
-    def test_two_real_offline_rounds_restore_history_snapshots_on_the_publisher(self):
+    def test_new_admission_does_not_need_historical_files_on_either_side(self):
         import automatic
         import cycle
+        from test_insight_admission import LiveFixtureBackend
         import research
         import workbench
         fixture = research_fixtures.ResearchEntry('test_collection_to_detailed_reviewed_summaries_and_idempotent_resume')
@@ -327,7 +328,7 @@ class AutomaticPublishIntegration(unittest.TestCase):
             outside = Path(temporary).resolve()
             publisher = outside / 'publisher'
             publisher.mkdir()
-            backend = codex_fixtures.RecordingBackend()
+            backend = LiveFixtureBackend()
             def dependencies(fetcher):
                 return {
                     'collector': lambda root, path, identity: cycle.collect_originals(
@@ -350,45 +351,32 @@ class AutomaticPublishIntegration(unittest.TestCase):
                                    publisher_context={'base_commit': 'b' * 40},
                                    **dependencies(NextRoundSources()))
             self.assertEqual(second['status'], 'complete', second)
+            import insight_admission
+            self.assertTrue(insight_admission.admit(root, 'agent_memory', 'auto-second')['production_accepted'])
             accepted = store.checked_yaml(root,
                 'reports/test/agent_memory/codex-insight/auto-second/accepted.yaml')
-            history = [path for path in accepted['input_hashes']
-                       if (notes.summary_ids(path) or ())[:2] == ('agent_memory', 'auto-first')]
+            history = [entry['summary_path'] for entry in accepted.get('history_references', [])]
             self.assertTrue(history)
-            # Exercise explicit old snapshot references too: only the public
-            # first-round context in Git can restore this ignored host file.
-            old_context = store.checked_yaml(root, first['context_path'])
-            old_topics = old_context['topics_path']
-            accepted['input_hashes'][old_topics] = old_context['topics_sha256']
-            receipt = root / 'reports/test/agent_memory/codex-insight/auto-second/accepted.yaml'
-            receipt.write_text(yaml.safe_dump(accepted, allow_unicode=True, sort_keys=True))
-            Path(str(receipt) + '.sha256').write_text(store.digest(receipt.read_bytes()))
+            self.assertTrue(set(history).isdisjoint(accepted['input_hashes']))
+            for path in history:
+                (root / path).unlink()
+            shutil.rmtree(root / 'reports/test/agent_memory/research-batches/auto-first')
             calls = len(fixture.client.calls), len(backend.calls)
             artifact_two = outside / 'artifact-two'
             publish.export(root, artifact_two, 'agent_memory', 'auto-second', 'c' * 40)
             manifest = json.loads((artifact_two / 'manifest.json').read_text())
-            self.assertEqual(manifest['base_commit'], 'c' * 40,
-                             'a same-cycle save retry may use the latest main commit')
-            self.assertEqual(store.checked_yaml(root, second['context_path'])['base_commit'], 'b' * 40)
-            historical = publisher / first['context_path']
-            original_context = historical.read_bytes()
-            changed_context = original_context + b'\nchanged: true\n'
-            historical.write_bytes(changed_context)
-            # A new output cannot claim a reference to a changed input proof.
-            with self.assertRaises(store.OfflineError):
-                publish.apply(publisher, artifact_two)
-            historical.write_bytes(original_context)
-            publish.apply(publisher, artifact_two)
+            self.assertEqual(manifest['base_commit'], 'c' * 40)
+            self.assertTrue(set(history).isdisjoint(manifest['files']))
+            clean = outside / 'clean-publisher'
+            self.assertTrue(publish.apply(clean, artifact_two)['production_accepted'])
+            self.assertFalse(any((clean / path).exists() for path in history))
+            historical = publisher / history[0]
+            historical.write_text('Existing reader edit; must not be checked or changed.')
+            self.assertTrue(publish.apply(publisher, artifact_two)['production_accepted'])
+            self.assertEqual(historical.read_text(), 'Existing reader edit; must not be checked or changed.')
             self.assertFalse((publisher / 'config').exists())
             self.assertEqual((len(fixture.client.calls), len(backend.calls)), calls)
-            current = [path for path in manifest['files']
-                       if (notes.summary_ids(path) or ())[:2] == ('agent_memory', 'auto-second')]
-            self.assertTrue(current)
-            self.assertTrue(all((publisher / path).is_file() for path in history + current))
-            # Once sealed, retry is a no-op even if an earlier input changes.
-            historical.write_bytes(changed_context)
-            self.assertEqual(publish.apply(publisher, artifact_two)['saved_files'], 0)
-            self.assertEqual(historical.read_bytes(), changed_context)
+            self.assertEqual(publish.apply(clean, artifact_two)['saved_files'], 0)
             fixture.member.assert_not_called()
             fixture.writer.assert_not_called()
 

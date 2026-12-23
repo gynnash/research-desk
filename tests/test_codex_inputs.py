@@ -1,6 +1,6 @@
 """Verified local inputs for the Codex path; no network or member clients."""
 
-from copy import deepcopy
+from datetime import date, timedelta
 import os
 from pathlib import Path
 import sys
@@ -102,7 +102,7 @@ class CodexInputs(unittest.TestCase):
         self.assertIn(relative, bundle['input_hashes'])
         self.assertNotIn('config/research_topics.yaml', bundle['input_hashes'])
 
-    def test_historical_research_date_window_uses_saved_receipt_instead_of_file_mtime(self):
+    def test_historical_research_date_window_uses_saved_note_date_instead_of_file_mtime(self):
         self.prepared()
         current = self.bundle()['sources']
         for item in current:
@@ -111,8 +111,27 @@ class CodexInputs(unittest.TestCase):
         result = inputs.prepare_codex_bundle(self.root, 'agent_memory', 'next', as_of=research_date)
         self.assertEqual([item['id'] for item in result['sources']], ['H1', 'H2'])
         self.assertTrue(all(item['research_date'] for item in result['sources']))
-        old = inputs.prepare_codex_bundle(self.root, 'agent_memory', 'next', as_of='2027-06-01')
+        base = date.fromisoformat(research_date)
+        at_boundary = inputs.prepare_codex_bundle(self.root, 'agent_memory', 'next',
+                                                   as_of=base + timedelta(days=180))
+        self.assertEqual([item['id'] for item in at_boundary['sources']], ['H1', 'H2'])
+        old = inputs.prepare_codex_bundle(self.root, 'agent_memory', 'next',
+                                           as_of=base + timedelta(days=181))
         self.assertEqual(old['sources'], [])
+
+    def test_history_reads_saved_markdown_without_any_receipts_or_originals(self):
+        self.prepared()
+        current = self.bundle()['sources']
+        import shutil
+        shutil.rmtree(self.root / 'reports')
+        shutil.rmtree(self.root / 'collection')
+        result = inputs.prepare_codex_bundle(self.root, 'agent_memory', 'next',
+                                             as_of=max(x['research_date'] for x in current),
+                                             evidence_gated=True)
+        self.assertEqual([x['id'] for x in result['sources']], ['H1', 'H2'])
+        self.assertTrue(all(x['summary_text'] for x in result['sources']))
+        self.assertTrue(all(not x['original_quote_blocks'] for x in result['sources']))
+        self.assertEqual(set(result['input_hashes']), {'config/research_topics.yaml'})
 
     def test_current_summary_and_original_changes_are_not_accepted(self):
         prepared = self.prepared()
@@ -138,7 +157,7 @@ class CodexInputs(unittest.TestCase):
             self.bundle()
         historical = self.bundle('next')
         self.assertEqual(historical['sources'], [])
-        self.assertIn('跳过未能验证的历史', historical['history_note'])
+        self.assertIn('跳过无法读取或缺少日期的历史', historical['history_note'])
 
     def test_changed_review_is_detected_even_if_its_yaml_hash_is_repaired(self):
         self.prepared()
@@ -160,31 +179,16 @@ class CodexInputs(unittest.TestCase):
 
     def test_history_has_no_document_count_cap_and_identity_aliases_are_deduplicated(self):
         self.prepared()
-        actual = inputs._codex_summary
-        baseline = self.bundle()['sources'][0]
         for index in range(15):
-            path = self.root / ('summary/agent_memory/history-%s/item.md' % index)
+            cycle = 'history-%s' % index
+            path = self.root / 'summary' / 'agent_memory' / cycle / 'item.md'
             path.parent.mkdir(parents=True)
-            path.write_text('Reader fixture; verified proof supplied by the selection test.')
-
-        def verified(root, relative, topic, hashes):
-            if '/history-' not in relative:
-                return actual(root, relative, topic, hashes)
-            number = int(Path(relative).parts[2].split('-')[1])
-            item = deepcopy(baseline)
-            item.pop('id')
-            item.pop('role')
-            item.update(summary_path=relative, research_date='2026-10-10',
-                        source_id='fixture-%s' % number, url='https://example.org/%s' % number,
-                        _identities={'url:https://example.org/%s' % number})
-            if number == 14:
-                # An arXiv HTML/version alias of the current paper is not
-                # another independent historical source.
-                item['_identities'] = {'arxiv:2610.01234'}
-            return item
-
-        with mock.patch.object(inputs, '_codex_summary', side_effect=verified):
-            result = self.bundle()
+            url = ('https://arxiv.org/html/2610.01234v2' if index == 14
+                   else 'https://example.org/%s' % index)
+            path.write_text('---\n' + yaml.safe_dump({'kind': 'research_summary',
+                'topic': 'agent_memory', 'cycle_id': cycle, 'title': '历史笔记',
+                'generated_at': '2026-10-10', 'source_url': url}) + '---\n\n普通历史正文。')
+        result = self.bundle()
         self.assertEqual(sum(item['role'] == 'history' for item in result['sources']), 14)
         self.assertEqual(len(result['sources']), 16)
 

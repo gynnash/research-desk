@@ -153,43 +153,6 @@ def _write_new(path, payload):
         handle.write(payload)
 
 
-def _copy_bound_history(source, destination, topic, cycle):
-    """Read only earlier material explicitly used to generate this new output."""
-    accepted_path = 'reports/test/%s/codex-insight/%s/accepted.yaml' % (topic, cycle)
-    if not _safe(destination, accepted_path).exists():
-        return
-    hashes = _checked(destination, accepted_path).get('input_hashes')
-    if not isinstance(hashes, dict):
-        raise PublishError('insight_binding_missing')
-    files, contexts = set(), set()
-    for relative in hashes:
-        if not isinstance(relative, str):
-            raise PublishError('insight_binding_missing')
-        summary = notes.summary_ids(relative)
-        if summary and summary[0] == topic and summary[1] != cycle:
-            files.add(relative)
-            contexts.add(summary[1])
-            continue
-        frozen = re.fullmatch(r'config/local/automation/([a-z0-9_-]+)/topics\.yaml', relative)
-        if frozen and frozen[1] != cycle:
-            contexts.add(frozen[1])
-            continue
-        parts = Path(relative).parts
-        previous = None
-        if len(parts) > 3 and parts[:2] == ('collection', topic):
-            previous = parts[2]
-        if len(parts) > 5 and parts[:3] == ('reports', 'test', topic):
-            previous = parts[4]
-        if previous and previous != cycle and IDENTITY.fullmatch(previous) and allowed(relative, topic, previous):
-            files.add(relative)
-    for previous in contexts:
-        context = 'reports/test/%s/automation/%s/context.yaml' % (topic, previous)
-        if _safe(source, context).is_file():
-            files.update((context, context + '.sha256'))
-    for relative in sorted(files):
-        _write_new(_safe(destination, relative), _read(source, relative))
-
-
 def _context(root, topic, cycle):
     context = _checked(root, 'reports/test/%s/automation/%s/context.yaml' % (topic, cycle))
     if context.get('topic') != topic or context.get('cycle_id') != cycle or context.get('schema_version') != 1:
@@ -249,42 +212,6 @@ def _restore_context(root, context, topic, cycle):
                 or snapshot.get('_topics_sha256') != context['topics_sha256']):
             raise PublishError('frozen_context_collection_binding_changed')
     return restored['topics']['topics'], cycle_path
-
-
-def _restore_historical_contexts(root, topic, cycle):
-    """Rebuild bound public snapshots, never the host's ignored originals."""
-    accepted_path = 'reports/test/%s/codex-insight/%s/accepted.yaml' % (topic, cycle)
-    if not _safe(root, accepted_path).exists():
-        return
-    receipt = _checked(root, accepted_path)
-    hashes = receipt.get('input_hashes')
-    if not isinstance(hashes, dict):
-        raise PublishError('insight_binding_missing')
-    required, explicit = set(), set()
-    for relative in hashes:
-        frozen = re.fullmatch(r'config/local/automation/([a-z0-9_-]+)/topics\.yaml', relative)
-        if frozen and frozen[1] != cycle:
-            required.add(frozen[1])
-            explicit.add(frozen[1])
-        summary = notes.summary_ids(relative)
-        if summary and summary[0] == topic and summary[1] != cycle:
-            required.add(summary[1])
-    import cycle as research_cycle
-    for previous in sorted(required):
-        path = 'reports/test/%s/automation/%s/context.yaml' % (topic, previous)
-        if not _safe(root, path).exists():
-            if previous in explicit:
-                raise PublishError('historical_context_missing_preserve_artifact')
-            # Legacy summaries already carry independently checked historical
-            # topic digests and may predate per-cycle public contexts.
-            continue
-        context = _context(root, topic, previous)
-        if context.get('topics_path') != 'config/local/automation/%s/topics.yaml' % previous:
-            if previous in explicit:
-                raise PublishError('historical_context_snapshot_invalid')
-            continue
-        _, config_path = _restore_context(root, context, topic, previous)
-        research_cycle.load_config(root, config_path)
 
 
 def _validate_workspace(root, topic, cycle, topics):
@@ -348,24 +275,31 @@ def _verify_insight(root, context, topic, cycle):
     output_hashes = receipt.get('output_hashes')
     if not isinstance(hashes, dict) or not isinstance(output_hashes, dict) or set(receipt.get('outputs', [])) != set(output_hashes):
         raise PublishError('insight_binding_missing')
-    for bindings in (hashes, output_hashes):
+    current_hashes = inputs.current_input_hashes(hashes, topic, cycle)
+    for bindings in (current_hashes, output_hashes):
         for relative, expected in bindings.items():
             if not isinstance(expected, str) or not SHA.fullmatch(expected) or _hash(_read(root, relative)) != expected:
                 raise PublishError('insight_bound_content_changed: ' + relative)
-    current, history = [], []
-    for relative in sorted(hashes):
-        if relative.startswith('summary/' + topic + '/') and relative.endswith('.md'):
+    current = []
+    for relative in sorted(current_hashes):
+        if (notes.summary_ids(relative) or ())[:2] == (topic, cycle):
             source = inputs._codex_summary(root, relative, topic, {}, evidence_gated=bool(gate))
             source.pop('_identities', None)
-            (current if notes.summary_ids(relative)[1] == cycle else history).append(source)
+            current.append(source)
     if not current:
         raise PublishError('insight_missing_current_research')
-    history.sort(key=lambda item: (item['research_date'], item['summary_path']), reverse=True)
-    sources = []
-    for role, values in [('current', current), ('history', history)]:
-        for number, source in enumerate(values, 1):
-            sources.append(dict(source, id=('R' if role == 'current' else 'H') + str(number), role=role))
+    references = receipt.get('history_references')
+    if references is None:
+        # Old formal plans already contain the portable citation index.
+        formal_path = 'reports/%s/admissions/%s/plan.yaml' % (topic, cycle)
+        if _safe(root, formal_path).is_file():
+            references = inputs.history_references(_checked(root, formal_path)['bundle']['sources'])
+    history = inputs.checked_history_references(references, topic, cycle) if references is not None else []
+    sources = [dict(source, id='R' + str(number), role='current')
+               for number, source in enumerate(current, 1)] + history
     bundle = {'topic': topic, 'cycle_id': cycle, 'sources': sources}
+    legacy_index_missing = references is None and any(
+        notes.summary_ids(path) and path not in current_hashes for path in hashes)
     if not {base + 'candidate.yaml', base + 'review.yaml'}.issubset(output_hashes):
         raise PublishError('insight_binding_missing')
     # The portable SDK proofs are bound by accepted.output_hashes; only the
@@ -403,12 +337,18 @@ def _verify_insight(root, context, topic, cycle):
     known = [actual_models.get(role, {}).get('observed_model') for role in ('generation', 'review')]
     if all(known) and known[0] == known[1]:
         raise PublishError('insight_independent_model_collision')
-    checked_candidate = harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
-                                           evidence_gated=bool(gate), narrative_gated=narrative,
-                                           evidence_warning=evidence_warning,
-                                           completeness_advisory=completeness_advisory)
-    if checked_candidate != candidate:
-        raise PublishError('insight_candidate_invalid')
+    if legacy_index_missing:
+        # Old draft receipts list only input hashes. Their output hashes and
+        # review binding are still checked, but there is no portable index
+        # with which to reproduce the old Markdown.
+        return
+    if not history:
+        checked_candidate = harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
+                                               evidence_gated=bool(gate), narrative_gated=narrative,
+                                               evidence_warning=evidence_warning,
+                                               completeness_advisory=completeness_advisory)
+        if checked_candidate != candidate:
+            raise PublishError('insight_candidate_invalid')
     state = {'backend': receipt['backend'], 'review': decision, 'review_policy': policy, 'tasks': {'review': {'result': {
         'requested_model': review.get('requested_model'), 'observed_model': review.get('observed_model'),
         'thread_id': review.get('thread_id'), 'turn_id': review.get('turn_id'), 'final_response': '{}'}}}}
@@ -422,17 +362,15 @@ def _verify_insight(root, context, topic, cycle):
 
 
 @contextmanager
-def _overlay(root, files, topic, cycle):
+def _overlay(files, topic, cycle):
     with tempfile.TemporaryDirectory(prefix='researchdesk-publish-') as temporary:
         overlay = Path(temporary).resolve()
         for relative, payload in files.items():
             _write_new(_safe(overlay, relative), payload)
-        _copy_bound_history(root, overlay, topic, cycle)
         context = _context(overlay, topic, cycle)
         topics, cycle_path = _restore_context(overlay, context, topic, cycle)
         import cycle as research_cycle
         research_cycle.load_config(overlay, cycle_path)
-        _restore_historical_contexts(overlay, topic, cycle)
         _validate_workspace(overlay, topic, cycle, topics)
         _verify_insight(overlay, context, topic, cycle)
         formal = 'reports/%s/admissions/%s/accepted.yaml' % (topic, cycle)
@@ -505,7 +443,7 @@ def export(root, destination, topic, cycle_id, base_commit):
             if not allowed(relative, topic, cycle_id):
                 raise PublishError('transfer_path_not_allowed')
             files[relative] = _read(root, relative)
-    with _overlay(root, files, topic, cycle_id) as overlay:
+    with _overlay(files, topic, cycle_id) as overlay:
         for relative, payload in files.items():
             _guard(payload, relative, overlay, execution_root=root)
     manifest = {'schema_version': 1, 'mode': 'scheduled_research_transfer', 'topic': topic,
@@ -637,7 +575,7 @@ def _apply_one(root, artifact, manifest, push):
         if destination.exists() and (not destination.is_file() or destination.read_bytes() != payload):
             raise PublishError('existing_content_conflict_preserve_both: ' + relative)
     # Validate all bindings and conflicts before creating any repository files.
-    with _overlay(root, files, topic, cycle) as overlay:
+    with _overlay(files, topic, cycle) as overlay:
         for relative, payload in files.items():
             _guard(payload, relative, overlay)
     additions = [relative for relative in files if not _safe(root, relative).exists()]
