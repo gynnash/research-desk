@@ -1,0 +1,139 @@
+binding: 1f84c7aa861cc2113f9e80cddb9dff59fcef58d9d2a2157ee0ebfb42c720e5a0
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A35\",\n          \"quote\": \"Trained on synthetic data, it transfers demonstrated\
+    \ physical properties across actions and embodiments in real-world scenarios and\
+    \ combines evidence about multiple objects.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A12\",\n          \"quote\"\
+    : \"We do not aim to calibrate physical parameters or to simulate scenarios exactly.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 1,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A5\",\n          \"quote\": \"Experience\
+    \ recorded at another time, in another place, or by another agent has no natural\
+    \ place in such a stream, even when it shows the very object in question.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A11\",\n          \"quote\": \"a wet clay pot that narrows under a squeeze\
+    \ flattens under a dropped book\",\n          \"verdict\": \"supported\"\n   \
+    \     }\n      ]\n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A12\",\n          \"quote\": \"The model generates a video V that starts from\
+    \ I and follows the interaction described by p , with the objects’ physical responses\
+    \ consistent with the evidence in \\\\mathcal{R} .\",\n          \"verdict\":\
+    \ \"supported\"\n        },\n        {\n          \"evidence_id\": \"A6\",\n \
+    \         \"quote\": \"This treats video as a memory of object physics, which\
+    \ can hold a single sparse clip or grow as an agent keeps interacting with its\
+    \ environment.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A13\",\n     \
+    \     \"quote\": \"Separate convolutional layers project the VAE and V-JEPA features\
+    \ to the same dimension, and their element-wise sum is passed to the DiT blocks\
+    \ of the branch.\",\n          \"verdict\": \"supported\"\n        },\n      \
+    \  {\n          \"evidence_id\": \"A13\",\n          \"quote\": \"We hypothesize\
+    \ that the V-JEPA features capture dynamics, while the VAE features let the model\
+    \ match objects in the references with objects in the query.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 4,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A14\",\n          \"quote\": \"We instead compute\
+    \ cross-attention with the main-branch tokens as queries and the control tokens\
+    \ as keys and values, so that tokens belonging to different objects can attend\
+    \ to different references.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A15\",\n          \"quote\": \"Supervising\
+    \ later frames lowered performance in preliminary experiments, because object\
+    \ positions after the first frame are not fixed by the inputs.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A16\",\n          \"quote\": \"Object masks are used only during training and\
+    \ are not needed at inference.\",\n          \"verdict\": \"supported\"\n    \
+    \    }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"Its appearance therefore carries no information\
+    \ about which property applies.\",\n          \"verdict\": \"supported\"\n   \
+    \     },\n        {\n          \"evidence_id\": \"A17\",\n          \"quote\"\
+    : \"This gives 4,300 reference-target pairs.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A18\",\n          \"quote\"\
+    : \"We generate 4,800 reference videos and 2,400 target videos.\",\n         \
+    \ \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 6,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A19\",\n          \"quote\": \"We train only the DiT\
+    \ blocks of the ControlNet and keep the main branch, the VAE, and the V-JEPA encoders\
+    \ frozen.\",\n          \"verdict\": \"supported\"\n        },\n        {\n  \
+    \        \"evidence_id\": \"A19\",\n          \"quote\": \"It takes 47 hours on\
+    \ 4 NVIDIA B200 GPUs.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A19\",\n          \"quote\": \"All videos\
+    \ have 81 frames at 480\\\\times 832 resolution and 16 FPS.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A24\",\n          \"quote\": \"If both do, participants\
+    \ judge which video shows more realistic motion.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A24\",\n    \
+    \      \"quote\": \"Each evaluation question is answered by five participants,\
+    \ whose answers are aggregated by majority vote.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A23\",\n    \
+    \      \"quote\": \"The fourth uses two references per test case.\",\n       \
+    \   \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 8,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A27\",\n          \"quote\": \"In Table 1(a), Experience\
+    \ Prompting reaches 96.7% on all three single-reference splits.\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A27\",\n          \"quote\": \"DisMo, a motion customization model, drops\
+    \ from 70.0% on same action to 43.3% on different actions\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A19\",\n\
+    \          \"quote\": \"GPT-6 Astra\\n\\n86.7\\n\\n96.7\\n\\n86.7\\n\\n85.0\\\
+    n\\nExperience Prompting\\n\\n96.7\\n\\n96.7\\n\\n96.7\\n\\n82.5\",\n        \
+    \  \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 9,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A27\",\n          \"quote\": \"It beats Qwen-Wan-S,\
+    \ which has the same video generator backbone, in 68.9% single-reference cases\
+    \ and 75.0% multi-reference cases.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A28\",\n          \"quote\"\
+    : \"Both Qwen-Wan variants produce plausible prompts in the first stage, with\
+    \ errors arising during video generation, generating implausible motion.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 10,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\": \"It\
+    \ generates a video plan for each candidate, and a lightweight CNN classifies\
+    \ the predicted outcome as a success or failure.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A21\",\n    \
+    \      \"quote\": \"If both candidates receive the same label, we regenerate the\
+    \ videos with new seeds.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A21\",\n          \"quote\": \"An inverse\
+    \ dynamics model [34] then converts the selected video plan into robot actions.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 11,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\": \"collected\
+    \ 300 trajectories on each simulated task and 240 trajectories on the real robot.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A33\",\n          \"quote\": \"We construct 16 test cases for each task, with\
+    \ every one containing one or two objects in held-out colors.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A29\",\n          \"quote\": \"Experience Prompting\\n\\n93.8\\n\\n93.8\\n\\n96.9\\\
+    n\\n62.5\\n\\n90.6\\n\\n100.0\",\n          \"verdict\": \"supported\"\n     \
+    \   },\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\": \"\
+    As our planning pipeline redoes video generation when there is a tie in the video\
+    \ plans, Experience Prompting completes all the bridge test cases on the real\
+    \ robot even though there are minor mistakes in video plans.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 12,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n \
+    \         \"evidence_id\": \"A12\",\n          \"quote\": \"We focus on N\\\\\
+    leq 2 and target intuitive, qualitative behavior, such as whether an object rebounds,\
+    \ deforms, or shatters on impact.\",\n          \"verdict\": \"supported\"\n \
+    \       },\n        {\n          \"evidence_id\": \"A33\",\n          \"quote\"\
+    : \"For all models, fine-tuning Wan is needed to adapt to the robotic environments.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 13,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A29\",\n          \"quote\": \"Experience\
+    \ Prompting\\n\\n93.8\\n\\n93.8\\n\\n96.9\\n\\n62.5\\n\\n90.6\\n\\n100.0\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A12\",\n          \"quote\": \"We do not aim to calibrate physical parameters\
+    \ or to simulate scenarios exactly.\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\",\n  \"quality_issues\"\
+    : [\n    \"第9段介绍 GPT-6 Astra 的结果时，可补充其对照路线：读取参考证据、重建查询场景并模拟交互。这能帮助读者理解该对照代表显式物理模拟，而不只是另一种视频生成器。\"\
+    ,\n    \"第12段机器人结果可补充 Wan-Robot Few-shot FT 的关键失败：在参考视频上进一步微调后，模型也记住了参考动作，不能生成目标任务计划；其三项执行成功率为6.3%、0.0%、0.0%。这能进一步说明本文的上下文适应与直接用参考视频微调之间的区别。\"\
+    ,\n    \"第4段可补充 ControlNet 由生成器的 VAE 编码器和前10个 DiT 块克隆而来；第7段对流匹配的解释较笼统，可直接表述为“采用流匹配生成训练目标，并叠加用于物体—参考匹配的注意力监督损失”，避免让读者误以为流匹配指参考到目标视频的直接变换。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0dae1f75a73ca78b016b2bd305d08487d0a01cbcfe3a3b410c
+  usage:
+    input_tokens: 16269
+    output_tokens: 2562
+    total_tokens: 18831

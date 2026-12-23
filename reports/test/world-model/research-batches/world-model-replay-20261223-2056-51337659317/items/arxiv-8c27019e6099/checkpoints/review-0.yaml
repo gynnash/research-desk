@@ -1,0 +1,160 @@
+binding: 8a23932018a00325eaf781b2ef1d88fc7047ae974ee954cdf2a20f46862da7eb
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"Mira-Action serves as both a conditioning signal\
+    \ for action-conditioned world modeling and a prediction target for robot action\
+    \ prediction.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A6\",\n          \"quote\": \"The solver recovers\
+    \ robot commands by fitting canonical surface correspondences using known robot\
+    \ geometry, kinematics, and camera calibration, without additional training.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 1,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A4\",\n          \"quote\": \"This\
+    \ requires video models to learn an additional mapping between robot commands\
+    \ and visual observations, complicating the use of pretrained video priors for\
+    \ robotic world modeling\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A10\",\n          \"quote\": \"Mira-Action\
+    \ instead assigns each surface point a fixed, normalized canonical coordinate,\
+    \ making surface correspondence explicit across time and views.\",\n         \
+    \ \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 2,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A14\",\n          \"quote\": \"The coordinate system\
+    \ and normalization scale remain fixed for each embodiment and are shared by rendering\
+    \ and action decoding.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A14\",\n          \"quote\": \"As the\
+    \ robot moves, each surface point retains its canonical coordinates while its\
+    \ image location changes.\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A15\",\n   \
+    \       \"quote\": \"Corresponding tokens use the same spatiotemporal positional\
+    \ encoding, and DiT attention allows information exchange between the streams.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A16\",\n          \"quote\": \"Condition latents remain clean and receive\
+    \ zero noise-level embeddings, while only target latents are noised.\",\n    \
+    \      \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"We update the full DiT and modality embeddings\
+    \ while freezing the VAE and text encoder.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A22\",\n          \"quote\": \"Mira-Action supports three applications by\
+    \ varying which RGB and CCM streams are observed and which are generated.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A25\",\n          \"quote\": \"We then acquire a new RGB observation, render\
+    \ its CCM from the updated robot state, and repeat generation and execution.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 5,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A19\",\n          \"quote\": \"Following\
+    \ DreamGen [15], we encode CCM frames with SigLIP [34] and use an action DiT to\
+    \ predict action chunks conditioned on the resulting visual features and the current\
+    \ robot state.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A20\",\n          \"quote\": \"Given the robot model,\
+    \ camera calibration, and current joint state, we recover the configuration sequence\
+    \ in two stages: coarse initialization and fine refinement.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A21\",\n\
+    \          \"quote\": \"Finally, we convert the recovered configurations into\
+    \ end-effector motions and gripper commands.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 6,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A28\",\n          \"quote\": \"We use Wan2.2-5B [35] as the video backbone\
+    \ and DreamGen-style neural decoders [15] with approximately 0.5B parameters.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A28\",\n          \"quote\": \"The evaluations in Secs. 4.2 to 4.5 share the\
+    \ same 800 random scenes (100 per task).\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A28\",\n          \"quote\"\
+    : \"For policy execution in Sec. 4.5, Wan2.2 and the neural decoder are trained\
+    \ for 5 epochs on 50 clean demonstrations per task.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A29\",\n          \"quote\": \"We use ground-truth representations\
+    \ reconstructed through the VAE, excluding video-generation errors.\",\n     \
+    \     \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"With solver-based decoding, CCMs achieve substantially\
+    \ lower MAE (0.00367 vs. 0.01055) and higher replay success (93.1% vs. 90.8%),\
+    \ highlighting the benefit of explicit canonical surface correspondence for geometric\
+    \ action recovery.\",\n          \"verdict\": \"supported\"\n        },\n    \
+    \    {\n          \"evidence_id\": \"A33\",\n          \"quote\": \"CCM Inverse\
+    \ reduces MAE from 0.02229 to 0.01653 and improves replay success from 78.5% to\
+    \ 88.5% (Table 3), supporting CCMs as an effective intermediate for accurate action\
+    \ recovery.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\",\n  \
+    \    \"evidence\": [\n        {\n          \"evidence_id\": \"A31\",\n       \
+    \   \"quote\": \"Table 2 shows that Mira-Action improves all three metrics over\
+    \ image-to-video generation and achieves the highest SSIM (0.8143) and PSNR (27.45\
+    \ dB), with the best average rank (1.33).\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\"\
+    : \"MVA\\n\\n0.1094 ± 0.0016\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\": \"\
+    Mira-Action (Ours)\\n\\n0.1153 ± 0.0016\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A35\",\n          \"quote\": \"Mira-Action (neural) achieves 48.1% success\
+    \ versus 25.5% for MVA and 31.9% for Pointmap (Table 4), suggesting that CCMs\
+    \ better support the adaptation of pretrained video backbones for robot action\
+    \ prediction.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A36\",\n          \"quote\": \"With robot pretraining,\
+    \ Mira-Action (neural) surpasses OpenWAM (45.1%) by 3.0 percentage points.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A36\",\n          \"quote\": \"Mira-Action (solver)\\n\\n7.0\\n\\n4.0\\n\\\
+    n51.0\\n\\n15.0\\n\\n6.0\\n\\n5.0\\n\\n17.0\\n\\n3.0\\n\\n13.5\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A36\",\n          \"quote\": \"Mira-Action (neural)\\n\\n68.0\\n\\n16.0\\n\\n38.0\\\
+    n\\n26.0\\n\\n18.0\\n\\n4.0\\n\\n29.0\\n\\n6.0\\n\\n25.6\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A42\",\n\
+    \          \"quote\": \"Average C2R success across eight tasks also increases\
+    \ from 43.1% to 48.1%, suggesting that improved CCM generation translates into\
+    \ better decoded actions.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A43\",\n          \"quote\": \"Coarse\
+    \ initialization only\\n\\n3.3\\n\\nPrevious-frame init. + refinement\\n\\n33.9\\\
+    n\\nFull solver\\n\\n35.5\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 10,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A26\",\n   \
+    \       \"quote\": \"Canonical coordinates are defined within each embodiment.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A38\",\n          \"quote\": \"Both methods start from Wan2.2 and train for\
+    \ five epochs on 50 clean demonstrations per robot for each task.\",\n       \
+    \   \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A39\",\n          \"quote\": \"Mira-Action outperforms OpenWAM on all five,\
+    \ averaging 33.2% success compared with 2.0% (Table 5(a)).\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A40\",\n\
+    \          \"quote\": \"Averaged over the three tasks in Table 5(b), Mira-Action\
+    \ scores 29.7% on Aloha-AgileX and 13.0% on Piper, compared with 11.3% and 2.7%\
+    \ for OpenWAM.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 11,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A44\",\n     \
+    \     \"quote\": \"Total\\n\\n79,400\\n\\n20,830,586\\n\\n526.77\\n\\n5,179,473\\\
+    n\\n100.00\",\n          \"verdict\": \"supported\"\n        },\n        {\n \
+    \         \"evidence_id\": \"A49\",\n          \"quote\": \"Each window contains\
+    \ nine frames\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A50\",\n          \"quote\": \"We initialize Wan2.2\
+    \ from OpenWAM Foundation [39] and pretrain it for one epoch on 32 NVIDIA A800\
+    \ GPUs.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A51\",\n          \"quote\": \"Compared with direct\
+    \ finetuning from OpenWAM Foundation, success rises from 48.1% to 60.75% with\
+    \ the neural decoder and from 35.5% to 64.75% with the solver (Table 4).\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A41\",\n          \"quote\": \"To\
+    \ evaluate joint video-action generation for real-world policy execution, we evaluate\
+    \ Mira-Action with neural action decoding on a Unitree G1-D robot in two task\
+    \ settings (Figure 5), with 10 trials per task.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A41\",\n    \
+    \      \"quote\": \"As shown in Figure 5, Mira-Action outperforms Fast-WAM [45]\
+    \ in both settings, improving success from 40.0% to 80.0% for visual robustness\
+    \ and from 20.0% to 70.0% for spatial generalization.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A45\",\n          \"quote\": \"Failed solver rollouts have\
+    \ lower foreground IoU (0.7629 vs. 0.8634) and higher normalized L1 error (0.1674\
+    \ vs. 0.1078) than successful ones.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A20\",\n          \"quote\"\
+    : \"Given the robot model, camera calibration, and current joint state, we recover\
+    \ the configuration sequence in two stages: coarse initialization and fine refinement.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"\
+    article_quality\": \"pass\",\n  \"quality_issues\": []\n}"
+  model: gpt-6-astra
+  response_id: resp_08296572bb67a3f0016b2bd14d224487d0bf058f36471bf7ec
+  usage:
+    input_tokens: 21693
+    output_tokens: 2889
+    total_tokens: 24582

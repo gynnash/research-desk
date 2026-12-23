@@ -1,0 +1,144 @@
+binding: ac1e043d86f9b51958c257d798b654b7020752ce4eb4340a31d200cb571f5d1c
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"We introduce VoxWM (Self-Evolving Voxel World\
+    \ Model), a decoupled paradigm centered on an unbounded, explicit Global Voxel\
+    \ Map as the sole cross-module and cross-frame state interface.\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A32\",\n          \"quote\": \"departing chunks freeze losslessly in \\\\\
+    mathcal{M} and resume upon re-entry rather than evolving asynchronously at arbitrary\
+    \ distances.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n  \
+    \  },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"supported\",\n \
+    \     \"evidence\": [\n        {\n          \"evidence_id\": \"A7\",\n       \
+    \   \"quote\": \"retrieved images remain lossy, view-dependent 2D projections\
+    \ that cannot reconcile unseen viewpoints or propagate physical updates outside\
+    \ the camera frustum.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A8\",\n          \"quote\": \"PERSIST\
+    \ confines its voxel state to a bounded local window, entangles spatial synthesis\
+    \ and dynamics within one autoregressive backbone, and retains autoregressive\
+    \ RGB rendering\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 2,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A11\",\n     \
+    \     \"quote\": \"The persistent world state is an unbounded sparse dictionary\
+    \ \\\\mathcal{M} mapping integer chunk coordinates to non-overlapping 16\\\\times\
+    \ 16\\\\times 16 voxel chunks over a K=1{,}670 vocabulary encoding material identity\
+    \ and local physical state (e.g., fluid level, orientation, or combustion state).\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A11\",\n          \"quote\": \"Each step executes four stages strictly via\
+    \ discrete reads and writes on \\\\mathcal{M}\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A11\",\n          \"quote\": \"a shared frozen 3D Voxel VAE (Kingma and Welling,\
+    \ 2014) acts strictly as an internal per-module codec\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A12\",\n\
+    \          \"quote\": \"Once frozen, no latent crosses module boundaries or persists\
+    \ across steps (Appendix A).\",\n          \"verdict\": \"supported\"\n      \
+    \  }\n      ]\n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A15\",\n          \"quote\": \"Conditioned on whatever persisted chunks exist\
+    \ among the 26 surrounding neighbors, VoxGen predicts a velocity field over the\
+    \ target chunk’s 64 standardized latent cells.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A16\",\n          \"quote\"\
+    : \"Multi-chunk synthesis proceeds center-to-corner, writing strictly to unoccupied\
+    \ chunks in \\\\mathcal{M} (Appendix A).\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A13\",\n          \"quote\": \"VoxEvolve predicts residual latent increments\
+    \ from each chunk’s current latent\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A14\",\n          \"quote\"\
+    : \"a category-agnostic dual gate with thresholds (\\\\tau_{c},\\\\tau_{v})=(0.5,0.8)\
+    \ filters writebacks:\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A14\",\n          \"quote\": \"skipping\
+    \ static decoding altogether and committing only high-confidence changes.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 6,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A17\",\n          \"quote\": \"Because\
+    \ observation is stateless and read-only, temporal coherence inherits structurally\
+    \ from \\\\mathcal{M} , visual errors never corrupt dynamics, and closed-asset\
+    \ deployments can alternatively attach a deterministic engine renderer via the\
+    \ same interface.\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A31\",\n          \"quote\": \"stateless single-frame\
+    \ decoding eliminates long-horizon drift at the cost of short-range jitter\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 7,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A18\",\n          \"quote\": \"All\
+    \ evaluations run in Craftium (Malagón et al., 2025) over held-out seeds using\
+    \ two-sided paired permutation tests (10,000 draws), 95% paired bootstrap CIs,\
+    \ and Holm–Bonferroni correction (Holm, 1979).\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\"\
+    : \"cutting self-revisit LPIPS by 76%–81%\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\"\
+    : \"3.80 vs. 33.4–38.1 GB\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A19\",\n   \
+    \       \"quote\": \"Track B tests online editing and off-screen evolution against\
+    \ PERSIST-S/XL over 48 25 s Y-shaped episodes (32 single-, 16 multi-physics)\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A21\",\n          \"quote\": \"VoxWM retains 100% of placed and excavated\
+    \ edits (0.999 edit IoU vs. <0.02 ) with 94.2% background preservation\",\n  \
+    \        \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A22\",\n          \"quote\": \"Aggregate F1 and node accuracy miss significance\
+    \ solely due to slow, stochastic fire\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A24\",\n          \"quote\": \"400 held-out core chains (balanced across water,\
+    \ lava, fire, and solidification) and 100 long-horizon chains\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A25\",\n          \"quote\": \"sustaining 99.7%–99.9% static preservation through\
+    \ 190 steps.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A25\",\n          \"quote\": \"adds \\\\sim 3.4%\
+    \ ungated per-frame flicker—making dual gating essential\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 10,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A26\",\n          \"quote\": \"We evaluate 3D world completion\
+    \ and synthesis on 3,000 held-out 48^{3} worlds\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A27\",\n    \
+    \      \"quote\": \"cutting Face-9 3D-FID by 5 \\\\times –9 \\\\times\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A27\",\n          \"quote\": \"Dream-Cubed suffers from cross-domain shift,\
+    \ fair omission of biome labels\",\n          \"verdict\": \"supported\"\n   \
+    \     },\n        {\n          \"evidence_id\": \"A27\",\n          \"quote\"\
+    : \"air-heavy outputs rather than higher realism.\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n \
+    \     \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n        \
+    \  \"evidence_id\": \"A28\",\n          \"quote\": \"500 static scenes (2,500\
+    \ surface, cave, and underwater views) and 80 continuous 96-frame clips\",\n \
+    \         \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"Vox2Pix cuts static FID by 62.0%\",\n     \
+    \     \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"Overall 3D reprojection consistency ( N=62\
+    \ ) shows no significant gap\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A29\",\n          \"quote\": \"\
+    lacking frame-to-frame context leaves Vox2Pix weaker in confined caves and translation\
+    \ FVD\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n \
+    \   {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\"\
+    : \"VoxEvolve advances only the active 27-chunk ( 48^{3} ) neighborhood around\
+    \ the observer (including off-screen space)\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\"\
+    : \"causing deterministic dynamics with conservative gating to under-trigger.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"short-range jitter (most visible in caves and\
+    \ translation) and multi-step latency.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A33\",\n          \"quote\": \"Our voxel sandbox provides exact 3D ground\
+    \ truth for rigorous evaluation of persistence, editing, and evolution rather\
+    \ than capturing full physical reality.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A33\",\n          \"quote\"\
+    : \"Extending decoupled external state and self-evolution to photorealistic, continuous,\
+    \ multi-agent, and rigid-body domains via hierarchical or open-vocabulary 3D representations\
+    \ remains future work.\",\n          \"verdict\": \"supported\"\n        }\n \
+    \     ]\n    }\n  ],\n  \"article_quality\": \"pass\",\n  \"quality_issues\":\
+    \ [\n    \"第8段（claim_index=7）建议写出三个视频基线的名称：WorldMem、Matrix-Game 2.0、Open-Oasis，并注明\
+    \ WorldMem 和 Open-Oasis 属于跨域零样本比较，以便读者理解对照条件。\",\n    \"第12段（claim_index=11）应明确数值比较的对照是\
+    \ PERSIST 的自回归像素渲染器；同时将 SSIM 解释为结构相似性指标，并注明越高越好，避免读者自行猜测数值变化的含义。\",\n    \"第10段（claim_index=9）可补充\
+    \ Typed NCEC 的验证方式及代表性结果：将预测状态重新注入原生模拟器运行48步，以降低精确事件时序对评估的影响；48步冷启动时 VoxEvolve\
+    \ 为0.4886，PERSIST-S/XL为0.1187和0.1250。这能补足动力学物理合理性证据，而不仅是与参考轨迹的重合程度。\"\n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_01bc0aa903e87524016b2bd26f037487d0babe1d7130441613
+  usage:
+    input_tokens: 17386
+    output_tokens: 2658
+    total_tokens: 20044

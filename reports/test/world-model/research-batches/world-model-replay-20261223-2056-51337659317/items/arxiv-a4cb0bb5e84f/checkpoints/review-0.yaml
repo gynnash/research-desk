@@ -1,0 +1,154 @@
+binding: 20967c056d765b0c98b253a22e0228719bf2c98c7980bbb97c645fbaf8f177bd
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"We present EgoUniVerse, a unified egocentric\
+    \ world model that jointly models video, metric head-camera trajectory, and gravity-aligned\
+    \ full-body motion.\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A41\",\n          \"quote\": \"Our model\
+    \ generates a fixed window of 53 frames.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A3\",\n          \"quote\": \"Chaining these models inherits the inputs each\
+    \ one requires and the errors each one makes.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A3\",\n          \"quote\"\
+    : \"EgoTwin [81] jointly generates egocentric video and full-body motion, but\
+    \ requires a known initial body pose, which is not directly observable since most\
+    \ of the wearer remains outside the view.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A16\",\n          \"quote\": \"where the ray channels encode the rotation\
+    \ and the center channels carry the metric translation.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A17\",\n\
+    \          \"quote\": \"Each location of the map thus has a fixed meaning, the\
+    \ same body point in every frame, and only its values vary with the pose.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A19\",\n          \"quote\": \"Pixels without a visible body surface remain\
+    \ empty.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A25\",\n          \"quote\"\
+    : \"In each transformer layer, self-attention runs within each tower and cross-attention\
+    \ then runs in both directions [34], reusing the self-attention projections of\
+    \ each tower.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A25\",\n          \"quote\": \"We stop the gradients\
+    \ at the video keys and values that the embodied tower attends to, which protects\
+    \ the pretrained video prior from the embodied losses [17].\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A20\",\n\
+    \          \"quote\": \"We therefore bypass the video VAE and use trainable map\
+    \ encoders (Sec. 3.4).\",\n          \"verdict\": \"supported\"\n        }\n \
+    \     ]\n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A20\",\n   \
+    \       \"quote\": \"Yet each frame holds over 10^{6} values determined by only\
+    \ 6 camera and 69 body pose parameters and the shared shape.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A21\",\n          \"quote\": \"The raymap and the body map rendered from \\\\\
+    mathcal{E}_{\\\\sigma_{E}} reflect one noisy pose and carry no independent noise\
+    \ to average out, which removes the shortcut and keeps every intermediate state\
+    \ a valid pose that can be rendered at every step.\",\n          \"verdict\":\
+    \ \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A22\",\n          \"quote\": \"We therefore recover the\
+    \ pose velocity that best explains the prediction by a linear least-squares projection\
+    \ P\",\n          \"verdict\": \"supported\"\n        },\n        {\n        \
+    \  \"evidence_id\": \"A23\",\n          \"quote\": \"The state thus remains in\
+    \ pose parameters at every step, and the generated maps need no iterative body\
+    \ fitting afterwards.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A24\",\n          \"quote\": \"In simulation,\
+    \ it comes from the given pose, and in reconstruction and joint generation, from\
+    \ the clean estimate\",\n          \"verdict\": \"supported\"\n        }\n   \
+    \   ]\n    },\n    {\n      \"claim_index\": 6,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A14\",\n   \
+    \       \"quote\": \"The three tasks differ only in the noise levels.\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A27\",\n          \"quote\": \"We train the three tasks with one objective,\
+    \ sampling a task for each training clip and setting the noise levels accordingly.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A13\",\n          \"quote\": \"using the typical sizes of human bodies and\
+    \ scenes and the height of the head above the floor.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A29\",\n          \"quote\": \"We evaluate on 800 test\
+    \ windows, 470 from NymeriaPlus and 330 from Ego-Exo4D.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A29\",\n\
+    \          \"quote\": \"reduce the median re-projection error of the released\
+    \ labels from 26.3 to 7.2 pixels on the exocentric keypoints and from 11.1 to\
+    \ 6.5 pixels on the egocentric wrist detections\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A26\",\n    \
+    \      \"quote\": \"We therefore refit the SMPL-H labels of 1,002 recordings\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A30\",\n          \"quote\": \"and the model has 15.6B trainable parameters\
+    \ in total.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\",\n  \
+    \    \"evidence\": [\n        {\n          \"evidence_id\": \"A34\",\n       \
+    \   \"quote\": \"Every method thus receives only the egocentric RGB stream.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A35\",\n          \"quote\": \"It halves the world-frame joint error of the\
+    \ best baseline, from 22.9 to 11.4 cm on NymeriaPlus and from 29.9 to 12.5 cm\
+    \ on Ego-Exo4D.\",\n          \"verdict\": \"supported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A31\",\n          \"quote\": \"3.31\\n\\n6.9\\\
+    n\\n11.4\\n\\n4.8\\n\\n5.5\\n\\n2.90\\n\\n6.0\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A35\",\n          \"quote\"\
+    : \"these estimates fail when the camera looks steeply down or the wearer sits.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 9,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A36\",\n          \"quote\": \"Our\
+    \ model has the best PSNR and LPIPS and follows the given camera and hands most\
+    \ closely on both datasets, while EgoControl has a lower FVD (Tab. 2).\",\n  \
+    \        \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"16.38\\n\\n0.417\\n\\n79\\n\\n4.01\\n\\n8.1\\\
+    n\\n43.5\\n\\n17.38\\n\\n0.349\\n\\n150\\n\\n4.20\\n\\n8.6\\n\\n47.9\",\n    \
+    \      \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 10,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A32\",\n          \"quote\": \"40.9\\\
+    n\\n3.21\\n\\n6.6\\n\\n43.1\\n\\n3.90\\n\\n11.4\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A33\",\n    \
+    \      \"quote\": \"finds in the video within 20 pixels of their projection\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A33\",\n          \"quote\": \"Real test videos with their ground-truth bodies\
+    \ score 80.2 and 69.4\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A37\",\n          \"quote\": \"EgoTwin\
+    \ [81], the closest prior work, requires an initial body pose, and its code is\
+    \ unavailable.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 11,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A38\",\n     \
+    \     \"quote\": \"We ablate the representation, the noise, and the body rendering\
+    \ on the same backbone and data at 15k steps (Tab. 4).\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A38\",\n\
+    \          \"quote\": \"Per-pixel noise follows the given motion more closely\
+    \ than ours in simulation, where it is given.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A39\",\n          \"quote\"\
+    : \"When we switch the input video at noise level 0.9, ours follows the new video,\
+    \ while Per-pixel noise stays closer to the first one\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A34\",\n\
+    \          \"quote\": \"0.430\\n\\n5.74\\n\\n12.8\\n\\n13.7\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 12,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A41\",\n          \"quote\": \"It represents the body of\
+    \ the wearer with fixed finger poses and does not model the objects that the hands\
+    \ interact with or other people in the view.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A41\",\n          \"quote\"\
+    : \"Both datasets are recorded with the same glasses, and we use their known camera\
+    \ intrinsics.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A41\",\n          \"quote\": \"We leave longer generation,\
+    \ articulated fingers, and hand-object interaction as future work.\",\n      \
+    \    \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 13,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n \
+    \         \"evidence_id\": \"A43\",\n          \"quote\": \"This supplementary\
+    \ material provides method details (Appendix A), an analysis of independent noise\
+    \ on the maps (Appendix B), details of the data, training, and evaluation (Appendices\
+    \ C and D), and additional results (Appendix E).\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A43\",\n    \
+    \      \"quote\": \"Code, pre-trained checkpoints, and our refined NymeriaPlus\
+    \ labels will be released.\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    }\n  ],\n  \"article_quality\": \"pass\",\n  \"quality_issues\"\
+    : [\n    \"结果第1段的“800个测试窗口分别来自两者的470和330个窗口”表达重复，建议改为“共评估800个测试窗口，其中NymeriaPlus为470个、Ego-Exo4D为330个”。\"\
+    ,\n    \"结果部分建议补充评价条件：联合生成使用各片段的文字描述，重建和模拟评估不使用文字；Hand检测器仅用真实训练视频训练。这些信息有助于读者准确理解任务设置与一致性指标。\"\
+    ,\n    \"方法中首次出现SMPL-H时，建议解释为参数化人体模型；模拟结果中首次出现PSNR时，建议补充中文名称及数值越高越好的方向。\",\n \
+    \   \"消融段“逐像素加噪在已知动作的模拟中反而更好”建议收窄为“在已知动作的模拟中，动作跟随指标更好”，避免读者理解为该变体在模拟任务的全部指标上更优。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0e2ac6eed52952c7016b2bd1e28c5487d088640dd325571b2e
+  usage:
+    input_tokens: 20717
+    output_tokens: 2871
+    total_tokens: 23588

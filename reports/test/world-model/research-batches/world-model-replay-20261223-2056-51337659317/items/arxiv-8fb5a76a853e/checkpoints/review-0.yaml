@@ -1,0 +1,150 @@
+binding: 5fe8505022357cfa2a6fb02d62edbc64a58ebc976bfbe43d5e411f7221f5aad2
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"To support effective policy learning within\
+    \ Rehearsal, we develop Saros, a unified action-conditioned world model trained\
+    \ on 5,000 hours of heterogeneous robot experience, and RIMPO, a rubric-guided\
+    \ policy optimization algorithm.\",\n          \"verdict\": \"supported\"\n  \
+    \      },\n        {\n          \"evidence_id\": \"A3\",\n          \"quote\"\
+    : \"RIMPO leverages 2,000 hours of robot experience to improve average task success\
+    \ from 62.3% to 87.4% across 200 real-world manipulation tasks and 3 embodiments.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 1,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A4\",\n          \"quote\": \"The\
+    \ behavior being imitated is itself often sub-optimal, placing a practical ceiling\
+    \ on the performance achievable through imitation alone\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A31\",\n\
+    \          \"quote\": \"Short-horizon branched rollouts limit this accumulation,\
+    \ but may rely on value bootstrapping to estimate returns beyond the rollout horizon\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 2,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A10\",\n          \"quote\": \"These\
+    \ trajectories are scored by the reward model and used to optimize the policy,\
+    \ which then interacts with the world model to generate the next round of imagined\
+    \ experience.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A11\",\n          \"quote\": \"A common trajectory\
+    \ representation standardizes the data exchanged among these modules during rollout\
+    \ generation, reward assignment, and policy optimization.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A14\",\n\
+    \          \"quote\": \"updated policy weights are synchronized for subsequent\
+    \ rollouts.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\",\n  \
+    \    \"evidence\": [\n        {\n          \"evidence_id\": \"A16\",\n       \
+    \   \"quote\": \"These chunk-level offsets encode commanded motion rather than\
+    \ displacements reconstructed from observed states\",\n          \"verdict\":\
+    \ \"supported\"\n        },\n        {\n          \"evidence_id\": \"A17\",\n\
+    \          \"quote\": \"The global pathway reuses the pretrained cross-attention\
+    \ layers, allowing each video and state token to attend to the full command sequence\
+    \ of the clip.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A18\",\n          \"quote\": \"Robot states join\
+    \ this sequence as additional tokens aligned with the video timeline, allowing\
+    \ information to be exchanged between state and visual tokens during prediction.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A22\",\n          \"quote\": \"The\
+    \ continued pretraining (CPT) mixture comprises 5,000 hours of robotic interaction\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A24\",\n          \"quote\": \"We then fine-tune the resulting checkpoint\
+    \ on downstream robot data\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A20\",\n          \"quote\": \"Within\
+    \ each sample, all views share the same resolution, remain temporally synchronized,\
+    \ and are conditioned on the same action sequence.\",\n          \"verdict\":\
+    \ \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A29\",\n          \"quote\": \"The resulting rubrics undergo\
+    \ review by both a validation agent and human reviewers before use.\",\n     \
+    \     \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"retain one fixed rubric per task across rollout\
+    \ contexts and branches\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A30\",\n          \"quote\": \"Inapplicable\
+    \ criteria are excluded from both the weighted score and its normalization, rather\
+    \ than treated as failures\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 6,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A33\",\n   \
+    \       \"quote\": \"Prior to training, we combine agent-based screening with\
+    \ human review to select a fixed set of decision-centric keyframes from offline\
+    \ trajectories for rollout initialization.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\"\
+    : \"We use the resulting rubric score R_{\\\\sigma}=r_{\\\\phi}(\\\\sigma,q) (Eq.\
+    \ 2) as the branch return, without value bootstrapping at the endpoint.\",\n \
+    \         \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A34\",\n          \"quote\": \"We train a critic V_{\\\\psi} to predict R_{\\\
+    \\sigma}\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 7,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A13\",\n          \"quote\"\
+    : \"Rehearsal advances multiple trajectories concurrently and dynamically batches\
+    \ their pending requests to each model.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A14\",\n          \"quote\"\
+    : \"retaining 94.2\\\\% rollout throughput scaling efficiency when scaling from\
+    \ 4 to 256 GPUs\",\n          \"verdict\": \"supported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A14\",\n          \"quote\": \"Improvements\
+    \ in these stages contribute to a 2.30\\\\times end-to-end speedup\",\n      \
+    \    \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 8,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A38\",\n          \"quote\": \"Saros outperforms the\
+    \ other evaluated world models on all four metrics in both simulation and real-world\
+    \ evaluations\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A38\",\n          \"quote\": \"26.99\\n\\n0.8576\\\
+    n\\n0.0790\\n\\n0.0383\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A38\",\n          \"quote\": \"25.74\\\
+    n\\n0.8081\\n\\n0.1242\\n\\n0.1523\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\"\
+    : \"unsupported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A39\",\n          \"quote\": \"The evaluation uses 21 held-out episodes spanning\
+    \ seven tasks\",\n          \"verdict\": \"unsupported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A39\",\n          \"quote\": \"Scores for the\
+    \ remaining models are taken from prior work\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A40\",\n          \"quote\"\
+    : \"5.67\\n\\nSaros (Ours)\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A40\",\n          \"quote\": \"0.9365\\\
+    n\\n5.74\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 10,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A42\",\n          \"quote\"\
+    : \"we train for 100 updates using imagined rollouts generated by each world model\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A42\",\n          \"quote\": \"39.44\\n\\nVLA-MBPO\\n\\nCosmos3-Edge\\n\\\
+    n50.72\\n\\nGigaWorld-1 Pro\\n\\n54.08\\n\\nSaros\\n\\n56.96\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A42\",\n          \"quote\": \"Despite outperforming GigaWorld-1 Pro across all\
+    \ prediction metrics, Cosmos3-Edge yields a smaller improvement in task success.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 11,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A43\",\n          \"quote\": \"76.3\\\
+    n\\n81.2\\n\\nOurs\\n\\n91.8\\n\\n96.7\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A36\",\n          \"quote\"\
+    : \"We run 50 episodes per task for each of three seeds\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A44\",\n\
+    \          \"quote\": \"RIMPO (Ours)\\n\\n74.0\\n\\n51.7\\n\\n59.7\\n\\n20.5\\\
+    n\\n13.3\\n\\n8.8\\n\\n23.2 / 14.1\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 12,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A46\",\n          \"quote\": \"construct nested subsets containing 10%, 25%,\
+    \ 50%, 75%, and 100% of the trajectories from each task\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A46\",\n\
+    \          \"quote\": \"with 10 trials per task under matched evaluation conditions.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A47\",\n          \"quote\": \"reaching 25.1 percentage points in average\
+    \ task success with the full dataset.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A42\",\n          \"quote\": \"prediction fidelity on recorded trajectories\
+    \ alone may not fully capture the utility of a world model for policy learning\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A32\",\n          \"quote\": \"We truncate each rollout to a short horizon\
+    \ to limit error accumulation across successive model-generated transitions.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"The resulting rubrics undergo review by both\
+    \ a validation agent and human reviewers before use.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\"\
+    ,\n  \"quality_issues\": [\n    \"第9段已经解释预测指标的名称和方向，但未保留对照模型的具体数值，读者难以判断优势幅度。建议至少补充Cosmos3-Edge的仿真指标24.73、0.8287、0.0992、0.0479，以及真实指标24.06、0.7801、0.1540、0.2034，与Saros逐项对应。\"\
+    ,\n    \"第12段建议说明评分准确率以参考细则标注为依据，并补充GPT-6 Astra (high)的90.3%和95.6%，以区分相对未微调模型的大幅提升与相对强对照的小幅优势。\"\
+    ,\n    \"第12段将评分模型和两个策略基准放在同一长段，信息密度较高。建议拆为奖励评估、策略评估两段，并在策略评估中补充RoboDojo泛化任务每个种子包含25个标准回合和25个随机化回合。\"\
+    ,\n    \"第5段可进一步明确：2,000小时内部经验属于5,000小时继续预训练语料中的内部数据部分，而非两套完全独立的数据。扩展实验是在对应子集上继续适配Saros，不宜让读者误解为世界模型的全部预训练数据也按相同比例缩减。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0ae821d1057327a5016b2bd396526887d0ba8cc146dad721fd
+  usage:
+    input_tokens: 21933
+    output_tokens: 2806
+    total_tokens: 24739

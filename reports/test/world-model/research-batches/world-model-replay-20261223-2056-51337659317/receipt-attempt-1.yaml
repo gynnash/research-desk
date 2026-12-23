@@ -1,0 +1,1641 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+batch_id: world-model-replay-20261223-2056-51337659317
+status: test_accepted
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-8c27019e6099
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 1af812794adfea006578c45a931c24b574cff238c9f3b4e782bc1fcd0b3b98b7
+    review_sha256: e189d1abf46d9e78ddde0e33e410ada9d5f0a47970635b8d095a9abc6f08f0b3
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 Mira-Action，研究如何让预训练视频模型既预测机器人动作造成的场景变化，又生成可执行动作。核心是规范坐标图（CCM）：图中每个机器人像素记录其对应表面点在固定参考姿态下的三维坐标，而不是外观颜色或当前空间位置。作者报告，这种表示改善了仿真中的视频预测、动作恢复与策略执行，并在少量真实任务中表现出对干扰物和位置变化的适应能力。其几何解码路线依赖已知机器人模型、运动学和相机标定，不能理解为无需先验的通用控制。
+      evidence_ids:
+      - A2
+      - A6
+      evidence:
+      - evidence_id: A2
+        quote: Mira-Action serves as both a conditioning signal for action-conditioned
+          world modeling and a prediction target for robot action prediction.
+        status: supported
+      - evidence_id: A6
+        quote: The solver recovers robot commands by fitting canonical surface correspondences
+          using known robot geometry, kinematics, and camera calibration, without
+          additional training.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的是机器人控制量与视频表示不对齐的问题：关节角或末端位姿是低维数字，视频模型却处理密集图像，因此还要学习控制量如何对应视觉变化。已有视觉动作表示也存在取舍：保留机器人
+        RGB 像素会混入纹理和光照；骨架投影缺少密集三维信息；点图虽然记录表面点的三维位置，但机器人一动，坐标就改变，模型仍需判断前后两帧中的哪些点属于同一表面位置。本文因此把固定的表面身份作为动作接口。
+      evidence_ids:
+      - A4
+      - A10
+      evidence:
+      - evidence_id: A4
+        quote: This requires video models to learn an additional mapping between robot
+          commands and visual observations, complicating the use of pretrained video
+          priors for robotic world modeling
+        status: supported
+      - evidence_id: A10
+        quote: Mira-Action instead assigns each surface point a fixed, normalized
+          canonical coordinate, making surface correspondence explicit across time
+          and views.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者提出的 CCM 把运动写在像素位置变化中，把表面身份保存在不变的坐标值中。每种机器人先选定参考姿态，以其包围盒中心和最长边的一半，把表面坐标归一化到三个分量均在
+        −1 至 1 的范围。给定当前关节状态，再用正向运动学、相机投影和深度可见性，确定每个像素看到了哪个表面点，写入该点的参考坐标，并用掩码标记有效机器人区域。同一点移动后会落到不同像素，但其坐标值不变；不同机器人的坐标仍分别定义在各自几何上。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: The coordinate system and normalization scale remain fixed for each
+          embodiment and are shared by rendering and action decoding.
+        status: supported
+      - evidence_id: A14
+        quote: As the robot moves, each surface point retains its canonical coordinates
+          while its image location changes.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用共享视频骨干处理 RGB 与 CCM，而不是另建一套动作生成网络。头部和腕部视角按相同布局拼接，两路序列分别经过同一个预训练变分自编码器（VAE）压缩，再切成模型输入单元；模态标记区分两路，相同的时空位置编码保持对应，注意力负责交换信息，文字指令提供任务条件。训练时仅给预测目标加噪，观测条件保持不变；更新扩散
+        Transformer 和模态标记，冻结 VAE 与文字编码器，以流匹配目标学习去噪过程。
+      evidence_ids:
+      - A15
+      - A16
+      - A17
+      evidence:
+      - evidence_id: A15
+        quote: Corresponding tokens use the same spatiotemporal positional encoding,
+          and DiT attention allows information exchange between the streams.
+        status: supported
+      - evidence_id: A16
+        quote: Condition latents remain clean and receive zero noise-level embeddings,
+          while only target latents are noised.
+        status: supported
+      - evidence_id: A17
+        quote: We update the full DiT and modality embeddings while freezing the VAE
+          and text encoder.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者通过切换已知条件和生成目标，让同一接口承担三项任务：给初始图像、动作 CCM 和指令，预测未来视频；给观测视频和指令，恢复动作 CCM；给当前图像、当前
+        CCM 和指令，同时生成未来视频与 CCM。执行策略时，系统解码并执行一段动作，再获取新图像、根据更新后的关节状态渲染当前 CCM，重复生成与执行。因此，控制循环中的状态由实际观测和机器人关节状态更新，而不是只沿着模型想象的视频一直运行。
+      evidence_ids:
+      - A22
+      - A25
+      evidence:
+      - evidence_id: A22
+        quote: Mira-Action supports three applications by varying which RGB and CCM
+          streams are observed and which are generated.
+        status: supported
+      - evidence_id: A25
+        quote: We then acquire a new RGB observation, render its CCM from the updated
+          robot state, and repeat generation and execution.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者提供学习式与几何式两条动作读取路线。神经解码器用 SigLIP 提取 CCM 特征，再结合当前机器人状态，由动作扩散 Transformer
+        预测动作片段。几何求解器则先采样预测 CCM 的像素，根据规范坐标匹配参考表面点，通过投影误差粗估关节状态；随后用可微渲染同时匹配 CCM 坐标与前景掩码，细化关节状态，最后转成末端运动和夹爪命令。“无需训练”只指无需额外训练动作解码器，并不免除视频模型训练或几何标定。
+      evidence_ids:
+      - A19
+      - A20
+      - A21
+      evidence:
+      - evidence_id: A19
+        quote: Following DreamGen [15], we encode CCM frames with SigLIP [34] and
+          use an action DiT to predict action chunks conditioned on the resulting
+          visual features and the current robot state.
+        status: supported
+      - evidence_id: A20
+        quote: 'Given the robot model, camera calibration, and current joint state,
+          we recover the configuration sequence in two stages: coarse initialization
+          and fine refinement.'
+        status: supported
+      - evidence_id: A21
+        quote: Finally, we convert the recovered configurations into end-effector
+          motions and gripper commands.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的主要仿真比较覆盖 RoboTwin2.0 中 Aloha-AgileX 的八项任务，共用每任务 100 个、合计 800 个随机场景。骨干为
+        Wan2.2-5B，神经动作解码器约 5 亿参数。视频预测每任务使用 50 条干净场景和 500 条随机场景示范训练一轮；视频动作恢复使用同样数据训练五轮。策略执行则每任务只用
+        50 条干净示范训练五轮，再到随机场景测试，即“干净到随机”的分布外泛化设置。这些训练预算不同，不能把三项任务的成绩当成同一种实验。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: We use Wan2.2-5B [35] as the video backbone and DreamGen-style neural
+          decoders [15] with approximately 0.5B parameters.
+        status: supported
+      - evidence_id: A28
+        quote: The evaluations in Secs. 4.2 to 4.5 share the same 800 random scenes
+          (100 per task).
+        status: supported
+      - evidence_id: A28
+        quote: For policy execution in Sec. 4.5, Wan2.2 and the neural decoder are
+          trained for 5 epochs on 50 clean demonstrations per task.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者先隔离视频生成误差，测试真实视觉动作图经过 VAE 重建后能否正确解码。CCM 几何求解器的动作平均绝对误差为 0.00367，整段回放成功率为
+        93.1%；点图求解器对应为 0.01055 和 90.8%。神经解码时两种表示的误差接近，CCM 与点图回放成功率分别为 91.4% 和 89.8%。真正从
+        RGB 视频恢复动作时，CCM 加神经解码器相对直接预测动作，将误差从 0.02229 降至 0.01653，成功率从 78.5% 升至 88.5%。原文未给混合动作误差指定单一物理单位，这些结果支持的是表示与恢复管线的有效性。
+      evidence_ids:
+      - A29
+      - A33
+      evidence:
+      - evidence_id: A29
+        quote: We use ground-truth representations reconstructed through the VAE,
+          excluding video-generation errors.
+        status: supported
+      - evidence_id: A29
+        quote: With solver-based decoding, CCMs achieve substantially lower MAE (0.00367
+          vs. 0.01055) and higher replay success (93.1% vs. 90.8%), highlighting the
+          benefit of explicit canonical surface correspondence for geometric action
+          recovery.
+        status: supported
+      - evidence_id: A33
+        quote: CCM Inverse reduces MAE from 0.02229 to 0.01653 and improves replay
+          success from 78.5% to 88.5% (Table 3), supporting CCMs as an effective intermediate
+          for accurate action recovery.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，动作条件视频预测在结构相似度 SSIM 和峰值信噪比 PSNR 上取得被比较方法中的最佳值，分别为 0.8143 和 27.45
+        dB；无动作条件的视频生成对应为 0.7674 和约 24.66 dB。比较还包括 Ctrl-World、掩码视觉动作 MVA 和点图，其中后三种视觉表示使用同一
+        Wan2.2 初始化。优势并非覆盖每个指标：感知距离 LPIPS 越低越好，MVA 为 0.1094，优于 Mira-Action 的 0.1153。因此证据支持较好的综合图像保真度，不等于所有视觉指标领先，也不直接证明长期物理预测正确。
+      evidence_ids:
+      - A31
+      - A32
+      evidence:
+      - evidence_id: A31
+        quote: Table 2 shows that Mira-Action improves all three metrics over image-to-video
+          generation and achieves the highest SSIM (0.8143) and PSNR (27.45 dB), with
+          the best average rank (1.33).
+        status: supported
+      - evidence_id: A32
+        quote: MVA 0.1094 ± 0.0016
+        status: supported
+      - evidence_id: A32
+        quote: Mira-Action (Ours) 0.1153 ± 0.0016
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，在采用机器人数据预训练初始化的八任务策略比较中，CCM 神经解码成功率为 48.1%，高于 MVA 的 25.5%、点图神经解码的
+        31.9% 和 OpenWAM 的 45.1%；CCM 求解器为 35.5%，并未超过 OpenWAM。没有机器人预训练时，两种 CCM 路线分别只有
+        25.6% 和 13.5%，说明初始化影响很大。消融中，同时生成 RGB 与 CCM 比只生成 CCM 将成功率从 43.1% 提至 48.1%；求解器仅做粗初始化为
+        3.3%，加入细化后为 35.5%，表明几何细化比粗初始化更关键。
+      evidence_ids:
+      - A35
+      - A36
+      - A42
+      - A43
+      evidence:
+      - evidence_id: A35
+        quote: Mira-Action (neural) achieves 48.1% success versus 25.5% for MVA and
+          31.9% for Pointmap (Table 4), suggesting that CCMs better support the adaptation
+          of pretrained video backbones for robot action prediction.
+        status: supported
+      - evidence_id: A36
+        quote: With robot pretraining, Mira-Action (neural) surpasses OpenWAM (45.1%)
+          by 3.0 percentage points.
+        status: supported
+      - evidence_id: A36
+        quote: Mira-Action (solver) 7.0 4.0 51.0 15.0 6.0 5.0 17.0 3.0 13.5
+        status: supported
+      - evidence_id: A36
+        quote: Mira-Action (neural) 68.0 16.0 38.0 26.0 18.0 4.0 29.0 6.0 25.6
+        status: supported
+      - evidence_id: A42
+        quote: Average C2R success across eight tasks also increases from 43.1% to
+          48.1%, suggesting that improved CCM generation translates into better decoded
+          actions.
+        status: supported
+      - evidence_id: A43
+        quote: Coarse initialization only 3.3 Previous-frame init. + refinement 33.9
+          Full solver 35.5
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者用跨机器人实验检验“共同格式”是否有用，而不是假设不同机器人天然共享同一坐标空间。训练时尽量对齐各机器人参考姿态，使对应部位有相近 CCM
+        颜色；每机器人每任务用 50 条干净示范训练五轮，并在 100 个随机场景测试。五机器人联合学习摆放汉堡与薯条时，CCM 求解器平均成功率为 33.2%，OpenWAM
+        为 2.0%。另在三项任务中留出一种机器人，未见过的 Aloha-AgileX 和 Piper 分别达到 29.7% 和 13.0%，对照为 11.3%
+        和 2.7%；测试仍需提供目标机器人的几何、运动学和标定。
+      evidence_ids:
+      - A26
+      - A38
+      - A39
+      - A40
+      evidence:
+      - evidence_id: A26
+        quote: Canonical coordinates are defined within each embodiment.
+        status: supported
+      - evidence_id: A38
+        quote: Both methods start from Wan2.2 and train for five epochs on 50 clean
+          demonstrations per robot for each task.
+        status: supported
+      - evidence_id: A39
+        quote: Mira-Action outperforms OpenWAM on all five, averaging 33.2% success
+          compared with 2.0% (Table 5(a)).
+        status: supported
+      - evidence_id: A40
+        quote: Averaged over the three tasks in Table 5(b), Mira-Action scores 29.7%
+          on Aloha-AgileX and 13.0% on Piper, compared with 11.3% and 2.7% for OpenWAM.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，大规模 RGB-CCM 预训练进一步改善策略表现。数据混合 DROID、AgiBot World Beta 和两类 TableVerse
+        仿真轨迹，共 79,400 段、526.77 小时，形成约 518 万个九帧窗口；从 OpenWAM Foundation 初始化，在 32 张 A800
+        上预训练一轮，再按原有每任务 50 条干净示范微调五轮。神经解码成功率从 48.1% 升至 60.75%，求解器从 35.5% 升至 64.75%。作者认为求解器更能利用改善后的表面对应，但这只是解释性假设；实验直接支持的是该扩展数据方案带来了收益。
+      evidence_ids:
+      - A44
+      - A49
+      - A50
+      - A51
+      evidence:
+      - evidence_id: A44
+        quote: Total 79,400 20,830,586 526.77 5,179,473 100.00
+        status: supported
+      - evidence_id: A49
+        quote: Each window contains nine frames
+        status: supported
+      - evidence_id: A50
+        quote: We initialize Wan2.2 from OpenWAM Foundation [39] and pretrain it for
+          one epoch on 32 NVIDIA A800 GPUs.
+        status: supported
+      - evidence_id: A51
+        quote: Compared with direct finetuning from OpenWAM Foundation, success rises
+          from 48.1% to 60.75% with the neural decoder and from 35.5% to 64.75% with
+          the solver (Table 4).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的真实机器人证据来自 Unitree G1-D 上两项任务，均使用神经解码，每任务每方法测试 10 次；Mira-Action 与 Fast-WAM
+        都用每任务 50 条专家轨迹训练五轮。苹果入篮任务在测试时增加其他水果干扰，成功率由对照的 40% 提至 80%；抓杯任务改变杯子位置，成功率由 20%
+        提至 70%。这说明方法在这两类具体扰动下有收益，但样本很小，且没有在这些真实实验中验证几何求解器或未见机器人迁移。
+      evidence_ids:
+      - A41
+      evidence:
+      - evidence_id: A41
+        quote: To evaluate joint video-action generation for real-world policy execution,
+          we evaluate Mira-Action with neural action decoding on a Unitree G1-D robot
+          in two task settings (Figure 5), with 10 trials per task.
+        status: supported
+      - evidence_id: A41
+        quote: As shown in Figure 5, Mira-Action outperforms Fast-WAM [45] in both
+          settings, improving success from 40.0% to 80.0% for visual robustness and
+          from 20.0% to 70.0% for spatial generalization.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从已提供证据看，主要边界仍是预测 CCM 的质量，以及几何先验和测试范围。作者在 800 段轨迹中发现，求解失败组的前景交并比低于成功组（0.7629
+        对 0.8634），归一化坐标误差更高（0.1674 对 0.1078）；这是相关性证据，不能单凭它确定失败原因。正文未给出标定误差、严重遮挡或控制延迟的系统测试，也未报告推理耗时，因而不能据此判断实时部署能力。本文解读依据完整抽取的正文及表格文字，并不代表图像、公式排版和附录已被独立核验；所有性能数字仍是作者报告，而非外部复现。
+      evidence_ids:
+      - A45
+      - A20
+      evidence:
+      - evidence_id: A45
+        quote: Failed solver rollouts have lower foreground IoU (0.7629 vs. 0.8634)
+          and higher normalized L1 error (0.1674 vs. 0.1078) than successful ones.
+        status: supported
+      - evidence_id: A20
+        quote: 'Given the robot model, camera calibration, and current joint state,
+          we recover the configuration sequence in two stages: coarse initialization
+          and fine refinement.'
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-05161967-7d6f-4110-a4b8-63f63ee7ea44
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-2056-51337659317/items/arxiv-8c27019e6099/report.md
+  report_sha256: 6a3906f9a26d08d97fe9485a4d1422cf92d50794012e35a4721f463bfc4b34c6
+  finished_at: '2026-12-23T13:50:02.028674+00:00'
+  production_accepted: false
+- key: arxiv-a4cb0bb5e84f
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: f108fda0bbb858952c75a56ba84e234fdd8b7ab1545a24f4fe6fa1cdbf06f7ce
+    review_sha256: 909b88df23b0b162d633d61c9ef6ab073827ca87a924c88f632df1f365ff1e92
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 EgoUniVerse，研究如何让一个第一人称世界模型同时生成视频、以米为尺度的头戴相机轨迹，以及与重力方向对齐的全身动作。关键是把相机和人体姿态改写成类似视频的二维图，再与预训练视频模型共同处理，并在姿态空间中加噪和去噪。作者报告，同一模型能够联合生成、从视频重建动作、按动作模拟视频，在两个数据集上显著降低重建误差；这些结论目前限于短片段、已知相机内参和固定手指姿态的设置。
+      evidence_ids:
+      - A2
+      - A41
+      evidence:
+      - evidence_id: A2
+        quote: We present EgoUniVerse, a unified egocentric world model that jointly
+          models video, metric head-camera trajectory, and gravity-aligned full-body
+          motion.
+        status: supported
+      - evidence_id: A41
+        quote: Our model generates a fixed window of 53 frames.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的不是单独生成逼真画面，而是让画面、视角移动和身体动作彼此一致。第一人称视频中，佩戴者运动同时改变相机轨迹和可见内容，但大部分身体又在视野之外。既有动作估计器通常不生成视频，有些还需要额外提供真实尺度的头部轨迹；动作条件视频模型则不能反向恢复动作。把它们串联会继承各自的输入要求和误差，已有联合生成方法
+        EgoTwin 还要求不可直接从画面观察的初始身体姿态。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: Chaining these models inherits the inputs each one requires and the
+          errors each one makes.
+        status: supported
+      - evidence_id: A3
+        quote: EgoTwin [81] jointly generates egocentric video and full-body motion,
+          but requires a known initial body pose, which is not directly observable
+          since most of the wearer remains outside the view.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用三种六通道二维图连接视频与运动。相机射线图在每个视频像素上存储世界坐标中的观看方向和相机中心，分别携带旋转与真实尺度的位移。规范人体图把人体模板表面展开为固定的人形布局，每个位置始终对应同一个身体表面点，记录其三维位置和法线，因此也能保存视野外的身体。第一人称人体渲染图则只画出当前可见部分，记录表面位置和模板位置，把身体部位直接对应到视频像素。
+      evidence_ids:
+      - A16
+      - A17
+      - A19
+      evidence:
+      - evidence_id: A16
+        quote: where the ray channels encode the rotation and the center channels
+          carry the metric translation.
+        status: supported
+      - evidence_id: A17
+        quote: Each location of the map thus has a fixed meaning, the same body point
+          in every frame, and only its values vary with the pose.
+        status: supported
+      - evidence_id: A19
+        quote: Pixels without a visible body surface remain empty.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用双塔网络让视频与这些运动图交换信息。视频塔和具身塔都来自预训练视频 Transformer；轻量卷积编码器将射线图、人体渲染图转换为与视频空间对齐的特征单元，将规范人体图转换为另一组特征单元。每层先在塔内计算注意力，再进行双向跨塔注意力。两塔共同微调，但具身塔读取视频特征时会阻断相应梯度，以保护预训练视频先验。运动图不经过视频变分自编码器，避免其有界输入范围和重建误差破坏尺度精度。
+      evidence_ids:
+      - A25
+      - A20
+      evidence:
+      - evidence_id: A25
+        quote: In each transformer layer, self-attention runs within each tower and
+          cross-attention then runs in both directions [34], reusing the self-attention
+          projections of each tower.
+        status: supported
+      - evidence_id: A25
+        quote: We stop the gradients at the video keys and values that the embodied
+          tower attends to, which protects the pretrained video prior from the embodied
+          losses [17].
+        status: supported
+      - evidence_id: A20
+        quote: We therefore bypass the video VAE and use trainable map encoders (Sec.
+          3.4).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者认为，加噪的位置决定模型是否真正利用视频。每帧运动图有超过一百万个数值，却主要由6个相机参数、69个人体姿态参数和共享体形决定；若逐像素独立加噪，模型可以利用这种冗余平均掉噪声，从图中读回姿态，而不必看视频。作者改为先对姿态加噪，再渲染运动图。这里的“姿态流形”指遵守旋转等几何约束的姿态空间：位置和体形线性插值，旋转沿相应几何路径插值，使中间状态始终能渲染为有效姿态。
+      evidence_ids:
+      - A20
+      - A21
+      evidence:
+      - evidence_id: A20
+        quote: Yet each frame holds over 10^{6} values determined by only 6 camera
+          and 69 body pose parameters and the shared shape.
+        status: supported
+      - evidence_id: A21
+        quote: The raymap and the body map rendered from \mathcal{E}_{\sigma_{E}}
+          reflect one noisy pose and carry no independent noise to average out, which
+          removes the shortcut and keeps every intermediate state a valid pose that
+          can be rendered at every step.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者在采样中始终保存姿态参数，而不是仅保存二维图。网络先预测射线图和规范人体图的变化速度，再用线性最小二乘投影求出最能解释这些变化的姿态更新，得到干净姿态估计，按下一噪声等级重新加噪并渲染。最终可直接读出相机轨迹与
+        SMPL-H 人体参数，无需另做迭代人体拟合。用于对齐可见身体的渲染图则来自干净姿态：模拟任务使用给定姿态，重建和联合生成使用上一步估计，初始为空。
+      evidence_ids:
+      - A22
+      - A23
+      - A24
+      evidence:
+      - evidence_id: A22
+        quote: We therefore recover the pose velocity that best explains the prediction
+          by a linear least-squares projection P
+        status: supported
+      - evidence_id: A23
+        quote: The state thus remains in pose parameters at every step, and the generated
+          maps need no iterative body fitting afterwards.
+        status: supported
+      - evidence_id: A24
+        quote: In simulation, it comes from the given pose, and in reconstruction
+          and joint generation, from the clean estimate
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用两路噪声等级切换任务，而不是训练三个独立模型。联合生成以首帧和可选文字为条件，同时去噪视频与具身状态；重建保持输入视频干净，只生成相机和身体；模拟保持给定相机与身体干净，只生成后续视频。训练时逐片段抽取任务，合并视频速度损失、姿态诱导的图速度损失和人体渲染辅助损失，并随机丢弃文字提示。模型从视觉推断尺度、重力和初始姿态，依赖人体、场景典型尺寸及头部离地高度等先验。
+      evidence_ids:
+      - A14
+      - A27
+      - A13
+      evidence:
+      - evidence_id: A14
+        quote: The three tasks differ only in the noise levels.
+        status: supported
+      - evidence_id: A27
+        quote: We train the three tasks with one objective, sampling a task for each
+          training clip and setting the noise levels accordingly.
+        status: supported
+      - evidence_id: A13
+        quote: using the typical sizes of human bodies and scenes and the height of
+          the head above the floor.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的实验覆盖 NymeriaPlus 和 Ego-Exo4D，分别提供约13.4万、6.8万个训练窗口；每窗53帧、10帧/秒、512×512像素。800个测试窗口分别来自两者的470和330个窗口，测试佩戴者与地点不出现在训练中。作者还重拟合1,002段
+        NymeriaPlus 记录，使外部视角关键点的中位重投影误差从26.3降至7.2像素，第一人称手腕误差从11.1降至6.5像素。模型基于 Cosmos3-Nano，共156亿可训练参数，用16张H100训练3万步、总批量16，推理采用35步采样。
+      evidence_ids:
+      - A29
+      - A26
+      - A30
+      evidence:
+      - evidence_id: A29
+        quote: We evaluate on 800 test windows, 470 from NymeriaPlus and 330 from
+          Ego-Exo4D.
+        status: supported
+      - evidence_id: A29
+        quote: reduce the median re-projection error of the released labels from 26.3
+          to 7.2 pixels on the exocentric keypoints and from 11.1 to 6.5 pixels on
+          the egocentric wrist detections
+        status: supported
+      - evidence_id: A26
+        quote: We therefore refit the SMPL-H labels of 1,002 recordings
+        status: supported
+      - evidence_id: A30
+        quote: and the model has 15.6B trainable parameters in total.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，重建任务中所有方法最终只接收第一人称RGB视频，需要头轨迹的基线由 Pi3X 从同一视频补足输入，且另行重训了 UniEgoMotion。世界坐标平均关节位置误差衡量身体在全局空间中是否放对：EgoUniVerse
+        在两数据集上分别为11.4和12.5厘米，最佳基线分别为22.9和29.9厘米。其相机旋转误差为3.31°和2.90°，平移误差为6.9和6.0厘米。作者还指出，基线在相机陡峭朝下或佩戴者坐下时，容易分别估错尺度、重力或地板高度；这些案例解释了联合估计的潜在价值，但不是独立的分组统计验证。
+      evidence_ids:
+      - A34
+      - A35
+      - A31
+      evidence:
+      - evidence_id: A34
+        quote: Every method thus receives only the egocentric RGB stream.
+        status: supported
+      - evidence_id: A35
+        quote: It halves the world-frame joint error of the best baseline, from 22.9
+          to 11.4 cm on NymeriaPlus and from 29.9 to 12.5 cm on Ego-Exo4D.
+        status: supported
+      - evidence_id: A31
+        quote: 3.31 6.9 11.4 4.8 5.5 2.90 6.0
+        status: supported
+      - evidence_id: A35
+        quote: these estimates fail when the camera looks steeply down or the wearer
+          sits.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，模拟视频更贴合给定动作，但并非所有画质指标最优。EgoControl 和 PEVA-XXL 均在相同数据与划分上重训；未微调的 Cosmos3-Nano
+        另作参照。EgoUniVerse 在两数据集的PSNR为16.38和17.38，LPIPS感知距离为0.417和0.349，均优于这些基线。生成视频中恢复出的相机旋转与给定轨迹相差4.01°和4.20°，EgoControl为8.42°和7.82°。但衡量视频分布差异的FVD越低越好，EgoControl取得74和132，优于本方法的79和150，因此不能把动作跟随优势概括成全面的视频质量优势。
+      evidence_ids:
+      - A36
+      - A31
+      evidence:
+      - evidence_id: A36
+        quote: Our model has the best PSNR and LPIPS and follows the given camera
+          and hands most closely on both datasets, while EgoControl has a lower FVD
+          (Tab. 2).
+        status: supported
+      - evidence_id: A31
+        quote: 16.38 0.417 79 4.01 8.1 43.5 17.38 0.349 150 4.20 8.6 47.9
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者用跨模态一致性评价联合生成，而不是把生成动作与唯一真实未来逐帧比较。Hand指标是在给定手部投影20像素范围内检测到对应手的百分比；联合生成时，“给定”指模型同时生成的身体。两数据集上，本方法为40.9%和43.1%，UniEgoMotion接EgoControl的串联系统为5.2%和14.3%；从本方法视频另用
+        EgoAllo加HaMeR恢复身体，则为28.9%和31.7%。这些结果支持联合输出更一致，但真实测试视频对应得分仍为80.2%和69.4%。最接近的
+        EgoTwin 因要求初始姿态且代码不可用，没有直接比较。
+      evidence_ids:
+      - A32
+      - A33
+      - A37
+      evidence:
+      - evidence_id: A32
+        quote: 40.9 3.21 6.6 43.1 3.90 11.4
+        status: supported
+      - evidence_id: A33
+        quote: finds in the video within 20 pixels of their projection
+        status: supported
+      - evidence_id: A33
+        quote: Real test videos with their ground-truth bodies score 80.2 and 69.4
+        status: supported
+      - evidence_id: A37
+        quote: EgoTwin [81], the closest prior work, requires an initial body pose,
+          and its code is unavailable.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在同一骨干、同一数据、训练1.5万步的消融中，把表示和加噪机制的作用分开检验。模拟任务中，用姿态向量替代二维图使Hand从35.3%降至14.1%；只在推理时去掉人体渲染图则降至13.7%，而重建几乎不变。逐像素加噪在已知动作的模拟中反而更好，但在需要生成动作的重建和联合生成中最差：重建相机旋转误差为17.13°，完整方法为3.91°。在噪声等级0.9切换输入视频后，完整方法跟随新视频，逐像素加噪版本仍更接近旧视频，支持作者关于去噪捷径的解释。
+      evidence_ids:
+      - A38
+      - A39
+      - A34
+      evidence:
+      - evidence_id: A38
+        quote: We ablate the representation, the noise, and the body rendering on
+          the same backbone and data at 15k steps (Tab. 4).
+        status: supported
+      - evidence_id: A38
+        quote: Per-pixel noise follows the given motion more closely than ours in
+          simulation, where it is given.
+        status: supported
+      - evidence_id: A39
+        quote: When we switch the input video at noise level 0.9, ours follows the
+          new video, while Per-pixel noise stays closer to the first one
+        status: supported
+      - evidence_id: A34
+        quote: 0.430 5.74 12.8 13.7
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，这仍是固定窗口的第一人称人体—相机模型，而不是完整的交互世界模型。它只生成53帧，手指姿态固定，也不显式建模手中交互物体或画面里的其他人。两个数据集均由同款眼镜采集，实验使用已知相机内参，因此尚未验证跨设备、未知内参的泛化。更长生成、可活动手指和手物交互均被列为后续工作；短片段上的一致性提升不能直接证明长期物理一致性。
+      evidence_ids:
+      - A41
+      evidence:
+      - evidence_id: A41
+        quote: It represents the body of the wearer with fixed finger poses and does
+          not model the objects that the hands interact with or other people in the
+          view.
+        status: supported
+      - evidence_id: A41
+        quote: Both datasets are recorded with the same glasses, and we use their
+          known camera intrinsics.
+        status: supported
+      - evidence_id: A41
+        quote: We leave longer generation, articulated fingers, and hand-object interaction
+          as future work.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从现有材料可判断，证据主要来自作者报告的基准实验、消融和定性案例，而非独立复现。输入包含抽取正文与表格文本，但附录只有内容介绍，没有实际展开，因此不能声称已核验附录中的完整数据处理、评价细节或额外结果，也不能把图注视为对图像本身的核验。代码、预训练权重与修订标签在材料中仍表述为将来发布，复现可行性还需要发布后的实际检查。
+      evidence_ids:
+      - A43
+      evidence:
+      - evidence_id: A43
+        quote: This supplementary material provides method details (Appendix A), an
+          analysis of independent noise on the maps (Appendix B), details of the data,
+          training, and evaluation (Appendices C and D), and additional results (Appendix
+          E).
+        status: supported
+      - evidence_id: A43
+        quote: Code, pre-trained checkpoints, and our refined NymeriaPlus labels will
+          be released.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-4af52657-22d7-4f6c-8ab5-9666f549b6b6
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-2056-51337659317/items/arxiv-a4cb0bb5e84f/report.md
+  report_sha256: bc77215130e3eefb3678110f46a67cfc925cbb146ef76a4d5f5624d5ff2dbac4
+  finished_at: '2026-12-23T13:52:30.128796+00:00'
+  production_accepted: false
+- key: arxiv-cba10a6bfa9f
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 1d9b36b6db64b633f9b3744d55f0d39f5be14f719070d83fd967b046e9044732
+    review_sha256: 9475cd660b107c35c9e956f4cc0f40f34866ef1285eb8e9551d24cdfb32b3e8a
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 VoxWM，研究交互式世界模型怎样在探索、编辑和环境变化同时发生时，仍能记住世界并生成一致画面。核心做法是把记忆交给显式三维体素地图，再让三个独立神经模块分别生成地形、推进物理变化和渲染图像。作者报告，该设计在受控方块世界中显著改善返回旧地点时的一致性、编辑保留和局部屏外演化；但这里的“持续世界”不等于任意远处都持续运行物理模拟。
+      evidence_ids:
+      - A2
+      - A32
+      evidence:
+      - evidence_id: A2
+        quote: We introduce VoxWM (Self-Evolving Voxel World Model), a decoupled paradigm
+          centered on an unbounded, explicit Global Voxel Map as the sole cross-module
+          and cross-frame state interface.
+        status: supported
+      - evidence_id: A32
+        quote: departing chunks freeze losslessly in \mathcal{M} and resume upon re-entry
+          rather than evolving asynchronously at arbitrary distances.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的是空间记忆、编辑保真、环境演化和观察稳定性难以兼得的问题。视频模型把世界压进有限的历史帧或缓存，长距离离开再返回时可能忘记场景；检索旧图像也不能直接更新看不见的三维区域。作者认为，已有
+        PERSIST 虽加入体素状态，却仍把生成、动力学和自回归渲染耦合在局部窗口内。因此，关键问题不是单帧是否逼真，而是世界状态能否跨越观察窗口持续存在，并独立于图像生成被更新。
+      evidence_ids:
+      - A7
+      - A8
+      evidence:
+      - evidence_id: A7
+        quote: retrieved images remain lossy, view-dependent 2D projections that cannot
+          reconcile unseen viewpoints or propagate physical updates outside the camera
+          frustum.
+        status: supported
+      - evidence_id: A8
+        quote: PERSIST confines its voxel state to a bounded local window, entangles
+          spatial synthesis and dynamics within one autoregressive backbone, and retains
+          autoregressive RGB rendering
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把全局体素地图设为唯一的持久状态接口。体素就是记录材料及局部物理状态的三维小格；每个区块含16×16×16个体素，词表有1,670种状态。地图用整数区块坐标索引的稀疏字典保存，不设固定空间窗口。每步依次执行外部交互、补齐新区块、推进动力学和渲染；放置、挖掘、碰撞等由程序处理。模拟按24
+        Hz组织，神经计算仅覆盖观察者周围27个区块，即48³体素，离开的区块仍留在地图中。
+      evidence_ids:
+      - A11
+      evidence:
+      - evidence_id: A11
+        quote: The persistent world state is an unbounded sparse dictionary \mathcal{M}
+          mapping integer chunk coordinates to non-overlapping 16\times 16\times 16
+          voxel chunks over a K=1{,}670 vocabulary encoding material identity and
+          local physical state (e.g., fluid level, orientation, or combustion state).
+        status: supported
+      - evidence_id: A11
+        quote: Each step executes four stages strictly via discrete reads and writes
+          on \mathcal{M}
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 三个模块共享冻结的体素变分自编码器，但不通过它共享隐藏记忆。这个编码器把区块压缩为较小的连续潜变量，供各模块内部计算，再解码回离散体素；跨模块交换和跨步保存的仍是地图中的离散状态。动力学模块可读取滑动历史，但潜变量本身不作为跨步持久接口。这个区分使压缩计算与精确状态保存分离，避免把神经网络内部表示误当作世界存档。
+      evidence_ids:
+      - A11
+      - A12
+      evidence:
+      - evidence_id: A11
+        quote: a shared frozen 3D Voxel VAE (Kingma and Welling, 2014) acts strictly
+          as an internal per-module codec
+        status: supported
+      - evidence_id: A12
+        quote: Once frozen, no latent crosses module boundaries or persists across
+          steps (Appendix A).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者的 VoxGen 只填补未探索区块，不重画已经保存的地形。它读取目标周围最多26个邻居，以邻居内容和相对位置为条件，从高斯噪声经20步欧拉积分生成新区块；没有邻居时则使用空条件，支持从空世界起步。多个新区块按中心到角落的顺序生成并写入空位置，使后生成的区块可以利用已落盘的周边结构。
+      evidence_ids:
+      - A15
+      - A16
+      evidence:
+      - evidence_id: A15
+        quote: Conditioned on whatever persisted chunks exist among the 26 surrounding
+          neighbors, VoxGen predicts a velocity field over the target chunk’s 64 standardized
+          latent cells.
+        status: supported
+      - evidence_id: A16
+        quote: Multi-chunk synthesis proceeds center-to-corner, writing strictly to
+          unoccupied chunks in \mathcal{M} (Appendix A).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者的 VoxEvolve 预测“变化量”，而不是重新生成整个区块。它从同一份更新前快照并行读取27个活动区块，结合当前状态、最多48步历史差分及六个面邻居，预测潜变量增量。写回还要通过双重门控：区块变化概率超过0.5才解码，体素预测置信度超过0.8且类别确有变化才提交。这样既能跨区块传播水流、燃烧和凝固，又尽量不让解码噪声改坏静态地形。
+      evidence_ids:
+      - A13
+      - A14
+      evidence:
+      - evidence_id: A13
+        quote: VoxEvolve predicts residual latent increments from each chunk’s current
+          latent
+        status: supported
+      - evidence_id: A14
+        quote: 'a category-agnostic dual gate with thresholds (\tau_{c},\tau_{v})=(0.5,0.8)
+          filters writebacks:'
+        status: supported
+      - evidence_id: A14
+        quote: skipping static decoding altogether and committing only high-confidence
+          changes.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者的 Vox2Pix 将观察与世界更新彻底分开：输入只有局部48³体素和相机姿态，不读取过去的RGB帧，也不修改地图。它先把体素投影为包含不透明与半透明表面的屏幕条件，再用20步图像潜空间生成过程输出640×360画面。因此，渲染错误不会反向污染物理状态；对素材固定的应用，也可以在同一接口换用确定性图形引擎。这里消除的是历史画面递归反馈造成的漂移，不代表每帧都准确或连续帧毫无抖动。
+      evidence_ids:
+      - A17
+      - A31
+      evidence:
+      - evidence_id: A17
+        quote: Because observation is stateless and read-only, temporal coherence
+          inherits structurally from \mathcal{M} , visual errors never corrupt dynamics,
+          and closed-asset deployments can alternatively attach a deterministic engine
+          renderer via the same interface.
+        status: supported
+      - evidence_id: A31
+        quote: stateless single-frame decoding eliminates long-horizon drift at the
+          cost of short-range jitter
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在 Craftium 的留出种子上测试完整系统，并采用配对置换检验、95%配对自助置信区间和多重比较校正。静态返回测试含48条30秒轨迹，每条720帧，观察者离开至少32格后返回。相比
+        PERSIST-S/XL 及三个视频或视频记忆基线，VoxWM 的自返回感知距离LPIPS为0.1093，基线为0.4542—0.8595；该指标越低，返回前后画面越相似。作者报告，相对较强基线降幅约76%—81%，崩溃率为0，单进程显存为3.80
+        GB，对比 PERSIST 的33.4—38.1 GB；这些不是无限时长或实时吞吐测试。
+      evidence_ids:
+      - A18
+      - A21
+      evidence:
+      - evidence_id: A18
+        quote: All evaluations run in Craftium (Malagón et al., 2025) over held-out
+          seeds using two-sided paired permutation tests (10,000 draws), 95% paired
+          bootstrap CIs, and Holm–Bonferroni correction (Holm, 1979).
+        status: supported
+      - evidence_id: A21
+        quote: cutting self-revisit LPIPS by 76%–81%
+        status: supported
+      - evidence_id: A21
+        quote: 3.80 vs. 33.4–38.1 GB
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 编辑与屏外演化测试包含48个25秒回合，其中32个为单物理过程、16个为多物理过程，并与 PERSIST-S/XL 施加相同编辑和动态注入。作者报告，VoxWM
+        放置与挖掘保留率均为100%，编辑交并比为0.999，背景保留率94.2%；交并比衡量预测区域与目标区域的重合程度。动态交并比为0.395，对照为0.115和0.090，约提高3.4—4.4倍。但总体F1和节点准确率差异未达显著；作者将此归因于缓慢、随机的火灾过程，不能据动态交并比断言所有物理事件都预测准确。
+      evidence_ids:
+      - A19
+      - A21
+      - A22
+      evidence:
+      - evidence_id: A19
+        quote: Track B tests online editing and off-screen evolution against PERSIST-S/XL
+          over 48 25 s Y-shaped episodes (32 single-, 16 multi-physics)
+        status: supported
+      - evidence_id: A21
+        quote: VoxWM retains 100% of placed and excavated edits (0.999 edit IoU vs.
+          <0.02 ) with 94.2% background preservation
+        status: supported
+      - evidence_id: A22
+        quote: Aggregate F1 and node accuracy miss significance solely due to slow,
+          stochastic fire
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 动力学组件测试覆盖400条核心序列和100条长序列，包含水、熔岩、火和凝固，分别测试无历史启动与48步历史启动，最长190步。48步冷启动时，VoxEvolve
+        动态交并比为0.8558，PERSIST-S/XL为0.5323和0.5153；作者报告，至190步仍保持99.7%—99.9%的静态结构。诊断也显示，冻结编码器不加门控会带来约3.4%的逐帧静态闪烁，稀疏火状态的编码交并比仅约0.46，低于流体和凝固的0.68—0.93。这支持门控的必要性，同时暴露了表示能力的瓶颈。
+      evidence_ids:
+      - A24
+      - A25
+      evidence:
+      - evidence_id: A24
+        quote: 400 held-out core chains (balanced across water, lava, fire, and solidification)
+          and 100 long-horizon chains
+        status: supported
+      - evidence_id: A25
+        quote: sustaining 99.7%–99.9% static preservation through 190 steps.
+        status: supported
+      - evidence_id: A25
+        quote: adds \sim 3.4% ungated per-frame flicker—making dual gating essential
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 空间生成测试使用3,000个留出48³世界，涵盖边界扩展、部分补全和无条件生成，对照 Dream-Cubed 与 PERSIST-S/XL。边界扩展任务中，VoxGen
+        的三维分布距离FID为10.90，三个对照为59.84—100.99，支持其生成分布更接近目标世界。但接缝指标并非全面最优：该任务中 VoxGen
+        为0.566，Dream-Cubed 为0.346，均为越低越好。作者指出，大量生成空气等退化输出也可能得到较低接缝分数；因此应结合分布质量和结构完整性判断，且
+        Dream-Cubed 的比较还受到跨域迁移及未提供生物群系标签的影响。
+      evidence_ids:
+      - A26
+      - A27
+      evidence:
+      - evidence_id: A26
+        quote: We evaluate 3D world completion and synthesis on 3,000 held-out 48^{3}
+          worlds
+        status: supported
+      - evidence_id: A27
+        quote: cutting Face-9 3D-FID by 5 \times –9 \times
+        status: supported
+      - evidence_id: A27
+        quote: Dream-Cubed suffers from cross-domain shift, fair omission of biome
+          labels
+        status: supported
+      - evidence_id: A27
+        quote: air-heavy outputs rather than higher realism.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 渲染组件在相同真实体素和姿态下比较，使用500个场景的2,500个视角，以及80段96帧视频。作者报告，Vox2Pix 将静态图像FID从148.53降至56.37，视频LPIPS从0.477降至0.391，静态自漂移从0.228降为0。但它不是所有指标都更好：静态SSIM从0.669降至0.610，洞穴LPIPS从0.528升至0.553；总体三维重投影一致性差异也不显著。结果更具体地支持“减少长程漂移”，而非全面改善短程平滑、几何一致性和各类场景画质。
+      evidence_ids:
+      - A28
+      - A29
+      evidence:
+      - evidence_id: A28
+        quote: 500 static scenes (2,500 surface, cave, and underwater views) and 80
+          continuous 96-frame clips
+        status: supported
+      - evidence_id: A29
+        quote: Vox2Pix cuts static FID by 62.0%
+        status: supported
+      - evidence_id: A29
+        quote: Overall 3D reprojection consistency ( N=62 ) shows no significant gap
+        status: supported
+      - evidence_id: A29
+        quote: lacking frame-to-frame context leaves Vox2Pix weaker in confined caves
+          and translation FVD
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者明确区分了无限扩展的存储与局部运行的动力学。所谓屏外演化，只发生在观察者附近27个活动区块内；离开该范围的状态会冻结，返回后才恢复，不是全世界异步演化。火灾等缓慢、稀疏、随机过程尤其困难：训练中的过渡事件不足，加上确定性预测和保守门控，容易漏触发。渲染也仍有短程抖动和多步生成延迟，因此24
+        Hz的模拟设定不能直接理解为已经证明端到端实时运行。
+      evidence_ids:
+      - A32
+      - A31
+      evidence:
+      - evidence_id: A32
+        quote: VoxEvolve advances only the active 27-chunk ( 48^{3} ) neighborhood
+          around the observer (including off-screen space)
+        status: supported
+      - evidence_id: A32
+        quote: causing deterministic dynamics with conservative gating to under-trigger.
+        status: supported
+      - evidence_id: A31
+        quote: short-range jitter (most visible in caves and translation) and multi-step
+          latency.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者将结论限定在能够提供精确三维真值的体素沙盒，而不是完整物理现实。向照片级连续场景、多智能体和刚体系统扩展仍属未来工作，开放词表与真实扫描也只是架构动机，不是已验证能力。因此，现有证据最有力地支持“外部离散状态加专用神经模块”在这一受控环境中的价值，尚不足以证明通用真实世界模拟。
+      evidence_ids:
+      - A33
+      evidence:
+      - evidence_id: A33
+        quote: Our voxel sandbox provides exact 3D ground truth for rigorous evaluation
+          of persistence, editing, and evolution rather than capturing full physical
+          reality.
+        status: supported
+      - evidence_id: A33
+        quote: Extending decoupled external state and self-evolution to photorealistic,
+          continuous, multi-agent, and rigid-body domains via hierarchical or open-vocabulary
+          3D representations remains future work.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-483a13b3-1abd-4d15-91c0-6eceef41d9c7
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-2056-51337659317/items/arxiv-cba10a6bfa9f/report.md
+  report_sha256: 0aeb0af8b21f3c567a688d4305bf68e8455386988895b1e2b8ed3de650369443
+  finished_at: '2026-12-23T13:54:46.569470+00:00'
+  production_accepted: false
+- key: arxiv-8128fd6f67d1
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 4e89fb5c7cdf2161932ad839112a8c68d5ee52950e4bba3848a93fe94d9f7de2
+    review_sha256: d8f313857bdbe32634a8590b300897c7022daa923699ff94e430be420d1dbd98
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究的是：视频世界模型能否根据物体过去的真实表现，而不只是当前外观，预测它在新动作下会怎样变化。这里的世界模型，是供智能体预演动作后果的视频生成器。作者提出
+        Experience Prompting，把参考视频作为物体物理性质的记忆，交给预训练视频模型读取。作者报告，该方法仅用合成数据训练，就能在真实场景中跨动作、跨操作者迁移物理表现，并组合两个物体的证据；机器人应用则还需要针对任务微调。这些结论主要涉及是否回弹、变形或破碎等定性行为，而非精确物理模拟。
+      evidence_ids:
+      - A35
+      - A12
+      evidence:
+      - evidence_id: A35
+        quote: Trained on synthetic data, it transfers demonstrated physical properties
+          across actions and embodiments in real-world scenarios and combines evidence
+          about multiple objects.
+        status: supported
+      - evidence_id: A12
+        quote: We do not aim to calibrate physical parameters or to simulate scenarios
+          exactly.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者指出，外观相同的物体可能具有不同物理性质，而常规图像到视频模型主要依靠预训练中学到的外观先验。保留历史帧的自回归模型虽然可能利用过去行为，却通常要求历史与当前预测属于同一条连续事件流，难以自然接入异地、异时或其他操作者录下的经验。因此，本文的问题不是复制参考动作，而是从参考视频识别同一物体的行为特点，再推断新动作的后果；例如，受挤压会收窄的软陶罐，被书砸中时应发生另一种方向的变形。
+      evidence_ids:
+      - A5
+      - A11
+      evidence:
+      - evidence_id: A5
+        quote: Experience recorded at another time, in another place, or by another
+          agent has no natural place in such a stream, even when it shows the very
+          object in question.
+        status: supported
+      - evidence_id: A11
+        quote: a wet clay pot that narrows under a squeeze flattens under a dropped
+          book
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把任务输入定义为一张查询图像、一段描述新交互的文字，以及一个或多个参考视频；每段参考展示查询图像中某个物体此前受到物理作用的过程。输出视频从查询图像开始，执行文字指定的交互，同时保持参考所揭示的物理表现。这里的记忆直接保存为原始视频，不必先写成材料标签或模拟器参数；读取时由模型提取行为证据。参考可以来自不同场景、动作和操作者，但本文实际聚焦于最多两个参考。
+      evidence_ids:
+      - A12
+      - A6
+      evidence:
+      - evidence_id: A12
+        quote: The model generates a video V that starts from I and follows the interaction
+          described by p , with the objects’ physical responses consistent with the
+          evidence in \mathcal{R} .
+        status: supported
+      - evidence_id: A6
+        quote: This treats video as a memory of object physics, which can hold a single
+          sparse clip or grow as an agent keeps interacting with its environment.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者以冻结的 Wan2.2-5B 视频生成器为主体，用 ControlNet 条件分支读取参考。ControlNet 在这里是把额外视觉信息注入生成过程的模块：每个参考各走一条分支，分支之间共享权重。参考同时经
+        VAE 视频编码器和 V-JEPA 2 编码，两组特征通过卷积投影到相同维度后相加，再送入分支的扩散 Transformer 模块。作者假设，V-JEPA
+        特征有助于描述动态，VAE 特征有助于匹配参考与查询中的物体；这属于机制解释，而非已单独验证的功能分工。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: Separate convolutional layers project the VAE and V-JEPA features to
+          the same dimension, and their element-wise sum is passed to the DiT blocks
+          of the branch.
+        status: supported
+      - evidence_id: A13
+        quote: We hypothesize that the V-JEPA features capture dynamics, while the
+          VAE features let the model match objects in the references with objects
+          in the query.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用交叉注意力解决参考与查询布局不一致、多个物体容易读错参考的问题。不同参考分支的特征先拼接，生成器中的位置再按内容检索这些特征，而不是像标准
+        ControlNet 那样按空间位置直接相加；注意力输出经一个初始为零的可学习门控加入主干。训练时，物体掩码标出每个物体的位置，交叉熵损失鼓励它关注自己的参考。监督只作用于首个潜在帧，因为后续物体位置并非输入已经确定；作者报告，监督后续帧反而降低了表现。推理时不需要物体掩码。
+      evidence_ids:
+      - A14
+      - A15
+      - A16
+      evidence:
+      - evidence_id: A14
+        quote: We instead compute cross-attention with the main-branch tokens as queries
+          and the control tokens as keys and values, so that tokens belonging to different
+          objects can attend to different references.
+        status: supported
+      - evidence_id: A15
+        quote: Supervising later frames lowered performance in preliminary experiments,
+          because object positions after the first frame are not fixed by the inputs.
+        status: supported
+      - evidence_id: A16
+        quote: Object masks are used only during training and are not needed at inference.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者通过让相同外观对应不同物理性质，迫使模型使用参考而非猜材质。数据包含590个物体网格和700个三维场景，变化因素包括刚体回弹程度、塑性变形程度，以及脆性物体的碎块和碎屑数量。单参考集有4,300组参考—目标视频对，涉及落地、机械臂释放、按压、挤压和被另一刚体砸中，最后一种只出现在目标中；双参考集有4,800段参考及2,400段目标视频，覆盖两物体碰撞或坠落接触。参考与目标可采用不同交互，因此单纯照搬运动不能完成训练任务。
+      evidence_ids:
+      - A17
+      - A18
+      evidence:
+      - evidence_id: A17
+        quote: Its appearance therefore carries no information about which property
+          applies.
+        status: supported
+      - evidence_id: A17
+        quote: This gives 4,300 reference-target pairs.
+        status: supported
+      - evidence_id: A18
+        quote: We generate 4,800 reference videos and 2,400 target videos.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者报告，训练只更新 ControlNet 的扩散 Transformer 模块，主生成器、VAE 和 V-JEPA 编码器均冻结。训练采用流匹配目标，即学习生成过程中的视频表示变换，并加入权重0.01的注意力损失；批量大小为4，共训练14万步，在4张
+        NVIDIA B200 上耗时47小时。视频统一为81帧、480×832像素、每秒16帧。数据增强包括水平翻转、单参考中的参考与目标互换，以及多参考顺序置换。
+      evidence_ids:
+      - A19
+      evidence:
+      - evidence_id: A19
+        quote: We train only the DiT blocks of the ControlNet and keep the main branch,
+          the VAE, and the V-JEPA encoders frozen.
+        status: supported
+      - evidence_id: A19
+        quote: It takes 47 hours on 4 NVIDIA B200 GPUs.
+        status: supported
+      - evidence_id: A19
+        quote: All videos have 81 frames at 480\times 832 resolution and 16 FPS.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的主基准分别测试单参考下的相同动作、相似动作、不同动作，以及双参考下的物体交互，并纳入手挤、脚踩、锤击等训练分布之外的交互。评价依靠人工判断：视频准确率衡量生成结果是否在新动作下体现参考中的物理性质；真实感采用两两比较，但先检查物理表现是否正确，只有双方都正确时才比较运动真实程度。每题由5人回答并以多数票汇总。因此，这里的真实感胜率并不是脱离物理正确性的纯画质评价；所给正文也没有明确列出主基准各分组的测试样本数。
+      evidence_ids:
+      - A24
+      - A23
+      evidence:
+      - evidence_id: A24
+        quote: If both do, participants judge which video shows more realistic motion.
+        status: supported
+      - evidence_id: A24
+        quote: Each evaluation question is answered by five participants, whose answers
+          are aggregated by majority vote.
+        status: supported
+      - evidence_id: A23
+        quote: The fourth uses two references per test case.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，Experience Prompting 在三个单参考分组上的准确率均为96.7%，双参考为82.5%。对照包括运动定制模型 DisMo、特效迁移模型
+        VAP 和 VFXMaster、统一视频模型 OmniWeaving，以及先由多模态模型写提示词、再交给视频模型生成的 Qwen-Wan 两种配置。DisMo
+        从相同动作的70.0%降至不同动作的43.3%；除 GPT-6 Astra 外，其他基线双参考准确率最高为45.0%。不过，该方法并非所有设置都领先：GPT-6
+        Astra 在相似动作上同为96.7%，双参考为85.0%，略高于本文方法。
+      evidence_ids:
+      - A27
+      - A19
+      evidence:
+      - evidence_id: A27
+        quote: In Table 1(a), Experience Prompting reaches 96.7% on all three single-reference
+          splits.
+        status: supported
+      - evidence_id: A27
+        quote: DisMo, a motion customization model, drops from 70.0% on same action
+          to 43.3% on different actions
+        status: supported
+      - evidence_id: A19
+        quote: GPT-6 Astra 86.7 96.7 86.7 85.0 Experience Prompting 96.7 96.7 96.7
+          82.5
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的比较还显示，正确描述物理结果不等于能够正确生成视频。与使用相同 Wan2.2-5B 生成骨干的 Qwen-Wan-S 相比，Experience
+        Prompting 在单参考真实感比较中胜出68.9%，双参考胜出75.0%。定性案例中，Qwen-Wan 两种配置有时能写出正确或合理的提示词，生成阶段却出现不合理运动；运动迁移模型则可能把参考中的下落或变形错误套到其他物体上。与此同时，作者指出更大骨干的
+        Qwen-Wan-L 在真实感上更有竞争力，不能把物理准确率优势直接等同于全面视觉优势。
+      evidence_ids:
+      - A27
+      - A28
+      evidence:
+      - evidence_id: A27
+        quote: It beats Qwen-Wan-S, which has the same video generator backbone, in
+          68.9% single-reference cases and 75.0% multi-reference cases.
+        status: supported
+      - evidence_id: A28
+        quote: Both Qwen-Wan variants produce plausible prompts in the first stage,
+          with errors arising during video generation, generating implausible motion.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把机器人规划实现为“探测—预测—筛选—执行”流程。机器人先通过遥操作提起物体，留下揭示软硬程度的参考；规划时，将当前图像、参考和候选高层动作文字输入模型，为每个候选生成未来视频。轻量卷积网络把结果判为成功或失败；如果候选得到相同标签，就更换随机种子重新生成。选定的视频再由逆动力学模型转换为机器人动作。该流程因此不仅依赖视频模型，也依赖结果分类器、动作转换器和重复采样。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: It generates a video plan for each candidate, and a lightweight CNN
+          classifies the predicted outcome as a success or failure.
+        status: supported
+      - evidence_id: A21
+        quote: If both candidates receive the same label, we regenerate the videos
+          with new seeds.
+        status: supported
+      - evidence_id: A21
+        quote: An inverse dynamics model [34] then converts the selected video plan
+          into robot actions.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在 Franka Panda 机械臂上测试了仿真搭桥、仿真堆叠和真实搭桥：前者要求选硬杆横跨支撑，堆叠要求把软块放在硬块上。每个仿真任务采集300条轨迹，真实任务采集240条，每项设置16个含未见颜色物体的测试案例，并分别微调2万步。三项任务的视频计划准确率依次为93.8%、96.9%、90.6%，执行成功率为93.8%、62.5%、100.0%；同架构但只用机器人数据训练的模型，成功率均为50.0%。作者将这一差异归于合成数据预训练带来的适应能力。真实搭桥的100%还受益于平局后重新生成，不能解释成每次预测都正确。
+      evidence_ids:
+      - A32
+      - A33
+      - A29
+      - A34
+      evidence:
+      - evidence_id: A32
+        quote: collected 300 trajectories on each simulated task and 240 trajectories
+          on the real robot.
+        status: supported
+      - evidence_id: A33
+        quote: We construct 16 test cases for each task, with every one containing
+          one or two objects in held-out colors.
+        status: supported
+      - evidence_id: A29
+        quote: Experience Prompting 93.8 93.8 96.9 62.5 90.6 100.0
+        status: supported
+      - evidence_id: A34
+        quote: As our planning pipeline redoes video generation when there is a tie
+          in the video plans, Experience Prompting completes all the bridge test cases
+          on the real robot even though there are minor mistakes in video plans.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: limits
+      text: 论文明确把目标限定为少量参考下的直观定性物理表现，不做参数标定或精确仿真。尽管作者称框架设计可扩展到任意参考数量，本文测试聚焦于最多两个参考，不能据此确认多物体、大规模记忆或长期交互的表现。机器人实验也仅覆盖两个仿真任务和一个真实搭桥任务，而且都需要针对机器人环境微调；现有结果不等于无需适配就能用于任意真实机器人。
+      evidence_ids:
+      - A12
+      - A33
+      evidence:
+      - evidence_id: A12
+        quote: We focus on N\leq 2 and target intuitive, qualitative behavior, such
+          as whether an object rebounds, deforms, or shatters on impact.
+        status: supported
+      - evidence_id: A33
+        quote: For all models, fine-tuning Wan is needed to adapt to the robotic environments.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从证据强度看，这项研究更能支持“参考行为有助于调整定性预测”，尚不能证明模型已学得通用物理定律。仿真堆叠中96.9%的视频计划准确率只对应62.5%的执行成功率，提示预测正确与机器人完成任务之间仍有差距，但正文不足以确定差距来自哪个模块。所给正文未见完整的特征模块消融、置信区间或重复采样成本报告，因而难以分别量化各设计的贡献与稳定性。本次解读依据已抽取正文及表格文字，不能视为图像、公式呈现和补充材料均已核验。
+      evidence_ids:
+      - A29
+      - A12
+      evidence:
+      - evidence_id: A29
+        quote: Experience Prompting 93.8 93.8 96.9 62.5 90.6 100.0
+        status: supported
+      - evidence_id: A12
+        quote: We do not aim to calibrate physical parameters or to simulate scenarios
+          exactly.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-fb8a8e0f-c074-43b3-bc15-345518a9d616
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-2056-51337659317/items/arxiv-8128fd6f67d1/report.md
+  report_sha256: 960d99e6945baa5f0b812f15d5ff53d1b47c4f9fdea5724dac37ae1d2a4b5bda
+  finished_at: '2026-12-23T13:57:16.058504+00:00'
+  production_accepted: false
+- key: arxiv-8fb5a76a853e
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 4a593a18c15c9368db8344eb2b1f3deaba33e5a36c073785cada536cb6936501
+    review_sha256: 02d1473aaffbef7b4d87db0cf3171712d430c439babd1c2b94d6632ef571d26b
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究如何让机器人利用既有经验和更多计算继续提升能力，而不只是模仿示范动作。技术报告提出三层方案：Rehearsal负责分布式训练调度；Saros作为世界模型，根据动作预测未来画面和机器人状态；RIMPO利用任务评分细则，从短段想象执行中优化视觉—语言—动作策略，即根据图像和指令输出动作的模型。作者报告，在三种机器人、200项真实操作任务上，平均成功率从62.3%升至87.4%。这一结论来自离线数据训练和特定任务评测，并不意味着模型能够可靠模拟任意环境。
+      evidence_ids:
+      - A2
+      - A3
+      evidence:
+      - evidence_id: A2
+        quote: To support effective policy learning within Rehearsal, we develop Saros,
+          a unified action-conditioned world model trained on 5,000 hours of heterogeneous
+          robot experience, and RIMPO, a rubric-guided policy optimization algorithm.
+        status: supported
+      - evidence_id: A3
+        quote: RIMPO leverages 2,000 hours of robot experience to improve average
+          task success from 62.3% to 87.4% across 200 real-world manipulation tasks
+          and 3 embodiments.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的是反馈质量、预测误差和训练成本之间的矛盾。模仿学习只能追随示范，示范本身可能不够好，执行误差还会逐步累积；真实机器人在线强化学习又需要设备、人力复位和故障恢复。世界模型可以从历史状态尝试其他动作，但完整想象轨迹容易积累预测错误，短轨迹则可能尚未完成任务，无法得到成功奖励。若借助价值模型估计剩余收益，又会引入估值误差。因此，报告的核心问题是：能否只评估短段执行中的有效进展，同时把这种学习高效扩展到大规模计算？
+      evidence_ids:
+      - A4
+      - A31
+      evidence:
+      - evidence_id: A4
+        quote: The behavior being imitated is itself often sub-optimal, placing a
+          practical ceiling on the performance achievable through imitation alone
+        status: supported
+      - evidence_id: A31
+        quote: Short-horizon branched rollouts limit this accumulation, but may rely
+          on value bootstrapping to estimate returns beyond the rollout horizon
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把Rehearsal设计为反复交替的“生成经验—优化策略”闭环。从记录中的观察和任务指令出发，策略输出一段动作，世界模型生成后续多视角画面及机器人状态，再把这些预测作为下一次策略决策的输入；奖励模型评分后，轨迹进入策略训练。策略、世界模型、奖励模型和学习算法分别封装，通过统一轨迹格式交换数据，机器人模块规定观察、状态和动作约定。训练后的策略权重再同步到生成端，因此系统不是一次性制作固定合成数据集，而是随策略更新持续生成新经验。
+      evidence_ids:
+      - A10
+      - A11
+      - A14
+      evidence:
+      - evidence_id: A10
+        quote: These trajectories are scored by the reward model and used to optimize
+          the policy, which then interacts with the world model to generate the next
+          round of imagined experience.
+        status: supported
+      - evidence_id: A11
+        quote: A common trajectory representation standardizes the data exchanged
+          among these modules during rollout generation, reward assignment, and policy
+          optimization.
+        status: supported
+      - evidence_id: A14
+        quote: updated policy weights are synchronized for subsequent rollouts.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者让Saros在预训练视频模型Wan2.2-TI2V-5B上增加动作和机器人类型条件。动作使用末端执行器相对运动、夹爪指令以及底座和躯干速度，表示实际下达的命令，而不是事后观察到的位移，以便学习命令与执行效果的差别。全局注意力读取整段动作，局部调制明确动作与画面变化的时间对应。各摄像头画面独立编码后联合处理，通过各自的视角描述区分相机；机器人状态作为与视频时间对齐的额外标记共同预测。这样，下一轮策略可以同时读取视觉和状态，而不只读取生成视频。
+      evidence_ids:
+      - A16
+      - A17
+      - A18
+      evidence:
+      - evidence_id: A16
+        quote: These chunk-level offsets encode commanded motion rather than displacements
+          reconstructed from observed states
+        status: supported
+      - evidence_id: A17
+        quote: The global pathway reuses the pretrained cross-attention layers, allowing
+          each video and state token to attend to the full command sequence of the
+          clip.
+        status: supported
+      - evidence_id: A18
+        quote: Robot states join this sequence as additional tokens aligned with the
+          video timeline, allowing information to be exchanged between state and visual
+          tokens during prediction.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用5,000小时异构机器人交互数据继续预训练Saros，再用目标机器人数据微调；这与后续扩展实验使用的2,000小时内部数据不是同一个规模概念。训练数据包含仿真和真实操作，重点保留接触、抓取及其直接结果，删除动作视频错位、模糊和无法从输入解释的人为干预片段。训练时改变分辨率、历史长度、预测长度和视角数量，并按标记预算打包样本。模型能够一次预测可变长度未来，但同一样本内各视角仍须同步且分辨率相同，灵活输入不等于没有格式约束。
+      evidence_ids:
+      - A22
+      - A24
+      - A20
+      evidence:
+      - evidence_id: A22
+        quote: The continued pretraining (CPT) mixture comprises 5,000 hours of robotic
+          interaction
+        status: supported
+      - evidence_id: A24
+        quote: We then fine-tune the resulting checkpoint on downstream robot data
+        status: supported
+      - evidence_id: A20
+        quote: Within each sample, all views share the same resolution, remain temporally
+          synchronized, and are conditioned on the same action sequence.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用任务评分细则替代单一成功奖励，使“抓空”和“抓起后掉落”获得不同反馈。细则分别评价任务进展与执行质量，例如是否有效抬起物体、对齐是否准确、运动是否稳定，并明确每项标准何时适用。生成代理查看成功和失败轨迹后拟定细则，经验证代理及人工审核，每项任务固定使用一套。评分模型读取短段多视角画面，对适用项目打分并加权平均；不适用项目不计入分母，而本应执行却遗漏的操作不能因此免评。这使尚未完成子任务的片段也能提供训练信号。
+      evidence_ids:
+      - A29
+      - A30
+      evidence:
+      - evidence_id: A29
+        quote: The resulting rubrics undergo review by both a validation agent and
+          human reviewers before use.
+        status: supported
+      - evidence_id: A29
+        quote: retain one fixed rubric per task across rollout contexts and branches
+        status: supported
+      - evidence_id: A30
+        quote: Inapplicable criteria are excluded from both the weighted score and
+          its normalization, rather than treated as failures
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者提出的RIMPO把计算集中到关键决策，并直接优化短分支的评分。训练前由代理筛选、人工复核抓取、放置和插入等关键帧，形成固定起点集合；策略从这些真实记录状态生成短段替代执行，以限制连续预测误差。每条分支整体评分作为收益，训练一个价值评估器预测起点对应的分支收益，再用实际评分减去预测值形成优势，供近端策略优化算法PPO更新。这里“不做价值自举”不是不用价值网络，而是不在分支终点估计并接续尚未发生的长期收益；同一分支的动作块共享优势。
+      evidence_ids:
+      - A33
+      - A34
+      evidence:
+      - evidence_id: A33
+        quote: Prior to training, we combine agent-based screening with human review
+          to select a fixed set of decision-centric keyframes from offline trajectories
+          for rollout initialization.
+        status: supported
+      - evidence_id: A34
+        quote: We use the resulting rubric score R_{\sigma}=r_{\phi}(\sigma,q) (Eq.
+          2) as the branch return, without value bootstrapping at the endpoint.
+        status: supported
+      - evidence_id: A34
+        quote: We train a critic V_{\psi} to predict R_{\sigma}
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，系统加速主要来自并行推进多条轨迹和减少视频传输，而不只是更换推理引擎。Rehearsal通过SGLang服务世界模型和奖励模型，将不同进度轨迹的请求动态合批；生成帧留在本节点供策略和奖励模型读取，只把优化所需输入传给训练端。从4张扩展到256张GPU时，轨迹生成吞吐的扩展效率为94.2%；相对RLinf，端到端训练加速2.30倍。前者是相对理想线性增长的效率，后者是特定对照下的训练速度，不应解读为机器人任务成功率的提升。
+      evidence_ids:
+      - A13
+      - A14
+      evidence:
+      - evidence_id: A13
+        quote: Rehearsal advances multiple trajectories concurrently and dynamically
+          batches their pending requests to each model.
+        status: supported
+      - evidence_id: A14
+        quote: retaining 94.2\% rollout throughput scaling efficiency when scaling
+          from 4 to 256 GPUs
+        status: supported
+      - evidence_id: A14
+        quote: Improvements in these stages contribute to a 2.30\times end-to-end
+          speedup
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，Saros在已适配机器人上的预测指标优于同数据后训练的Cosmos3-Edge和GigaWorld-1 Pro。评测使用RoboCasa、RoboDojo的留出轨迹及每种真实机器人50条留出轨迹，比较图像信噪比PSNR、结构相似度SSIM、感知距离LPIPS和状态归一化均方根误差nRMSE。Saros的仿真结果依次为26.99、0.8576、0.0790、0.0383，真实结果为25.74、0.8081、0.1242、0.1523；前两项越高越好，后两项越低越好。这支持其对记录动作的预测保真度优势，但尚不能单独证明它能正确评价所有替代动作。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: Saros outperforms the other evaluated world models on all four metrics
+          in both simulation and real-world evaluations
+        status: supported
+      - evidence_id: A38
+        quote: 26.99 0.8576 0.0790 0.0383
+        status: supported
+      - evidence_id: A38
+        quote: 25.74 0.8081 0.1242 0.1523
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者还检验了新机器人适配，但没有把它表述为零样本迁移。Saros先适配未参与继续预训练的AgiBot G1，再在EWMBench的七项任务、21个留出回合上评估，综合得分5.74，略高于EnerVerse-AC的5.67，动力学一致性较强。比较条件并不完全一致：EnerVerse-AC读取同一末端轨迹的渲染投影，部分其他模型分数来自既有研究，通用视频模型只读取指令和初始观察。因此，这项结果支持有限样本下的适配能力，而不是严格同输入条件下的普遍排名。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A39
+        quote: The evaluation uses 21 held-out episodes spanning seven tasks
+        status: unsupported
+      - evidence_id: A39
+        quote: Scores for the remaining models are taken from prior work
+        status: supported
+      - evidence_id: A40
+        quote: 5.67 Saros (Ours)
+        status: supported
+      - evidence_id: A40
+        quote: 0.9365 5.74
+        status: supported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 作者用统一学习算法检验世界模型是否真正帮助策略，而不仅比较视频质量。从同一基础策略出发，各世界模型均配合VLA-MBPO训练100次更新，在2,500个RoboCasa回合上评测。成功率从基础策略的39.44%，分别升至Cosmos3-Edge的50.72%、GigaWorld-1
+        Pro的54.08%和Saros的56.96%。重要反例是：Cosmos的记录轨迹预测指标全部优于GigaWorld，下游成功率却更低。作者据此指出，记录动作的预测质量不能完全代表世界模型对不断变化的策略所提出动作的预测能力。
+      evidence_ids:
+      - A42
+      evidence:
+      - evidence_id: A42
+        quote: we train for 100 updates using imagined rollouts generated by each
+          world model
+        status: supported
+      - evidence_id: A42
+        quote: 39.44 VLA-MBPO Cosmos3-Edge 50.72 GigaWorld-1 Pro 54.08 Saros 56.96
+        status: supported
+      - evidence_id: A42
+        quote: Despite outperforming GigaWorld-1 Pro across all prediction metrics,
+          Cosmos3-Edge yields a smaller improvement in task success.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，奖励评分和完整任务评测都出现改善，但两者属于不同证据。微调后的奖励模型在仿真、真实片段上的逐项评分准确率为91.8%和96.7%，高于未微调Qwen3.8-27B的76.3%和81.2%。策略评测中，各方法从相同监督微调策略出发；离线数据为RoboCasa的2,500条轨迹和RoboDojo的4,200条轨迹，每项任务按三个随机种子各评测50回合。RIMPO的整体成功率分别为59.7%和14.1%，高于初始策略的39.4%和9.3%，也高于VLA-MBPO的57.0%和11.5%。不过RoboDojo绝对成功率仍低，说明从部分进展学习有效并不等于困难任务已解决。
+      evidence_ids:
+      - A43
+      - A36
+      - A44
+      evidence:
+      - evidence_id: A43
+        quote: 76.3 81.2 Ours 91.8 96.7
+        status: supported
+      - evidence_id: A36
+        quote: We run 50 episodes per task for each of three seeds
+        status: supported
+      - evidence_id: A44
+        quote: RIMPO (Ours) 74.0 51.7 59.7 20.5 13.3 8.8 23.2 / 14.1
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者最主要的扩展证据来自2,000小时真实机器人经验，包含专家和非专家轨迹，覆盖三种机器人与200项泛化、长时序和精细操作任务。研究按每项任务轨迹的10%、25%、50%、75%、100%构建嵌套子集；每个规模分别微调世界模型、用专家示范训练初始策略，再从同一子集的专家及非专家轨迹启动RIMPO训练。每种策略每项任务评测10次。作者报告，随着数据增加，模仿学习收益趋缓，而后训练继续提升，全量数据时差距达25.1个百分点。由于世界模型、示范量和分支起点随数据同时改变，这支持整套流程的数据扩展收益，不能单独归因于某个模块。
+      evidence_ids:
+      - A46
+      - A47
+      evidence:
+      - evidence_id: A46
+        quote: construct nested subsets containing 10%, 25%, 50%, 75%, and 100% of
+          the trajectories from each task
+        status: supported
+      - evidence_id: A46
+        quote: with 10 trials per task under matched evaluation conditions.
+        status: supported
+      - evidence_id: A47
+        quote: reaching 25.1 percentage points in average task success with the full
+          dataset.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从所给正文看，结论边界仍在离线经验附近的机器人操作，而不是开放世界中的通用可靠性。作者明确承认，记录轨迹的预测指标不足以衡量替代动作的价值；短分支只是限制误差累积，并未证明消除分布偏移或策略利用模型漏洞。正文也未给出关键帧选择、评分细则、预测长度等因素的独立消融，无法拆分各自贡献；评分和起点筛选仍依赖人工审核。所给材料包含正文及表格文本，但没有附录和可核验图像，若干训练预算、置信区间和失败分布仍不清楚。因此，更稳妥的判断是该报告展示了可扩展流程及其任务内收益，而非已经确立普遍的机器人能力扩展规律。
+      evidence_ids:
+      - A42
+      - A32
+      - A29
+      evidence:
+      - evidence_id: A42
+        quote: prediction fidelity on recorded trajectories alone may not fully capture
+          the utility of a world model for policy learning
+        status: supported
+      - evidence_id: A32
+        quote: We truncate each rollout to a short horizon to limit error accumulation
+          across successive model-generated transitions.
+        status: supported
+      - evidence_id: A29
+        quote: The resulting rubrics undergo review by both a validation agent and
+          human reviewers before use.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-765484d2-17b4-4242-b65b-507900027ac4
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-2056-51337659317/items/arxiv-8fb5a76a853e/report.md
+  report_sha256: 6769108767b81de0b17304a1fc60368b0e8d5c329a74641cf06773d42bcf3875
+  finished_at: '2026-12-23T13:59:47.956228+00:00'
+  production_accepted: false
+reserved_calls: 10
+completed_calls: 10
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 17681
+  output_tokens: 4225
+  total_tokens: 21906
+- input_tokens: 21693
+  output_tokens: 2889
+  total_tokens: 24582
+- input_tokens: 17025
+  output_tokens: 3998
+  total_tokens: 21023
+- input_tokens: 20717
+  output_tokens: 2871
+  total_tokens: 23588
+- input_tokens: 13977
+  output_tokens: 3663
+  total_tokens: 17640
+- input_tokens: 17386
+  output_tokens: 2658
+  total_tokens: 20044
+- input_tokens: 12892
+  output_tokens: 4161
+  total_tokens: 17053
+- input_tokens: 16269
+  output_tokens: 2562
+  total_tokens: 18831
+- input_tokens: 18242
+  output_tokens: 3996
+  total_tokens: 22238
+- input_tokens: 21933
+  output_tokens: 2806
+  total_tokens: 24739
+monthly_reserved_calls: 0
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/world-model/research-batches/world-model-replay-20261223-2056-51337659317/receipt-attempt-1.yaml
+finished_at: '2026-12-23T13:59:48.828114+00:00'
+weekly_budget:
+  slot: replay-20261223-2056-51337659317
+  reserved_calls: 45
+  limit: 500
