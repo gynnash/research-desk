@@ -436,13 +436,14 @@ class ConfigDrivenResearchBatch(unittest.TestCase):
         return batch_id
 
     def test_weekly_cutoff_preserves_completed_and_does_not_use_manual_month_bucket(self):
-        batch_id = self.weekly_fixture(98)
+        from weekly_budget import LIMIT
+        batch_id = self.weekly_fixture(LIMIT - 2)
         (self.root / 'config/research_state.yaml').write_text(
             yaml.safe_dump({'schema_version': 1, 'usage_months': {batch.now()[:7]: 100}}))
         first = self.run_batch(batch_id=batch_id)
         self.assertEqual(first['status'], 'truncated')
         self.assertTrue(first['weekly_budget_cutoff'])
-        self.assertEqual(first['weekly_budget']['reserved_calls'], 100)
+        self.assertEqual(first['weekly_budget']['reserved_calls'], LIMIT)
         self.assertEqual([item['status'] for item in first['items']], ['test_accepted', 'truncated'])
         self.assertEqual(len(self.client.calls), 2)
         second = self.run_batch(batch_id=batch_id)
@@ -452,7 +453,8 @@ class ConfigDrivenResearchBatch(unittest.TestCase):
                         'budget': {'month_max_calls': 100}}), (100, 100))
 
     def test_weekly_cutoff_does_not_hide_a_true_failure(self):
-        batch_id = self.weekly_fixture(99)
+        from weekly_budget import LIMIT
+        batch_id = self.weekly_fixture(LIMIT - 1)
         self.client.fail_on_call = 1
         result = self.run_batch(batch_id=batch_id)
         self.assertEqual(result['status'], 'failed')

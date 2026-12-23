@@ -120,11 +120,11 @@ class ScheduledPipeline(unittest.TestCase):
         self.update({'automation': {'enabled': True,
                                     'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}}})
         with patch.object(automatic.weekly_budget, 'snapshot', return_value={
-                'slot': '20261106-0815', 'reserved_calls': 100, 'limit': 100}):
+                'slot': '20261106-0815', 'reserved_calls': 500, 'limit': 500}):
             result = self.run_pipeline()
         self.assertEqual(result['status'], 'complete')
         self.assertNotIn('weekly_budget_cutoff', result)
-        self.assertEqual(result['weekly_budget']['reserved_calls'], 100)
+        self.assertEqual(result['weekly_budget']['reserved_calls'], 500)
 
     def test_multi_topic_weekly_cutoff_retains_genuine_failure(self):
         secondary = 'fixture-retrieval'

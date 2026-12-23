@@ -28,24 +28,24 @@ class WeeklyOccurrenceBudget(unittest.TestCase):
     def test_combined_hard_cap_restart_and_new_occurrence(self):
         weekly.bind(self.root, SLOT, [PAIR_A, PAIR_B], run_id='123')
         with batch.global_budget_lock(self.root):
-            for number in range(98):
+            for number in range(498):
                 weekly.reserve(self.root, *PAIR_A, 'research', 'fixture-%s' % number)
             weekly.reserve(self.root, *PAIR_B, 'insight', 'fixture-request-a')
-            self.assertEqual(self.counts(PAIR_B), 99)
+            self.assertEqual(self.counts(PAIR_B), 499)
             weekly.reserve(self.root, *PAIR_B, 'insight', 'fixture-request-b')
-            self.assertEqual(self.counts(), 100)
+            self.assertEqual(self.counts(), 500)
         # A new process or GitHub rerun uses the same files, not a fresh counter.
         self.assertEqual(weekly.occurrence_for_run(self.root, '123'), (SLOT, [PAIR_A, PAIR_B]))
         weekly.bind(self.root, SLOT, [PAIR_A, PAIR_B], run_id='456')
         with batch.global_budget_lock(self.root):
             with self.assertRaisesRegex(weekly.Cutoff, weekly.CODE):
-                weekly.reserve(self.root, *PAIR_A, 'research', 'refused-101')
-        self.assertEqual(self.counts(), 100)
+                weekly.reserve(self.root, *PAIR_A, 'research', 'refused-501')
+        self.assertEqual(self.counts(), 500)
         next_slot = '20261130-0900'
         next_pair = ('agent_memory', 'agent_memory-' + next_slot)
         weekly.bind(self.root, next_slot, [next_pair], run_id='789')
         self.assertEqual(self.counts(next_pair), 0)
-        self.assertEqual(self.counts(), 100)
+        self.assertEqual(self.counts(), 500)
 
     def test_retained_old_ledger_counts_but_orphan_reservation_cannot_resend(self):
         with patch.object(batch, 'cycle_request_usage', return_value={'total': 42}):

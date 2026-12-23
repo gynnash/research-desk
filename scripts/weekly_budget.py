@@ -10,7 +10,7 @@ import re
 import offline as store
 
 
-LIMIT = 100
+LIMIT = 500
 CODE = 'weekly_request_limit'
 DIRECTORY = 'config/local/weekly-request-budget'
 SLOT = re.compile(r'\d{8}-\d{4}')

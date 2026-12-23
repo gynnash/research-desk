@@ -138,7 +138,7 @@ class CodexGateway(unittest.TestCase):
         other = 'world-model-' + slot
         weekly.bind(self.root, slot, [('agent_memory', cycle), ('world-model', other)])
         with shared.global_budget_lock(self.root):
-            for i in range(99):
+            for i in range(weekly.LIMIT - 1):
                 weekly.reserve(self.root, 'world-model', other, 'research', 'fixture-%s' % i)
         config = {'backend': 'chatgpt_plan', 'budget': {'month_max_calls': 100}}
         with gateway.MembershipGateway(self.root, 'agent_memory', cycle, 'slot-task',
@@ -151,7 +151,7 @@ class CodexGateway(unittest.TestCase):
             self.assertEqual(len(self.client.calls), 1)
             self.assertEqual(bridge.request_count('slot-task'), 1)
             self.assertEqual(shared.monthly_budget(self.root, config), (0, 100))
-            self.assertEqual(weekly.snapshot(self.root, 'agent_memory', cycle)['reserved_calls'], 100)
+            self.assertEqual(weekly.snapshot(self.root, 'agent_memory', cycle)['reserved_calls'], weekly.LIMIT)
 
     def test_upstream_failure_records_local_request_id_without_raw_exception(self):
         self.client.failure = RuntimeError('SECRET_UPSTREAM_BODY')

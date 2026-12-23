@@ -52,7 +52,7 @@ python3.12 -m venv "$HOME/Library/Application Support/ResearchDesk/codex-venv"
 
 `preflight` 不推理，`live_ready` 只表示本机运行条件齐备，不代表账号模型资格已验证。`sdk-smoke --cycle-id <稳定验收ID>` 会执行两项真实模型任务，读取小型本地验收文件并由另一模型核对；它不是论文研究。每任务默认最多 3 次上游请求，首次运行会消耗会员额度，恢复或查询不得创建新 turn。
 
-本人真实 SDK 验收回执保存在本地 `reports/test/<主题>/codex-sdk-smoke/<批次>/`，请求逐次预留在 `reports/test/<主题>/codex-requests/<批次>/`；两者均不提交 GitHub，新工作台不继承维护者用量。真实请求计入对应的[本地预算](membership-budget.md)：定时轮次共享每轮 100 次，其他用途共享月度上限（模板为 100 次）。未知和失败的预留不释放。真实 OAuth 留在父进程，SDK 只接触本机短期 capability，文件工具只读固定输入，禁用工具网络与无关技能。
+本人真实 SDK 验收回执保存在本地 `reports/test/<主题>/codex-sdk-smoke/<批次>/`，请求逐次预留在 `reports/test/<主题>/codex-requests/<批次>/`；两者均不提交 GitHub，新工作台不继承维护者用量。真实请求计入对应的[本地预算](membership-budget.md)：定时轮次共享每轮 500 次，其他用途共享月度上限（模板为 100 次）。未知和失败的预留不释放。真实 OAuth 留在父进程，SDK 只接触本机短期 capability，文件工具只读固定输入，禁用工具网络与无关技能。
 
 ## 手动检查与研究
 
