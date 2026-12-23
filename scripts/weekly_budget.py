@@ -13,7 +13,7 @@ import offline as store
 LIMIT = 500
 CODE = 'weekly_request_limit'
 DIRECTORY = 'config/local/weekly-request-budget'
-SLOT = re.compile(r'\d{8}-\d{4}')
+SLOT = re.compile(r'(?:(\d{8}-\d{4})|replay-(\d{8}-\d{4})-[1-9][0-9]{0,19})')
 REQUEST = re.compile(r'[A-Za-z0-9_.:-]{1,200}')
 STAGES = {'research', 'insight'}
 
@@ -23,10 +23,11 @@ class Cutoff(store.OfflineError):
 
 
 def _valid_slot(slot):
-    if not isinstance(slot, str) or SLOT.fullmatch(slot) is None:
+    match = SLOT.fullmatch(slot) if isinstance(slot, str) else None
+    if match is None:
         return False
     try:
-        datetime.strptime(slot, '%Y%m%d-%H%M')
+        datetime.strptime(match.group(1) or match.group(2), '%Y%m%d-%H%M')
     except ValueError:
         return False
     return True

@@ -125,8 +125,11 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
     root = _binding(source, base_commit, environment)
     if event != environment['GITHUB_EVENT_NAME']:
         raise DeploymentError('deployment_event_mismatch')
-    if operation not in {'health', 'collect', 'run', 'catchup'}:
+    if operation not in {'health', 'collect', 'run', 'catchup', 'weekly-replay'}:
         raise DeploymentError('deployment_operation_invalid')
+    replay = operation == 'weekly-replay'
+    if replay and (event != 'workflow_dispatch' or cycle_id):
+        raise DeploymentError('weekly_replay_requires_new_manual_run')
     selection = {}
 
     def prepare():
@@ -140,8 +143,8 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
 
     trigger = environment.get('RESEARCHDESK_TRIGGER_CRON') if event == 'schedule' else None
     occurrence = {}
-    if event == 'schedule' and (environment.get('GITHUB_RUN_ID') is not None
-                                or environment.get('RESEARCHDESK_SCHEDULE_CREATED_AT') is not None):
+    if replay or (event == 'schedule' and (environment.get('GITHUB_RUN_ID') is not None
+                  or environment.get('RESEARCHDESK_SCHEDULE_CREATED_AT') is not None)):
         run_id = environment.get('GITHUB_RUN_ID', '')
         started = environment.get('RESEARCHDESK_SCHEDULE_CREATED_AT', '')
         if not re.fullmatch(r'[1-9][0-9]{0,19}', run_id) or not re.fullmatch(
@@ -153,9 +156,9 @@ def dispatch(source, base_commit, artifact, event='schedule', operation='run', c
         except ValueError:
             raise DeploymentError('deployment_original_run_invalid') from None
     result = (pipeline or automatic.run)(root,
-        event='schedule' if event == 'schedule' else 'manual', operation=operation,
+        event='schedule' if event == 'schedule' else 'manual', operation='run' if replay else operation,
         cycle_id=cycle_id or None, publisher_context={'base_commit': base_commit}, prepare=prepare,
-        **occurrence,
+        **occurrence, **({'weekly_replay': True} if replay else {}),
         **({'trigger_cron': trigger, 'trigger_timezone': _workflow_trigger_zone(source, trigger)} if trigger else {}))
     exported = None
     identity = result.get('cycle_id')
@@ -228,7 +231,7 @@ def main(argv=None):
     command.add_argument('--base-commit', required=True)
     command.add_argument('--artifact', required=True, type=Path)
     command.add_argument('--event', choices=('schedule', 'workflow_dispatch'), required=True)
-    command.add_argument('--operation', choices=('health', 'collect', 'run', 'catchup'), default='run')
+    command.add_argument('--operation', choices=('health', 'collect', 'run', 'catchup', 'weekly-replay'), default='run')
     command.add_argument('--cycle-id')
     command.add_argument('--github-output', type=Path)
     args = parser.parse_args(argv)

@@ -61,6 +61,38 @@ class ScheduledPipeline(unittest.TestCase):
         self.researcher.assert_not_called()
         self.insight.assert_not_called()
 
+    def test_manual_weekly_replay_runs_all_topics_with_independent_budget(self):
+        import weekly_budget
+
+        second = 'world-model'
+        self.update({'automation': {'enabled': True, 'topics': ['agent_memory', second],
+                        'weekly': {'weekdays': [5], 'time': '09:00', 'timezone': 'Asia/Shanghai'}},
+                    'research_topics': {'topics': {second: {'name': 'Fixture World Model',
+                        'description': 'Fixture topic.', 'scope': ['Fixture'],
+                        'keywords': ['fixture'], 'enabled': True}}}})
+        scheduled = self.run_pipeline(schedule_run_id='101', schedule_created_at=self.now)
+        self.assertTrue(all(r['cycle_id'].endswith('20261106-0900') for r in scheduled['runs']))
+        collected = self.collector.call_count
+        fresh = self.run_pipeline(event='manual', weekly_replay=True,
+                                  schedule_run_id='102', schedule_created_at=self.now)
+        self.assertEqual(fresh['status'], 'complete')
+        self.assertEqual(fresh['weekly_budget'], {
+            'slot': 'replay-20261106-0900-102', 'limit': 500, 'reserved_calls': 0})
+        self.assertEqual([r['cycle_id'] for r in fresh['runs']], [
+            'agent_memory-replay-20261106-0900-102', 'world-model-replay-20261106-0900-102'])
+        self.assertEqual(self.collector.call_count, collected + 2)
+        slot, pairs = weekly_budget.occurrence_for_run(self.root, '102')
+        with automatic.request_budget.global_budget_lock(self.root):
+            for topic, cycle in pairs:
+                weekly_budget.reserve(self.root, topic, cycle, 'insight', topic)
+        repeat = self.run_pipeline(event='manual', weekly_replay=True, schedule_run_id='102',
+                                   schedule_created_at=self.now)
+        self.assertEqual(weekly_budget.snapshot(self.root, *pairs[0])['reserved_calls'], 2)
+        self.assertEqual(weekly_budget.snapshot(self.root, 'agent_memory',
+                         'agent_memory-20261106-0900')['reserved_calls'], 0)
+        self.assertEqual(self.collector.call_count, collected + 2)
+        self.assertTrue(slot.startswith('replay-'))
+
     def test_weekly_cap_only_is_terminal_and_does_not_launch_insight(self):
         self.update({'automation': {'enabled': True,
                                     'weekly': {'weekdays': [5], 'time': '08:15', 'timezone': 'Asia/Shanghai'}}})

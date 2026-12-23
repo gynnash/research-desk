@@ -64,6 +64,21 @@ class ConfigurationReload(unittest.TestCase):
         self.git(self.source, 'commit', '-m', 'Update defaults')
         self.commit = self.git(self.source, 'rev-parse', 'HEAD').strip()
 
+    def test_manual_weekly_replay_requires_trusted_distinct_actions_run(self):
+        event = dict(self.env, GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_RUN_ID='42',
+                     RESEARCHDESK_SCHEDULE_CREATED_AT='2026-11-06T01:00:00Z')
+        runner = mock.Mock(return_value={'status': 'complete'})
+        result = deployment.dispatch(self.source, self.commit, self.source / 'artifact',
+            event='workflow_dispatch', operation='weekly-replay', environment=event, pipeline=runner)
+        self.assertEqual(result['status'], 'complete')
+        kwargs = runner.call_args.kwargs
+        self.assertEqual((kwargs['event'], kwargs['operation'], kwargs['weekly_replay'],
+                          kwargs['schedule_run_id']), ('manual', 'run', True, '42'))
+        with self.assertRaisesRegex(deployment.DeploymentError, 'weekly_replay_requires_new_manual_run'):
+            deployment.dispatch(self.source, self.commit, self.source / 'artifact',
+                event='workflow_dispatch', operation='weekly-replay', cycle_id='old',
+                environment=event, pipeline=runner)
+
     def dispatch(self):
         return deployment.dispatch(self.source, self.commit, self.source / 'artifact',
                                    environment=self.env)

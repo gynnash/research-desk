@@ -60,7 +60,7 @@ def safe_path(root, relative):
                {('sources', 'papers', 'test'), ('sources', 'blogs', 'test')}) or (
                    len(parts) >= 3 and parts[:2] == ('reports', 'test'))
     if parts[:3] == ('config', 'local', 'weekly-request-budget') and len(parts) >= 4:
-        slot = re.fullmatch(r'\d{8}-\d{4}', parts[3])
+        slot = re.fullmatch(r'(?:\d{8}-\d{4}|replay-\d{8}-\d{4}-[1-9][0-9]{0,19})', parts[3])
         allowed = allowed or bool(
             (slot and (len(parts) == 4
                        or len(parts) == 5 and parts[4] in {'binding.yaml', 'binding.yaml.sha256', 'events'}

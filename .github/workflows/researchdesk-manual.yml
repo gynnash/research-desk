@@ -12,7 +12,7 @@ on:
         required: true
         default: health
         type: choice
-        options: [health, collect, run, catchup]
+        options: [health, collect, run, catchup, weekly-replay]
       cycle_id:
         description: Reuse an existing ID to resume; empty selects the scheduled or manual batch
         type: string
@@ -46,10 +46,11 @@ jobs:
           ref: main
           path: researchdesk-code
           persist-credentials: false
-      - name: Read original scheduled run creation time
-        if: github.event_name == 'schedule'
+      - name: Read original run creation time for the quota binding
+        if: github.event_name == 'schedule' || inputs.operation == 'weekly-replay'
         id: original_run
         env:
+          EXPECTED_RUN_EVENT: ${{ github.event_name }}
           RUN_LOOKUP_TOKEN: ${{ github.token }}
         run: |
           "${RESEARCHDESK_RUNTIME_PYTHON:?Register the ResearchDesk runtime first.}" - <<'PY'
@@ -73,7 +74,7 @@ jobs:
               with build_opener(NoRedirect()).open(request, timeout=15) as response:
                   result = json.load(response)
               created = result['created_at']
-              if (result['id'] != int(run_id) or result['event'] != 'schedule'
+              if (result['id'] != int(run_id) or result['event'] != os.environ['EXPECTED_RUN_EVENT']
                   or result['head_branch'] != 'main'
                   or result['repository']['full_name'].casefold() != repository.casefold()
                   or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', created)):

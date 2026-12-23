@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+from zoneinfo import ZoneInfo
 
 import cycle
 import codex
@@ -562,10 +563,13 @@ def _run_topic(root, effective, identity, operation, publisher_context, collecto
 def run(root, event='schedule', operation='run', cycle_id=None, publisher_context=None,
         collector=None, researcher=None, insight_runner=None, health_checker=None,
         now=None, prepare=None, admitter=None, trigger_cron=None, trigger_timezone=None,
-        schedule_created_at=None, schedule_run_id=None):
+        schedule_created_at=None, schedule_run_id=None, weekly_replay=False):
     root = Path(root).resolve()
     if event not in {'schedule', 'manual'} or operation not in {'health', 'collect', 'run', 'catchup'}:
         raise store.OfflineError('自动研究事件或操作无效')
+    if weekly_replay and (event != 'manual' or operation != 'run' or cycle_id or schedule_run_id is None
+                          or schedule_created_at is None or schedule_created_at.utcoffset() is None):
+        raise store.OfflineError('整周手动验证须有独立的 GitHub 运行身份')
     with pipeline_lock(root):
         if prepare is not None:
             prepare()
@@ -573,13 +577,13 @@ def run(root, event='schedule', operation='run', cycle_id=None, publisher_contex
         effective = workbench.load_effective(root)
         primary = effective['research']['topic']
         automation = effective['automation']
-        if event == 'schedule' and automation['enabled'] is not True:
+        if (event == 'schedule' or weekly_replay) and automation['enabled'] is not True:
             return dict(_empty(primary), reason='automation_disabled')
         if operation == 'health':
             health = (health_checker or _health)(root, effective)
             return dict(_empty(primary), status='healthy', health=health)
         original_occurrence = (weekly_budget.occurrence_for_run(root, schedule_run_id)
-                               if event == 'schedule' and schedule_run_id is not None else None)
+                               if (event == 'schedule' or weekly_replay) and schedule_run_id is not None else None)
         if event == 'schedule' and trigger_cron and original_occurrence is None:
             expected, zone = automation['schedule_utc'], 'UTC'
             if 'weekly' in automation:
@@ -605,8 +609,22 @@ def run(root, event='schedule', operation='run', cycle_id=None, publisher_contex
         directions = (scheduling.get('topics')
                       if event == 'schedule' and operation == 'run' and not cycle_id else None)
         scheduled_pairs = None
-        if original_occurrence is not None:
-            _, scheduled_pairs = original_occurrence
+        if weekly_replay:
+            if 'weekly' not in scheduling:
+                raise store.OfflineError('工作台没有启用周任务配置')
+            if original_occurrence is not None:
+                slot, scheduled_pairs = original_occurrence
+                if not slot.startswith('replay-'):
+                    raise store.OfflineError('不能将正式周槽用作手动验证槽')
+            else:
+                zone = ZoneInfo(schedule.weekly(scheduling)['timezone'])
+                slot = 'replay-' + scheduled_clock.astimezone(zone).strftime('%Y%m%d-%H%M') + '-' + schedule_run_id
+                scheduled_pairs = [(topic, f'{topic}-{slot}') for topic in scheduling.get('topics', [primary])]
+                weekly_budget.bind(root, slot, scheduled_pairs, run_id=schedule_run_id)
+        elif original_occurrence is not None:
+            slot, scheduled_pairs = original_occurrence
+            if slot.startswith('replay-'):
+                raise store.OfflineError('不能将手动验证槽用作正式周槽')
         elif 'weekly' in scheduling and event == 'schedule' and operation == 'run' and not cycle_id:
             slots = list(schedule.due_slots(scheduling, scheduled_clock))
             if slots:
