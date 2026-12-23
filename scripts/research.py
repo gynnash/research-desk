@@ -206,6 +206,9 @@ def _verify_summaries(root, batch_base, records, topic, cycle_id):
             candidate, research, review = _approved_material(root, batch_base, result)
             if path != _summary_path(topic, cycle_id, key):
                 folder = _summary_folder(root, batch_base, cycle_id, events)
+                saved_on = notes.folder_date(Path(path).parent.name)
+                if saved_on:
+                    folder = saved_on + '_' + folder
                 if path != _summary_path(topic, folder, key, _summary_label(candidate, research)):
                     raise store.OfflineError('未绑定总结文件名与审阅结果不一致，保留内容并停止: ' + path)
             expected = _render_summary(manifest, candidate, research, review, result,
@@ -255,7 +258,6 @@ def run(root, config_path, cycle_id, client=None, profile=None, fail_after=None)
                     'insight_started': False, 'writing_started': False, 'summary_paths': []}
         batch_base = 'reports/test/%s/research-batches/%s' % (topic, cycle_id)
         existing = _verify_summaries(root, batch_base, collection['records'], topic, cycle_id)
-        legacy = any(path == _summary_path(topic, cycle_id, key) for key, path in existing.items())
         budget = config['budget']
         monthly = batch.membership_monthly_limit(root) or 10
         per_item = budget.get('max_calls_per_item', 2 * (budget['max_revisions'] + 1))
@@ -306,12 +308,11 @@ def run(root, config_path, cycle_id, client=None, profile=None, fail_after=None)
                 prefix = '%s/items/%s/' % (batch_base, key)
                 candidate, research, review = _approved_material(root, batch_base, result)
                 path = existing.get(key)
-                if path is None and legacy:
-                    path = _summary_path(topic, cycle_id, key)
-                elif path is None:
+                if path is None:
                     if folder is None:
                         folder = _summary_folder(root, batch_base, cycle_id, store.read_events(root, batch_base))
-                    path = _summary_path(topic, folder, key, _summary_label(candidate, research))
+                    path = _summary_path(topic, notes.save_date() + '_' + folder, key,
+                                         _summary_label(candidate, research))
                 text = _render_summary(manifest, candidate, research, review, result,
                                        records[key]['original_markdown_path'], cycle_id)
                 sha = store.create(root, path, text)

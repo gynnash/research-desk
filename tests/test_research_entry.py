@@ -92,7 +92,7 @@ class ResearchEntry(unittest.TestCase):
         for item in result['items']:
             path = self.root / item['summary_path']
             self.assertEqual(notes.summary_ids(item['summary_path']), ('agent_memory', 'first', item['key']))
-            self.assertEqual(path.parent.name, '保存引用为何有助于核对~first')
+            self.assertEqual(path.parent.name, notes.save_date() + '_保存引用为何有助于核对~first')
             self.assertEqual(path.stem, '保存引用为何有助于核对~' + item['key'])
             text = path.read_text()
             metadata = yaml.safe_load(text.split('---', 2)[1])

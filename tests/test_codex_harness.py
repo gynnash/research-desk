@@ -65,7 +65,8 @@ class RecordingBackend:
                             if response is not None else None),
             requested_model=task.model, observed_model=self.observed.get(task.phase),
             usage=None, model_request_count=None,
-            failure_class='connection_lost' if status == 'blocked_unknown' else None,
+            failure_class=(value.get('failure_class') if wrapped and 'failure_class' in value
+                           else 'connection_lost' if status == 'blocked_unknown' else None),
             gateway_observation=value.get('gateway_observation') if wrapped else None,
             failure_code=value.get('failure_code') if wrapped else None,
         )
@@ -627,6 +628,88 @@ class CodexHarnessAcceptance(unittest.TestCase):
         self.assertEqual(self.run_harness(backend)['status'], 'complete')
         self.assertEqual(backend.calls.count(('start', 'generation')), 1)
         self.assertIn(('inspect', 'generation'), backend.calls)
+
+    @staticmethod
+    def _confirmed_stream_interruption():
+        return {'_status': 'interrupted', 'failure_class': 'codex_turn_interrupted',
+                'failure_code': 'interrupted', 'gateway_observation': {
+                    'phase': 'stream', 'code': 'response_stream_interrupted'}}
+
+    def test_automatic_stream_retry_does_not_spend_the_business_review_turn(self):
+        config = yaml.safe_load(self.config.read_text(encoding='utf-8'))
+        config['limits']['max_agent_turns'] = 2
+        self.config.write_text(yaml.safe_dump(config), encoding='utf-8')
+        backend = RecordingBackend(scripts={'generation': self._confirmed_stream_interruption(),
+                                            'review': {'decision': 'pass'}})
+        def recover(_seconds):
+            backend.scripts['generation'] = candidate()
+        with patch.object(harness, 'sleep', side_effect=recover) as wait:
+            result = self.run_harness(backend)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['failed_retry_count'], 1)
+        self.assertEqual(result['stream_retry_count'], 1)
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'generation'),
+                                         ('start', 'review')])
+        self.assertTrue(any(key.endswith('/generation-attempt-2') for key in backend.handles))
+        wait.assert_called_once_with(1)
+
+    def test_stream_retries_stop_after_five_and_do_not_reset_on_resume(self):
+        backend = RecordingBackend(scripts={'generation': self._confirmed_stream_interruption()})
+        with patch.object(harness, 'sleep') as wait:
+            first = self.run_harness(backend)
+            second = self.run_harness(backend, retry_failed=True)
+        self.assertEqual((first['status'], first['reason']), ('failed', 'stream_retry_limit_reached'))
+        self.assertEqual(second['reason'], first['reason'])
+        self.assertEqual(first['stream_retry_count'], 5)
+        self.assertEqual(backend.calls, [('start', 'generation')] * 6)
+        self.assertEqual([c.args[0] for c in wait.call_args_list], [1, 2, 4, 8, 16])
+
+    def test_stream_observation_does_not_resend_an_unknown_turn(self):
+        unknown = {**self._confirmed_stream_interruption(), '_status': 'blocked_unknown'}
+        backend = RecordingBackend(scripts={'generation': unknown})
+        with patch.object(harness, 'sleep') as wait:
+            self.assertEqual(self.run_harness(backend)['status'], 'blocked_unknown')
+            self.assertEqual(self.run_harness(backend, retry_failed=True)['status'], 'blocked_unknown')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('inspect', 'generation')])
+        wait.assert_not_called()
+
+    def test_stream_retry_respects_weekly_cutoff_before_second_dispatch(self):
+        backend = RecordingBackend(scripts={'generation': self._confirmed_stream_interruption()})
+        with patch.object(harness, 'sleep') as wait, patch.object(
+                codex, 'weekly_budget_cutoff', side_effect=[False, True]):
+            result = self.run_harness(backend)
+        self.assertEqual((result['status'], result['reason']), ('truncated', 'weekly_request_limit'))
+        self.assertEqual(backend.calls, [('start', 'generation')])
+        wait.assert_not_called()
+
+    def test_legacy_stream_retry_preserves_the_required_fourth_business_turn(self):
+        self._enable_quote_gate(harness.NARRATIVE_WARN_PROMPT_VERSION)
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': self._v5_review('incomplete'),
+            'revision': self._confirmed_stream_interruption(),
+            'review_revision': self._v5_review()})
+        def recover(_seconds):
+            backend.scripts['revision'] = self._v5_generation()
+        with patch.object(harness, 'sleep', side_effect=recover):
+            result = self.run_harness(backend)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['stream_retry_count'], 1)
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review'),
+            ('continue_turn', 'revision'), ('continue_turn', 'revision'),
+            ('start', 'review_revision')])
+
+    def test_terminal_502_revision_retry_cannot_strand_required_rereview(self):
+        self._enable_quote_gate(harness.NARRATIVE_WARN_PROMPT_VERSION)
+        backend = RecordingBackend(scripts={
+            'generation': self._v5_generation(), 'review': self._v5_review('incomplete'),
+            'revision': {'_status': 'failed', 'failure_class': 'codex_turn_failed',
+                         'failure_code': 'http_connection_failed', 'gateway_observation': {
+                             'phase': 'upstream', 'code': 'upstream_unavailable', 'http_status': 502}}})
+        self.assertEqual(self.run_harness(backend)['failure_phase'], 'revision')
+        final = self.run_harness(backend, retry_failed=True)
+        self.assertEqual(final['reason'], 'agent_turn_limit')
+        self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review'),
+                                         ('continue_turn', 'revision')])
 
     def test_explicit_failed_review_retry_keeps_the_generation_and_original_attempt(self):
         backend = RecordingBackend(scripts={

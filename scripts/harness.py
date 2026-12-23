@@ -22,6 +22,7 @@ import posixpath
 import re
 import sys
 import tempfile
+from time import sleep
 
 import yaml
 
@@ -94,6 +95,8 @@ ADVISORY_PROMPT_VERSION = 'codex-insight-v3'
 EVIDENCE_GATED_PROMPT_VERSION = 'codex-insight-v4'
 NARRATIVE_GATED_PROMPT_VERSION = 'codex-insight-v5'
 NARRATIVE_WARN_PROMPT_VERSION = 'codex-insight-v6'
+NARRATIVE_ADVISORY_PROMPT_VERSION = 'codex-insight-v7'
+WARNING_PROMPT_VERSIONS = {NARRATIVE_WARN_PROMPT_VERSION, NARRATIVE_ADVISORY_PROMPT_VERSION}
 ORIGINAL_QUOTES_GATE = 'original_quotes_v1'
 ORIGINAL_QUOTES_WARN_GATE = 'original_quotes_warn_v1'
 GATED_GENERATION = '''你是 ResearchDesk Insight Agent。只读固定输入 manifest.yaml 中可用的已采集原文。
@@ -164,6 +167,8 @@ PROMPTS = {
                                     NARRATIVE_GATED_REVISION),
     NARRATIVE_WARN_PROMPT_VERSION: (NARRATIVE_WARN_GENERATION, NARRATIVE_WARN_REVIEW,
                                    NARRATIVE_WARN_REVISION),
+    NARRATIVE_ADVISORY_PROMPT_VERSION: (NARRATIVE_WARN_GENERATION, NARRATIVE_WARN_REVIEW
+        + '\n内容完整性意见只作入库后的提示，不要求修改或删除洞察；请写明影响理解的具体缺项。', ''),
 }
 
 
@@ -368,10 +373,15 @@ def _parse(response):
 
 
 def _candidate(response, bundle, advisory=False, *, evidence_gated=False, narrative_gated=False,
-               evidence_warning=False):
+               evidence_warning=False, completeness_advisory=False):
     value = _parse(response)
     if evidence_warning:
-        return _warning_candidate(value, bundle)
+        result = _warning_candidate(value, bundle)
+        if completeness_advisory:
+            if not result['report']['claims'] and not result['insights']:
+                raise store.OfflineError('缺少可保存的报告正文或洞察')
+            result['narrative_version'] = 3
+        return result
     if evidence_gated:
         return _gated_candidate(value, bundle, narrative=narrative_gated)
     if advisory:
@@ -647,16 +657,19 @@ def _warning_public_candidate(candidate, review):
                            'evidence_warnings': list(dict.fromkeys(warnings))})
         return output
 
-    return _project_gated_claims(mark(candidate['report']['claims'], 'report.claims'),
-                                 mark(candidate['insights'], 'insights'),
-                                 mark(candidate['topics'], 'topics'), warning=True)
+    projected = _project_gated_claims(mark(candidate['report']['claims'], 'report.claims'),
+                                       mark(candidate['insights'], 'insights'),
+                                       mark(candidate['topics'], 'topics'), warning=True)
+    if candidate.get('narrative_version') == 3:
+        projected['narrative_version'] = 3
+    return projected
 
 
 def _narrative_quality_issues(candidate, review):
     issues = []
     if review.get('report_quality') != 'complete':
         issues = list(review.get('quality_issues', [])) or ['独立审阅认为报告遗漏了影响理解的关键内容。']
-    if candidate.get('narrative_version') == 2:
+    if candidate.get('narrative_version') in (2, 3):
         claims = candidate['report']['claims']
         if not any(item.get('section') == '导读' for item in claims):
             issues.append('报告缺少导读，请补充研究问题、主要回答及结论边界。')
@@ -930,19 +943,56 @@ def _review_notes(review):
 def _usage(state):
     phases = list(state.get('tasks', {}).values()) + [
         attempt['task'] for attempt in state.get('failed_attempts', [])]
+    stream_retries = sum(row.get('retry_kind') == 'stream_interrupted'
+                         for row in state.get('failed_attempts', []))
     known = [p.get('result', {}).get('model_request_count') for p in phases]
     counts_known = bool(phases) and all(type(value) is int and value >= 0 for value in known)
     turns = {(p.get('handle', {}).get('thread_id'), p.get('handle', {}).get('turn_id')) for p in phases
              if p.get('handle', {}).get('turn_id')}
     return {'task_count': len(phases), 'reserved_turn_count': len(phases), 'turn_count': len(turns),
             'model_request_count': sum(known) if counts_known else None,
+            **({'stream_retry_count': stream_retries} if stream_retries else {}),
             **({'failed_retry_count': len(state['failed_attempts'])} if state.get('failed_attempts') else {}),
             'usage': {key: state['tasks'][key].get('result', {}).get('usage')
                       for key in sorted(state.get('tasks', {}))}}
 
 
+STREAM_RETRY_LIMIT = 5
+
+
+def _stream_interruption(record):
+    observation = record.get('gateway_observation') or {}
+    return (record.get('status') in {'failed', 'interrupted'}
+            and record.get('failure_class') in {'codex_turn_failed', 'codex_turn_interrupted',
+                                                'recovered_turn_failed', 'recovered_turn_interrupted'}
+            and bool(record.get('thread_id')) and bool(record.get('turn_id'))
+            and (record.get('failure_code') in {'response_stream_connection_failed', 'response_stream_disconnected'}
+                 or (observation.get('phase') == 'stream'
+                     and observation.get('code') == 'response_stream_interrupted'
+                     and record.get('failure_code') in {'interrupted', 'http_connection_failed',
+                                                        'turn_failed_without_error_info', 'unrecognized_turn_error'})))
+
+
+def _ordinary_failures(state):
+    return [attempt for attempt in state.get('failed_attempts', [])
+            if attempt.get('retry_kind') != 'stream_interrupted']
+
+
+def _business_turns(state):
+    return len(state.get('tasks', {})) + len(_ordinary_failures(state))
+
+
 def _task(directory, state, phase, config, direction, instructions, backend, continuation=None,
-          retry_failed=False, budget_cutoff=None):
+          retry_failed=False, budget_cutoff=None, future_turns=0):
+    while True:
+        result = _task_once(directory, state, phase, config, direction, instructions, backend,
+                            continuation, retry_failed, budget_cutoff, future_turns)
+        if not _stream_interruption(result):
+            return result
+
+
+def _task_once(directory, state, phase, config, direction, instructions, backend, continuation,
+               retry_failed, budget_cutoff, future_turns):
     state_path = directory / 'state.json'
     tasks = state.setdefault('tasks', {})
     existing = tasks.get(phase)
@@ -958,21 +1008,30 @@ def _task(directory, state, phase, config, direction, instructions, backend, con
 
     attempt = 1
     if existing and existing.get('status') in {'failed', 'interrupted', 'cancelled', 'canceled'}:
-        if not retry_failed:
-            return existing.get('result', {'status': 'failed'})
-        failed = state.get('failed_attempts', [])
-        if len(failed) >= config.get('limits', {}).get('max_failed_retries', 1):
-            return {**existing.get('result', {'status': 'failed'}),
-                    'failure_class': 'failed_retry_limit_reached'}
-        if len(tasks) + len(failed) >= config.get('limits', {}).get('max_agent_turns', 4):
+        previous = existing.get('result', {'status': 'failed'})
+        transient = _stream_interruption(previous)
+        stream_retries = sum(row.get('retry_kind') == 'stream_interrupted'
+                             for row in state.get('failed_attempts', []))
+        if transient:
+            if stream_retries >= STREAM_RETRY_LIMIT:
+                return {**previous, 'failure_class': 'stream_retry_limit_reached'}
+        elif not retry_failed:
+            return previous
+        elif len(_ordinary_failures(state)) >= config.get('limits', {}).get('max_failed_retries', 1):
+            return {**previous, 'failure_class': 'failed_retry_limit_reached'}
+        if (_business_turns(state) + int(not transient) + future_turns
+                > config.get('limits', {}).get('max_agent_turns', 4)):
             return {'status': 'blocked', 'failure_class': 'agent_turn_limit'}
         budget_result = cutoff()
         if budget_result:
             return budget_result
-        # Preserve the completed failure before assigning a distinct new task.
-        # Unknown/running outcomes never enter this branch, even on catchup.
+        if transient:
+            sleep(min(2 ** stream_retries, 16))
+        # Only confirmed terminal stream failures use the extra transport retry
+        # allowance. Every forwarded request still consumes the shared ledger.
         state.setdefault('failed_attempts', []).append(
-            {'phase': phase, 'task': deepcopy(existing), 'archived_at': now()})
+            {'phase': phase, 'task': deepcopy(existing), 'archived_at': now(),
+             **({'retry_kind': 'stream_interrupted'} if transient else {})})
         attempt = existing.get('attempt', 1) + 1
         existing = None
     if existing:
@@ -989,8 +1048,8 @@ def _task(directory, state, phase, config, direction, instructions, backend, con
             return {'status': 'blocked_unknown', 'failure_class': 'inspect_failed',
                     'failure_code': 'inspection_error'}
     else:
-        if (attempt == 1 and len(tasks) + len(state.get('failed_attempts', []))
-                >= config.get('limits', {}).get('max_agent_turns', 4)):
+        if (attempt == 1 and _business_turns(state) + 1 + future_turns
+                > config.get('limits', {}).get('max_agent_turns', 4)):
             return {'status': 'blocked', 'failure_class': 'agent_turn_limit'}
         if attempt == 1:
             budget_result = cutoff()
@@ -1061,7 +1120,13 @@ def _sources(bundle, target, identifiers=None):
 def _report_body(candidate, bundle, relative, review, advisory):
     report = candidate['report']
     if candidate.get('evidence_gate') == ORIGINAL_QUOTES_WARN_GATE:
-        return _warning_report_body(candidate, bundle, relative)
+        body = _warning_report_body(candidate, bundle, relative)
+        if candidate.get('narrative_version') == 3:
+            issues = list(dict.fromkeys(_narrative_quality_issues(candidate, review)))
+            if issues:
+                body += '\n\n## 内容完整性提示\n\n' + '\n'.join(
+                    '- ' + _warning_markdown(issue) for issue in issues)
+        return body
     if candidate.get('evidence_gate') == ORIGINAL_QUOTES_GATE:
         if type(candidate.get('narrative_version')) is int and candidate['narrative_version'] == 1:
             return _narrative_report_body(candidate, bundle, relative)
@@ -1171,10 +1236,10 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
     config, direction = load_config(root, config_path)
     prompt_version = _prompt_version(config)
     generation_prompt, review_prompt, revision_prompt = PROMPTS[prompt_version]
-    evidence_warning = prompt_version == NARRATIVE_WARN_PROMPT_VERSION
-    evidence_gated = prompt_version in {EVIDENCE_GATED_PROMPT_VERSION, NARRATIVE_GATED_PROMPT_VERSION,
-                                        NARRATIVE_WARN_PROMPT_VERSION}
-    narrative_gated = prompt_version in {NARRATIVE_GATED_PROMPT_VERSION, NARRATIVE_WARN_PROMPT_VERSION}
+    completeness_advisory = prompt_version == NARRATIVE_ADVISORY_PROMPT_VERSION
+    evidence_warning = prompt_version in WARNING_PROMPT_VERSIONS
+    evidence_gated = evidence_warning or prompt_version in {EVIDENCE_GATED_PROMPT_VERSION, NARRATIVE_GATED_PROMPT_VERSION}
+    narrative_gated = evidence_warning or prompt_version == NARRATIVE_GATED_PROMPT_VERSION
     input_options = {'evidence_gated': True} if evidence_gated else {}
     runtime = config.get('runtime', {})
     workbench = runtime.get('workbench_id', 'researchdesk')
@@ -1237,7 +1302,7 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
         advisory = policy == ADVISORY_REVIEW
         if advisory and prompt_version not in {ADVISORY_PROMPT_VERSION, EVIDENCE_GATED_PROMPT_VERSION,
                                                NARRATIVE_GATED_PROMPT_VERSION,
-                                               NARRATIVE_WARN_PROMPT_VERSION}:
+                                               *WARNING_PROMPT_VERSIONS}:
             generation_prompt += '\n' + EVIDENCE_GENERATION
             review_prompt = EVIDENCE_REVIEW
 
@@ -1277,7 +1342,8 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
             state['candidate'] = _candidate(generated['final_response'], bundle, advisory,
                                             evidence_gated=evidence_gated,
                                             narrative_gated=narrative_gated,
-                                            evidence_warning=evidence_warning)
+                                            evidence_warning=evidence_warning,
+                                            completeness_advisory=completeness_advisory)
             _atomic(path, state)
             if fail_after == 'generation':
                 return result('interrupted')
@@ -1301,7 +1367,8 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                 return result('failed', reason='accuracy_revision_disabled')
             revised = _task(directory, state, 'revision', config, direction,
                 revision_prompt + _json(state['review']), backend,
-                continuation=state['tasks']['generation']['handle'], retry_failed=retry_failed, budget_cutoff=budget_cutoff)
+                continuation=state['tasks']['generation']['handle'], retry_failed=retry_failed,
+                budget_cutoff=budget_cutoff, future_turns=1)
             if revised['status'] != 'completed':
                 return task_failure(revised, 'revision')
             state['candidate'] = _candidate(revised['final_response'], bundle)
@@ -1322,7 +1389,7 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
             return result('failed', reason='accuracy_review_not_passed')
         if fail_after == 'review':
             return result('interrupted')
-        if narrative_gated:
+        if narrative_gated and not completeness_advisory:
             if 'narrative_initial_issues' not in state:
                 state['narrative_initial_issues'] = _narrative_quality_issues(
                     state['candidate'], state['review'])
@@ -1334,7 +1401,7 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                         return result('failed', reason='report_quality_incomplete',
                                       quality_issues=initial_issues)
                     if ('revision' not in state['tasks'] and
-                            len(state['tasks']) + len(state.get('failed_attempts', [])) + 2
+                            _business_turns(state) + 2
                             > config.get('limits', {}).get('max_agent_turns', 4)):
                         return result('failed', reason='agent_turn_limit',
                                       failure_phase='revision', quality_issues=initial_issues)
@@ -1346,7 +1413,7 @@ def run(root, config_path, cycle_id, backend=None, state_root=None, fail_after=N
                     revised = _task(directory, state, 'revision', config, direction,
                                     instructions, backend,
                                     continuation=state['tasks']['generation']['handle'],
-                                    retry_failed=retry_failed, budget_cutoff=budget_cutoff)
+                                    retry_failed=retry_failed, budget_cutoff=budget_cutoff, future_turns=1)
                     if revised['status'] != 'completed':
                         return task_failure(revised, 'revision')
                     state['candidate'] = _candidate(revised['final_response'], bundle, advisory,

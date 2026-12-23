@@ -1,5 +1,7 @@
 """Names for reviewed reading notes, with stable IDs for their proof files."""
 
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import PurePath, PurePosixPath
 import re
 import unicodedata
@@ -40,10 +42,35 @@ def named_component(label, identity):
     return label + '~' + identity
 
 
+def save_date():
+    return datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat()
+
+
+def folder_date(name):
+    match = re.match(r'^(\d{4}-\d{2}-\d{2})_', name)
+    if match:
+        try:
+            return date.fromisoformat(match[1]).isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def dated_component(label, identity, saved_on):
+    name = saved_on + '_' + named_component(label, identity)
+    if folder_date(name) != saved_on:
+        raise ValueError('无效的阅读库保存日期')
+    return name
+
+
 def component_identity(name):
     """Decode both the original ASCII ID and a labeled component."""
     if not isinstance(name, str):
         return None
+    if folder_date(name):
+        name = name[11:]
+        if '~' not in name:
+            return None
     label, separator, identity = name.partition('~')
     if not separator:
         identity = label

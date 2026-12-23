@@ -58,7 +58,8 @@ class InsightPublication(unittest.TestCase):
         exported = self.export()
         self.assertTrue(exported['production_accepted'])
         manifest = json.loads((self.artifact / 'manifest.json').read_text())
-        required = {'insights/agent_memory/观察0~first/写入与使用之间.md',
+        saved_on = admission.read_fixed(self.root, 'agent_memory', 'first')['saved_on']
+        required = {'insights/agent_memory/%s_观察0~first/写入与使用之间.md' % saved_on,
                     'articles/agent_memory/first-topic-1.md',
                     'reports/agent_memory/admissions/first/plan.yaml',
                     'reports/agent_memory/admissions/first/plan.yaml.sha256',

@@ -29,7 +29,7 @@ class LiveFixtureBackend(codex_fixtures.RecordingBackend):
 
 def prepare_cycle(testcase, admit=True, scripts=None, *, evidence_gated=False,
                   narrative_gated=False, narrative_revision=False, narrative_warning=False,
-                  narrative_missing_checks=False):
+                  narrative_missing_checks=False, completeness_advisory=False):
     """Reusable complete portable proofs without an initialized real workspace."""
     temporary = tempfile.TemporaryDirectory(prefix='researchdesk-admission-fixtures-')
     testcase.addCleanup(temporary.cleanup)
@@ -108,6 +108,12 @@ def prepare_cycle(testcase, admit=True, scripts=None, *, evidence_gated=False,
                     'quality_issues': [], 'checks': [reviewed('report.claims[0]'),
                     reviewed('report.claims[1]'), reviewed('report.claims[2]'),
                     reviewed('insights[0]')]}
+    if completeness_advisory:
+        if not narrative_warning:
+            raise ValueError('use the warning fixture for advisory completeness')
+        config['prompts']['version'] = harness.NARRATIVE_ADVISORY_PROMPT_VERSION
+        scripts['review']['report_quality'] = 'incomplete'
+        scripts['review']['quality_issues'] = ['缺少对关键机制的完整比较。']
     (fixture.root / 'config/codex-insight.yaml').write_text(yaml.safe_dump(config))
     backend = LiveFixtureBackend(scripts=scripts,
         observed={'generation': 'fixture-generator', 'review': 'fixture-independent-reviewer'})
@@ -131,8 +137,16 @@ class OriginalQuoteAdmission(unittest.TestCase):
         self.assertEqual(backend.calls, [('start', 'generation'), ('start', 'review')])
 
     def test_warning_only_insight_preserves_unsupported_prose_through_publish(self):
-        fixture, backend = prepare_cycle(self, narrative_warning=True)
+        self._warning_only_insight_preserves_unsupported_prose_through_publish()
+
+    def test_advisory_completeness_admits_without_revision_and_replays(self):
+        self._warning_only_insight_preserves_unsupported_prose_through_publish(completeness_advisory=True)
+
+    def _warning_only_insight_preserves_unsupported_prose_through_publish(self, completeness_advisory=False):
+        fixture, backend = prepare_cycle(self, narrative_warning=True,
+                                         completeness_advisory=completeness_advisory)
         calls = list(backend.calls)
+        self.assertEqual(calls, [('start', 'generation'), ('start', 'review')])
         receipt = admission.read_fixed(fixture.root, 'agent_memory', 'first')
         report_path = next(path for path in receipt['output_hashes'] if path.startswith('insights/'))
         report = (fixture.root / report_path).read_text()
@@ -171,7 +185,11 @@ class OriginalQuoteAdmission(unittest.TestCase):
             self.assertTrue(publish.apply(published, artifact)['production_accepted'])
             published_receipt = admission.read_fixed(published, 'agent_memory', 'first')
             self.assertEqual(published_receipt['output_hashes'], receipt['output_hashes'])
-            self.assertIn('证据提示', (published / report_path).read_text())
+            published_report = (published / report_path).read_text()
+            self.assertIn('证据提示', published_report)
+            if completeness_advisory:
+                self.assertIn('缺少对关键机制的完整比较', published_report)
+                self.assertIn('检索路径影响记录能否用于后续任务', published_report)
         self.assertEqual(backend.calls, calls)
 
     def test_revised_narrative_insight_survives_formal_admission_replay(self):
@@ -288,13 +306,16 @@ class InsightAdmission(unittest.TestCase):
 
     def test_readable_formal_report_topics_and_idempotent_load(self):
         original_test = (self.root / 'insights/test/agent_memory/first/report.md').read_bytes()
-        result = admission.admit(self.root, 'agent_memory', 'first')
+        with patch.object(admission.note_paths, 'save_date', return_value='2026-12-23'):
+            result = admission.admit(self.root, 'agent_memory', 'first')
         self.assertEqual(result['status'], 'accepted')
-        value = admission.load(self.root, 'agent_memory', 'first')
+        with patch.object(admission.note_paths, 'save_date', return_value='2026-12-24'):
+            value = admission.load(self.root, 'agent_memory', 'first')
+        self.assertEqual(value['saved_on'], '2026-12-23')
         self.assertEqual(value['mode'], admission.MODE)
         self.assertEqual(value['models']['review'], 'fixture-independent-reviewer')
         self.assertEqual(value['path_scheme'], admission.PATH_SCHEME)
-        report_path = 'insights/agent_memory/观察0~first/写入与使用之间.md'
+        report_path = 'insights/agent_memory/%s_观察0~first/写入与使用之间.md' % value['saved_on']
         self.assertIn(report_path, result['outputs'])
         report = (self.root / report_path).read_text()
         self.assertNotIn('> TEST', report)

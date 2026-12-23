@@ -852,6 +852,8 @@ class ObsidianReadingVaultTest(unittest.TestCase):
         named_notes = {
             'summary/agents/长期记忆~next/核对事实~paper.md': '新命名总结',
             'insights/agents/检索需要核实~next/长期记忆为何失效.md': '新命名洞察',
+            'summary/agents/2026-12-23_长期记忆~new/核对事实~paper.md': '带保存日期的总结',
+            'insights/agents/2026-12-23_检索需要核实~new/长期记忆为何失效.md': '带保存日期的洞察',
         }
         self.write(self.vault.path, '.obsidian/app.json', '{}')
         self.write(self.source, summary, '更新后的总结')

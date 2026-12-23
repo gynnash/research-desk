@@ -251,6 +251,24 @@ class ScheduledPipeline(unittest.TestCase):
         self.assertEqual(context_path.read_bytes(), saved_context)
         self.assertEqual(frozen_path.read_bytes(), saved_prompt)
 
+    def test_v7_upgrade_reuses_frozen_v6_without_rewriting_it(self):
+        import harness
+
+        system = self.root / workbench.SYSTEM_CONFIG
+        new = workbench._read(system)
+        new['insight']['prompts'] = {'version': harness.NARRATIVE_ADVISORY_PROMPT_VERSION}
+        old = workbench.merge_config(new, {'insight': {
+            'prompts': {'version': harness.NARRATIVE_WARN_PROMPT_VERSION}}})
+        workbench._write(system, workbench._yaml(old))
+        cycle_id = 'frozen-v6-before-v7'
+        collected = self.run_pipeline(event='manual', operation='collect', cycle_id=cycle_id)
+        workbench._write(system, workbench._yaml(new))
+        result = self.run_pipeline(event='manual', operation='run', cycle_id=cycle_id)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['context_sha256'], collected['context_sha256'])
+        frozen = workbench._read(self.root / self.insight.call_args.args[1])
+        self.assertEqual(frozen['prompts']['version'], harness.NARRATIVE_WARN_PROMPT_VERSION)
+
     def test_advisory_default_preserves_an_explicit_concise_insight_cycle(self):
         system = self.root / workbench.SYSTEM_CONFIG
         current = workbench._read(system)
@@ -571,11 +589,11 @@ class RealStageIntegration(unittest.TestCase):
         # explicit system policy leaves the optional attention ranking off.
         system = workbench._read(workbench.REPOSITORY / workbench.SYSTEM_CONFIG)
         system['research'].pop('selection', None)
-        # Most cases exercise historical SDK v3; the partial run uses current v6.
+        # Most cases exercise historical SDK v3; the partial run uses current v7.
         if not unknown_request:
             system['insight'].setdefault('prompts', {})['version'] = 'codex-insight-v3'
         else:
-            self.assertEqual(system['insight']['prompts']['version'], harness.NARRATIVE_WARN_PROMPT_VERSION)
+            self.assertEqual(system['insight']['prompts']['version'], harness.NARRATIVE_ADVISORY_PROMPT_VERSION)
         (root / workbench.SYSTEM_CONFIG).write_bytes(workbench._yaml(system))
         workbench.initialize(root, adopt_existing=True)
         if unknown_request:

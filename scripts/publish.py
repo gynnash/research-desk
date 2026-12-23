@@ -329,7 +329,9 @@ def _verify_insight(root, context, topic, cycle):
     advisory = policy == harness.ADVISORY_REVIEW
     gate = receipt.get('evidence_gate')
     version = context.get('insight_config', {}).get('prompts', {}).get('version')
-    expected_gate = (harness.ORIGINAL_QUOTES_WARN_GATE if version == harness.NARRATIVE_WARN_PROMPT_VERSION
+    completeness_advisory = version == harness.NARRATIVE_ADVISORY_PROMPT_VERSION
+    expected_gate = (harness.ORIGINAL_QUOTES_WARN_GATE if version in {
+                         harness.NARRATIVE_WARN_PROMPT_VERSION, harness.NARRATIVE_ADVISORY_PROMPT_VERSION}
                      else harness.ORIGINAL_QUOTES_GATE if version in {
                          harness.EVIDENCE_GATED_PROMPT_VERSION, harness.NARRATIVE_GATED_PROMPT_VERSION}
                      else None)
@@ -338,6 +340,7 @@ def _verify_insight(root, context, topic, cycle):
     if (receipt.get('topic') != topic or receipt.get('cycle_id') != cycle
             or receipt.get('status') not in {'complete', 'no_insight'}
             or policy not in ('accuracy_only', harness.ADVISORY_REVIEW)
+            or completeness_advisory and not advisory
             or (not advisory and receipt.get('review_decision') != 'pass')
             or receipt.get('writing_started') is not False or receipt.get('production_accepted') is not False):
         raise PublishError('insight_receipt_invalid')
@@ -375,9 +378,10 @@ def _verify_insight(root, context, topic, cycle):
         raise PublishError('insight_evidence_gate_binding_changed')
     config = context.get('insight_config', {})
     narrative = version in {harness.NARRATIVE_GATED_PROMPT_VERSION,
-                            harness.NARRATIVE_WARN_PROMPT_VERSION}
-    evidence_warning = version == harness.NARRATIVE_WARN_PROMPT_VERSION
-    expected_narrative_version = (2 if evidence_warning else 1 if narrative else None)
+                            harness.NARRATIVE_WARN_PROMPT_VERSION, harness.NARRATIVE_ADVISORY_PROMPT_VERSION}
+    evidence_warning = completeness_advisory or version == harness.NARRATIVE_WARN_PROMPT_VERSION
+    expected_narrative_version = (3 if completeness_advisory else 2 if evidence_warning else
+                                  1 if narrative else None)
     if (candidate.get('narrative_version') != expected_narrative_version
             or expected_narrative_version is not None
             and type(candidate.get('narrative_version')) is not int):
@@ -388,7 +392,7 @@ def _verify_insight(root, context, topic, cycle):
                 else harness._review(review_text, advisory))
     if not advisory and decision.get('decision') != 'pass':
         raise PublishError('insight_accuracy_review_not_passed')
-    if narrative:
+    if narrative and not completeness_advisory:
         if harness._narrative_quality_issues(candidate, decision):
             raise PublishError('insight_report_quality_not_passed')
     models = config.get('models', {})
@@ -401,7 +405,8 @@ def _verify_insight(root, context, topic, cycle):
         raise PublishError('insight_independent_model_collision')
     checked_candidate = harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
                                            evidence_gated=bool(gate), narrative_gated=narrative,
-                                           evidence_warning=evidence_warning)
+                                           evidence_warning=evidence_warning,
+                                           completeness_advisory=completeness_advisory)
     if checked_candidate != candidate:
         raise PublishError('insight_candidate_invalid')
     state = {'backend': receipt['backend'], 'review': decision, 'review_policy': policy, 'tasks': {'review': {'result': {

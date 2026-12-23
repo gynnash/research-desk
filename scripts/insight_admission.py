@@ -23,7 +23,8 @@ import offline as store
 
 
 MODE = 'codex_insight_admission'
-PATH_SCHEME = 'descriptive-v1'
+PATH_SCHEME = 'dated-descriptive-v2'
+DESCRIPTIVE_PATH_SCHEME = 'descriptive-v1'
 HASH = re.compile(r'[0-9a-f]{64}\Z')
 CONFIG = re.compile(r'config/(?:research_topics\.yaml|local/automation/[a-z0-9_-]+/topics\.yaml)\Z')
 
@@ -114,12 +115,14 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
         raise store.OfflineError('Insight 原文证据规则与候选不一致')
     narrative_version = candidate.get('narrative_version')
     if narrative_version is not None and (type(narrative_version) is not int
-                                          or narrative_version not in (1, 2)):
+                                          or narrative_version not in (1, 2, 3)):
         raise store.OfflineError('Insight 叙述结构版本未知')
-    narrative = narrative_version in (1, 2)
-    evidence_warning = narrative_version == 2
+    narrative = narrative_version in (1, 2, 3)
+    completeness_advisory = narrative_version == 3
+    evidence_warning = narrative_version in (2, 3)
     if (narrative_version == 1 and gate != harness.ORIGINAL_QUOTES_GATE
-            or evidence_warning and gate != harness.ORIGINAL_QUOTES_WARN_GATE):
+            or evidence_warning and gate != harness.ORIGINAL_QUOTES_WARN_GATE
+            or completeness_advisory and not advisory):
         raise store.OfflineError('Insight 叙述结构缺少原文证据规则')
     review_text = json.dumps(review.get('review'), ensure_ascii=False)
     decision = (harness._gated_review(review_text, narrative=narrative,
@@ -128,7 +131,7 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     if (review.get('policy') != policy or (not advisory and decision.get('decision') != 'pass')
             or review.get('candidate_sha256') != harness._sha(candidate)):
         raise store.OfflineError('独立准确性审阅没有绑定此 Insight 候选')
-    if narrative:
+    if narrative and not completeness_advisory:
         if harness._narrative_quality_issues(candidate, decision):
             raise store.OfflineError('Insight 中文综合报告未通过完整性审阅')
     model_proofs = receipt.get('models', {})
@@ -159,7 +162,7 @@ def _verify_sdk(root, topic, cycle_id, supplied_snapshots=None):
     bundle = {'topic': topic, 'cycle_id': cycle_id, 'sources': sources}
     if harness._candidate(json.dumps(candidate, ensure_ascii=False), bundle, advisory,
                           evidence_gated=bool(gate), narrative_gated=narrative,
-                          evidence_warning=evidence_warning) != candidate:
+                          evidence_warning=evidence_warning, completeness_advisory=completeness_advisory) != candidate:
         raise store.OfflineError('Insight 候选不符合其固定原文集合')
     state = {'backend': 'codex', 'review': decision, 'review_policy': policy, 'tasks': {'review': {'result': {
         'requested_model': review.get('requested_model'), 'observed_model': review.get('observed_model'),
@@ -197,9 +200,13 @@ def _render(value):
         return '---\n' + yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False) + '---\n\n' + body.rstrip() + '\n'
 
     report = candidate['report']
-    if value.get('path_scheme') == PATH_SCHEME:
+    if value.get('path_scheme') in (PATH_SCHEME, DESCRIPTIVE_PATH_SCHEME):
         heading = candidate['insights'][0]['title'] if candidate['insights'] else report['title']
-        folder = note_paths.named_component(note_paths.note_label(heading, report['title'], '研究洞察'), cycle)
+        label = note_paths.note_label(heading, report['title'], '研究洞察')
+        if value['path_scheme'] == PATH_SCHEME:
+            folder = note_paths.dated_component(label, cycle, value['saved_on'])
+        else:
+            folder = note_paths.named_component(label, cycle)
         name = note_paths.note_label(report['title'], heading, '综合洞察')
         report_path = 'insights/%s/%s/%s.md' % (topic, folder, name)
     else:
@@ -219,8 +226,8 @@ def _render(value):
     return files
 
 
-def _plan(root, topic, cycle_id, configuration_snapshots=None, *, path_scheme=PATH_SCHEME):
-    if path_scheme not in (None, PATH_SCHEME):
+def _plan(root, topic, cycle_id, configuration_snapshots=None, *, path_scheme=PATH_SCHEME, saved_on=None):
+    if path_scheme not in (None, DESCRIPTIVE_PATH_SCHEME, PATH_SCHEME):
         raise store.OfflineError('无法识别正式洞察文件命名方式')
     verified = _verify_sdk(root, topic, cycle_id, configuration_snapshots)
     # Originals already have a single canonical home in collection/. Keep the
@@ -231,6 +238,11 @@ def _plan(root, topic, cycle_id, configuration_snapshots=None, *, path_scheme=PA
     value = {'schema_version': 2, 'mode': MODE, 'topic': topic, 'cycle_id': cycle_id, **verified}
     if path_scheme is not None:
         value['path_scheme'] = path_scheme
+    if path_scheme == PATH_SCHEME:
+        saved_on = saved_on if saved_on is not None else note_paths.save_date()
+        if not isinstance(saved_on, str) or note_paths.folder_date(saved_on + '_note') != saved_on:
+            raise store.OfflineError('正式洞察保存日期无效')
+        value['saved_on'] = saved_on
     files = _render(value)
     value['files'] = files
     value['output_hashes'] = {relative: store.digest(text.encode()) for relative, text in files.items()}
@@ -275,7 +287,7 @@ def load(root, topic, cycle_id):
     if saved.get('mode') != MODE or saved.get('schema_version') != 2:
         raise store.OfflineError('不是新版 Codex Insight 准入')
     expected = _plan(root, topic, cycle_id, saved.get('configuration_snapshots'),
-                     path_scheme=saved.get('path_scheme'))
+                     path_scheme=saved.get('path_scheme'), saved_on=saved.get('saved_on'))
     if saved != expected:
         raise store.OfflineError('正式准入计划与固定原文、候选或独立审阅不一致')
     expected_receipt = _receipt(saved, plan_path, store.digest(_read(root, plan_path)))
@@ -316,7 +328,7 @@ def admit(root, topic, cycle_id):
         plan = _plan(root, topic, cycle_id)
     else:
         plan = _plan(root, topic, cycle_id, old_plan.get('configuration_snapshots'),
-                     path_scheme=old_plan.get('path_scheme'))
+                     path_scheme=old_plan.get('path_scheme'), saved_on=old_plan.get('saved_on'))
         if old_plan != plan:
             raise store.OfflineError('未完成准入计划已有变化，保留现场')
     plan_text = yaml.safe_dump(plan, allow_unicode=True, sort_keys=False)
