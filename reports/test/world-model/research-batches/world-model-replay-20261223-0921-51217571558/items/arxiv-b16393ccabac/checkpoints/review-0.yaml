@@ -1,0 +1,162 @@
+binding: 229047a0d3c8ed3f76e375578a48abac6400a1ac867f466a156df4bc5f62470e
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"Hy-World 3 brings these capabilities together\
+    \ through three complementary modules: generator, reconstructor, and composer.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A21\",\n          \"quote\": \"Our benchmark consists of 200 scenes spanning\
+    \ diverse visual styles and scene types, as summarized in Figure 5.\",\n     \
+    \     \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A35\",\n          \"quote\": \"Geometric quality, the lowest-rated dimension\
+    \ for Hy-World 3, is the main direction for future improvement, together with\
+    \ broader use in embodied AI environments and VR experiences.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 1,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A12\",\n          \"quote\": \"Fitting 3DGS directly\
+    \ to generated views as ground truth with random updates introduces conflicting\
+    \ gradients, causing ghosting and blur (top).\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A16\",\n          \"quote\"\
+    : \"the scene still lacks the fine-grained, interactive mesh assets that downstream\
+    \ simulation requires.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A9\",\n          \"quote\": \"A video\
+    \ model orders its frames with temporal RoPE, which encodes when a frame appears\
+    \ in the sequence, whereas novel view synthesis is concerned with where each view\
+    \ is observed.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 2,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A7\",\n      \
+    \    \"quote\": \"Hy-World 3 accepts a text prompt, one or more reference images,\
+    \ or a panorama as input and produces a navigable 3DGS scene that supports further\
+    \ authoring with mesh assets, as shown in Figure 1.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A8\",\n \
+    \         \"quote\": \"Our panorama generation model supports conditioning on\
+    \ a text prompt or single/multiple reference image(s), and generates panoramas\
+    \ at 8K resolution.\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A9\",\n          \"quote\": \"The model\
+    \ supports diverse 3D conditions, including Gaussian splats, depth maps, and camera\
+    \ parameters.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n \
+    \   },\n    {\n      \"claim_index\": 3,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A9\",\n      \
+    \    \"quote\": \"We therefore replace the temporal index of each frame with a\
+    \ camera-indexed position derived from its 6-D camera pose, i.e., the camera position\
+    \ (x,y,z) and the viewing direction, as illustrated in Figure 2.\",\n        \
+    \  \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A10\",\n          \"quote\": \"where t_{i} is the original temporal position\
+    \ of the i -th frame, c_{i} is its camera-indexed position, and \\\\alpha is gradually\
+    \ annealed from 0 to 1 during training.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A10\",\n          \"quote\"\
+    : \"In internal tests, we generated continuous sequences of more than 1,200 frames.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 4,\n      \"verdict\": \"unsupported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A11\",\n          \"quote\": \"The\
+    \ model retains the ability to jointly predict camera poses, depth maps, point\
+    \ clouds, and Gaussian splats in a single forward pass.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A13\",\n\
+    \          \"quote\": \"Rather than directly fitting these conflicting views from\
+    \ scratch, we first initialize a structured, surface-aligned scene via feed-forward\
+    \ GS prediction, and then use the generated views solely as appearance references\
+    \ for an internal GS restoration model, as illustrated in Figure 3.\",\n     \
+    \     \"verdict\": \"unsupported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 5,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A13\",\n          \"quote\": \"Since\
+    \ the views do not overlap, each direction is restored exactly once, and \\\\\
+    hat{P}_{k} forms a conflict-free target that serves as the exclusive supervision\
+    \ at location k .\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A14\",\n          \"quote\": \"Additional\
+    \ geometric constraints anchor the updated splats to their surroundings, preserving\
+    \ 3D consistency and visual coherence across the boundary.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A14\",\n\
+    \          \"quote\": \"In addition to the optimized 3DGS scene, the reconstructor\
+    \ exports a mesh of the scene geometry as part of its final output, which serves\
+    \ as global collision geometry for downstream interaction.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 6,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A17\",\n          \"quote\": \"Within this harness, the\
+    \ agent works in a closed loop: it writes and executes scene-specific scripts,\
+    \ renders the results from the reference cameras, and revises the scripts until\
+    \ the renders agree with the reference observations.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A17\",\n\
+    \          \"quote\": \"Hy3D [46] converts each isolated object into a textured\
+    \ mesh.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A18\",\n          \"quote\": \"every object must be\
+    \ supported by or attached to the background, and no object may interpenetrate\
+    \ the proxy or other assets.\",\n          \"verdict\": \"supported\"\n      \
+    \  }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A18\",\n          \"quote\": \"The composed scene is exported as an editable Blender\
+    \ scene that retains the background 3DGS, the proxy geometry, and the individual\
+    \ assets together with their identifiers, final transforms, and support relationships.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A32\",\n          \"quote\": \"Depth maps rendered from the blockout then\
+    \ condition novel view synthesis and 3DGS reconstruction, helping the rendered\
+    \ views and reconstructed scene follow the planned geometry.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 8,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A20\",\n          \"quote\": \"All methods receive\
+    \ the same inputs and are evaluated under a unified protocol.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A20\",\n          \"quote\": \"Since Lyra 2.0 generates 3D scenes without producing\
+    \ an intermediate panorama, it is included only in the evaluation of explorable\
+    \ 3D worlds (Sec. 3.2), whereas the panorama evaluation (Sec. 3.1) compares Hy-World\
+    \ 3 with Marble 1.1-Plus and Hy-World 2.1.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\"\
+    : \"Across scene types, outdoor scenes account for 58.0%, with the remaining 42.0%\
+    \ indoor.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 9,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A22\",\n          \"quote\"\
+    : \"The overall preference, decided by a holistic vote per scene, is 83.0% against\
+    \ Marble 1.1-Plus and 94.0% against Hy-World 2.1.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A23\",\n    \
+    \      \"quote\": \"Raters also cast an overall preference, and both the per-dimension\
+    \ verdict and the overall preference of a scene are decided by majority vote.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A24\",\n          \"quote\": \"Geometric consistency is the dimension where\
+    \ our margin is narrowest and where Hy-World 3 receives its lowest scores, though\
+    \ our panoramas still win more scenes than they lose.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 10,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A27\",\n          \"quote\": \"all raters have professional\
+    \ backgrounds in game art.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A28\",\n          \"quote\": \"Its largest\
+    \ gains over Hy-World 2.1 are in visual and texture quality (+0.51) and 3D geometric\
+    \ quality (+0.37).\",\n          \"verdict\": \"supported\"\n        },\n    \
+    \    {\n          \"evidence_id\": \"A28\",\n          \"quote\": \"Hy-World 3\
+    \ is also the only evaluated method to achieve an overall mean score above 3.0\
+    \ on the five-point rating scale, scoring 3.07 compared with 2.71 for Hy-World\
+    \ 2.1, 2.67 for Marble 1.1-Plus, and 1.50 for Lyra 2.0.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A28\",\n\
+    \          \"quote\": \"Geometric quality remains the lowest-rated dimension for\
+    \ Hy-World 3 (2.66).\",\n          \"verdict\": \"supported\"\n        }\n   \
+    \   ]\n    },\n    {\n      \"claim_index\": 11,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A30\",\n   \
+    \       \"quote\": \"These operations preserve the surrounding environment, enabling\
+    \ users to expand and refine a world without rebuilding the entire scene.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A33\",\n          \"quote\": \"In both examples, the view matches the initial\
+    \ observation when the camera returns to its starting point.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A36\",\n          \"quote\": \"Hy-World 3 supplies the 3DGS environments, Hy3D\
+    \ generates mesh characters and props, and Hy4 implements gameplay logic and integrates\
+    \ the assets.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n \
+    \   },\n    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A33\",\n     \
+    \     \"quote\": \"Although the reconstructed 3DGS world supports exploration\
+    \ over a large area, parts of complex scenes can remain unobserved, and fine detail\
+    \ can degrade at extreme viewing angles.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A33\",\n          \"quote\"\
+    : \"Generative exploration uses the 3DGS scene as a persistent spatial reference\
+    \ to synthesize plausible content in unobserved regions and restore detail where\
+    \ direct rendering degrades.\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A35\",\n          \"quote\": \"\
+    Geometric quality, the lowest-rated dimension for Hy-World 3, is the main direction\
+    \ for future improvement, together with broader use in embodied AI environments\
+    \ and VR experiences.\",\n          \"verdict\": \"supported\"\n        }\n  \
+    \    ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": []\n    }\n  ],\n  \"article_quality\": \"pass\",\n  \"\
+    quality_issues\": []\n}"
+  model: gpt-6-astra
+  response_id: resp_0bbed452de288661016b2b2ea0801087d0b25f5d71fe0e871a
+  usage:
+    input_tokens: 16095
+    output_tokens: 2795
+    total_tokens: 18890

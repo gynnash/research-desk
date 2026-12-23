@@ -1,0 +1,1621 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+batch_id: world-model-replay-20261223-0921-51217571558
+status: test_accepted
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-edc9c2302646
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: e245d5c9750e7cec70eb0188d2bcfb7c3473c85c116527e1f46f915a630febbe
+    review_sha256: 846280a46344d15a86cc1b767516b3ef59716e9dbca2ddd6aa1288fe2ac6e314
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 StateFlow，研究视频世界模型在“看不见时”如何继续演化场景：镜头离开后再返回，背景应保持一致，气球高度、水位等动态状态却应随时间推进。方法把按空间和时间选取的历史画面，与模拟视线离开的两阶段训练结合起来，直接生成目标视角的视频。作者报告，其在自建
+        StateFlowBench 和公共 WRBench 上都取得最高平均分；结论主要适用于这些受控镜头离开—返回任务，不能直接等同于掌握了通用物理规律。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: StateFlow achieves the best average score on both StateFlowBench and
+          WRBench, generating videos with spatial consistency and plausible state
+          evolution under camera revisits.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的不是简单的“记住旧画面”，而是同时保留不变的场景、更新已经变化的状态。先从辅助视角生成事件、再转换到目标视角的两阶段方法，会增加生成成本并累积误差；直接生成目标视角的方法虽可利用历史记忆，却往往主要按相机位置寻找相似画面，缺少时间线索。因此，重访时恢复旧背景可能是正确的，恢复旧水位却可能是错误的。论文的问题是：把相机姿态和时间共同纳入历史检索，能否更有效地区分这两种需求？
+      evidence_ids:
+      - A4
+      evidence:
+      - evidence_id: A4
+        quote: Two-stage methods [6, 5, 26] first generate the unseen evolution in
+          videos from fixed auxiliary viewpoints, then transfer the evolved content
+          to the target view, which adds generation cost and lets errors from both
+          stages accumulate in the final video.
+        status: supported
+      - evidence_id: A4
+        quote: However, methods that model dynamic states [2, 35] have no explicit
+          temporal guidance in context retrieval, so the model must learn by itself
+          which past frames reveal how a state has evolved.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者以 HY-World 1.5 为基础，采用分块自回归扩散生成：每次根据已有观察、当前相机轨迹和文字提示生成下一小段，再把结果作为后续历史。历史条件通过注意力键值缓存输入，分成负责局部连续性的近期上下文，以及负责远距离参照的长期记忆。实现使用12个近期帧和8个记忆帧；这里的帧指模型处理的潜在表示帧，而非直接等同于输出视频帧。
+      evidence_ids:
+      - A12
+      - A23
+      evidence:
+      - evidence_id: A12
+        quote: generates the next chunk x_{m} of n latent frames (simply frames hereafter)
+        status: supported
+      - evidence_id: A23
+        quote: We build StateFlow on the AR-diffusion model HY-World 1.5 [28] and
+          fine-tune it with Space-Time Aware Memory, using 8 memory frames and a short-term
+          context of 12 frames.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 时空感知记忆 STAM 的写入规则是保留全部生成历史，但只读取固定数量的帧参与注意力。生成开始时先填满近期上下文；新片段进入后，被挤出的旧片段连同相机姿态、全局时间索引进入历史库。库中帧数超过预算后，每次生成前重新挑选8帧。因而受限的是送入注意力的历史规模，不是整个历史库的存储量，视频越长，库本身仍会增长。
+      evidence_ids:
+      - A15
+      evidence:
+      - evidence_id: A15
+        quote: Once the context is full, each newly generated chunk enters it and
+          pushes the oldest chunk therein into the bank, where it remains available
+          for later selection.
+        status: supported
+      - evidence_id: A15
+        quote: The bank grows with the rollout, while at most b+c historical frames
+          participate in attention.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者选择记忆帧时追求覆盖历史，而非只找与当前视角最相似的画面。两帧的距离同时考虑相机位置差、朝向差和时间间隔；位置与旋转分量按每段视频的变化尺度归一化，时间尺度设为一个生成块。选择过程从种子帧出发，每次加入距已有代表帧最远的候选，直到预算用满。这是对“让每个历史帧都有较近代表”这一覆盖目标的贪心近似，旨在同时留下不同区域和不同时间的证据。
+      evidence_ids:
+      - A16
+      - A17
+      evidence:
+      - evidence_id: A16
+        quote: The scales s_{p} , s_{R} , and s_{t} balance the three distance components
+        status: supported
+      - evidence_id: A17
+        quote: This objective corresponds to the classical k -center problem (with
+          k=b ), and we approximate it with a greedy algorithm, farthest-point sampling
+          (FPS) [9].
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 选到不同时间的画面之后，模型还必须知道它们离当前有多久。作者把每个记忆帧的原始全局时间索引用于旋转位置编码 RoPE，即注意力中表达位置关系的编码机制，而不把遥远历史重新编号到当前附近。这样保留的是原始时间间隔，模型才有条件结合过去的变化趋势判断此次返回时应推进多少；这并不是另设一个显式物理状态模拟器。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: We instead use the global temporal index \tau_{i} of each frame as
+          its temporal coordinate in RoPE [27], so that positional offsets equal true
+          temporal distances.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用两阶段课程缓解“既有镜头重访、又有丰富状态变化”的训练数据稀缺问题。第一阶段把普通事件视频的中间部分替换为无关片段，模拟暂时看向别处，要求模型从混合历史中找出相关证据并续接变化。第二阶段用
+        StateFlowData 学习真实的离开—返回轨迹；其四类来源是视频重拍、定制视频合成、UE/Blender渲染和带相机标注的开源视频。前一阶段重在跨不可见间隔预测，后一阶段重在把这种能力接入平滑的相机运动。
+      evidence_ids:
+      - A19
+      - A21
+      - A22
+      evidence:
+      - evidence_id: A19
+        quote: ordinary videos, by replacing the middle portion of a video with an
+          unrelated clip to simulate the camera-look-away phase within a continuous
+          state evolution process.
+        status: supported
+      - evidence_id: A21
+        quote: we construct a controlled synthetic dataset, StateFlowData, from four
+          sources.
+        status: supported
+      - evidence_id: A22
+        quote: (4) Open-source datasets with camera annotations.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者报告的训练规模为30万条拼接片段预训练5千步，再用60万条 StateFlowData 片段微调1万步；随后通过分布匹配蒸馏，把多步教师模型压缩为每块4步采样的学生，冻结主干，只训练秩128的低秩适配器
+        LoRA。训练和蒸馏使用32张80GB A100，总批量64；推理使用8张H100，生成576×320、16帧/秒的视频。这里16帧/秒是输出视频帧率，原文没有给出可据以判断实时性的生成吞吐或延迟。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: video-splicing pretraining on 300k spliced clips for 5k steps, followed
+          by camera-revisit fine-tuning on StateFlowData (600k clips) for 10k steps.
+        status: supported
+      - evidence_id: A23
+        quote: Training and distillation use 32\times NVIDIA A100 80GB GPUs with a
+          total batch size of 64 .
+        status: supported
+      - evidence_id: A23
+        quote: At inference, the model generates 576\times 320 videos at 16 fps with
+          4 sampling steps on 8\times NVIDIA H100 GPUs.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的主要长时测试要求模型在30秒轨迹中经历两次离开和返回，输入包含2秒视频前缀、事件描述和相机轨迹。前缀用于约束变化速度，因为单张图片无法说明车开多快或冰融多快。StateFlowBench覆盖定向运动、形变、填充和排空等变化；相机跟随由生成视频估计的轨迹衡量，空间一致性、事件推进、返回空间一致性和返回状态一致性则由
+        GPT-6 Astra 按固定规则评分。七个基线涵盖通用交互世界模型及专门处理不可见演化的方法，均接收相同输入。
+      evidence_ids:
+      - A26
+      - A27
+      - A25
+      evidence:
+      - evidence_id: A26
+        quote: Each case includes a 2-second video as an observation prefix, an event
+          description, and a customized camera trajectory spanning 30 seconds as model
+          inputs.
+        status: supported
+      - evidence_id: A27
+        quote: The remaining dimensions are evaluated by GPT-6 Astra [21] using a
+          fixed rubric grounded in the observation prefix and event description.
+        status: supported
+      - evidence_id: A25
+        quote: On each benchmark, all models receive identical initial observations,
+          event descriptions, and camera trajectories through their native interfaces,
+          following the official protocol of the corresponding benchmark.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，StateFlow在StateFlowBench的五维平均分为0.619，高于第二名HY-World 1.5的0.507。其空间一致性、事件推进、返回空间和返回状态得分依次为0.859、0.567、0.759、0.597，四项均第一；相机跟随为0.315，低于LiveWorld的0.601。因此优势主要在场景保持和事件续接，并非镜头控制全面领先。作者描述的水位案例也呈现这种区别：HY-World返回时恢复冻结水位，StateFlow则生成继续上涨的水位；这些是作者的定量报告与定性观察，并非独立复现。
+      evidence_ids:
+      - A20
+      - A27
+      - A28
+      evidence:
+      - evidence_id: A20
+        quote: StateFlow (Ours) 0.315 0.859 0.567 0.759 0.597 0.619
+        status: supported
+      - evidence_id: A27
+        quote: exceeding the second-best HY-World 1.5 by 0.112, and ranks first on
+          four of the five dimensions.
+        status: supported
+      - evidence_id: A28
+        quote: HY-World 1.5 exhibits strong Spatial Consistency but struggles with
+          event progression, restoring a frozen water level upon each return
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 公共WRBench提供了另一种测试条件：仅六类动作，视频约5秒，不能与30秒自建测试合并理解。作者报告StateFlow平均分0.7527，高于第二名LingBot-World
+        2.0的0.7152；该平均不含相机精度，而是另外六维的均值。StateFlow的可见状态一致性为0.6582，重观察空间与状态一致性为0.7117和0.5968，三项均第一。不过，重观察分数只对满足有效返回条件的案例求平均：其有效比例为45.8%，HY-World为14.5%，说明高条件分数还需结合成功执行重访的覆盖率阅读。
+      evidence_ids:
+      - A21
+      - A31
+      evidence:
+      - evidence_id: A21
+        quote: Following WRBench, Average excludes Camera Precision and is the mean
+          of the remaining six dimensions
+        status: supported
+      - evidence_id: A21
+        quote: StateFlow (Ours) 0.9153 0.9313 0.8213 0.7966 0.6582 0.7117 0.5968 0.7527
+        status: supported
+      - evidence_id: A31
+        quote: a much lower rate of valid re-observation cases (14.5% versus our 45.8%)
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 消融实验支持三个组件都有贡献，但不能单独证明模型已学会一般性的时间推理。完整模型平均分0.619；去掉拼接预训练、改用视野重叠检索、改用局部时间编码后，分别降为0.589、0.578、0.568，返回状态分则从0.597降为0.500、0.521、0.504。作者描述，去掉预训练后冰块返回时不再融化；只按视野检索会恢复旧状态；局部时间编码会使冰块先缩小、后又变大。这些对照把总体增益具体关联到跨间隔续接、历史时间覆盖和时间索引保留。
+      evidence_ids:
+      - A32
+      - A33
+      evidence:
+      - evidence_id: A32
+        quote: w/o pretraining 0.520 0.742 0.500 0.589
+        status: supported
+      - evidence_id: A32
+        quote: Local RoPE 0.486 0.735 0.504 0.568
+        status: supported
+      - evidence_id: A33
+        quote: the cube first melts and then regresses to a larger volume
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从现有证据看，StateFlow更适合被理解为一种改善受控视频续写的方法，而非已验证的通用世界模拟器。部分关键评分依赖视觉语言模型，自建测试的前缀与提示也经过合成和人工选择；所给正文未交代StateFlowBench样本总数、评分不确定性，以及更长不可见间隔或更复杂交互下的表现。注意力预算固定也不代表总存储和检索成本固定。此次材料覆盖抽取正文和表格文本，但不包含附录，也未独立核验图像与公式排版，因此定性案例只能按作者描述转述。
+      evidence_ids:
+      - A26
+      - A27
+      - A15
+      evidence:
+      - evidence_id: A26
+        quote: Prefix videos and prompts are synthesized and selected by humans, spanning
+          diverse environments and covering a wide range of dynamics.
+        status: supported
+      - evidence_id: A27
+        quote: The remaining dimensions are evaluated by GPT-6 Astra [21] using a
+          fixed rubric grounded in the observation prefix and event description.
+        status: supported
+      - evidence_id: A15
+        quote: The bank grows with the rollout, while at most b+c historical frames
+          participate in attention.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-a987331d-65f7-412c-80ed-e1255ab1ea00
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-0921-51217571558/items/arxiv-edc9c2302646/report.md
+  report_sha256: 03f4b3b52e749a1e814402e0773c80ff1284393e79020b263ee6405bffadb93d
+  finished_at: '2026-12-23T02:11:06.086547+00:00'
+  production_accepted: false
+- key: arxiv-74083a9f2a8e
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: d573231e1b96067d3097e0e780fa24a32673830db722dbcbd009e7d48f5ecbc8
+    review_sha256: cbed26e8dda56d892a468cf7d13f742c7647679946ff404c1d1f1bd97e8075f8
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 SOLO，研究能否只利用智能体已有的交互记录，训练它理解“动作会带来什么后果”，而不为训练另建或运行环境。方法把记录中的部分动作和观测替换掉，让当前模型通过强化学习识别替换位置。作者报告，它在购物、推箱子和终端任务上尤其有利于较难任务与任务迁移，也能为后续在线训练提供初始化。就世界模型而言，这是一条通过判别交互是否连贯来学习环境规律的路线，而非直接生成未来状态；其优势应限定在文中测试的模型与任务设置内。
+      evidence_ids:
+      - A2
+      - A5
+      evidence:
+      - evidence_id: A2
+        quote: We propose Solo, a framework for on-policy RL from recorded interactions
+          (i.e., offline trajectories) without building or simulating such environments.
+        status: supported
+      - evidence_id: A5
+        quote: we replace selected actions or observations in a recorded trajectory
+          with plausible alternatives and ask the agent to identify the replacements
+          by inferring whether actions and observations are consistent with each other.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的是环境训练成本与离线记录难以直接利用之间的矛盾。在线强化学习需要可验证、能防奖励投机的环境，还要承担长流程交互和稀疏奖励的成本；部署日志虽容易积累，产生它们的人或模型却可能未知，与待训练模型也可能相差很大。行为克隆是直接模仿记录中的动作，推理蒸馏还模仿教师的推理过程；两者都可能要求学生学习不适合自己的行为。因此，本文的问题不是如何更好地复演日志，而是如何把日志变成可自动核验、适合当前模型学习的任务。
+      evidence_ids:
+      - A4
+      - A10
+      evidence:
+      - evidence_id: A4
+        quote: Rewards are often sparse, provided only at the end of long multi-step
+          rollouts
+        status: supported
+      - evidence_id: A10
+        quote: behavior cloning requires the agent to imitate reasoning and actions
+          generated by a behavior policy that may differ substantially from the current
+          policy, making learning difficult
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者首先把离线轨迹改造成“找替换项”任务。输入包括任务提示、按顺序记录的动作与环境观测，以及最终任务结果；构造时保留任务提示和最终观测，按概率独立选择动作或中间观测进行替换。替代内容取自同一条轨迹的其他位置，不重复抽取，并要求内容确实不同于原项，因此格式与风格基本保持一致。系统同时保存每个位置是否仍为原内容的二元标签。模型需要结合前后步骤判断一致性，而不是仅根据某一步的表面形式作答。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A11
+        quote: we construct a corrupted sequence
+        status: unsupported
+      - evidence_id: A11
+        quote: while keeping the task prompt p and the terminal observation o_{T}
+          fixed.
+        status: supported
+      - evidence_id: A12
+        quote: We sample without replacement, so each action or observation of the
+          trajectory is used at most once.
+        status: supported
+      - evidence_id: A12
+        quote: Replacements thus come from the trajectory itself and, therefore, match
+          its format and style.
+        status: supported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: method
+      text: SOLO 的“离线数据、同策略训练”并不矛盾：离线的是环境记录，同策略指训练答案由当前模型自己生成。作者把改动后的轨迹和原轨迹的最终奖励放进提示，让模型一次生成推理及整串位置标签；全部标签完全正确才给主奖励1，否则为0，另有少量格式奖励，再用同策略强化学习更新参数。成功与失败记录都能参与，因为判分依据是已知的替换位置，不是原任务是否成功。这里没有单独读写的世界状态库：环境信息通过轨迹上下文读取，学习结果进入策略参数；评估时模型根据自身交互历史行动，并被提示追求成功结果。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A14
+        quote: we give the policy a prompt q containing the corrupted trajectory
+        status: supported
+      - evidence_id: A14
+        quote: We assign a reward of 1 if
+        status: unsupported
+      - evidence_id: A14
+        quote: In practice, we also use a small format reward
+        status: supported
+      - evidence_id: A15
+        quote: At evaluation time, we condition the policy on the desired outcome
+          by prompting it to generate actions that lead to a successful trajectory
+        status: supported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: method
+      text: 作者用课程学习缓解长轨迹上“整串答对”过于困难的问题。数据先按轨迹长度排序，逐步引入长轨迹；若同一任务的一组回答奖励全为0或全为1，就把任务移到队尾，之后再采样。训练采用
+        DAPO 的若干机制，包括动态采样和词元级损失。与预测下一观测的世界建模目标相比，SOLO 不要求精确生成可能很长的环境输出，只需输出可核验的标签；与在线强化学习相比，每次训练只生成一次文本回答，不在环境中执行多步动作。
+      evidence_ids:
+      - A15
+      - A18
+      - A37
+      evidence:
+      - evidence_id: A15
+        quote: we first train on tasks with shorter trajectory length and gradually
+          introduce tasks with longer ones
+        status: supported
+      - evidence_id: A18
+        quote: All Solo training runs use DAPO’s (Yu et al., 2025) clip-higher, dynamic
+          sampling, and token-level loss.
+        status: supported
+      - evidence_id: A37
+        quote: Solo samples a single text rollout for each self-supervised task without
+          executing any action in the environment
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: results
+      text: 实验覆盖不同来源和交互形式的数据，而不是单一模拟任务。WebShop 使用人类购物示范，Sokoban 推箱子使用 Kimi K2.6 轨迹，终端训练混合
+        o3 与 DeepSeek-V3.2 轨迹；其中部分轨迹含教师推理，但 SOLO 不使用这些推理。主要对照是相同轨迹训练的行为克隆，以及增加世界建模目标的行为克隆，部分实验还比较推理蒸馏。主模型为
+        Qwen-3.5-9B。除特别说明外，WebShop、Sokoban 每任务评估3次，Terminal-Bench Lite 为8次，Terminal-Bench
+        2.1 为5次；pass@1 表示单次成功率，pass@k 衡量多次尝试中至少一次成功的表现。
+      evidence_ids:
+      - A17
+      evidence:
+      - evidence_id: A17
+        quote: Unless otherwise noted, we report results averaged over 3 trials per
+          task on WebShop and Sokoban, 8 on Terminal-Bench Lite, and 5 on Terminal-Bench
+          2.1.
+        status: supported
+      - evidence_id: A17
+        quote: 'We compare Solo with two offline baselines trained on the same trajectories:
+          behavior cloning (BC) (Pomerleau, 1991) and BC with an additional world
+          modeling objective (BC + WM)'
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，难度外推是 SOLO 的突出优势。推箱子训练只含1至2个箱子，测试扩展到3、4、5个箱子；相对最好的行为克隆类基线，SOLO 的单次成功率优势依次为23.3、33.0、37.0个百分点。终端任务按数据集自带标注分为简单、中等、困难，作者报告
+        SOLO 在各档都超过对照，而两种行为克隆方法各档表现均低于未训练的基础模型。这支持在这些设置下，模仿训练轨迹的收益不等于解决更难任务的能力。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: the lead of Solo over the best BC baseline grows from 23.3 points on
+          medium (3-box) puzzles to 33.0 points on hard (4-box) puzzles and 37.0 points
+          on very hard (5-box) puzzles.
+        status: supported
+      - evidence_id: A21
+        quote: the performance of these baselines falls below Qwen-3.5-9B at every
+          difficulty level
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 同环境换目标的结果显示，SOLO 的迁移优势伴随训练任务上的取舍。作者用随机游走访问过的网页状态生成420个导航任务，要求模型到达指定状态，而非完成购买。仅用购物轨迹训练后，SOLO
+        的导航 pass@1 从基础模型的56.6%升至66.8%；行为克隆降为0%，加世界建模目标后为35.8%。但在原购物任务上，加入世界建模的行为克隆达到50.5%，高于
+        SOLO 的40.5%。因此结果支持的是跨目标适应优势，而不是所有任务上全面领先。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A21
+        quote: resulting in 420 tasks stratified by their distance from the start
+          state
+        status: supported
+      - evidence_id: A21
+        quote: from 56.6% to 66.8% pass@1, while BC and BC + WM drop to 0.0% and 35.8%,
+          respectively.
+        status: supported
+      - evidence_id: A22
+        quote: 40.5% for Solo
+        status: unsupported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 作者还报告了有限的抗遗忘证据，但跨环境结果不宜全部解释为新能力迁移。用购物记录训练后，SOLO 保持并略微提高原有终端表现，而行为克隆明显损害终端能力。另一组顺序训练先学习终端、再学习购物：继续使用
+        SOLO 可以提高购物奖励，并大体保留第一阶段的终端收益；改用行为克隆后，Terminal-Bench Lite 的 pass@1 降至1.5%，低于基础模型的26.4%。这说明该两阶段设置下的能力保留较好，尚不等于任意长度、多领域序列中都不会遗忘。
+      evidence_ids:
+      - A22
+      - A23
+      evidence:
+      - evidence_id: A22
+        quote: Solo preserves and slightly improves it.
+        status: supported
+      - evidence_id: A23
+        quote: Continuing with Solo improves the WebShop reward, while largely retaining
+          the Terminal-Bench Lite pass@1 gained in the first stage.
+        status: supported
+      - evidence_id: A23
+        quote: reducing pass@1 to 1.5%, far below even Qwen-3.5-9B (26.4%).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 弱监督实验表明，SOLO 不必依赖教师推理或只保留成功示范。作者报告，在 Terminal-Bench Lite 上，不读教师推理的 SOLO
+        达到34.6% pass@1，推理蒸馏为20.9%；推箱子1至5箱综合测试中两者均为75.3%。在 WebShop 中，把失败轨迹也加入训练，购物
+        pass@1 从36.3%升至40.5%，导航从64.2%升至66.8%。这些比较支持利用失败记录的实际价值；至于模型是否因此学会分析失败原因，原文给出的是解释性假设，并非直接机制验证。
+      evidence_ids:
+      - A27
+      - A28
+      evidence:
+      - evidence_id: A27
+        quote: 34.6% vs. 20.9% on Terminal-Bench Lite and 75.3% for both methods on
+          Sokoban.
+        status: supported
+      - evidence_id: A28
+        quote: pass@1 from 36.3% to 40.5% on the original shopping task and from 64.2%
+          to 66.8% on the goal-conditioned navigation tasks.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者分别比较了 SOLO 作为在线训练起点与单独训练的效率。以 SOLO 初始化的推箱子在线强化学习，30个训练步后超过75%准确率，消耗43.5
+        B200 GPU小时；从基础模型或行为克隆起步，100步后仍低于55%。另一项直接比较从同一基础模型出发、均用 DAPO：纯离线 SOLO 达到在线强化学习最终53.0%准确率所需的时间快2.1倍，而后者用时853
+        B200 GPU小时。后一个结论限于推箱子开发集，不能据此推断所有真实环境都具有同样节省。
+      evidence_ids:
+      - A25
+      - A32
+      evidence:
+      - evidence_id: A25
+        quote: Solo with online RL exceeds 75% accuracy after 30 training steps (43.5
+          B200 hours), while online RL from Qwen-3.5-9B and from BC stays below 55%
+          even after 100 training steps.
+        status: supported
+      - evidence_id: A32
+        quote: Solo reaches the final accuracy of online RL (53.0% after 853 B200
+          hours) 2.1 \times faster.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 增加推理预算和更换模型后，作者仍观察到收益。Terminal-Bench Lite 上，SOLO 用4次尝试即可匹配基础模型8次尝试的表现；每步允许4096个推理词元时，pass@1、pass@3
+        分别领先8.2、10.2个百分点。Terminal-Bench 2.1 上，Qwen-3.5-27B 的 pass@1 从41.8%升至46.7%，另一模型家族的
+        gpt-oss-20B 从13.0%升至15.5%。这些结果支持方法不只对9B模型有效，但更多尝试仍不能证明基础模型绝不可能解决相应任务。
+      evidence_ids:
+      - A30
+      - A31
+      evidence:
+      - evidence_id: A30
+        quote: Solo matches the pass@8 of Qwen-3.5-9B with only four attempts
+        status: supported
+      - evidence_id: A30
+        quote: reaching +8.2 and +10.2 points in pass@1 and pass@3 at 4,096 tokens
+        status: supported
+      - evidence_id: A31
+        quote: improving pass@1 from 41.8% to 46.7% for Qwen-3.5-27B and from 13.0%
+          to 15.5% for gpt-oss-20B
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 消融支持“替换检测”这一任务设计，但对环境理解的证据仍是间接的。同一批推箱子轨迹构造三种自监督任务后，在1至2箱测试中，恢复打乱步骤顺序得到47.5%准确率，预测下一观测为57.0%，替换检测为89.3%。作者还报告，SOLO
+        相对基础模型减少46%的推箱子移动和28%的终端操作步骤，并观察到自监督奖励与下游表现正相关。这些结果共同说明任务设计与行动效率有关，但动作更少和奖励相关性本身，并不足以单独证明模型已形成准确、可泛化的内部世界模型。
+      evidence_ids:
+      - A33
+      - A34
+      - A35
+      evidence:
+      - evidence_id: A33
+        quote: Jigsaw 47.5 Next observation prediction 57.0 Replacement detection
+          (Solo) 89.3
+        status: supported
+      - evidence_id: A34
+        quote: Solo uses 46% fewer moves per game than the base Qwen-3.5-9B
+        status: supported
+      - evidence_id: A34
+        quote: Solo uses 28% fewer steps per task than the base model
+        status: supported
+      - evidence_id: A35
+        quote: Solo’s self-supervised reward correlates positively with downstream
+          task performance
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 综合现有正文，SOLO 更适合被理解为一种利用交互记录训练环境推理的策略学习方法，而非已验证的通用环境模拟器。它检测的是内容是否来自原位置，不直接验证替代动作在真实环境中会造成什么结果；其可迁移性也仍受轨迹覆盖和任务设计限制。作者明确指出长轨迹的全匹配奖励容易稀疏，并以课程学习缓解。正文虽引用附录中的超参数、领域替换规则和额外实验，但这些细节未在所给材料中展开；训练轨迹总量、多数基准的任务数及完整不确定性也不足以核对。因此，上述结果是作者报告的基准证据，不能当成独立复现或现实部署中的普遍保证。
+      evidence_ids:
+      - A15
+      - A12
+      - A18
+      evidence:
+      - evidence_id: A15
+        quote: in domains with long trajectories, exact matches are rare early in
+          training
+        status: supported
+      - evidence_id: A12
+        quote: Appendix A.2 describes additional domain-specific selection variants
+          that help account for task difficulty and structure.
+        status: supported
+      - evidence_id: A18
+        quote: Please see Appendix A.2 for RL hyperparameters and curricula details.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-9326e56e-de53-4b3b-9ee5-37dc6fa057bd
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-0921-51217571558/items/arxiv-74083a9f2a8e/report.md
+  report_sha256: 7fdeb006f8979d2fb69540fa364aa97773c9c2952307e428ab6a72830c8b696a
+  finished_at: '2026-12-23T02:13:30.070374+00:00'
+  production_accepted: false
+- key: arxiv-b16393ccabac
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 0e27d23a5eb2bcaaf21b25f924b29486417e89d8d3c2e8200230d9f5d30ff85e
+    review_sha256: ab7c310e0186ba33e852066e657cad09343af8c189c809e66abe7b51f56a5dfa
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 Hy-World 3，目标是把文字或参考图像变成清晰、可探索且可继续编辑的三维环境，而不只是生成一段观看视频。系统由生成器、重建器和组合器协作：先生成视觉观测，再建立持久三维场景，最后通过编程智能体拆分物体、替换资产。作者报告，在200个场景的第三方人工评测中，其全景图更受偏好，三维世界的五项平均评分也领先对照系统；但几何质量仍是短板，这些结果尚不能等同于物理仿真能力得到验证。
+      evidence_ids:
+      - A2
+      - A21
+      - A35
+      evidence:
+      - evidence_id: A2
+        quote: 'Hy-World 3 brings these capabilities together through three complementary
+          modules: generator, reconstructor, and composer.'
+        status: supported
+      - evidence_id: A21
+        quote: Our benchmark consists of 200 scenes spanning diverse visual styles
+          and scene types, as summarized in Figure 5.
+        status: supported
+      - evidence_id: A35
+        quote: Geometric quality, the lowest-rated dimension for Hy-World 3, is the
+          main direction for future improvement, together with broader use in embodied
+          AI environments and VR experiences.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的核心困难，是生成图像好看并不意味着它们能组成稳定、可交互的三维世界。不同视角生成的图像存在细微几何和外观差异，若直接把每张图都当成准确监督来拟合，会产生重影和模糊；即使重建出完整外观，场景仍缺少可独立操作的物体资产。此外，视频模型通常按时间排列画面，而探索场景需要识别“相隔很久却回到同一位置”的观测。方法因此分别改造空间编码、重建监督和资产编辑流程。
+      evidence_ids:
+      - A12
+      - A16
+      - A9
+      evidence:
+      - evidence_id: A12
+        quote: Fitting 3DGS directly to generated views as ground truth with random
+          updates introduces conflicting gradients, causing ghosting and blur (top).
+        status: supported
+      - evidence_id: A16
+        quote: the scene still lacks the fine-grained, interactive mesh assets that
+          downstream simulation requires.
+        status: supported
+      - evidence_id: A9
+        quote: A video model orders its frames with temporal RoPE, which encodes when
+          a frame appears in the sequence, whereas novel view synthesis is concerned
+          with where each view is observed.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把持久场景存储在三维高斯泼溅表示（3DGS）中，即以可渲染的高斯图元表示场景。系统接收文字、单张或多张参考图像，也可直接接收全景图；生成器能输出8K全景图，并以高斯场景、深度图和相机参数为条件，合成透视或全景新视角。重建器把这些观测写入三维表示，后续探索则读取同一场景作为空间参照，因此生成结果可以继续扩展和编辑，而非每次从头生成。
+      evidence_ids:
+      - A7
+      - A8
+      - A9
+      evidence:
+      - evidence_id: A7
+        quote: Hy-World 3 accepts a text prompt, one or more reference images, or
+          a panorama as input and produces a navigable 3DGS scene that supports further
+          authoring with mesh assets, as shown in Figure 1.
+        status: supported
+      - evidence_id: A8
+        quote: Our panorama generation model supports conditioning on a text prompt
+          or single/multiple reference image(s), and generates panoramas at 8K resolution.
+        status: supported
+      - evidence_id: A9
+        quote: The model supports diverse 3D conditions, including Gaussian splats,
+          depth maps, and camera parameters.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者通过改变位置编码，把预训练视频扩散模型转成新视角生成器。旋转位置编码（RoPE）原本标记画面在时间序列中的位置，新方法改用相机位置和观看方向组成的六维位姿；训练中，将时间位置与相机位置的混合权重逐渐从前者移向后者，以保留预训练知识。这样，重访地点可以关注此前相近视角，而不受生成顺序距离限制。作者称内部测试生成了超过1200帧的连续序列，但没有给出这项测试的完整质量统计。
+      evidence_ids:
+      - A9
+      - A10
+      evidence:
+      - evidence_id: A9
+        quote: We therefore replace the temporal index of each frame with a camera-indexed
+          position derived from its 6-D camera pose, i.e., the camera position (x,y,z)
+          and the viewing direction, as illustrated in Figure 2.
+        status: supported
+      - evidence_id: A10
+        quote: where t_{i} is the original temporal position of the i -th frame, c_{i}
+          is its camera-indexed position, and \alpha is gradually annealed from 0
+          to 1 during training.
+        status: supported
+      - evidence_id: A10
+        quote: In internal tests, we generated continuous sequences of more than 1,200
+          frames.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者先用前馈重建建立几何底座，再优化外观，而不是从随机图元开始拟合所有生成图像。前馈重建指一次模型计算就联合预测相机位姿、深度、点云和高斯图元；已有相机参数或局部深度也能作为约束输入。由此得到贴合表面的初始场景后，生成图像只向内部修复模型提供外观参考，不直接进入逐像素的3DGS拟合损失，以减少不同视角之间的监督冲突。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A11
+        quote: The model retains the ability to jointly predict camera poses, depth
+          maps, point clouds, and Gaussian splats in a single forward pass.
+        status: supported
+      - evidence_id: A13
+        quote: Rather than directly fitting these conflicting views from scratch,
+          we first initialize a structured, surface-aligned scene via feed-forward
+          GS prediction, and then use the generated views solely as appearance references
+          for an internal GS restoration model, as illustrated in Figure 3.
+        status: unsupported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: method
+      text: 作者的优化按空间位置逐步进行，让每次更新先融入共享场景，再处理下一处。在一个位置，系统从当前3DGS渲染多个互不重叠的方向，以附近生成图像为参考修复这些渲染，再拼成一张全景图，作为该位置唯一监督目标。多轮优化完成后才移动到下一位置，后续渲染便能读取前面已写入的改进。局部编辑还利用周围几何约束固定修改边界；最终除高斯场景外，也输出供交互使用的全局碰撞网格。
+      evidence_ids:
+      - A13
+      - A14
+      evidence:
+      - evidence_id: A13
+        quote: Since the views do not overlap, each direction is restored exactly
+          once, and \hat{P}_{k} forms a conflict-free target that serves as the exclusive
+          supervision at location k .
+        status: supported
+      - evidence_id: A14
+        quote: Additional geometric constraints anchor the updated splats to their
+          surroundings, preserving 3D consistency and visual coherence across the
+          boundary.
+        status: supported
+      - evidence_id: A14
+        quote: In addition to the optimized 3DGS scene, the reconstructor exports
+          a mesh of the scene geometry as part of its final output, which serves as
+          global collision geometry for downstream interaction.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用组合器把“能观看的场景”进一步转成“可单独编辑物体的场景”。编程智能体反复编写和执行脚本、渲染结果、对照参考图修订：先对齐坐标和尺度，再调用多模态模型分离干净背景与前景物体，并合理补全遮挡区域。背景重新进入重建流程；前景由Hy3D转成带纹理网格。智能体根据轮廓和可靠标志点调整物体位置、朝向与尺度，并用简化几何代理约束支撑、附着和碰撞关系，避免漂浮或穿插。
+      evidence_ids:
+      - A17
+      - A18
+      evidence:
+      - evidence_id: A17
+        quote: 'Within this harness, the agent works in a closed loop: it writes and
+          executes scene-specific scripts, renders the results from the reference
+          cameras, and revises the scripts until the renders agree with the reference
+          observations.'
+        status: supported
+      - evidence_id: A17
+        quote: Hy3D [46] converts each isolated object into a textured mesh.
+        status: supported
+      - evidence_id: A18
+        quote: every object must be supported by or attached to the background, and
+          no object may interpenetrate the proxy or other assets.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者通过光照校准和结构化导出保留编辑后的可用性。智能体估计场景光源，把新增网格的模拟阴影投射到周围3DGS上，使物体与背景的照明更协调；导出的Blender场景保留背景高斯、代理几何、独立资产及其标识、最终变换和支撑关系。更高层的布局控制则使用三维白模，即以简化几何规定房间连接、物体位置和相对尺度，再让其渲染深度约束新视角合成与重建，从而支持多房间或室内外场景组合。
+      evidence_ids:
+      - A18
+      - A32
+      evidence:
+      - evidence_id: A18
+        quote: The composed scene is exported as an editable Blender scene that retains
+          the background 3DGS, the proxy geometry, and the individual assets together
+          with their identifiers, final transforms, and support relationships.
+        status: supported
+      - evidence_id: A32
+        quote: Depth maps rendered from the blockout then condition novel view synthesis
+          and 3DGS reconstruction, helping the rendered views and reconstructed scene
+          follow the planned geometry.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告的主要比较来自统一输入、统一协议下的人工评测，而非自动几何误差测试。基准由独立第三方构建，共200个场景，室外占58%、室内占42%；写实风格占43.5%，其余覆盖科幻奇幻、绘画插画、风格化三维、动漫和水彩。对照包括Marble
+        1.1-Plus、Hy-World 2.1与Lyra 2.0；Lyra不产生中间全景图，因此只参加三维世界评测。这使全景偏好与三维探索评分成为两组不同的证据，不能混算。
+      evidence_ids:
+      - A20
+      - A21
+      evidence:
+      - evidence_id: A20
+        quote: All methods receive the same inputs and are evaluated under a unified
+          protocol.
+        status: supported
+      - evidence_id: A20
+        quote: Since Lyra 2.0 generates 3D scenes without producing an intermediate
+          panorama, it is included only in the evaluation of explorable 3D worlds
+          (Sec. 3.2), whereas the panorama evaluation (Sec. 3.1) compares Hy-World
+          3 with Marble 1.1-Plus and Hy-World 2.1.
+        status: supported
+      - evidence_id: A21
+        quote: Across scene types, outdoor scenes account for 58.0%, with the remaining
+          42.0% indoor.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，全景生成的整体偏好率相对Marble为83.0%，相对Hy-World 2.1为94.0%。第三方评审对同输入生成的两张全景图进行成对比较，在输入遵循、几何一致性、细节与图像质量、整体美感四个维度打1—5分，并以场景内多数票决定偏好。优势主要体现在画质与美感；与Marble相比，输入遵循最常出现平局。几何一致性则既是优势最小的一项，也是自身得分最低的一项，因此偏好胜出不能解释为全景几何已可靠。
+      evidence_ids:
+      - A22
+      - A23
+      - A24
+      evidence:
+      - evidence_id: A22
+        quote: The overall preference, decided by a holistic vote per scene, is 83.0%
+          against Marble 1.1-Plus and 94.0% against Hy-World 2.1.
+        status: supported
+      - evidence_id: A23
+        quote: Raters also cast an overall preference, and both the per-dimension
+          verdict and the overall preference of a scene are decided by majority vote.
+        status: supported
+      - evidence_id: A24
+        quote: Geometric consistency is the dimension where our margin is narrowest
+          and where Hy-World 3 receives its lowest scores, though our panoramas still
+          win more scenes than they lose.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，三维世界评测由具有游戏美术背景的评审实际探索场景，按输入遵循、几何质量、视觉与纹理质量、空间可探索性、场景美感五项各打1—5分，再等权平均。Hy-World
+        3总均分为3.07，Hy-World 2.1为2.71，Marble为2.67，Lyra为1.50；它也是唯一超过量表中点3分的方法。相对Hy-World
+        2.1，纹理与视觉提高0.51分、几何提高0.37分；相对Marble，最大增益是输入遵循提高0.59分。但其几何仅2.66分，说明相对领先与绝对质量仍有明显差别。
+      evidence_ids:
+      - A27
+      - A28
+      evidence:
+      - evidence_id: A27
+        quote: all raters have professional backgrounds in game art.
+        status: supported
+      - evidence_id: A28
+        quote: Its largest gains over Hy-World 2.1 are in visual and texture quality
+          (+0.51) and 3D geometric quality (+0.37).
+        status: supported
+      - evidence_id: A28
+        quote: Hy-World 3 is also the only evaluated method to achieve an overall
+          mean score above 3.0 on the five-point rating scale, scoring 3.07 compared
+          with 2.71 for Hy-World 2.1, 2.67 for Marble 1.1-Plus, and 1.50 for Lyra
+          2.0.
+        status: supported
+      - evidence_id: A28
+        quote: Geometric quality remains the lowest-rated dimension for Hy-World 3
+          (2.66).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者以应用示例展示编辑与交互，但这些示例不是额外的成功率评测。局部扩展、增加或删除内容只重建受影响区域；替换为网格后，前景物体可独立移动、旋转和缩放。实时探索则把新视角模型蒸馏成自回归生成器，沿用户轨迹逐帧生成，以持久3DGS补足未观测区域或退化细节；课堂和城镇广场两段展示在回到起点时保持视觉一致。游戏示例另由Hy3D提供角色道具、Hy4实现玩法逻辑，不能归为Hy-World
+        3独立完成全部游戏开发。
+      evidence_ids:
+      - A30
+      - A33
+      - A36
+      evidence:
+      - evidence_id: A30
+        quote: These operations preserve the surrounding environment, enabling users
+          to expand and refine a world without rebuilding the entire scene.
+        status: supported
+      - evidence_id: A33
+        quote: In both examples, the view matches the initial observation when the
+          camera returns to its starting point.
+        status: supported
+      - evidence_id: A36
+        quote: Hy-World 3 supplies the 3DGS environments, Hy3D generates mesh characters
+          and props, and Hy4 implements gameplay logic and integrates the assets.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，持久三维表示并不能消除所有观测缺口：复杂场景仍可能有未观察部分，极端视角下细节也会退化。生成式探索提供的是合理补全，不是对隐藏区域真实结构的测量。报告将几何质量列为下一步主要改进方向，把更广泛的具身智能和VR应用作为后续方向；因此现有证据主要支持静态环境生成、视觉探索和资产编辑，而非已经证明任意交互下都保持准确世界状态。
+      evidence_ids:
+      - A33
+      - A35
+      evidence:
+      - evidence_id: A33
+        quote: Although the reconstructed 3DGS world supports exploration over a large
+          area, parts of complex scenes can remain unobserved, and fine detail can
+          degrade at extreme viewing angles.
+        status: supported
+      - evidence_id: A33
+        quote: Generative exploration uses the 3DGS scene as a persistent spatial
+          reference to synthesize plausible content in unobserved regions and restore
+          detail where direct rendering degrades.
+        status: supported
+      - evidence_id: A35
+        quote: Geometric quality, the lowest-rated dimension for Hy-World 3, is the
+          main direction for future improvement, together with broader use in embodied
+          AI environments and VR experiences.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从所给正文能作出的审慎判断是：报告较有力地展示了整套系统的人工感知优势，但还不足以分离各项设计的贡献。材料未给出位置编码、逐位置优化或组合器的量化消融，也未交代评审人数、置信区间、训练与推理硬件预算，以及“实时”的帧率或延迟；8K全景和超过1200帧序列也不能替代世界面积、几何精度或交互成功率指标。本次依据完整抽取的正文及图注解读，未独立核验图像内容或公式渲染，不能把应用展示视作物理仿真和动态任务的全面验证。
+      evidence_ids: []
+      evidence: []
+      evidence_status: missing
+      evidence_note: 未提供可核查的原文引文；本段保留，内容待核实。
+  source_id: paper-0eb68627-fbf0-4f44-a922-b959475f910b
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-0921-51217571558/items/arxiv-b16393ccabac/report.md
+  report_sha256: b1b697771b12cce89a660044522c3359ec8eecdf508524d5d0f027f7bf7283c4
+  finished_at: '2026-12-23T02:15:56.632552+00:00'
+  production_accepted: false
+- key: arxiv-f5bbffcecaf7
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 16b2a26f54d617aa2fda96188677709fe87a3ce4c5137262ee32217fed3c4523
+    review_sha256: ec2923f0435287339f4f63f64a64f9615851db3699ad861b692d3000266667ec
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 HistoDelta，研究如何根据当前组织切片，预测尚未切下的下一张切片会在哪里、发生多大变化。这类“世界模型”模拟的是组织随切片深度的变化，而非随时间的变化，目标是在切片和染色前提供预览。方法不生成图像，而是在固定的病理特征上添加预测变化，并先用三维组织预训练。作者报告，它在训练患者很少时优于同数据训练的预测器，在前列腺三维体积的较大深度间隔上也优于直接复制当前切片；这些结论尚不等于临床部署有效。
+      evidence_ids:
+      - A2
+      - A3
+      evidence:
+      - evidence_id: A2
+        quote: To address these problems, we propose HistoDelta, a world model that
+          forecasts the change between sections in frozen pathology features.
+        status: supported
+      - evidence_id: A3
+        quote: Trained on only 1% of the skin training patients (four patients per
+          draw), HistoDelta has the lowest average error among the forecasters we
+          trained on the same data.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的是“只看当前切片向更深处预测”，不是利用目标两侧已有切片做插值。困难首先在于配准成对数据少：皮肤数据没有记录切片间距，多数序列只有两张。其次，相邻切片大部分结构相同，直接复制当前切片就能获得较高图像相似度，掩盖模型是否学到变化。作者因此把问题改写为：少量患者的数据，能否支持一个真正优于“不变预测”的模型？
+      evidence_ids:
+      - A10
+      - A5
+      - A6
+      evidence:
+      - evidence_id: A10
+        quote: However, both groups need tissue on both sides of the target, either
+          cut or imaged.
+        status: supported
+      - evidence_id: A5
+        quote: our skin data [18, 49] do not record the spacing between sections,
+          and most serial groups hold only two sections.
+        status: supported
+      - evidence_id: A6
+        quote: Reusing the current section, which we call copy, therefore scores high
+          without predicting any change
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用空间特征网格表示组织状态，预测器只负责写入变化。固定参数的病理编码器 CONCH 将每个256×256像素图块编码为14×14个特征单元，每个单元有768个通道；六层、宽度512的
+        Transformer 读取这些特征与深度间隔嵌入，为每个位置输出残差，即相对当前状态的增量。将增量加回原特征，就得到下一切片的预测。它不把整块变化压成一个向量，也不需要先生成图像再编码。
+      evidence_ids:
+      - A22
+      - A23
+      - A8
+      evidence:
+      - evidence_id: A22
+        quote: predicts this residual change on the 14{\times}14 CONCH [41] token
+          grid, with 768 channels per token
+        status: supported
+      - evidence_id: A23
+        quote: g_{\theta} is a six-layer transformer of width 512 that reads the frozen
+          tokens and a \Delta z embedding
+        status: supported
+      - evidence_id: A8
+        quote: Unlike DeltaTok [28], it predicts a residual for every token instead
+          of compressing the change into one delta token.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者通过初始化和训练目标，让模型从“不变”出发学习。输出层在三维预训练前置零，因此初始预测严格等于当前切片；随后以预测特征和真实下一切片特征的均方误差训练，编码器始终固定。皮肤微调继承预训练参数，并不重新从复制状态开始。推理时模型参数固定，把各位置预测增量的长度叠加到当前图像上，即得到变化图。平方误差对应对可能变化取平均，作者报告预测变化长度平均仅为真实变化的0.56倍。
+      evidence_ids:
+      - A23
+      - A14
+      - A22
+      evidence:
+      - evidence_id: A23
+        quote: Its output layer is zero-initialized before 3D pretraining, so HistoDelta
+          starts as exact copy
+        status: supported
+      - evidence_id: A14
+        quote: overlaying \|\hat{\Delta}\| on x_{z} then gives the change map.
+        status: supported
+      - evidence_id: A22
+        quote: the predicted changes of HistoDelta are on average 0.56 times as long
+          as the true ones.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用三维预训练补足配对数据，并用相对复制基线的技能分数评价预测。预训练包含四个前列腺活检体积的10万对平面，四种已知间隔覆盖0.9—45微米；皮肤间距未知，统一使用一个可学习嵌入，实际上表示域偏移而非物理深度。技能分数
+        SS 等于1减去模型误差与复制误差之比，误差先在切片内汇总：0表示与复制相同，正值表示改善，0.228表示去除了22.8%的复制基线平方误差。图像生成器也先经同一编码器转换后评分。
+      evidence_ids:
+      - A25
+      - A26
+      - A15
+      evidence:
+      - evidence_id: A25
+        quote: uses 100k plane pairs from four prostate biopsy volumes
+        status: supported
+      - evidence_id: A26
+        quote: which acts as a domain offset rather than a physical depth interval.
+        status: supported
+      - evidence_id: A15
+        quote: SS is thus the fraction of copy’s squared error that the forecast removes,
+          and positive values beat copy.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的主要实验使用 COBRA 皮肤基底细胞癌连续切片，按患者划分互不重叠的训练、验证和测试集。训练集有365名患者、129,408对图块，固定验证集为64张切片的1,000对，测试集为139张切片的4,000对。低数据实验每次抽取四名或七名训练患者，分别对应1%和2%，各做四次独立抽样，但模型选择仍使用完整验证集。模型在单张
+        A100 上以批量256训练，三维预训练3万步，皮肤微调最多3万步。
+      evidence_ids:
+      - A27
+      - A29
+      evidence:
+      - evidence_id: A27
+        quote: The training set holds 129,408 patch pairs from 365 patients.
+        status: supported
+      - evidence_id: A27
+        quote: Checkpoint selection and validation rescaling still use the full validation
+          split.
+        status: supported
+      - evidence_id: A29
+        quote: HistoDelta is pretrained on 3D prostate volumes for 30k steps and fine-tuned
+          on skin sections for up to 30k steps.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，少患者条件下 HistoDelta 的平均误差最低，但优势幅度较小且并非每次比较都显著。1%和2%训练患者时，未缩放的测试 SS
+        分别为0.228、0.243；相较经过验证集缩放校准的 DINO-Foresight，汇总四次抽样的优势分别为0.0041和0.0055，95%置信区间分别为0.0017—0.0064和0.0036—0.0071。直接
+        Transformer 等基线也获得缩放校准，HistoDelta 则没有；不过首次1%抽样中，它与其中两个基线的差异区间包含零。
+      evidence_ids:
+      - A30
+      - A31
+      evidence:
+      - evidence_id: A30
+        quote: Pooled over the four draws, HistoDelta scores higher than rescaled
+          DINO-Foresight by 0.0041 at 1% (95% CI 0.0017–0.0064) and 0.0055 at 2% (0.0036–0.0071).
+        status: supported
+      - evidence_id: A31
+        quote: In the first 1% draw, the intervals against DINO-Foresight and the
+          rescaled direct transformer include 0.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的结果不支持 HistoDelta 在所有数据规模下都最好。使用全部训练患者时，测试 SS 为：岭回归0.216、DINO-Foresight
+        0.299、HistoDelta 0.305、直接预测下一切片特征的 Transformer 0.319。后者从5%训练患者开始反超，10%及以上时每次抽样都胜出。全量数据下，HistoDelta
+        有无三维预训练分别为0.305和0.304，也几乎相同。因此，其主要价值是缓解配对数据稀缺，而不是提高充分数据条件下的性能上限。
+      evidence_ids:
+      - A30
+      - A31
+      evidence:
+      - evidence_id: A30
+        quote: With all training patients, ridge regression reaches \mathrm{SS}=0.216
+          , DINO-Foresight [27] 0.299 , HistoDelta 0.305 and the direct transformer
+          0.319 .
+        status: supported
+      - evidence_id: A31
+        quote: The rescaled direct transformer overtakes it from 5% of the training
+          patients
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者发现，被测图像生成器的问题不只是图像相似度低，而是变化方向偏离目标。四种配置在单个、未缩放样本条件下的验证 SS 为−0.95至−2.63；归一化的偏离方向误差中位数为1.27—1.89，而
+        HistoDelta 为0.46。不过，这不是所有生成式预测都无效的证据：生成器主要沿用已发表配置，未做广泛调参；像素空间平均八个样本、缩放变化或采用分布评分时，部分设置可以超过复制基线。
+      evidence_ids:
+      - A19
+      - A20
+      evidence:
+      - evidence_id: A19
+        quote: Scored by one unscaled sample, all four settings fall below copy in
+          CONCH [41] token error, with SS from -0.95 to -2.63
+        status: supported
+      - evidence_id: A20
+        quote: their median off-direction error is far larger, y=1.27 – 1.89 against
+          0.46
+        status: supported
+      - evidence_id: A19
+        quote: some settings beat copy when eight images are averaged in pixels, when
+          the change is rescaled, or under the energy score
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的消融表明，三维预训练主要迁移组织表征，而非强烈依赖正确的深度演化顺序。打乱目标平面顺序后，相对无预训练模型仍保留0.065的 SS 增益，正常顺序的增益为0.081，二者汇总八次低数据抽样。零初始化则主要加速早期训练：无预训练、5%患者时，500步后的验证
+        SS 为0.17，对照为0.02，但最终差距不超过0.01。效果还依赖编码器：换成 UNI2-h 后，预训练测试增益最多0.003，领先方法也不再是
+        HistoDelta。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A33
+        quote: Rescaled, it leads HistoDelta without 3D pretraining by 0.065, pooled
+          over the eight low-data draws, against 0.081 for HistoDelta.
+        status: unsupported
+      - evidence_id: A23
+        quote: Later in training, the final scores with and without it differ by at
+          most 0.01
+        status: supported
+      - evidence_id: A34
+        quote: HistoDelta leads on CONCH [41], while ridge regression or DINO-Foresight
+          [27] leads on UNI2-h [6]
+        status: supported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 作者在更深间隔实验中报告了正向预测能力，但这是加入相应间隔训练后的结果，不是从浅层训练直接外推。实验额外加入100、200、300微米配对，联合训练七种间隔；六个前列腺活检体积轮流留一测试，其余四个训练、一个验证。HistoDelta
+        在每个测试体积、每种间隔都优于复制，平均 SS 为0.355—0.361，比岭回归高0.019—0.031。不过间隔变大后，变化排序和定位变差，岭回归在200和300微米的定位反而更好。
+      evidence_ids:
+      - A31
+      - A32
+      evidence:
+      - evidence_id: A31
+        quote: We therefore add 3D prostate training pairs at these three spacings
+          and train HistoDelta jointly on all seven spacings.
+        status: supported
+      - evidence_id: A32
+        quote: HistoDelta beats copy on all six held-out biopsies at each depth interval,
+          with an average \mathrm{SS} of 0.355 – 0.361 .
+        status: supported
+      - evidence_id: A32
+        quote: Ridge regression localizes changes better at 200 and 300 µm
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，特征预测可以表达变化位置，但临床定位准确性仍未证实。4,000对皮肤测试图块上，三种神经特征预测器对整块真实变化量的 Spearman
+        排序相关为0.81—0.83，岭回归为0.75；块内位置排序相关中位数为0.47—0.48，对照为0.34，三种预测器彼此接近。计算方面，HistoDelta
+        有1,980万参数，预计算特征后的批量预测每对0.09毫秒，另需约1.0毫秒编码；这些速度不能直接代表临床全切片处理效率。
+      evidence_ids:
+      - A35
+      - A28
+      evidence:
+      - evidence_id: A35
+        quote: each feature forecaster ranks the true change size at Spearman 0.81–0.83,
+          against 0.75 for ridge regression.
+        status: supported
+      - evidence_id: A35
+        quote: The median within-pair Spearman correlations are 0.48 , 0.48 and 0.47
+          , against 0.34 for ridge regression.
+        status: supported
+      - evidence_id: A28
+        quote: HistoDelta has 19.8M parameters and forecasts a pair in 0.09 ms batched
+          from precomputed tokens
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，现有评估距离“切之前决定是否值得切”还有明显距离。研究仅覆盖福尔马林固定石蜡包埋组织、间距未知的皮肤切片及六个前列腺活检体积，尚未测试冰冻切片。皮肤测试对象是成功配对并完成形变配准的切片，图块纳入还使用了两侧组织掩膜，不等同于未知下一切片的实际部署。模型目前只预测单个图块的特征；病理医生在两次盲评中均难以确认局部变化范围，因此仍需全切片预测与读片研究验证。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: Frozen sections and more 3D datasets with recorded spacing are yet
+          to be tested.
+        status: supported
+      - evidence_id: A37
+        quote: HistoDelta forecasts features rather than images, and only for single
+          patches.
+        status: supported
+      - evidence_id: A37
+        quote: Finally, our skin evaluation scores successfully paired and deformably
+          registered sections (whose patch inclusion uses both tissue masks), rather
+          than unsectioned clinical deployment.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 综合这些证据，更稳妥的理解是：HistoDelta 展示了“固定表征、以当前状态为锚、学习小幅变化”在少样本切片预测中的价值，而不是建立了通用组织演化模拟器。全量数据反例、编码器依赖和深层定位退化都限制了这一结论的外推。上述解读依据已提供正文及其中对补充实验的转述；补充材料的详细表格、图像和实现并未全部核验，因此不能将作者报告视为独立复现，更不能据此认定可以安全减少临床切片。
+      evidence_ids:
+      - A31
+      - A36
+      evidence:
+      - evidence_id: A31
+        quote: Thus, the design helps most when registered sections are limited, not
+          at every data scale.
+        status: supported
+      - evidence_id: A36
+        quote: we do not interpret this reading as evidence of clinical localization
+          accuracy.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-4f5e1cb2-4a01-4f2d-899d-461e74079a58
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-0921-51217571558/items/arxiv-f5bbffcecaf7/report.md
+  report_sha256: cf7911701e83797fde2a789f20007a46485fae672823a07929c5273d02ed2d8d
+  finished_at: '2026-12-23T02:18:23.998811+00:00'
+  production_accepted: false
+- key: arxiv-fed22e3ac331
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 300a2ebbbb13c93633978ce2a18a7d02ebcfda1f5a649d97b6493e65260d0326
+    review_sha256: 099c604594beb90fd90a14dd87bace456ad51d989d3fd32ba9c324c54fcc4c4d
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 ExecWorld，把机器人或人手操作视频转换为可运行的三维仿真世界，并生成对应的机器人控制程序。这里的“世界模型”不是生成未来画面，而是构建带物理属性的物体、机器人配置、任务和策略，服务于机器人数据合成与策略评估。核心办法是反复执行任务，用视觉、物理和任务约束三类反馈共同修改世界与策略。作者报告其在
+        Video2World 上取得 68.14 分，主要优势体现在操作成功率和执行动态；这一结论来自视频到仿真的基准实验，不等于已经证明真实机器人部署有效。
+      evidence_ids:
+      - A4
+      - A6
+      - A2
+      evidence:
+      - evidence_id: A4
+        quote: Real-to-Sim offers a scalable alternative by transforming real-world
+          manipulation videos from robot and human demonstrations into realistic,
+          task-relevant simulation worlds for data synthesis and policy development
+        status: supported
+      - evidence_id: A6
+        quote: an agentic framework that transforms embodied manipulation videos into
+          simulation-ready worlds comprising 3D scene assets, robot configurations,
+          manipulation tasks, and policies.
+        status: supported
+      - evidence_id: A2
+        quote: ExecWorld achieves a state-of-the-art V2WScore of 68.14
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的难题是：场景看起来正确，并不意味着机器人能在其中完成操作。视频和估计深度可能无法确定插孔尺寸、关节结构或摩擦系数，而这些早期建模选择会影响后续装配和抓取。单纯报告执行成功或失败，也无法判断应修改物体还是控制程序。因此，研究关注的不是再增加一次视觉检查，而是把失败定位到具体物体、属性和执行步骤，为有针对性的修正提供依据。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: Assets reconstructed solely from RGB frames and noisy depth may appear
+          valid in isolation yet fail during assembly due to inaccurate relative dimensions,
+          incompatible articulation, or improper friction.
+        status: supported
+      - evidence_id: A5
+        quote: a binary success or failure signal cannot isolate whether an error
+          stems from the modeled world, the executed policy, or both.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者先把输入视频组织成可编辑的分层场景。输入可以是单目或多视角 RGB 视频，并可附带任务指令；场景树的叶节点表示物体，上层节点记录空间关系和功能依赖。系统用
+        SAM2 辅助分割物体，用 Blender 脚本或 TRELLIS 生成几何，再赋予质量、惯量、摩擦和关节属性，组装成 USD 场景并加载到 Isaac
+        Sim。无法由画面确定的属性不会被视为已知真值，而是作为待验证的建模假设保存为文字列表，供后续读取和更新。
+      evidence_ids:
+      - A14
+      - A15
+      evidence:
+      - evidence_id: A14
+        quote: Leaf nodes describe each individual object in the scene, while non-leaf
+          nodes explicitly encode their spatial configurations and functional dependencies
+        status: supported
+      - evidence_id: A15
+        quote: The harness maintains a list of textual descriptions of these hypotheses,
+          which the agent can access and update throughout the refinement process.
+        status: supported
+      - evidence_id: A15
+        quote: Finally, the object assets and their grounded attributes are assembled
+          into a unified USD scene and loaded into Isaac Sim
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用示范任务和额外探测任务共同检验世界。探测任务针对视频未充分揭示的碰撞形状、关节活动或重心，也可以操作视频中没有被触碰的物体。每个任务都有可执行的评价函数和控制程序；系统指定末端执行器的关键路径点，再用
+        cuRobo 求解关节姿态并规划避碰运动。为避免通过不合理设置“做成”任务，系统只允许调整机器人基座与初始关节位置，固定其内在物理参数，并禁止用人工关节把物体直接连接到机器人上。
+      evidence_ids:
+      - A16
+      - A17
+      evidence:
+      - evidence_id: A16
+        quote: These tasks examine visually underconstrained asset properties and
+          interaction capabilities, such as articulation, collision geometry, and
+          center of mass.
+        status: supported
+      - evidence_id: A16
+        quote: It also prohibits the introduction of artificial joints that attach
+          scene objects to the robot, ensuring that grasping relies on simulated physical
+          contact.
+        status: supported
+      - evidence_id: A17
+        quote: generates corresponding robot motion sequences using cuRobo-based inverse
+          kinematics and collision-aware motion planning
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者设计的反馈模块把原始仿真轨迹转换为可定位的检查结果，而不是只给总体评价。视觉层按物体比较掩码重叠率、轮廓、深度和姿态；物理层检查静止稳定性、关节限位、速度、跟踪误差、接触力和穿透。任务层再判断是否真正插到底、容器能否装下目标物等功能要求，并检查安全边界。每条反馈尽可能带上相关物体或关节、时间、测量值和阈值；只有功能条件及相关物理约束同时满足，当前执行才算成功。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A51
+        quote: Each feedback item identifies the relevant object or robot joint and
+          provides, where applicable, the execution timestep t , measured value, threshold,
+          and assessment outcome, rather than reporting a binary result alone.
+        status: supported
+      - evidence_id: A21
+        quote: During refinement, the agent considers a rollout successful only when
+        status: unsupported
+      - evidence_id: A19
+        quote: using mask IoU, bounding-box IoU, area ratio, centroid distance, and
+          boundary F1.
+        status: supported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: method
+      text: 作者通过版本记录和重新执行闭合修正循环。智能体把反馈关联到原有假设，选择修改资产、空间布局、机器人配置或策略，并记录依据及更新后的假设。每次提交世界修改后，系统保存新版本，从全部输入视角重新渲染，检查功能性修改是否破坏视觉一致性，必要时纠正或回退；随后再次执行策略。系统鼓励分开修改世界和策略以便归因。如果同一目标连续三次修改仅有微小改善，就停止继续尝试，并从历史版本中选择结果、记录未解决差异。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A23
+        quote: Each committed world revision is frozen as a new version and re-rendered
+          from all input viewpoints.
+        status: supported
+      - evidence_id: A52
+        quote: the agent is encouraged to revise the world and policies separately
+          to facilitate attribution of changes in subsequent execution outcomes.
+        status: supported
+      - evidence_id: A52
+        quote: If three consecutive revisions yield only marginal improvements in
+          the targeted measurements
+        status: unsupported
+      - evidence_id: A53
+        quote: It selects a version from the retained revision history based on the
+          recorded feedback and documents any unresolved discrepancies.
+        status: supported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 作者的主要实验使用 GPT-6 Astra 和 Isaac Sim 5.1，物理时间步长为 4 毫秒，并用沙箱阻止智能体读取真值标注及私有评价条件。Video2World
+        包含机器人和人手操作视频；用于重复比较与消融的 V2W-18 覆盖九个数据来源、16 类任务，分为 6 个简单实例和 12 个困难实例。综合指标 V2WScore
+        汇总几何、功能和动态表现；PSNR、SSIM 只补充衡量图像相似度，不计入综合分数。
+      evidence_ids:
+      - A27
+      - A54
+      - A28
+      evidence:
+      - evidence_id: A27
+        quote: GPT-6 Astra serves as the backbone model.
+        status: supported
+      - evidence_id: A27
+        quote: a default physics timestep of 4 ms
+        status: supported
+      - evidence_id: A54
+        quote: The resulting subset spans 16 task families across all nine data sources.
+        status: supported
+      - evidence_id: A28
+        quote: We additionally report PSNR and SSIM as supplementary metrics of visual
+          fidelity, without incorporating them into V2WScore.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在全基准比较中报告，ExecWorld 的综合得分为 68.14，世界构建率为 100%，操作成功率为 58.8%；同用 GPT-6 Astra
+        的 V2WAgent 分别为 43.55、93.1% 和 10.7%。ExecWorld 的平移绝对轨迹误差为 6.97 厘米，旋转绝对轨迹误差为
+        71.04 度。作者认为主要收益来自功能和执行动态，而几何质量总体与基线相当；因此，这些结果不支持“每个物体形状都更准确”的解释。全基准的编码智能体对照结果来自
+        Video2World 的既有报告。
+      evidence_ids:
+      - A24
+      - A31
+      - A29
+      evidence:
+      - evidence_id: A24
+        quote: ExecWorld GPT-6 Astra 68.14 100.0 58.8
+        status: supported
+      - evidence_id: A24
+        quote: V2WAgent [37] GPT-6 Astra 43.55 93.1 10.7
+        status: supported
+      - evidence_id: A31
+        quote: On geometry metrics, our method achieves quality comparable to that
+          of the baselines.
+        status: supported
+      - evidence_id: A29
+        quote: we also include the results reported by Video2World for its coding-agent
+          baselines
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在 V2W-18 上与 Real2Gym 使用相同骨干模型、评价流程及时间和模型令牌预算限制进行比较。ExecWorld 的综合得分为
+        76.67，对照为 55.61；任务成功率为 72.2%，对照为 38.9%。困难集优势更明显：综合分数增加 27.57 分，成功率从 25.0%
+        提高到 66.7%。全子集 PSNR 从 12.54 提高到 16.74 分贝。另用 GPT-6.3 Astra 时，ExecWorld 得分为 84.04，Codex
+        为 76.99；这属于另一模型设置，不能与前组数字混成统一增益。
+      evidence_ids:
+      - A24
+      - A31
+      - A25
+      evidence:
+      - evidence_id: A24
+        quote: Real2Gym and ExecWorld run under the same time and model token budget
+          limitation.
+        status: supported
+      - evidence_id: A31
+        quote: ExecWorld outperforms Real2Gym in V2WScore (76.67 vs. 55.61) and task
+          success (72.2% vs. 38.9%).
+        status: supported
+      - evidence_id: A31
+        quote: with PSNR increasing from 12.54 to 16.74 dB.
+        status: supported
+      - evidence_id: A25
+        quote: Codex GPT-6.3 Astra 76.99
+        status: supported
+      - evidence_id: A25
+        quote: ExecWorld GPT-6.3 Astra 84.04
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的消融显示，视觉更像不一定任务做得更好。各变体仍能读取全部原始仿真记录，移除的是将记录整理为可追溯证据的模块。在困难集上，无结构化反馈、仅视觉、视觉加物理、完整反馈的综合得分依次为
+        45.34、46.10、59.87、70.49；成功率依次为 27.3%、8.3%、41.7%、66.7%。仅视觉反馈改善几何却降低成功率，完整反馈则可能引入约
+        0.2—1.0 厘米的尺寸偏差来解决卡住等问题。这支持三类反馈协作的价值，但简单集并未随反馈增加而单调改善。
+      evidence_ids:
+      - A33
+      - A34
+      - A30
+      evidence:
+      - evidence_id: A33
+        quote: the agent retains full access to the raw numerical records underlying
+          all three feedback dimensions throughout refinement.
+        status: supported
+      - evidence_id: A33
+        quote: visual-only feedback improves geometry, but reduces task success and
+          progress.
+        status: supported
+      - evidence_id: A34
+        quote: These adjustments introduce size deviations of approximately 0.2–1.0
+          cm.
+        status: supported
+      - evidence_id: A30
+        quote: w/ visual & physics 59.87 100.0 41.7
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者提供的充电器案例说明，反馈可以把控制失败定位为世界建模错误：插入后充电器仍高出就位位置 11 毫米，松手即倾倒；智能体发现插脚与插座碰撞代理的开口错位，将开口旋转
+        90 度后，插脚进入且充电器保持直立。碰撞代理是物理引擎实际用于接触计算的简化形状，不一定等同于显示网格。完整流程平均每实例执行策略 34.7 次、修改策略
+        10.9 次、修改世界 5.9 次，说明其效果依赖多次测试，而非一次生成。
+      evidence_ids:
+      - A35
+      - A48
+      evidence:
+      - evidence_id: A35
+        quote: The charger stopped 11 mm above its seated position and toppled when
+          the gripper released it.
+        status: supported
+      - evidence_id: A35
+        quote: It rotated the pair of openings by 90^{\circ} and retried the insertion.
+        status: supported
+      - evidence_id: A35
+        quote: ExecWorld averages 34.7 policy executions, 10.9 policy revisions, and
+          5.9 world revisions per instance.
+        status: supported
+      - evidence_id: A48
+        quote: PhysX uses collision proxies rather than visual meshes.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，收益伴随更高的模型调用费用。按 API 标价，ExecWorld 每实例在简单集平均花费 16.0 美元、困难集 20.1 美元，Real2Gym
+        对应为 12.4 和 17.4 美元。ExecWorld 在全部 18 个实例上，世界构建、反馈获取与诊断、任务及策略生成执行的平均费用分别为 6.8、7.4、4.5
+        美元。反馈诊断约占相对无反馈版本新增费用的一半；这些数字描述 API 开销，不能直接作为包含仿真硬件和运行时间的总成本。
+      evidence_ids:
+      - A61
+      evidence:
+      - evidence_id: A61
+        quote: ExecWorld costs an average of $16.0 on Easy and $20.1 on Hard, compared
+          with $12.4 and $17.4 for Real2Gym, respectively.
+        status: supported
+      - evidence_id: A61
+        quote: ExecWorld spends $6.8 on world construction, $7.4 on feedback acquisition
+          and diagnosis, and $4.5 on task and policy generation and execution.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者的执行问题统计表明，完整反馈仍不能消除所有失败。在 V2W-18 上，8 个出现运动学可行性问题的实例中有 3 个最终未解决，14 个出现动态可行性问题的实例中有
+        2 个未解决。这里的“解决”仅指保留的世界和策略重新评价后满足相应条件。作者还说明，受重复运行成本限制，主要细粒度比较采用覆盖约束下抽样并人工划分难度的
+        18 个实例，因此小子集优势仍需要更大规模重复实验检验。
+      evidence_ids:
+      - A59
+      - A54
+      evidence:
+      - evidence_id: A59
+        quote: Kinematic and dynamic feasibility issues remain unresolved in three
+          of eight and two of fourteen instances, respectively.
+        status: supported
+      - evidence_id: A54
+        quote: Due to the computational cost of repeated agentic runs on the full
+          Video2World benchmark, we construct an 18-instance subset, V2W-18.
+        status: supported
+      - evidence_id: A54
+        quote: We randomly sample instances subject to these coverage requirements
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从所提供正文及补充文字看，ExecWorld 更适合被理解为针对任务修正仿真世界的工程框架，而不是从视频唯一恢复真实物理参数的方法。任务条件由智能体编写，成功还可能依赖调整不可见区域的尺寸或碰撞代理，因此仿真内可完成任务，不足以证明恢复了真实结构或能迁移到真实机器人。材料未提供实机迁移验证，也未提供重复运行的统计不确定性；现有文本虽覆盖正文及多项补充内容，仍不能据此声称已独立核验图像或全部公式呈现。
+      evidence_ids:
+      - A51
+      - A49
+      - A34
+      evidence:
+      - evidence_id: A51
+        quote: The agent formulates task-specific functional conditions
+        status: supported
+      - evidence_id: A49
+        quote: Proxy geometry in occluded or visually underconstrained regions is
+          treated as a modeling hypothesis
+        status: supported
+      - evidence_id: A34
+        quote: the agent uses task-constraint feedback to refine dimensions that are
+          difficult to infer from visual observations alone
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-3f9d3741-1c40-4f23-8412-73b76b223af0
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261223-0921-51217571558/items/arxiv-fed22e3ac331/report.md
+  report_sha256: fc62291eb552fa674928d1227e5cd739285dba4ce92046930386ac5217bc89bd
+  finished_at: '2026-12-23T02:20:55.918819+00:00'
+  production_accepted: false
+reserved_calls: 10
+completed_calls: 10
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 12953
+  output_tokens: 3370
+  total_tokens: 16323
+- input_tokens: 16016
+  output_tokens: 2357
+  total_tokens: 18373
+- input_tokens: 14803
+  output_tokens: 3874
+  total_tokens: 18677
+- input_tokens: 18336
+  output_tokens: 2711
+  total_tokens: 21047
+- input_tokens: 12372
+  output_tokens: 3959
+  total_tokens: 16331
+- input_tokens: 16095
+  output_tokens: 2795
+  total_tokens: 18890
+- input_tokens: 15206
+  output_tokens: 3678
+  total_tokens: 18884
+- input_tokens: 18651
+  output_tokens: 2723
+  total_tokens: 21374
+- input_tokens: 22798
+  output_tokens: 3782
+  total_tokens: 26580
+- input_tokens: 26381
+  output_tokens: 2984
+  total_tokens: 29365
+monthly_reserved_calls: 0
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/world-model/research-batches/world-model-replay-20261223-0921-51217571558/receipt-attempt-1.yaml
+finished_at: '2026-12-23T02:20:56.672115+00:00'
+weekly_budget:
+  slot: replay-20261223-0921-51217571558
+  reserved_calls: 43
+  limit: 500

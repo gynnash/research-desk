@@ -1,0 +1,129 @@
+binding: 4a0de4e6631de759c0594e8080dac24cccf9554ed9bd8e7b0464df1c78a678ae
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A34\",\n          \"quote\": \"StateFlow achieves the best average score on\
+    \ both StateFlowBench and WRBench, generating videos with spatial consistency\
+    \ and plausible state evolution under camera revisits.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A4\",\n          \"quote\": \"Two-stage methods [6, 5,\
+    \ 26] first generate the unseen evolution in videos from fixed auxiliary viewpoints,\
+    \ then transfer the evolved content to the target view, which adds generation\
+    \ cost and lets errors from both stages accumulate in the final video.\",\n  \
+    \        \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"However, methods that model dynamic states [2,\
+    \ 35] have no explicit temporal guidance in context retrieval, so the model must\
+    \ learn by itself which past frames reveal how a state has evolved.\",\n     \
+    \     \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 2,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A12\",\n          \"quote\": \"generates\
+    \ the next chunk x_{m} of n latent frames (simply frames hereafter)\",\n     \
+    \     \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A23\",\n          \"quote\": \"We build StateFlow on the AR-diffusion model\
+    \ HY-World 1.5 [28] and fine-tune it with Space-Time Aware Memory, using 8 memory\
+    \ frames and a short-term context of 12 frames.\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n  \
+    \    \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A15\",\n          \"quote\": \"Once the context is full,\
+    \ each newly generated chunk enters it and pushes the oldest chunk therein into\
+    \ the bank, where it remains available for later selection.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A15\",\n\
+    \          \"quote\": \"The bank grows with the rollout, while at most b+c historical\
+    \ frames participate in attention.\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A16\",\n          \"quote\": \"The scales s_{p} , s_{R} , and s_{t} balance\
+    \ the three distance components\",\n          \"verdict\": \"supported\"\n   \
+    \     },\n        {\n          \"evidence_id\": \"A17\",\n          \"quote\"\
+    : \"This objective corresponds to the classical k -center problem (with k=b ),\
+    \ and\\n\\nwe approximate it with a greedy algorithm, farthest-point sampling\\\
+    n\\n(FPS) [9].\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 5,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A18\",\n     \
+    \     \"quote\": \"We instead use the global temporal index \\\\tau_{i} of each\
+    \ frame as its\\n\\ntemporal coordinate in RoPE [27], so that\\n\\npositional\
+    \ offsets equal true temporal distances.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 6,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A19\",\n          \"quote\": \"ordinary videos, by replacing the middle portion\
+    \ of a video with an\\n\\nunrelated clip to simulate the camera-look-away phase\
+    \ within a\\n\\ncontinuous state evolution process.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A21\",\n\
+    \          \"quote\": \"we construct a controlled synthetic dataset,\\n\\nStateFlowData,\
+    \ from four sources.\",\n          \"verdict\": \"supported\"\n        },\n  \
+    \      {\n          \"evidence_id\": \"A22\",\n          \"quote\": \"(4) Open-source\
+    \ datasets with camera annotations.\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A23\",\n          \"quote\": \"video-splicing pretraining on 300k spliced\
+    \ clips for 5k steps, followed by camera-revisit fine-tuning on StateFlowData\
+    \ (600k clips) for 10k steps.\",\n          \"verdict\": \"supported\"\n     \
+    \   },\n        {\n          \"evidence_id\": \"A23\",\n          \"quote\": \"\
+    Training and distillation use 32\\\\times NVIDIA A100 80GB GPUs with a total batch\
+    \ size of 64 .\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A23\",\n          \"quote\": \"At inference, the\
+    \ model generates 576\\\\times 320 videos at 16 fps with 4 sampling steps on 8\\\
+    \\times NVIDIA H100 GPUs.\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A26\",\n   \
+    \       \"quote\": \"Each case includes a 2-second video as an observation prefix,\
+    \ an event description, and a customized camera trajectory spanning 30 seconds\
+    \ as model inputs.\",\n          \"verdict\": \"supported\"\n        },\n    \
+    \    {\n          \"evidence_id\": \"A27\",\n          \"quote\": \"The remaining\
+    \ dimensions are evaluated by GPT-6 Astra [21] using a fixed rubric grounded in\
+    \ the observation prefix and event description.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A25\",\n    \
+    \      \"quote\": \"On each benchmark, all models receive identical initial observations,\
+    \ event descriptions, and camera trajectories through their native interfaces,\
+    \ following the official protocol of the corresponding benchmark.\",\n       \
+    \   \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 9,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A20\",\n          \"quote\": \"StateFlow (Ours)\\\
+    n\\n0.315\\n\\n0.859\\n\\n0.567\\n\\n0.759\\n\\n0.597\\n\\n0.619\",\n        \
+    \  \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A27\",\n          \"quote\": \"exceeding the second-best HY-World 1.5 by 0.112,\
+    \ and ranks first on four of the five dimensions.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A28\",\n    \
+    \      \"quote\": \"HY-World 1.5 exhibits strong Spatial Consistency but struggles\
+    \ with event progression, restoring a frozen water level upon each return\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 10,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\": \"Following\
+    \ WRBench, Average excludes Camera Precision and is the mean of the remaining\
+    \ six dimensions\",\n          \"verdict\": \"supported\"\n        },\n      \
+    \  {\n          \"evidence_id\": \"A21\",\n          \"quote\": \"StateFlow (Ours)\\\
+    n\\n0.9153\\n\\n0.9313\\n\\n0.8213\\n\\n0.7966\\n\\n0.6582\\n\\n0.7117\\n\\n0.5968\\\
+    n\\n0.7527\",\n          \"verdict\": \"supported\"\n        },\n        {\n \
+    \         \"evidence_id\": \"A31\",\n          \"quote\": \"a much lower rate\
+    \ of valid re-observation cases (14.5% versus our 45.8%)\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A32\",\n          \"quote\": \"w/o pretraining\\n\\n0.520\\\
+    n\\n0.742\\n\\n0.500\\n\\n0.589\",\n          \"verdict\": \"supported\"\n   \
+    \     },\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\"\
+    : \"Local RoPE\\n\\n0.486\\n\\n0.735\\n\\n0.504\\n\\n0.568\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A33\",\n\
+    \          \"quote\": \"the cube first melts and then regresses to a larger volume\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"Prefix\
+    \ videos and prompts are synthesized and selected by humans, spanning diverse\
+    \ environments and covering a wide range of dynamics.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A27\",\n\
+    \          \"quote\": \"The remaining dimensions are evaluated by GPT-6 Astra\
+    \ [21] using a fixed rubric grounded in the observation prefix and event description.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A15\",\n          \"quote\": \"The bank grows with the rollout, while at most\
+    \ b+c historical frames participate in attention.\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\"\
+    ,\n  \"quality_issues\": [\n    \"方法第5段的“距已有代表帧最远”可进一步明确为“到已选集合中最近代表帧的距离最大”，避免读者误解为选取与任意一个代表帧距离最大的候选。\"\
+    ,\n    \"方法第7段建议把“学习真实的离开—返回轨迹”改为“学习包含连续相机运动的离开—返回轨迹”，避免将以受控合成数据为主的StateFlowData误读为真实拍摄数据。\"\
+    ,\n    \"结果第11段可补充有效重观察的具体条件：初始可见状态变为不可见后，再以足够可辨识的形式返回。这样能更准确解释45.8%的分母与筛选含义，避免将其简单理解为相机轨迹执行成功率。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0b6eef772f86892d016b2b2d88a36c87d0b3bcda93cb007c23
+  usage:
+    input_tokens: 16016
+    output_tokens: 2357
+    total_tokens: 18373
