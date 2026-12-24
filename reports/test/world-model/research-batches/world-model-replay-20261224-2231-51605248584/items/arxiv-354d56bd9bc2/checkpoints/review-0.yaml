@@ -1,0 +1,153 @@
+binding: bc16b9bb017eb6144da6d94d5f3e508d6da8a7107b1d9b7ff23f7dfe1f24770d
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"Atlas jointly generates the first-person view\
+    \ and an abstract top-down map of the world, conditioned on an expandable memory\
+    \ that spans the explored world.\",\n          \"verdict\": \"supported\"\n  \
+    \      },\n        {\n          \"evidence_id\": \"A2\",\n          \"quote\"\
+    : \"restoring the identity of the mob seen before in 77% of returns within the\
+    \ map, against at most 21% for the baselines.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A3\",\n          \"quote\": \"The underlying problem is that all of these\
+    \ memories are organized by time, storing what was seen at each step, whereas\
+    \ consistency on revisits is a property of space.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A3\",\n     \
+    \     \"quote\": \"Moreover, stored frames are momentary observations of the world.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 2,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A10\",\n          \"quote\": \"The\
+    \ map is an image that places the layout and entities at their world locations.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A10\",\n          \"quote\": \"Both the generated map and the memory are kept\
+    \ in caches indexed by world coordinates.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A13\",\n          \"quote\"\
+    : \"the latents of the two previous joint frames\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n  \
+    \    \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A12\",\n          \"quote\": \"After generation, we read\
+    \ the new marker position and use it to choose the next window center\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A14\",\n          \"quote\": \"Rather than using the input actions, which\
+    \ ignore the world state (e.g., moving forward while facing a wall), we detect\
+    \ the character motion in the map.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A14\",\n          \"quote\"\
+    : \"The current map and memory reads and writes still use r_{t}\",\n         \
+    \ \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 4,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A16\",\n          \"quote\": \"map-token features\
+    \ attend to view tokens while retaining their spatial addresses.\",\n        \
+    \  \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A16\",\n          \"quote\": \"with no added noise, a null action, and empty\
+    \ memory filled with u\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A17\",\n          \"quote\": \"Closed\
+    \ gates and cells outside the window preserve their codes.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A18\",\n          \"quote\": \"Memory tokens therefore\
+    \ borrow the keys of the map tokens at the same cells\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A18\",\n\
+    \          \"quote\": \"A cell that entered the map window but never the view\
+    \ thus has a cached layout while its memory code is still u .\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A18\",\n          \"quote\": \"The persistent memory \\\\mathcal{Z}_{t} is updated\
+    \ only by the separate write operation on the completed joint frame.\",\n    \
+    \      \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 6,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A21\",\n          \"quote\": \"Ground-truth\
+    \ memory is unavailable during training.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\"\
+    : \"the generation loss backpropagates through the accumulated writes into the\
+    \ candidate values and writer features\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A22\",\n          \"quote\"\
+    : \"We additionally mask recent RGB context to encourage memory use and train\
+    \ with model-generated context (in half of the examples) for robustness.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 7,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A25\",\n          \"quote\": \"holding\
+    \ out entire worlds for evaluation.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A25\",\n          \"quote\"\
+    : \"The map is deliberately monochrome.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\"\
+    : \"Training clips have 81 frames, encoded into 21 latent frames, and memory is\
+    \ trained over this full clip length.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\"\
+    : \"We first train for 15k bidirectional and 3k causal steps, then 36k steps with\
+    \ memory on Minecraft village data, using AdamW\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 8,\n  \
+    \    \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A27\",\n          \"quote\": \"We score each model against\
+    \ itself.\",\n          \"verdict\": \"supported\"\n        },\n        {\n  \
+    \        \"evidence_id\": \"A27\",\n          \"quote\": \"Kept checks whether\
+    \ the mob in the start view reappears with the same kind on return\",\n      \
+    \    \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"In Tab. 1 it is given the true initial 3D voxel\
+    \ state, which includes mob identities that our map does not provide.\",\n   \
+    \       \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 9,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A31\",\n          \"quote\": \"Atlas\
+    \ keeps the mob on\\n every turn (Kept 1.00), at both short and long gaps, and\
+    \ on in-map walks reaches Kept .77, where the strongest baseline reaches .21\"\
+    ,\n          \"verdict\": \"unsupported\"\n        },\n        {\n          \"\
+    evidence_id\": \"A31\",\n          \"quote\": \"It also achieves the lowest LPIPS\
+    \ on walks, and the second lowest on turns after PERSIST\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A32\",\n\
+    \          \"quote\": \"Lastly, Atlas achieves the best FVD (160 vs. 315–437 for\
+    \ the\\nbaselines), and memory itself improves visual quality over\\nthe memory-off\
+    \ variant (290).\",\n          \"verdict\": \"unsupported\"\n        }\n     \
+    \ ]\n    },\n    {\n      \"claim_index\": 10,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A31\",\n   \
+    \       \"quote\": \"After turns, WorldMem’s retrieval does select the start frame\
+    \ (Fig. 4, insets), yet it reproduces the mob in fewer than half of the cases.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"PERSIST loses\\n the few voxels that encode\
+    \ a mob over a walk.\",\n          \"verdict\": \"unsupported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A31\",\n          \"quote\": \"Kept drops\
+    \ to at most .10, while\\n the generated map still restores the layout.\",\n \
+    \         \"verdict\": \"unsupported\"\n        }\n      ]\n    },\n    {\n  \
+    \    \"claim_index\": 11,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A30\",\n          \"quote\": \"all\
+    \ variants are trained from the same initialization with the same budget, the\
+    \ first 7k steps of memory training.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A36\",\n          \"quote\"\
+    : \"Removing the context noise mask is equally harmful (.03).\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A36\",\n          \"quote\": \"Without the write gate, every cell in the window\
+    \ is overwritten at every frame, including cells the character cannot see.\",\n\
+    \          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A36\",\n          \"quote\": \"Without map-cache inpainting, the full model\
+    \ keeps turns and in-map walks but halves Kept beyond the map (.21 vs. .42).\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\": \"before\
+    \ each write, a learned local transport step uses consecutive generated maps to\
+    \ move memory codes along with moving entities\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\"\
+    : \"a sheep that leaves the view and returns keeps its generated color in 91%\
+    \ of returns, against 31% with memory withheld.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A35\",\n    \
+    \      \"quote\": \"Memory is never shared between characters during training:\
+    \ each training clip has its own memory, and sharing is applied only at inference.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 13,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A25\",\n          \"quote\": \"The\
+    \ map is rendered from the engine’s world state\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A37\",\n    \
+    \      \"quote\": \"Learning from reconstructed rather than engine-rendered maps\
+    \ is a natural next step, and further limitations are discussed in Appendix A.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A38\",\n          \"quote\": \"failure cases, ablations, natural terrain and\
+    \ the Memory Maze environment.\",\n          \"verdict\": \"supported\"\n    \
+    \    }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\",\n  \"quality_issues\"\
+    : [\n    \"第9段将近期缓存简称为“8帧”，建议明确为“8个潜在帧”，避免与数据集每秒20帧的原始画面混淆；同时补充各模型从相同起始观察和动作自主展开，测试时不提供真实位姿。\"\
+    ,\n    \"第10段已保留主要 Kept 和 FVD 结果及转向 LPIPS 不领先的反例，建议再给出步行 LPIPS 的代表数值：地图内 Atlas\
+    \ 为0.255、PERSIST 为0.388，窗口外分别为0.359、0.517，使感知差异的比较也有直接量化依据。\",\n    \"第9—10段可补充跨窗口返回在训练中从未出现，以及地图内步行返回时长超过21个潜在帧的训练片段，以交代这些结果的外推条件；还可简述实体始终可见时\
+    \ Atlas 的 Kept 为1.00这一控制实验，区分离开视野造成的遗忘与单纯生成时长的影响。\",\n    \"第6段的“而不是另加独立的记忆检索网络”建议收窄为“记忆键值加入画面与地图共用的掩码自注意力，而非另设记忆交叉注意力层”，更准确地说明实际架构。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_01cf239490840e0c016b2d382e048487d0a7880d0b01c21739
+  usage:
+    input_tokens: 18241
+    output_tokens: 2884
+    total_tokens: 21125

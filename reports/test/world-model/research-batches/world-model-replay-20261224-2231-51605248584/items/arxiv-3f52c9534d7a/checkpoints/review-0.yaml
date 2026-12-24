@@ -1,0 +1,139 @@
+binding: a516b6caa3b9d98acfc99504145c8541ad039031017290160583a54e47132b57
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A3\",\n          \"quote\": \"The model is trained on 35 numerical realizations\
+    \ of a geologically layered, Sleipner-inspired CO2 storage system\",\n       \
+    \   \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A39\",\n          \"quote\": \"These findings hold for a single structural\
+    \ model, a constant injection rate and exactly known initial states.\",\n    \
+    \      \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 1,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A9\",\n          \"quote\": \"Each evaluation\
+    \ reproduces the whole injection history, although only the interval to the next\
+    \ survey is needed\",\n          \"verdict\": \"supported\"\n        },\n    \
+    \    {\n          \"evidence_id\": \"A12\",\n          \"quote\": \"A learned\
+    \ model is useful only where it improves on such references.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 2,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A15\",\n          \"quote\": \"an idealized schedule\
+    \ shared by all realizations rather than the historical operational record.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"the remaining 47 were split into 35 training,\
+    \ six development and six held-out test realizations\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A19\",\n\
+    \          \"quote\": \"I: day 2586 \\\\rightarrow 4047 (4 steps, 1461 days);\
+    \ II: day 4047 \\\\rightarrow 5204 (4 steps, 1157 days; final step 61 days)\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 3,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A22\",\n          \"quote\": \"A\
+    \ 4\\\\times 4 lateral stride yields a 16-channel latent field on 263\\\\times\
+    \ 30\\\\times 16 cells\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A22\",\n          \"quote\": \"This isolates\
+    \ the small injection-induced changes from the depth-dependent hydrostatic background.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A23\",\n          \"quote\": \"Scaling\
+    \ the update by the step length makes the map the identity as \\\\Delta t_{n}\\\
+    \\to 0 and accommodates unequal steps\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\"\
+    : \"The anchor is encoded once, each latent step is decoded to the native grid\
+    \ and refined, and no simulator state enters after the anchor.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 5,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A25\",\n          \"quote\": \"The gate decides, cell\
+    \ by cell, how much anchor detail is carried forward.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A26\",\n\
+    \          \"quote\": \"The components are trained in sequence (codec, transition,\
+    \ refinement head), each with the preceding ones frozen.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A26\",\n\
+    \          \"quote\": \"the transition is trained on its own predictions, as in\
+    \ a forecast.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n \
+    \   },\n    {\n      \"claim_index\": 6,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A28\",\n     \
+    \     \"quote\": \"which penalizes misplaced CO2 mass both where it is absent\
+    \ and where it is in excess.\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A29\",\n          \"quote\": \"\
+    Summary metrics are unweighted means over the 48 forecast states of each evaluation\
+    \ split.\",\n          \"verdict\": \"supported\"\n        },\n        {\n   \
+    \       \"evidence_id\": \"A28\",\n          \"quote\": \"trained with the same\
+    \ autoregressive window schedule and objective on the 20-realization training\
+    \ subset\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 7,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A31\",\n          \"quote\"\
+    : \"Its mean spatial inventory error on the development set is 2.00%, against\
+    \ 17.23% for persistence, 10.92% for persistence plus tendency and 8.95% for the\
+    \ compact latent model\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A37\",\n          \"quote\": \"The column,\
+    \ layer and total-inventory errors are 1.18%, 0.58% and 0.38%\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A37\",\n          \"quote\": \"The error grows from 1.43% at the first forecast\
+    \ report to 2.32% at the fourth.\",\n          \"verdict\": \"supported\"\n  \
+    \      }\n      ]\n    },\n    {\n      \"claim_index\": 8,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A34\",\n          \"quote\": \"The example was specified before the world\
+    \ model was trained, not chosen for its error.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\"\
+    : \"The remaining saturation differences are concentrated at layer edges and plume\
+    \ margins\",\n          \"verdict\": \"supported\"\n        },\n        {\n  \
+    \        \"evidence_id\": \"A36\",\n          \"quote\": \"The world model forecasts\
+    \ this change with a mean relative error of 3.1%, against 10.2% for persistence\
+    \ plus tendency\",\n          \"verdict\": \"supported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A35\",\n          \"quote\": \"units L6–L9 hold\
+    \ none.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 9,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A37\",\n          \"quote\"\
+    : \"For pressure and density, persistence plus tendency again remains more accurate\
+    \ (0.0053 bar and 0.041 kg m-3, against 0.0129 bar and 0.071 kg m-3).\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A45\",\n          \"quote\": \"its change of a few hundredths of a bar between\
+    \ reports is set mainly by the common injection rate and boundary.\",\n      \
+    \    \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 10,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n \
+    \         \"evidence_id\": \"A38\",\n          \"quote\": \"On one RTX 2080 Ti\
+    \ GPU, a complete interval forecast takes 0.7 s with a peak memory of 1.3 GB.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A38\",\n          \"quote\": \"the two timings indicate the scale of the difference\
+    \ rather than a like-for-like speed-up.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A51\",\n          \"quote\": \"the absolute errors are likely to be optimistic.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A50\",\n          \"quote\": \"The reported accuracy therefore describes how\
+    \ well the model learns this simulator’s dynamics, not the field.\",\n       \
+    \   \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A52\",\n          \"quote\": \"The rate is a model input but never varied\
+    \ in training.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A53\",\n     \
+    \     \"quote\": \"mass conservation and the flow equations are not enforced.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A41\",\n          \"quote\": \"Without an ablation, the contributions of codec,\
+    \ transition and head to the accuracy are not separated\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A54\",\n\
+    \          \"quote\": \"The reported performance is based on one trained world-model\
+    \ instance and does not quantify run-to-run variability.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A18\",\n\
+    \          \"quote\": \"This reporting revision was made after those test results\
+    \ were available; it does not constitute a new selection made before test evaluation.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 13,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A61\",\n          \"quote\": \"will\
+    \ be released on Zenodo\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A61\",\n          \"quote\": \"The simulated\
+    \ states themselves (47 realizations, about 22 GB) are not deposited in a public\
+    \ repository.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A61\",\n          \"quote\": \"retraining the models\
+    \ or re-evaluating them on the native grid requires the ensemble to be simulated\
+    \ again following the description above.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\",\n  \"quality_issues\"\
+    : [\n    \"第6段和第7段的“质量清单”“空间清单误差”略显译腔。建议首次出现时统一定义为“学习窗口内游离相二氧化碳的质量存量”，之后使用“空间质量分布误差”和“总存量误差”，明确这些指标不计入溶解相，也不表示全部累计注入量。\"\
+    ,\n    \"第7段已说明转移网络与对照的训练数据量不同，可补充状态编解码器本身也只使用20组训练实现，避免读者将overview中的“35组训练”理解为所有组件均使用35组。\"\
+    ,\n    \"可在结尾补一句应用定位：该模型补充而非替代储层模拟；用于真实地震监测对比还需要岩石物理映射和不确定起点下的误差标定，相关监测与数据同化用途尚未在本文中演示。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0b3b37a6b40635ea016b2d39ccb21487d0a13ca3c39ecbf935
+  usage:
+    input_tokens: 25033
+    output_tokens: 2521
+    total_tokens: 27554

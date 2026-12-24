@@ -1,0 +1,1935 @@
+schema_version: 2
+mode: codex_insight_admission
+topic: world-model
+cycle_id: world-model-replay-20261224-2231-51605248584
+candidate:
+  evidence_gate: original_quotes_warn_v1
+  insights:
+  - body: 'Atlas需要阻止不可见内容被误写，WorldRUA则只有在不确定性影响下一步判断时才补充观察。两者提示，保存更多信息与获取更多观察并不自动有利，关键是它们能否改变当前决策。
+
+
+      据此推测，可以把记忆可信度、观测成本与候选动作的敏感性联动：只精化会改变动作选择的状态。这可能减少无效读取和错误覆盖，但空间生成与机器人几何的不确定性形式不同，尚不能直接迁移。需要在相同计算预算下比较固定更新、可见性更新与风险驱动更新，并观察漏检和过度保守是否增加。'
+    citations:
+    - literal_match: true
+      quote: Without the hard write cutoff, soft gates leak small writes into unseen
+        cells, which slowly erode stored content.
+      source_id: R1
+    - literal_match: true
+      quote: a model suffices for a step when its remaining uncertainty cannot change
+        whether the step is safe
+      source_id: R2
+    source_ids:
+    - R1
+    - R2
+    title: 记忆更新可能应由决策风险决定，而不只由位置或时间决定
+  - body: '状态机通过多轮反馈改善预测，L2WM通过并行动作处理降低递推成本；不过L2WM剩余误差主要位于已经选中的子空间内部。这意味着进一步增加方向数量，未必比改善坐标预测更有效。
+
+
+      据此推测，可只对接近最优、排序不稳定的候选追加递归修正，尝试结合两种设计。意义是把计算集中到可能改变决策的分歧上，而非统一增加深度。但已有联合预测器改善单步误差却没有可靠规划收益，构成替代解释：瓶颈可能在误差累积或目标距离。验证应同时报告候选排序、闭环成功率和完整延迟。'
+    citations:
+    - literal_match: true
+      quote: Keeping all rounds but withholding the candidate prediction from the
+        next round still costs 13 points overall.
+      source_id: R3
+    - literal_match: true
+      quote: Under true history, 71.0% to 92.2% of centered error lies inside the
+        learned subspace, making coordinate error dominant
+      source_id: R5
+    - literal_match: true
+      quote: the joint MLP cuts one-step centered error substantially on both TwoRoom
+        and PushT, yet fails to improve five-step PushT error and yields negligible
+        planning changes
+      source_id: R5
+    source_ids:
+    - R3
+    - R5
+    title: 递归推理与低秩更新可能互补，但应按动作排序收益分配计算
+  narrative_version: 3
+  outcome: ready
+  report:
+    body: '本批五篇论文共同研究如何利用内部状态预测或约束未来，但回答不同：Atlas把外观记忆绑定到地图位置，WorldRUA按下一次接触的需要建立机器人场景模型，状态机复用中间计算结果，L2WM保留丰富状态而降低更新成本，储层模型则从监测起点推进地下二氧化碳状态。共同发现是，保存状态与计算变化可以分开设计；但重访一致、动作安全、规划成功和物理预测各有实验条件，不能互相替代证明。
+
+
+      首先要区分记住世界与预测变化。Atlas针对返回旧地点后实体身份改变的问题；历史材料StateFlow则提醒，返回时背景应一致，动态状态却应继续发展。因此，恢复旧画面有时正确，有时恰好是失败。视觉规划还有另一层要求：模型必须区分候选动作的后果，画面逼真本身不足以支持决策；历史AFFECT研究也明确指出，微小动作变化可能对应完全不同的结果。
+
+
+      Atlas用空间地址解决外观记忆的重复和过期问题。它根据近期视图、地图和动作，同时生成下一张第一人称图像与俯视地图；地图保存布局，另一个按世界网格索引的记忆保存颜色等外观。生成后，模型再读取干净的图像与地图，用写入门选择更新哪些位置，避免覆盖看不见的内容；生成地图中的角色标记决定下一步读取窗口。推理无需真实位姿，但训练仍依赖引擎地图和可见性监督。
+
+
+      WorldRUA把模型用于执行前检查，而非生成未来视频。语言智能体编写程序，模型预演机器人运动，检查非预期接触对象的间隙是否超过不确定性要求的余量。程序只执行到首个不能通过检查的步骤；若几何精度不足，系统指出需要看清的对象，智能体移动相机补充观察。接触会扩大对象位置的不确定性，再观察则重新配准并缩小它，形成预演、执行、更新、复查的闭环。模型属于场景，可供后续任务复用。
+
+
+      状态机与L2WM都在潜在空间中预测，即把图像转成供网络计算的特征，但计算安排不同。状态机针对同一个未来反复生成中间表示和候选变化，将上一轮结果反馈给下一轮，最后才推进一次世界状态；跨步记忆另由保留、压缩和写入门更新。训练通过比较写入与不写入后的未来误差学习取舍，这些表示不等于人类可读的逻辑命题。L2WM则从近期历史生成低维读写方向，让动作只负责混合坐标，再把增量加回完整状态；动作部分可预先并行计算，方向随预测历史逐步调整。
+
+
+      储层模型处理的是给定地下状态之后的演化，不负责从地震资料反演状态。输入包括起点饱和度、压力、气体密度、静态地质和注入控制。编码器只横向压缩，保留全部263层；转移网络递推潜在状态，再解码到约199万个网格。细化模块把起点压缩时丢失的细节按门控补回，帮助保留薄层羽流。起点之后不再输入模拟器真值，训练也使用自身递推，因此实验检验的是传播能力。
+
+
+      Atlas的证据主要来自留出Minecraft村庄的脚本化返回测试，地图窗口覆盖32×32方块。Kept指标检查返回时是否恢复起始实体种类，并非整个世界状态完全正确。作者报告，短、长转身测试均为100%；窗口内走远再返回为77%，最强基线为21%；离开地图窗口后再返回降至42%，基线最高5%。这说明空间记忆改善了所测重访，但窗口外仍明显退化。移动羊实验增加了记忆运输步骤，颜色保留率为91%，关闭记忆为31%，不能据此认定任意屏外动态都已解决。
+
+
+      WorldRUA的优势需要按仿真和实体分别看。RoboTwin 2.0包含50项双臂任务，每项用五个固定种子，在干净与随机场景各运行250回合，单回合限时30分钟。相同Opus
+      5.5下，作者报告平均成功率90.6%，ORA为85.0%；平均耗时8.0分钟，对照12.7分钟。实体机器人三类多阶段任务各四次，完整无人工干预完成8次，对照最佳5次，但实体基线使用各自官方模型，不能完全隔离系统贡献。同一工作区连续20项任务中，第11项起完整记忆使平均时间从8.3分钟降到4.8分钟，支持熟悉场景中的成本摊薄。
+
+
+      状态机在推物、双房间导航、机械臂到达和方块操作四项视觉控制中，每项另生成100个新任务。作者报告，约180万参数训练一轮后平均成功率82.00%，LeWM为65.75%，但收益集中于导航和方块操作，并非逐项领先。冻结并共享LeWM表征、匹配预测器参数的Push-T实验中，第三轮微调达到88%，对照76%；这是检查点峰值。固定权重与轮数后，强制各轮沿用首轮命题使成功率从69%降至40%，打乱内容降至9%，支持模型确实使用中间结果；但更换GPU后Push-T排序反转，结果仍受搜索实现影响。
+
+
+      L2WM在同名四任务上采用另一套协议，不能与状态机直接排名。主实验每任务200个配对回合、三个训练种子，采用192维状态、32维更新和五步训练跨度；搜索后执行一段动作，再重规划一次。作者报告平均成功率93.3%、每次求解59.3毫秒，比LeWM快9.66倍，但计时从缓存特征开始，不含图像编码或模拟器推进。Cube上L2WM为84.3%，低于SALT的89.8%。固定权重并保持更新长度后，允许方向自适应带来平均5.9个百分点收益，支持方向调整有用，而非仅靠增加状态容量。
+
+
+      储层实验用35组模拟训练、六组开发和六组测试，覆盖两个成熟羽流区间，各递推四步、最长约四年。空间质量误差将各网格质量差取绝对值后求和，再除以真实总质量，能惩罚位置错放。作者报告测试误差1.90%，保持起点并叠加训练平均趋势为12.04%，总量误差则只有0.38%；总量较准不能代替空间较准。压力和密度反而是平均趋势对照更好，因为开放边界与相同注入率使其变化高度相似。完整区间预测耗时0.7秒、显存1.3
+      GB，但与数小时全程模拟的覆盖时段不同，不能换算成同任务加速倍数。
+
+
+      这些结果支持按决策用途评价模型，而不能只看平均预测误差。Atlas的消融显示，不设写入门会覆盖不可见位置并丢失实体身份；L2WM则发现，保留响应方差并不保证动作排序正确，改进单步拟合也未必改善多步规划。状态机的内容干预提供了中间结果有用的证据，但参数更少不等于重复计算成本更低。因此，空间记忆、递归计算和低秩更新分别解决不同瓶颈，目前尚无统一实验说明哪种组合最优。
+
+
+      主要未决问题是训练条件变化后，这些结构还能否可靠工作。Atlas仍需验证从重建地图学习；WorldRUA对隐藏几何会使用猜测并以遇阻停止的运动试探，预演通过不构成现实零碰撞保证。状态机内部深度固定，最小有效规模未知；L2WM只覆盖四个模拟任务，复杂环境所需更新维数未知。储层结果仅来自单一结构、恒定注入和精确起点，没有强制质量守恒，也没有分离各模块贡献的消融；真实监测起点噪声可能被细化模块继续传递。以上均为原文阅读所得的作者报告，未独立复现实验。'
+    claims:
+    - citations:
+      - literal_match: true
+        quote: Atlas jointly generates the first-person view and an abstract top-down
+          map of the world, conditioned on an expandable memory that spans the explored
+          world.
+        source_id: R1
+      - literal_match: true
+        quote: 'How much to model: only enough to decide the next step, a criterion
+          we call plan sufficiency, which yields a foveated model, coarse everywhere
+          and precise where the next contact depends on it.'
+        source_id: R2
+      - literal_match: true
+        quote: The machine generates, evaluates, compresses, and reuses intermediate
+          propositions.
+        source_id: R3
+      - literal_match: true
+        quote: We show that these two requirements need not share the same dimensionality.
+        source_id: R5
+      - literal_match: true
+        quote: A time-conditioned latent transition advances the latent field under
+          the prescribed controls.
+        source_id: R4
+      section: 导读
+      source_ids:
+      - R1
+      - R2
+      - R3
+      - R5
+      - R4
+      text: 本批五篇论文共同研究如何利用内部状态预测或约束未来，但回答不同：Atlas把外观记忆绑定到地图位置，WorldRUA按下一次接触的需要建立机器人场景模型，状态机复用中间计算结果，L2WM保留丰富状态而降低更新成本，储层模型则从监测起点推进地下二氧化碳状态。共同发现是，保存状态与计算变化可以分开设计；但重访一致、动作安全、规划成功和物理预测各有实验条件，不能互相替代证明。
+      title: 世界模型的关键分歧：该保存什么，又该把计算花在哪里
+    - citations:
+      - literal_match: true
+        quote: when returning to a previously explored area, they generate a different
+          world from the one observed before.
+        source_id: R1
+      - literal_match: true
+        quote: We study Out-of-Sight State Evolution, predicting how previously observed
+          states have progressed when they return to view, requiring plausible state
+          evolution and consistent static attributes.
+        source_id: H1
+      - literal_match: true
+        quote: Yet despite producing increasingly realistic videos, current world
+          models often fail to capture how small action changes affect future observations.
+        source_id: H26
+      section: 问题与背景
+      source_ids:
+      - R1
+      - H1
+      - H26
+      text: 首先要区分记住世界与预测变化。Atlas针对返回旧地点后实体身份改变的问题；历史材料StateFlow则提醒，返回时背景应一致，动态状态却应继续发展。因此，恢复旧画面有时正确，有时恰好是失败。视觉规划还有另一层要求：模型必须区分候选动作的后果，画面逼真本身不足以支持决策；历史AFFECT研究也明确指出，微小动作变化可能对应完全不同的结果。
+    - citations:
+      - literal_match: true
+        quote: Both the generated map and the memory are kept in caches indexed by
+          world coordinates.
+        source_id: R1
+      - literal_match: true
+        quote: The generated pair supplies the clean writer with appearance information
+          to update memory, while the map updates cached layout. Reads and writes
+          use the same crop centered at r_{t} (blue boxes), and the generated character
+          marker determines r_{t+1} , which centers the next step’s crop.
+        source_id: R1
+      - literal_match: true
+        quote: Dataset visibility annotations provide binary labels y_{t+1}(p^{l})
+          , with 1 indicating a cell to write and 0 a cell to preserve.
+        source_id: R1
+      section: 方法与机制
+      source_ids:
+      - R1
+      text: Atlas用空间地址解决外观记忆的重复和过期问题。它根据近期视图、地图和动作，同时生成下一张第一人称图像与俯视地图；地图保存布局，另一个按世界网格索引的记忆保存颜色等外观。生成后，模型再读取干净的图像与地图，用写入门选择更新哪些位置，避免覆盖看不见的内容；生成地图中的角色标记决定下一步读取窗口。推理无需真实位姿，但训练仍依赖引擎地图和可见性监督。
+    - citations:
+      - literal_match: true
+        quote: During rehearsal, \mathcal{W} moves the robot along each step and measures
+          the clearance h_{j} between the moving body and every entity j the step
+          does not intend to touch;
+        source_id: R2
+      - literal_match: true
+        quote: Only the steps up to the first one that is not feasible run on the
+          robot.
+        source_id: R2
+      - literal_match: true
+        quote: When a gripper closes or opens on an object, \mathcal{W} applies the
+          expected outcome and widens that object’s uncertainty by a bound on what
+          such a contact can do to its pose. When a camera sees the object again,
+          \mathcal{W} re-registers it and narrows the uncertainty to the registration
+          residual.
+        source_id: R2
+      section: 方法与机制
+      source_ids:
+      - R2
+      text: WorldRUA把模型用于执行前检查，而非生成未来视频。语言智能体编写程序，模型预演机器人运动，检查非预期接触对象的间隙是否超过不确定性要求的余量。程序只执行到首个不能通过检查的步骤；若几何精度不足，系统指出需要看清的对象，智能体移动相机补充观察。接触会扩大对象位置的不确定性，再观察则重新配准并缩小它，形成预演、执行、更新、复查的闭环。模型属于场景，可供后续任务复用。
+    - citations:
+      - literal_match: true
+        quote: It can thus revise its prediction of the same future state several
+          times before advancing the world once.
+        source_id: R3
+      - literal_match: true
+        quote: We prescribe no semantics or physical interpretation for F_{t} .
+        source_id: R3
+      - literal_match: true
+        quote: Both branches start from the same predicted world and receive the same
+          subsequent actions. We measure L_{\mathrm{hold}} and L_{\mathrm{write}}
+          against the same observed future.
+        source_id: R3
+      - literal_match: true
+        quote: The predicted state enters the next history, so the update subspace
+          evolves over time.
+        source_id: R5
+      - literal_match: true
+        quote: MuLO precomputes all candidate mixing matrices in one batched pass
+          per CEM iteration and reserves sequential rollouts for the history-conditioned
+          factors
+        source_id: R5
+      section: 方法与机制
+      source_ids:
+      - R3
+      - R5
+      text: 状态机与L2WM都在潜在空间中预测，即把图像转成供网络计算的特征，但计算安排不同。状态机针对同一个未来反复生成中间表示和候选变化，将上一轮结果反馈给下一轮，最后才推进一次世界状态；跨步记忆另由保留、压缩和写入门更新。训练通过比较写入与不写入后的未来误差学习取舍，这些表示不等于人类可读的逻辑命题。L2WM则从近期历史生成低维读写方向，让动作只负责混合坐标，再把增量加回完整状态；动作部分可预先并行计算，方向随预测历史逐步调整。
+    - citations:
+      - literal_match: true
+        quote: A geology-conditioned state codec compresses the state laterally but
+          keeps all 263 layers, because the plume is stored in thin layers.
+        source_id: R4
+      - literal_match: true
+        quote: The anchor is encoded once, each latent step is decoded to the native
+          grid and refined, and no simulator state enters after the anchor.
+        source_id: R4
+      - literal_match: true
+        quote: a lightweight native-resolution refinement head R_{\phi} ( \approx
+          0.1 M parameters) re-injects the uncompressed anchor detail.
+        source_id: R4
+      - literal_match: true
+        quote: the model advances a given reservoir state to the next survey, whereas
+          inferring that state from seismic and well data is a separate inverse problem.
+        source_id: R4
+      section: 方法与机制
+      source_ids:
+      - R4
+      text: 储层模型处理的是给定地下状态之后的演化，不负责从地震资料反演状态。输入包括起点饱和度、压力、气体密度、静态地质和注入控制。编码器只横向压缩，保留全部263层；转移网络递推潜在状态，再解码到约199万个网格。细化模块把起点压缩时丢失的细节按门控补回，帮助保留薄层羽流。起点之后不再输入模拟器真值，训练也使用自身递推，因此实验检验的是传播能力。
+    - citations:
+      - literal_match: true
+        quote: Kept checks whether the mob in the start view reappears with the same
+          kind on return
+        source_id: R1
+      - literal_match: true
+        quote: Atlas keeps the mob on every turn (Kept 1.00), at both short and long
+          gaps, and on in-map walks reaches Kept .77, where the strongest baseline
+          reaches .21
+        source_id: R1
+      - literal_match: true
+        quote: Atlas reaches Kept .42, while the baselines reach at most .05.
+        source_id: R1
+      - literal_match: true
+        quote: On held-out clips, a sheep that leaves the view and returns keeps its
+          generated color in 91% of returns, against 31% with memory withheld.
+        source_id: R1
+      section: 结果与比较
+      source_ids:
+      - R1
+      text: Atlas的证据主要来自留出Minecraft村庄的脚本化返回测试，地图窗口覆盖32×32方块。Kept指标检查返回时是否恢复起始实体种类，并非整个世界状态完全正确。作者报告，短、长转身测试均为100%；窗口内走远再返回为77%，最强基线为21%；离开地图窗口后再返回降至42%，基线最高5%。这说明空间记忆改善了所测重访，但窗口外仍明显退化。移动羊实验增加了记忆运输步骤，颜色保留率为91%，关闭记忆为31%，不能据此认定任意屏外动态都已解决。
+    - citations:
+      - literal_match: true
+        quote: On RoboTwin 2.0, every task runs with 5 fixed seeds in clean and in
+          randomized scenes, 250 episodes each, with 30 minutes per episode.
+        source_id: R2
+      - literal_match: true
+        quote: On RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, against 85.0%
+          for the strongest robot-use agent with the same agent model
+        source_id: R2
+      - literal_match: true
+        quote: episodes of WorldRUA average 8.0 minutes with Opus 5.5 and 9.5 with
+          DeepSeek, against 12.7 and 16.7 for ORA
+        source_id: R2
+      - literal_match: true
+        quote: the same system completes 8 of 12 trials across three multi-stage tasks
+          without human intervention, against 5 for the best prior robot-use agent
+        source_id: R2
+      - literal_match: true
+        quote: Without memory, per-episode time stays flat, averaging 8.3 minutes
+          from the eleventh task onward. Retaining the measured joint limits reduces
+          this to 6.5 minutes
+        source_id: R2
+      - literal_match: true
+        quote: Additionally retaining the workspace and object geometries reduces
+          it to 4.8 minutes
+        source_id: R2
+      section: 结果与比较
+      source_ids:
+      - R2
+      text: WorldRUA的优势需要按仿真和实体分别看。RoboTwin 2.0包含50项双臂任务，每项用五个固定种子，在干净与随机场景各运行250回合，单回合限时30分钟。相同Opus
+        5.5下，作者报告平均成功率90.6%，ORA为85.0%；平均耗时8.0分钟，对照12.7分钟。实体机器人三类多阶段任务各四次，完整无人工干预完成8次，对照最佳5次，但实体基线使用各自官方模型，不能完全隔离系统贡献。同一工作区连续20项任务中，第11项起完整记忆使平均时间从8.3分钟降到4.8分钟，支持熟悉场景中的成本摊薄。
+    - citations:
+      - literal_match: true
+        quote: To evaluate generalization we independently generate 100 new tasks
+          per environment and pair models by task.
+        source_id: R3
+      - literal_match: true
+        quote: After one epoch, the state machine achieves 82.00% mean success on
+          the four generalization sets, exceeding LeWM by 16.25 percentage points
+        source_id: R3
+      - literal_match: true
+        quote: the state machine reaches 88% generalization success at the third fine-tuning
+          epoch, 12 percentage points above LeWM.
+        source_id: R3
+      - literal_match: true
+        quote: When all rounds use the first round’s proposition content, success
+          falls from 69% to 40%. Exchanging content between samples reduces success
+          to 9%.
+        source_id: R3
+      - literal_match: true
+        quote: On the same new tasks, E1 and LeWM achieve 69% and 77% on an RTX 4090
+          D. On an RTX 5060 Laptop GPU, the ordering reverses to 76% and 71%.
+        source_id: R3
+      section: 结果与比较
+      source_ids:
+      - R3
+      text: 状态机在推物、双房间导航、机械臂到达和方块操作四项视觉控制中，每项另生成100个新任务。作者报告，约180万参数训练一轮后平均成功率82.00%，LeWM为65.75%，但收益集中于导航和方块操作，并非逐项领先。冻结并共享LeWM表征、匹配预测器参数的Push-T实验中，第三轮微调达到88%，对照76%；这是检查点峰值。固定权重与轮数后，强制各轮沿用首轮命题使成功率从69%降至40%，打乱内容降至9%，支持模型确实使用中间结果；但更换GPU后Push-T排序反转，结果仍受搜索实现影响。
+    - citations:
+      - literal_match: true
+        quote: averaging across three training seeds over 200 paired episodes per
+          task
+        source_id: R5
+      - literal_match: true
+        quote: d=192 , r=32 , H=4 heads, history length L=3 , training horizon K=5
+          steps
+        source_id: R5
+      - literal_match: true
+        quote: Solve latency times the search from cached embeddings, excluding image
+          encoding and simulator stepping
+        source_id: R5
+      - literal_match: true
+        quote: L2WM reaches 93.3% mean success at 59.3 ms per solve
+        source_id: R5
+      - literal_match: true
+        quote: running 9.66\times faster than LeWM
+        source_id: R5
+      - literal_match: true
+        quote: \mathbf{89.8\pm 0.8} / 66.6
+        source_id: R5
+      - literal_match: true
+        quote: 84.3\pm 1.0 / 60.3
+        source_id: R5
+      - literal_match: true
+        quote: Adapting the update directions raises mean planning success in Table
+          4 by 5.9 pp over the length-matched start-fixed control
+        source_id: R5
+      section: 结果与比较
+      source_ids:
+      - R5
+      text: L2WM在同名四任务上采用另一套协议，不能与状态机直接排名。主实验每任务200个配对回合、三个训练种子，采用192维状态、32维更新和五步训练跨度；搜索后执行一段动作，再重规划一次。作者报告平均成功率93.3%、每次求解59.3毫秒，比LeWM快9.66倍，但计时从缓存特征开始，不含图像编码或模拟器推进。Cube上L2WM为84.3%，低于SALT的89.8%。固定权重并保持更新长度后，允许方向自适应带来平均5.9个百分点收益，支持方向调整有用，而非仅靠增加状态容量。
+    - citations:
+      - literal_match: true
+        quote: the remaining 47 were split into 35 training, six development and six
+          held-out test realizations
+        source_id: R4
+      - literal_match: true
+        quote: On six held-out realizations, the mean absolute total CO2 inventory
+          error is 0.38%, and the mean cell-wise inventory error is 1.90%, compared
+          with 12.04% for persistence plus the training-ensemble tendency.
+        source_id: R4
+      - literal_match: true
+        quote: For pressure and density, it is more accurate than persistence and
+          the compact latent model but not than persistence plus tendency
+        source_id: R4
+      - literal_match: true
+        quote: a complete interval forecast takes 0.7 s and 1.3 GB of memory
+        source_id: R4
+      - literal_match: true
+        quote: The timings are not a like-for-like speed-up, because a simulation
+          restarted at the survey would cover only part of that period
+        source_id: R4
+      section: 结果与比较
+      source_ids:
+      - R4
+      text: 储层实验用35组模拟训练、六组开发和六组测试，覆盖两个成熟羽流区间，各递推四步、最长约四年。空间质量误差将各网格质量差取绝对值后求和，再除以真实总质量，能惩罚位置错放。作者报告测试误差1.90%，保持起点并叠加训练平均趋势为12.04%，总量误差则只有0.38%；总量较准不能代替空间较准。压力和密度反而是平均趋势对照更好，因为开放边界与相同注入率使其变化高度相似。完整区间预测耗时0.7秒、显存1.3
+        GB，但与数小时全程模拟的覆盖时段不同，不能换算成同任务加速倍数。
+    - citations:
+      - literal_match: true
+        quote: Without the write gate, every cell in the window is overwritten at
+          every frame, including cells the character cannot see.
+        source_id: R1
+      - literal_match: true
+        quote: although retaining variance alone does not guarantee accurate action
+          ranking.
+        source_id: R5
+      - literal_match: true
+        quote: the joint MLP cuts one-step centered error substantially on both TwoRoom
+          and PushT, yet fails to improve five-step PushT error and yields negligible
+          planning changes
+        source_id: R5
+      - literal_match: true
+        quote: When all rounds use the first round’s proposition content, success
+          falls from 69% to 40%.
+        source_id: R3
+      section: 综合判断
+      source_ids:
+      - R1
+      - R5
+      - R3
+      text: 这些结果支持按决策用途评价模型，而不能只看平均预测误差。Atlas的消融显示，不设写入门会覆盖不可见位置并丢失实体身份；L2WM则发现，保留响应方差并不保证动作排序正确，改进单步拟合也未必改善多步规划。状态机的内容干预提供了中间结果有用的证据，但参数更少不等于重复计算成本更低。因此，空间记忆、递归计算和低秩更新分别解决不同瓶颈，目前尚无统一实验说明哪种组合最优。
+    - citations:
+      - literal_match: true
+        quote: Learning from reconstructed rather than engine-rendered maps is a natural
+          next step
+        source_id: R1
+      - literal_match: true
+        quote: the agent guesses from common sense [51] and moves into the guessed
+          space with a guarded motion that stops at the first resistance.
+        source_id: R2
+      - literal_match: true
+        quote: Third, the model uses a fixed internal depth.
+        source_id: R3
+      - literal_match: true
+        quote: a fixed rank budget may limit capacity in environments with more complex
+          local dynamics
+        source_id: R5
+      - literal_match: true
+        quote: All quantitative findings refer to a synthetic ensemble with one structural
+          model, constant injection and exact initial states.
+        source_id: R4
+      - literal_match: true
+        quote: mass conservation and the flow equations are not enforced.
+        source_id: R4
+      - literal_match: true
+        quote: The refinement head passes the anchor residual into the forecast (Eq.
+          (5)) and may transmit anchor errors more directly than the latent transition.
+        source_id: R4
+      section: 适用边界
+      source_ids:
+      - R1
+      - R2
+      - R3
+      - R5
+      - R4
+      text: 主要未决问题是训练条件变化后，这些结构还能否可靠工作。Atlas仍需验证从重建地图学习；WorldRUA对隐藏几何会使用猜测并以遇阻停止的运动试探，预演通过不构成现实零碰撞保证。状态机内部深度固定，最小有效规模未知；L2WM只覆盖四个模拟任务，复杂环境所需更新维数未知。储层结果仅来自单一结构、恒定注入和精确起点，没有强制质量守恒，也没有分离各模块贡献的消融；真实监测起点噪声可能被细化模块继续传递。以上均为原文阅读所得的作者报告，未独立复现实验。
+    source_ids:
+    - R1
+    - R2
+    - R3
+    - R5
+    - R4
+    - H1
+    - H26
+    title: 世界模型的关键分歧：该保存什么，又该把计算花在哪里
+  topics:
+  - angle: 待确认：保持实体身份与推进屏外变化应如何共同评测，才能区分真正的持续世界与反复恢复旧画面？
+    audience: 读者待确认
+    citations:
+    - literal_match: true
+      quote: Kept checks whether the mob in the start view reappears with the same
+        kind on return
+      source_id: R1
+    - literal_match: true
+      quote: Dynamic states need plausible state evolution. When the scene comes back
+        into view, the dynamic states should have progressed in line with the observed
+        history and the elapsed time.
+      source_id: H1
+    source_ids:
+    - R1
+    - H1
+    title: 待确认选题 1
+  - angle: 待确认：储层起点细节既能提高空间预测，也可能传递监测误差，细化门在何种噪声水平下应减少沿用起点？
+    audience: 读者待确认
+    citations:
+    - literal_match: true
+      quote: Forecasts from anchors inverted from synthetic seismic data with realistic
+        noise would show how the forecast error scales with the anchor error, and
+        training on such anchors could teach the gate to discount unreliable detail.
+      source_id: R4
+    source_ids:
+    - R4
+    title: 待确认选题 2
+bundle:
+  topic: world-model
+  cycle_id: world-model-replay-20261224-2231-51605248584
+  sources:
+  - title: 'Atlas: Persistent Spatial Memory for Map-Grounded World Generation'
+    url: https://arxiv.org/abs/2612.35528v1
+    source_id: paper-209fe986-6901-4e9e-ba3f-ed241f591f36
+    summary_path: summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者提出-Atlas~arxiv-354d56bd9bc2.md
+    original_path: collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md
+    published_at: '2026-12-21'
+    research_date: '2026-12-24'
+    coverage: full_text
+    id: R1
+    role: current
+  - title: 'WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model'
+    url: https://arxiv.org/abs/2612.38306v1
+    source_id: paper-bbbdd709-af62-4882-86c6-d5dd3fd7d2f3
+    summary_path: summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者提出-WorldRUA~arxiv-7df509c8004c.md
+    original_path: collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md
+    published_at: '2026-12-23'
+    research_date: '2026-12-24'
+    coverage: full_text
+    id: R2
+    role: current
+  - title: 'Rethinking World Models: Turning Intermediate Results into Premises'
+    url: https://arxiv.org/abs/2612.35533v1
+    source_id: paper-a4652836-e859-48e1-8b4d-8c597198538a
+    summary_path: summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者研究的不是如何让世界模型生成更逼真的画面~arxiv-92862c9a1a0d.md
+    original_path: collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md
+    published_at: '2026-12-20'
+    research_date: '2026-12-24'
+    coverage: full_text
+    id: R3
+    role: current
+  - title: An autoregressive latent world model for forecasting three-dimensional
+      CO2 storage states between monitoring surveys
+    url: https://arxiv.org/abs/2612.33459v1
+    source_id: paper-50f14c82-c78c-4fa6-bf9c-f4ccbfed2280
+    summary_path: summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者研究的是两次监测之间地下二氧化碳储层如何~arxiv-3f52c9534d7a.md
+    original_path: collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md
+    published_at: '2026-12-20'
+    research_date: '2026-12-24'
+    coverage: full_text
+    id: R4
+    role: current
+  - title: The Geometry of Action-Induced Change in World Models
+    url: https://arxiv.org/abs/2612.39633v1
+    source_id: paper-cb656943-66c4-46e4-8d10-b70052004863
+    summary_path: summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者研究视觉世界模型能否保留丰富的环境状态~arxiv-7e0e57577d75.md
+    original_path: collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md
+    published_at: '2026-12-23'
+    research_date: '2026-12-24'
+    coverage: full_text
+    id: R5
+    role: current
+  - coverage: full_text
+    id: H1
+    original_path: collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-edc9c2302646/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-a987331d-65f7-412c-80ed-e1255ab1ea00
+    summary_path: summary/world-model/2026-12-23_作者提出-StateFlow~world-model-replay-20261223-0921-51217571558/作者提出-StateFlow~arxiv-edc9c2302646.md
+    title: 'StateFlow: Modeling Out-of-Sight State Evolution of Video World Model'
+    url: https://arxiv.org/abs/2612.31529v1
+  - coverage: full_text
+    id: H2
+    original_path: collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-74083a9f2a8e/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-9326e56e-de53-4b3b-9ee5-37dc6fa057bd
+    summary_path: summary/world-model/2026-12-23_作者提出-StateFlow~world-model-replay-20261223-0921-51217571558/作者提出-SOLO~arxiv-74083a9f2a8e.md
+    title: 'SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions'
+    url: https://arxiv.org/abs/2612.31328v1
+  - coverage: full_text
+    id: H3
+    original_path: collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-b16393ccabac/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-0eb68627-fbf0-4f44-a922-b959475f910b
+    summary_path: summary/world-model/2026-12-23_作者提出-StateFlow~world-model-replay-20261223-0921-51217571558/作者提出-Hy-World-3~arxiv-b16393ccabac.md
+    title: 'Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds
+      Generation'
+    url: https://arxiv.org/abs/2612.34622v1
+  - coverage: full_text
+    id: H4
+    original_path: collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-f5bbffcecaf7/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-4f5e1cb2-4a01-4f2d-899d-461e74079a58
+    summary_path: summary/world-model/2026-12-23_作者提出-StateFlow~world-model-replay-20261223-0921-51217571558/作者提出-HistoDelta~arxiv-f5bbffcecaf7.md
+    title: 'HistoDelta: Forecasting Serial Histology by Learning Only What Changes'
+    url: https://arxiv.org/abs/2612.31846v1
+  - coverage: full_text
+    id: H5
+    original_path: collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-fed22e3ac331/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-3f9d3741-1c40-4f23-8412-73b76b223af0
+    summary_path: summary/world-model/2026-12-23_作者提出-StateFlow~world-model-replay-20261223-0921-51217571558/作者提出-ExecWorld~arxiv-fed22e3ac331.md
+    title: 'ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution
+      Feedback'
+    url: https://arxiv.org/abs/2612.31059v1
+  - coverage: full_text
+    id: H6
+    original_path: collection/world-model/world-model-replay-20261223-2056-51337659317/items/arxiv-8128fd6f67d1/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-fb8a8e0f-c074-43b3-bc15-345518a9d616
+    summary_path: summary/world-model/2026-12-23_作者提出-Mira-Action~world-model-replay-20261223-2056-51337659317/作者研究的是-视频世界模型能否根据物体过去的~arxiv-8128fd6f67d1.md
+    title: 'Experience Prompting: In-context Adaptation to Object Physics in Video
+      Models'
+    url: https://arxiv.org/abs/2612.34022v1
+  - coverage: full_text
+    id: H7
+    original_path: collection/world-model/world-model-replay-20261223-2056-51337659317/items/arxiv-8fb5a76a853e/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-765484d2-17b4-4242-b65b-507900027ac4
+    summary_path: summary/world-model/2026-12-23_作者提出-Mira-Action~world-model-replay-20261223-2056-51337659317/作者研究如何让机器人利用既有经验和更多计算继~arxiv-8fb5a76a853e.md
+    title: 'Rehearsal: Scalable World Model-Based Reinforcement Learning for Embodied
+      Intelligence'
+    url: https://arxiv.org/abs/2612.34257v1
+  - coverage: full_text
+    id: H8
+    original_path: collection/world-model/world-model-replay-20261223-2056-51337659317/items/arxiv-cba10a6bfa9f/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-483a13b3-1abd-4d15-91c0-6eceef41d9c7
+    summary_path: summary/world-model/2026-12-23_作者提出-Mira-Action~world-model-replay-20261223-2056-51337659317/作者提出-VoxWM~arxiv-cba10a6bfa9f.md
+    title: 'VoxWM: A Self-Evolving Voxel World Model'
+    url: https://arxiv.org/abs/2612.37697v1
+  - coverage: full_text
+    id: H9
+    original_path: collection/world-model/world-model-replay-20261223-2056-51337659317/items/arxiv-8c27019e6099/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-05161967-7d6f-4110-a4b8-63f63ee7ea44
+    summary_path: summary/world-model/2026-12-23_作者提出-Mira-Action~world-model-replay-20261223-2056-51337659317/作者提出-Mira-Action~arxiv-8c27019e6099.md
+    title: 'Mira-Action: Canonical Visual Action Maps for Robotic World Models'
+    url: https://arxiv.org/abs/2612.36781v1
+  - coverage: full_text
+    id: H10
+    original_path: collection/world-model/world-model-replay-20261223-2056-51337659317/items/arxiv-a4cb0bb5e84f/original.md
+    published_at: null
+    research_date: '2026-12-23'
+    role: history
+    source_id: paper-4af52657-22d7-4f6c-8ab5-9666f549b6b6
+    summary_path: summary/world-model/2026-12-23_作者提出-Mira-Action~world-model-replay-20261223-2056-51337659317/作者提出-EgoUniVerse~arxiv-a4cb0bb5e84f.md
+    title: 'EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied
+      Representations'
+    url: https://arxiv.org/abs/2612.37754v1
+  - coverage: full_text
+    id: H11
+    original_path: collection/world-model/world-model-20261221-0900/items/hackernews-a7dd1ed36fc4/original.md
+    published_at: null
+    research_date: '2026-12-21'
+    role: history
+    source_id: paper-c95ba665-b555-4561-a655-354dc350cf82
+    summary_path: summary/world-model/作者提出-JiT-World~world-model-20261221-0900/作者提出-JiT-World~hackernews-a7dd1ed36fc4.md
+    title: 'Just-in-Time Worlds: An Agentic World Model That Grows Where You Go'
+    url: https://arxiv.org/abs/2612.22951v1
+  - coverage: full_text
+    id: H12
+    original_path: collection/world-model/world-model-20261207-0900/items/arxiv-4ddcc18b1193/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: paper-475c5749-82b1-4b37-a892-faeba7734d23
+    summary_path: summary/world-model/Seoul-World-Model-2~world-model-20261207-0900/WBench-Long~arxiv-4ddcc18b1193.md
+    title: 'WBench-Long: Benchmarking Interactive World Models from Minute to Hour'
+    url: https://arxiv.org/abs/2612.05396v1
+  - coverage: full_text
+    id: H13
+    original_path: collection/world-model/world-model-20261207-0900/items/huggingface-blog-837fb7c1ede1/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-2fe8ca01-ad1d-47cc-81ef-66bf825ce776
+    summary_path: summary/world-model/Seoul-World-Model-2~world-model-20261207-0900/ToyBlocks~huggingface-blog-837fb7c1ede1.md
+    title: 'ToyBlocks: A controlled world for robot learning and evaluation'
+    url: https://huggingface.co/blog/allenai/toyblocks
+  - coverage: full_text
+    id: H14
+    original_path: collection/world-model/world-model-20261207-0900/items/arxiv-99487a646aa7/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: paper-8843c3ec-8a67-480b-af29-d6437aae8f2b
+    summary_path: summary/world-model/Seoul-World-Model-2~world-model-20261207-0900/Seoul-World-Model-2~arxiv-99487a646aa7.md
+    title: 'Seoul World Model 2: Agentic Simulation of a Real City from Ground to
+      Sky'
+    url: https://arxiv.org/abs/2612.05086v1
+  - coverage: full_text
+    id: H15
+    original_path: collection/world-model/world-model-20261207-0900/items/arxiv-92d3844d93e7/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: paper-4cec4eee-448b-464f-a06d-aa9126edcfcd
+    summary_path: summary/world-model/Seoul-World-Model-2~world-model-20261207-0900/Pok-eWorld~arxiv-92d3844d93e7.md
+    title: 'Pok\''eWorld: Training Video World Models for an Hours-Long Role-Playing
+      Game'
+    url: https://arxiv.org/abs/2612.07628v1
+  - coverage: full_text
+    id: H16
+    original_path: collection/world-model/world-model-20261207-0900/items/huggingface-blog-42c14f7b5f11/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-1768c9bc-af8b-46e3-8f0d-c19f35fe0509
+    summary_path: summary/world-model/Seoul-World-Model-2~world-model-20261207-0900/New-NVIDIA-Cosmos-3-Op~huggingface-blog-42c14f7b5f11.md
+    title: New NVIDIA Cosmos 3 Open Models for Interactive World Simulation
+    url: https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation
+  - coverage: full_text
+    id: H17
+    original_path: collection/world-model/world-model-20261207-0900/items/huggingface-blog-6605564b1e42/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-17a2333b-b4fe-450c-8569-10b1998dc0ab
+    summary_path: summary/world-model/Seoul-World-Model-2~world-model-20261207-0900/GTA-in-a-neural-networ~huggingface-blog-6605564b1e42.md
+    title: 'GTA in a neural network: an open world model, and the Summaryformer'
+    url: https://huggingface.co/blog/lucidml/gta-in-a-neural-network-an-open-world-model-and-th
+  - coverage: full_text
+    id: H18
+    original_path: collection/world-model/world-model-20261207-0900/items/hackernews-3d070ab3f91f/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: blog-4befdf16-1134-477c-b555-e26880a4b190
+    summary_path: summary/world-model/Seoul-World-Model-2~world-model-20261207-0900/Build-World-Models-for~hackernews-3d070ab3f91f.md
+    title: Build World Models for Interactive Simulation with NVIDIA Cosmos
+    url: https://developer.nvidia.com/blog/build-world-models-for-interactive-simulation-with-nvidia-cosmos/
+  - coverage: full_text
+    id: H19
+    original_path: collection/world-model/world-model-20261207-0900/items/arxiv-717e2f707753/original.md
+    published_at: null
+    research_date: '2026-12-07'
+    role: history
+    source_id: paper-e79ad713-4d0c-4516-abe5-e17df3332d7b
+    summary_path: summary/world-model/Seoul-World-Model-2~world-model-20261207-0900/AnyFlow-2-0~arxiv-717e2f707753.md
+    title: 'AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional
+      Trajectory Regression'
+    url: https://arxiv.org/abs/2612.05524v1
+  - coverage: full_text
+    id: H20
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-747a32e30fe3/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-cc1fd875-be76-4f11-a0e0-7f5cd236cb25
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/VideoCoS~arxiv-747a32e30fe3.md
+    title: 'VideoCoS: When Do Executable World States Help Video Reasoning and Generation?'
+    url: https://arxiv.org/abs/2611.35375v1
+  - coverage: full_text
+    id: H21
+    original_path: collection/world-model/world-model-20261130-0900/items/huggingface-blog-57dc05709f8f/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: blog-921994a0-428e-4691-8e4f-ea91c3a85c10
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/Taking-Trainium3-to-th~huggingface-blog-57dc05709f8f.md
+    title: 'Taking Trainium3 to the Track: Generating Videos with LTX-2.5'
+    url: https://huggingface.co/blog/video-trainium3
+  - coverage: full_text
+    id: H22
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-08d0d4073138/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-b77a5f76-2710-49a2-abb7-1ba55bfaae77
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/ShowNow-Fine-Grained-S~arxiv-08d0d4073138.md
+    title: 'ShowNow: Fine-Grained Speculative Streaming for Responsive World Models'
+    url: https://arxiv.org/abs/2611.34693v1
+  - coverage: full_text
+    id: H23
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-67caefdc7e28/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-68c05352-ee32-4f64-9c83-d92fa321cb50
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/MemoRenderer~arxiv-67caefdc7e28.md
+    title: 'MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned
+      Memory'
+    url: https://arxiv.org/abs/2611.37359v1
+  - coverage: full_text
+    id: H24
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-a5402c9483d6/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-b1ce19af-a09a-4db2-944f-10fb2ba4eb20
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/LongWM-Bench~arxiv-a5402c9483d6.md
+    title: 'LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon
+      Interaction'
+    url: https://arxiv.org/abs/2611.36088v1
+  - coverage: full_text
+    id: H25
+    original_path: collection/world-model/world-model-20261130-0900/items/arxiv-765e3b115f7c/original.md
+    published_at: null
+    research_date: '2026-11-30'
+    role: history
+    source_id: paper-6e77f052-dc22-491e-87ca-84a2f7a4aa4c
+    summary_path: summary/world-model/LongWM-Bench~world-model-20261130-0900/Beyond-the-Happy-Path~arxiv-765e3b115f7c.md
+    title: 'Beyond the Happy Path: Generalizing Robot World Models from Simulated
+      Failures'
+    url: https://arxiv.org/abs/2611.33925v1
+  - coverage: full_text
+    id: H26
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-39555935-3eea-49dc-ab0e-8d4d06768734
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/本文研究机器人视频世界模型的动作忠实度~arxiv-6c1cde3e03e1.md
+    title: 'Learning What Actions Change: Action Effect Matching for Dynamics-Faithful
+      World Models'
+    url: https://arxiv.org/abs/2611.25980v1
+  - coverage: full_text
+    id: H27
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-5533775e747c/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-3f95b6a1-50f1-4f8a-9045-f8ba0b0976ed
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/WorldRuler-研究的是可配置规则下的~arxiv-5533775e747c.md
+    title: 'WorldRuler: Interactive World Modeling under Configurable Rules'
+    url: https://arxiv.org/abs/2611.24869v2
+  - coverage: full_text
+    id: H28
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-ed0b5029faa9/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-3a125aef-1091-4f34-b96b-4cb19e2d449e
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/WM-MLLM-将交互式世界建模组织为显式视~arxiv-ed0b5029faa9.md
+    title: 'WM^MLLM: Turning MLLMs into World Models'
+    url: https://arxiv.org/abs/2611.24193v1
+  - coverage: full_text
+    id: H29
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-145446ba5ea7/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-e6783de9-ae8a-444e-9227-2f108cf574d9
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/StrideWorld-是面向交互式视频世界~arxiv-145446ba5ea7.md
+    title: 'StrideWorld: Benchmarking Scene Rigidity and Action Consistency in Interactive
+      Video World Model'
+    url: https://arxiv.org/abs/2611.24408v1
+  - coverage: full_text
+    id: H30
+    original_path: collection/world-model/world-model-20261123-0900/items/arxiv-7fe4262b0bd2/original.md
+    published_at: null
+    research_date: '2026-11-23'
+    role: history
+    source_id: paper-6ecbd927-28f8-44ad-a5f6-da61a77b72e2
+    summary_path: summary/world-model/Non-penetrating-World~world-model-20261123-0900/Non-penetrating-World~arxiv-7fe4262b0bd2.md
+    title: Non-penetrating World Models
+    url: https://arxiv.org/abs/2611.27963v1
+models:
+  generation: gpt-6.1-sol
+  review: gpt-6-astra
+review_policy: advisory_review
+review:
+  checks:
+  - location: report.claims[0]
+    evidence_status: unsupported
+    citation_index: 0
+  - location: report.claims[0]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[0]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[0]
+    evidence_status: unsupported
+    citation_index: 3
+  - location: report.claims[0]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[0]
+    evidence_status: unsupported
+  - location: report.claims[1]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[1]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[1]
+    evidence_status: unsupported
+    citation_index: 2
+  - location: report.claims[1]
+    evidence_status: unsupported
+  - location: report.claims[2]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[2]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[2]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[2]
+    evidence_status: unsupported
+  - location: report.claims[3]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[3]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[3]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[3]
+    evidence_status: unsupported
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[4]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[4]
+    evidence_status: unsupported
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[5]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[5]
+    evidence_status: unsupported
+  - location: report.claims[6]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[6]
+    evidence_status: unsupported
+    citation_index: 1
+  - location: report.claims[6]
+    evidence_status: unsupported
+    citation_index: 2
+  - location: report.claims[6]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[6]
+    evidence_status: unsupported
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[7]
+    evidence_status: supported
+    citation_index: 5
+  - location: report.claims[7]
+    evidence_status: unsupported
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[8]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[8]
+    evidence_status: unsupported
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 5
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 6
+  - location: report.claims[9]
+    evidence_status: supported
+    citation_index: 7
+  - location: report.claims[9]
+    evidence_status: unsupported
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[10]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[10]
+    evidence_status: unsupported
+  - location: report.claims[11]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[11]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[11]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[11]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[11]
+    evidence_status: unsupported
+  - location: report.claims[12]
+    evidence_status: supported
+    citation_index: 0
+  - location: report.claims[12]
+    evidence_status: supported
+    citation_index: 1
+  - location: report.claims[12]
+    evidence_status: supported
+    citation_index: 2
+  - location: report.claims[12]
+    evidence_status: supported
+    citation_index: 3
+  - location: report.claims[12]
+    evidence_status: supported
+    citation_index: 4
+  - location: report.claims[12]
+    evidence_status: supported
+    citation_index: 5
+  - location: report.claims[12]
+    evidence_status: supported
+    citation_index: 6
+  - location: report.claims[12]
+    evidence_status: unsupported
+  - location: insights[0]
+    evidence_status: supported
+    citation_index: 0
+  - location: insights[0]
+    evidence_status: supported
+    citation_index: 1
+  - location: insights[1]
+    evidence_status: supported
+    citation_index: 0
+  - location: insights[1]
+    evidence_status: supported
+    citation_index: 1
+  - location: insights[1]
+    evidence_status: supported
+    citation_index: 2
+  - location: insights[1]
+    evidence_status: unsupported
+  - location: topics[0]
+    evidence_status: supported
+    citation_index: 0
+  - location: topics[0]
+    evidence_status: supported
+    citation_index: 1
+  - location: topics[1]
+    evidence_status: supported
+    citation_index: 0
+  - location: topics[1]
+    evidence_status: unsupported
+  report_quality: incomplete
+  quality_issues:
+  - 状态机与L2WM的方法介绍没有交代如何从预测得到动作选择，读者难以理解预测误差与规划成功率的关系。R3第4.4节与R5第4节说明：搜索候选动作序列，以预测终点和目标图像表征的平方距离评分，执行动作后重新观察、重新规划。
+  - L2WM部分遗漏支撑核心设计的几何实验及重要对照。R5第2.1—2.3节、表1通过恢复相同模拟器状态并测试不同动作，发现局部响应所需维数明显低于整体状态，且方向随状态变化；第4.1节、表2还以相同WEMReg正则化的LeWM作对照，其平均成功率85.8%，L2WM为93.3%。这些内容关系到低秩设计的依据，以及收益能否归于动力学结构。
+  - WorldRUA只报告RoboTwin平均结果，遗漏另一主要任务设置中的较小收益，影响对优势适用范围的理解。R2第4.1—4.2节、表1在LIBERO-PRO的LIBERO-10位置扰动任务上，相同Opus
+    5.5下成功率为82.0%对80.6%；同节还分别报告RoboTwin干净场景96.4%对88.8%、随机场景84.8%对81.2%，说明收益随设置变化。
+  - 储层部分未说明质量指标只计算学习窗口内的游离相CO2，不包含溶解CO2，容易将“总量误差”理解为全部封存碳的误差；依据为R4第2.2节。此外，第2.5节和表2说明平均趋势及紧凑潜在模型使用20组训练实现，而完整模型转移使用35组；报告遗漏紧凑学习基线的测试空间误差9.61%及训练数据差异，使关键比较条件不完整。
+input_hashes:
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md: 8e6772e05caf6e66edf5f7556439460fe6732bc9d631b9b6590835113c3e4142
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.yaml: 7b57e4dce928d3f145de949d8e98e58323e2735a2e16d0965ccde92574ef931c
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.yaml.sha256: 969de0231604c374890791ae5faf350830be86535d301eeffc15c8e036cfea04
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md: b9ea124836c44547096ffefa14e20713db1cc6d4e9c825f6410850c59d4fe61e
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.yaml: 1d4b041a1e014c9c1c963992d1343e800406f27614652d3879f1c749d868f732
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.yaml.sha256: 78db5ad404b12079915a4a85bd3f9b99fea9738ed9a85351142f2695aab36237
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md: b0b08f7ae4716b95cec3c62eff3a7d672b37e573f45e5af39cdaecdd831e761e
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.yaml: ca0158d83830b1f069ab2a15483f2c9fe46f4e364b0342c07a8be3b095c5a375
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.yaml.sha256: 8e5609f6e855ee54d60786279f79e8cabf8ef25ffd8f47671e2951641791385d
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md: 82947f57d662d1cfe9738b651a4328e8fda25dc638548f16f4f2f2233f81e201
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.yaml: cd96aa760cd6517df5cf5f5d903795c36f8b203907d53923c1147c787f44315b
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.yaml.sha256: f33aa30725d3ecdf6f9bc7cf1a8b9feb5757950be908c603835f51fa259c70ec
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md: 04c247a39ce86b8c30c1458fc208567608af816d11f9e517286660b23ceb60be
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.yaml: 397a9d17ef31dddf829d5eb18d73f9b23d1b170848410a11e25c6ca2be7b97b5
+  collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.yaml.sha256: 78a76922e788803009732af63ce315e37b8af49780dc51bf880bdac555d15f31
+  config/local/automation/world-model-replay-20261224-2231-51605248584/topics.yaml: c941fb03f88265dc7c3f6fe4aaab2ab4b26f7c83deb804e9f061d4f52a3cef19
+  reports/test/world-model/cycles/world-model-replay-20261224-2231-51605248584/configs/research.yaml: 7d0145b18d9dff3d2ddf67fbe546415c33470893d4a9118d8077705548c44507
+  reports/test/world-model/cycles/world-model-replay-20261224-2231-51605248584/configs/research.yaml.sha256: dc35d34ef6420ba8c6a54a7e83508c52d62d0615c6c1da3b1f1a50e2adfc7c92
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000001.yaml: 6c038559e1ffcb7399cf635c536b677dce9f017585f8419d053143357e5ff146
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000001.yaml.sha256: 8adef0fdf21f7516065c286249e509dcbab39ecee8c93aa61502347e2a665f20
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000002.yaml: 7f1d48f10b8cf054c02bf297b3d65dfc8c8a349c260b995454e4af165d95718c
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000002.yaml.sha256: e50596bdd65dee55706f6f3aeb31398d2cddefe4deebd267fd2496d9ee737c64
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000003.yaml: fb21ee3de1cd205d707f6d378f9038363ecdc6bbe914920ad23191d2db3a5f9f
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000003.yaml.sha256: 8e827fc6dde5b90e59b61ddbc51f62b9531348743b0471468c48d9ede701c1bc
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000004.yaml: 4d9ebdaa91542ac72f28f0c340559da218a2aff373387b0b1dccd7afcba14108
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000004.yaml.sha256: f59ee110cbb63049c897fc7db1ad8f6cbc6dcd982ee05e1f6b4eb001adc73262
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000005.yaml: 437fbf900607b105fd53916f534061e04fec46263f56cebd714417d27289cacc
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000005.yaml.sha256: ed450539d2b405cc0c88c8202945952c476d3139c03cf79f837d170a6f8c5e58
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000006.yaml: 335a70410c5f4e04c7b8116db0d792dcd871dc9737604ac7becf5bc348a4c228
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000006.yaml.sha256: 05c611c9162f25aa3d217b884eeeba1a57b18d8ad43c574f58cc0ee410e5e05f
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000007.yaml: cb3f45a5823177f238e8a93f1292f5920cd8a01b018bc3da3f2fba26f7bee0f5
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000007.yaml.sha256: c564533cd36d0d760bf05c83ea502be01cb458918e5ab541297f69cf1e4c6a04
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000008.yaml: 66e684256fea2831bfa3a87284ab198e063347fdd779c01b3add91073e3fbbaa
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000008.yaml.sha256: 7215a82cadb1b0c9a9f16dee41d0bceee982a5626a19bc9ffc263224675e69b8
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000009.yaml: ddd24075474aa4d37087fa39796531f425b0da4bf359448a05c325b531a943fa
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000009.yaml.sha256: 426469547b792cc7ed5f13f9e2028462e6a4dc37c5d679c0eccca9ff25a2a1a8
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000010.yaml: 995de6ed3fbae57db9cb52f5bcf7b31c5a254c7cdd823350294514c24d20f1a3
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000010.yaml.sha256: c2d793b5a084d35abed46830af259b701e4708728c75699b57bcc8099f1ed450
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000011.yaml: 1ef87d0a82c19be67b9885294994168a5498f225ee3cf650055f360bb7fa4460
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000011.yaml.sha256: 77e2e6b0ba221bc1207f089636a77075e53368849543ddbdcb969d6dde89ffff
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000012.yaml: 61966023e68fabb4bfb54386a463068285aaaf77318c98913fc71157b94edba3
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000012.yaml.sha256: e1f01662b71e6e5c8472a8134865234f39f23988727f5189d0f4af6ae6d0b1b2
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000013.yaml: 9ac8bbb8effd5a5044b892ea5d0c24cb76049e4432890d0234eb1a6241cf2d64
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000013.yaml.sha256: 416d394e7bba12fe741d63106419d30180ae7820249197c5cb52f05c1b8b0f94
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000014.yaml: 0a7dcb60857ee10db72e7ea92086f43862778085e1c40cea453d106edf1658c1
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000014.yaml.sha256: 37418c0185fa27f47f10ecdc1db0e03cc6955ef4b46d9cf4452a8a1630548196
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000015.yaml: bb17f407900861443233bf682abc105d6671b15c8e12b0c4547f048844d516fe
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000015.yaml.sha256: 032cd5cff0c14dfcd933e31a9013331646d4279d5116cbba145d613cf8195f91
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000016.yaml: c499d410826b57d789f8f393d1af495b83c6ed41eb07f45a9a0b45b74d59fb6a
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000016.yaml.sha256: ebec46787e042b6eb60b434a6c7d3c4190c1ecd6a11d09adb62208130c996fe4
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000017.yaml: 0f92025fbce14f601f4fe077397d389fbd7f8551a1b68b6fd3070b7941a751ba
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000017.yaml.sha256: 1b5d013d09ca7392b55ee0d8c34443c1a6c3838ca875c8feec1c4d21e361b3c9
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000018.yaml: fe7eca0a220ea04b31438e0374c724808cc85e8f9ef32ee2a7d356f6087a1ce2
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000018.yaml.sha256: a5b9e3368ac4138fb773a2951c1e228c9d3f7f181603de6572547097ea3d3bb1
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000019.yaml: 348da015e809beaf5a11f2ff4f97a4fd44a5321b89ebfbb3fd53e84f40612b82
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000019.yaml.sha256: 1773efd917f144822390e512f0016b6359e167c6f5a1719ab2ba3b0d752b2ccf
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000020.yaml: 005ddf5b0d955252e5f488cf7aceabd5ec67e92ae8e351b514853a2c117f13fa
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000020.yaml.sha256: 7928e043779a2e0188b5158a4110c4db5ae75f358fff81654af0a5d39b9ce2f9
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000021.yaml: 9d8fc96af0d227c28151bfe26c6581a2687cd9cda4f558bd6b761b174a5c9fa2
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000021.yaml.sha256: e5835c495afdbf87aff8ca4e8caa6b72249abf61d9998b496ee3e3b052c2c13e
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000022.yaml: 5e8ea61735fb0bfc547c899d884af9bd896336e2c6ec4e5f4972ee947fe66aae
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000022.yaml.sha256: 50ebb9d818e5dc8b050bf37b51b515189374de6cf7516d66f8e5e1cde73a12b1
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000023.yaml: e2194a98fd14d3c71124c540b4cccabc41767e670d57b94ccbb97171a9497296
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000023.yaml.sha256: 23833dd6911d016b69411f92203e8b0b89f20d1a97e28fa3b809387d8f4f0e4c
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000024.yaml: f759b4466eb3d136cb3f03c1030abec99d0a40a2e7be5dae7d18434d2b7d8940
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000024.yaml.sha256: 6f548cb95e57b72865a554e80a5726a4d7f9a2fd3d455f8bb00f57c061ce444e
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000025.yaml: 2f797249501282b091eaa43231a481ce0e4017d9aee81916ccec721746a821e2
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000025.yaml.sha256: f03b0e5b820f277e72b66c91d7a7b94141f53825a699d9d9ec977aa6ef4d2685
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000026.yaml: 0953393fdbcbbe6050474ce0a97c5cfeabc6b01b4dfc309290164ee84679a385
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000026.yaml.sha256: a8ac6577bb3dcfc313aa48ebffa1030030fc8d27eb13b82958fe5c621e6b922b
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000027.yaml: 0a0b0a16e3bea00808f4db035ee2ebedaae10e98a494a51bb33cc9d0c639d9c7
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000027.yaml.sha256: 605a1506d28ca0b01d72ead3f8bf1f6ca773dba784106f5695b80031b65c3223
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000028.yaml: f94eef29e5fc091418093d09987dc556b51910a692abb7f78de7f679b6d06e45
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000028.yaml.sha256: 638be40ceee701b346f66fc9c49030f0eaa97e8cc78fd39c2059d4c60dba8eda
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000029.yaml: 25827257017449ac650206437e4192d7842d1cc50c2679264e8de054ec7256e6
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/events/000029.yaml.sha256: b4c4fa8d911955666bc9ea31d91e938ab2d860f7bf6116c593b06b30761aaf59
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/candidate.yaml
+  : 298b78942f5fa807a59dbda1d58e4bd2c83b1d1af502b07dfabe30d0c6be2557
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/candidate.yaml.sha256
+  : da6e202d29c6b1758b156d218fb9fed0b44e5428f56fba4dc19e6652357b0b27
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/checkpoints/research-0.yaml
+  : ae75640132f024b8f0fca66fcc17890baf9c86a861f14f2b386cf5965a3afd33
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/checkpoints/research-0.yaml.sha256
+  : 139abb3ab46c703a8081cb15f377449e0f857fc9c8b8d67beae1e7b9b49ccaf8
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/checkpoints/review-0.yaml
+  : 61e79337138eb3141bac142e992a329cd22808b5513dc86ea60fb5a2c60bc9ce
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/checkpoints/review-0.yaml.sha256
+  : 055ffa3cf2bd5bec4d606aa278a331322ff0f723712cd764af8ee626de501112
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/report.md: 826705c0cabe2fdf2383f1210f4c2658b08c9fb43d5c09b4386adf1c36668a06
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/result.yaml
+  : 0c517dbf97a7d77940ecc52f5c7f8fc42106099c68b01c3262060285e9719e0b
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/result.yaml.sha256
+  : a5ea408bd30897b7a9064866d6cef5bb8281cafe39fc857888c11aa4d27a064a
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/summary.yaml
+  : e0d95847bc1aeb099ba0d389bbb9b8c16f9493ab1abc666e38f7bb88c0e5d2a6
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/summary.yaml.sha256
+  : d60c2d11b1c83d2b471ee2b9184da0a0903d49f0e7299a571bc49d4d18bc7953
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/candidate.yaml
+  : 3956576dd65244c5ddaf4060893007df9b1967c47abf1722eab129c17441a993
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/candidate.yaml.sha256
+  : dd0080ffbfea382dd03a7bad98d9e23ed96a807f80632986409a86118db3d953
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/checkpoints/research-0.yaml
+  : 07b00f5a553d3e558b3cec304c2af32987067232084b93e3d4026f1d606bf52a
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/checkpoints/research-0.yaml.sha256
+  : ed01e66a0d073bdeeb030c7c916ef0ef35c6a9b4110ef1dd389ca56071288ad6
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/checkpoints/review-0.yaml
+  : 6df01ff88c6138e8bc8e2ceb2272eed9a8cf0602116000fed2f98dc4f90e5f7f
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/checkpoints/review-0.yaml.sha256
+  : 72ccc6285c6c34aa17f8d8e45fdec90e9e77b020b557cd159338def2edbd93b5
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/report.md: 27c20bb96b4bb788af9ef22710c27753a2a9e80bdaf73143a6c4ef43b733fec0
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/result.yaml
+  : 2cd69db7ad2ef0cbdb8cd7b4557f6079d28a2e120ebd500c4b754612a3fd093b
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/result.yaml.sha256
+  : ffc505a3922d48d5e7ae1d672e8e5937f690be8953daf2f1cea768c6b15336b5
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/summary.yaml
+  : ab8f4d13d822bfa497cc37a6f49ec0a4e4296625138baf9072d25dda3bef3d31
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/summary.yaml.sha256
+  : 334350d4d0944a1648b730218c7b47fa7af33f5b2686c5d466244278ac484583
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/candidate.yaml
+  : b3722026c1b662e12880b7252979f871b7e190c538ce52b56aca9965c84c6298
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/candidate.yaml.sha256
+  : 3dbce3e9acdb14f2d1c8c3e7b774fda930372bc9e6c5ffcfdc5152eac63f0560
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/checkpoints/research-0.yaml
+  : 899b01797ce208cfdc852838ca28f754deafb0ba577d6203931a6f0e947f923c
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/checkpoints/research-0.yaml.sha256
+  : e65f01a9873d5f42e36ca761c1981749f2c721f4902e431d8425ce0219e83362
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/checkpoints/review-0.yaml
+  : 81541684d9052cbd10d94e8397f49fd43371fab56f2c897d66fd6d4f69478712
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/checkpoints/review-0.yaml.sha256
+  : 86c212486be265c323e77e6fa7e699c70528ab4bbccbc5397bd714032210a514
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/report.md: 1ac0a759dc02c25ba48fb62dff77ced5933eba725da130d2876acbc44c42b769
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/result.yaml
+  : c7a65cd14f0bec8b63f48801a00e4215a436ad5e8bfca7a981272248d8297809
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/result.yaml.sha256
+  : 4707dfa903eba2e7c363b4e84aea1196300221f74ac73e1b9d2dcb3f5ab40f30
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/summary.yaml
+  : 3da62a5c52dcfe5b7f21e911e3081f758c3e0ca87c48d92f51b8fb7b84700565
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/summary.yaml.sha256
+  : 74e6409d84b7059bc241dd032a8eabbff245d2b4aeba972438277e9069261081
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/candidate.yaml
+  : 8f34079c8e8c3ae5c8822a4ceacbc5661afeb85c8cac629b9769ef542d6e996a
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/candidate.yaml.sha256
+  : c49433516c746e1964f05634b5869c2ea736b93b91ffc46684e5e5fa9d9bfcb4
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/checkpoints/research-0.yaml
+  : 41c98734baf1c7076cf10ae1b255302402dc8e47c27c0b54656896119b70a2d9
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/checkpoints/research-0.yaml.sha256
+  : 335327628717e45224cc68a97c22ea202b00fee5ca1d174da5a169aaa7df378f
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/checkpoints/research-1.yaml
+  : 3ce980088fd80742ea34b23b6137779e20682aaed4de08a5aa330f9e49f2c792
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/checkpoints/research-1.yaml.sha256
+  : b45617112afa8a2268c4b3d7d19a283f7d510dfcd030cd826bdb382f34cb7a7e
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/checkpoints/review-0.yaml
+  : 796eaadd46ae863ab7d9bf3998f40ed3ac0839951aab1515649046d8797c0539
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/checkpoints/review-0.yaml.sha256
+  : e540c185add49141fc7ddb008e205e86c9c61e229cfed04f7806b28d0f083566
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/checkpoints/review-1.yaml
+  : 64a3b655053482d2e22e854d172be52d855512f32596853b6868a90cf03e002e
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/checkpoints/review-1.yaml.sha256
+  : 94c33cd148c268715fe016714bf60977f38d8b976b98350ea5a227dd85a03286
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/report.md: 0d7cb5034d61d2e39f494a06c2bbc5381c9f98c16e6f66ec828538e6716c5844
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/result.yaml
+  : a3c1d0a8f4637e213a20649eedb0dbb2ce26b27c99ab6ea69ff6f22355c3dc58
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/result.yaml.sha256
+  : e996b06fc31852f88352fc8477a7ecc0a3db673d137f48b74a73e303bf930dc7
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/summary.yaml
+  : 3f454dc295fad703b952e433e7da1b11a4efc5a82f64cf35e0c5c716d0183d4f
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/summary.yaml.sha256
+  : e0e9c7cf9a829dd369f1a9de5098d9be4657bfb69d9de3c3f10d11dc6fa43c60
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/candidate.yaml
+  : 26979fb6eb12d5c270644435ca8cb4b2b2b5348e7db135a1b2102f0513a30776
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/candidate.yaml.sha256
+  : 1796ca30fd68a9938012c55389cde8cd91fd2dc89c6a46117027a0eb2cbb6751
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/checkpoints/research-0.yaml
+  : 7396e6c35c104bfc12e5c15d1e56f145e971e696809e141d85255b7e8d12ba17
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/checkpoints/research-0.yaml.sha256
+  : 8034e09148c8ea13551d21a1fb870b9af9094469192e1f82ea7e3d2d4ab17905
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/checkpoints/review-0.yaml
+  : b5cd3e8d3eb90f1e82a458e450c5895e875ba13d2570a5a239a56a7494a99cba
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/checkpoints/review-0.yaml.sha256
+  : 32a60e81898002ba817f546a5bab7d32e65f49f9b1c5fa750b08870ab5eea65f
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/report.md: 4819856b4e80c6a8459820b706db94223d4fac254251b109f9fd2b2d04bd1229
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/result.yaml
+  : 97afa7d19aa1e1c99af560b95a5b4c3b3dbe8006693bac9574fd9a288243cca8
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/result.yaml.sha256
+  : 267dafceae3c28c6f27120826a79364dce9aa1bae42a6ddde5b20b2863f526a6
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/summary.yaml
+  : 10a57f16b26ce66cc866db5633f5bda400d47b00b22528c609b1cd636d5304b5
+  ? reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/summary.yaml.sha256
+  : df6f3d9436f9ef1783d65dbd16d9681cfef3f606c03720996d32152dbdd77c80
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/manifest.yaml: 9f868173ce1bac4571c3e7313df2337c006d277951ec067cd24e36dc9738b334
+  reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/manifest.yaml.sha256: 37b475f6622cac059386f8299387d5fea124cdaaba7fa4ee9901e3b77024e0dc
+  summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者提出-Atlas~arxiv-354d56bd9bc2.md: 74af73c21b2033481da44d759ad0861aac601380326eba892a15b1a6cbade9a7
+  ? summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者提出-WorldRUA~arxiv-7df509c8004c.md
+  : 27867cdb15756e00f3372f4754422c638e98e97e879c1ac1381423dbb8aadc39
+  ? summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者研究的不是如何让世界模型生成更逼真的画面~arxiv-92862c9a1a0d.md
+  : f66462d4989a55f5875504387fb3384b7a7069dd2c743a60ea924d2fcaee9d39
+  ? summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者研究的是两次监测之间地下二氧化碳储层如何~arxiv-3f52c9534d7a.md
+  : 0ae20f6850ac21055df35f9f8bdc692d0ccb166bd3e65f8c1ec9c669d1b3ac52
+  ? summary/world-model/2026-12-24_作者提出-WorldRUA~world-model-replay-20261224-2231-51605248584/作者研究视觉世界模型能否保留丰富的环境状态~arxiv-7e0e57577d75.md
+  : b35d0c575f7da8b42e067f6a83c18aa0dcfdbe2012dbf0f9d551a7a048f6e7bd
+sdk_output_hashes:
+  articles/test/world-model/world-model-replay-20261224-2231-51605248584/topic-1.md: 2a691692c7e915359cec91ebf5b41089e93e61d524acec2e98ae3e3afc16e87e
+  articles/test/world-model/world-model-replay-20261224-2231-51605248584/topic-2.md: 0dd7767fc81aeaca0aed08a30d44e1bc6e9b1420620c6f17b212e43cb6fd1d19
+  insights/test/world-model/world-model-replay-20261224-2231-51605248584/report.md: 9680bfb2a3d16355924045c7b92e50eb8b0c4d6340cbb8d9f106a1e20736cd5a
+  reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/candidate.yaml: 1c173ce418bc1cad1bb179826faa26f17cddf93f0c2a510f3f7dff1a055c1919
+  reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/review.yaml: 13321363cb32c0efad90dbd5edb7da708cc1ab6bc2563dc029632d2dcb4dad64
+configuration_snapshots:
+  config/local/automation/world-model-replay-20261224-2231-51605248584/topics.yaml: "schema_version:\
+    \ 1\ntopics:\n  world-model:\n    name: world model\n    enabled: true\n    description:\
+    \ 研究与world model直接相关的公开论文和技术文章。\n    scope:\n    - 梳理world model相关的方法、证据、实现与适用边界。\n\
+    \    keywords:\n    - world model\n"
+sdk_accepted_path: reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/accepted.yaml
+sdk_proof_paths:
+- reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/accepted.yaml
+- reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/accepted.yaml.sha256
+- reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/candidate.yaml
+- reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/review.yaml
+path_scheme: dated-descriptive-v2
+saved_on: '2026-12-24'
+files:
+  insights/world-model/2026-12-24_记忆更新可能应由决策风险决定~world-model-replay-20261224-2231-51605248584/世界模型的关键分歧.md: '---
+
+    schema_version: 2
+
+    topic: world-model
+
+    topics:
+
+    - world-model
+
+    cycle_id: world-model-replay-20261224-2231-51605248584
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-12-24''
+
+    kind: insight_report
+
+    title: 世界模型的关键分歧：该保存什么，又该把计算花在哪里
+
+    outcome: ready
+
+    ---
+
+
+    # 世界模型的关键分歧：该保存什么，又该把计算花在哪里
+
+
+    ## 先看主要结论
+
+
+    本批五篇论文共同研究如何利用内部状态预测或约束未来，但回答不同：Atlas把外观记忆绑定到地图位置，WorldRUA按下一次接触的需要建立机器人场景模型，状态机复用中间计算结果，L2WM保留丰富状态而降低更新成本，储层模型则从监测起点推进地下二氧化碳状态。共同发现是，保存状态与计算变化可以分开设计；但重访一致、动作安全、规划成功和物理预测各有实验条件，不能互相替代证明。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    > 证据提示：第1条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    > 证据提示：第4条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    ## 这些研究要解决什么问题
+
+
+    首先要区分记住世界与预测变化。Atlas针对返回旧地点后实体身份改变的问题；历史材料StateFlow则提醒，返回时背景应一致，动态状态却应继续发展。因此，恢复旧画面有时正确，有时恰好是失败。视觉规划还有另一层要求：模型必须区分候选动作的后果，画面逼真本身不足以支持决策；历史AFFECT研究也明确指出，微小动作变化可能对应完全不同的结果。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    > 证据提示：第3条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    ## 方法怎样运作
+
+
+    Atlas用空间地址解决外观记忆的重复和过期问题。它根据近期视图、地图和动作，同时生成下一张第一人称图像与俯视地图；地图保存布局，另一个按世界网格索引的记忆保存颜色等外观。生成后，模型再读取干净的图像与地图，用写入门选择更新哪些位置，避免覆盖看不见的内容；生成地图中的角色标记决定下一步读取窗口。推理无需真实位姿，但训练仍依赖引擎地图和可见性监督。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    WorldRUA把模型用于执行前检查，而非生成未来视频。语言智能体编写程序，模型预演机器人运动，检查非预期接触对象的间隙是否超过不确定性要求的余量。程序只执行到首个不能通过检查的步骤；若几何精度不足，系统指出需要看清的对象，智能体移动相机补充观察。接触会扩大对象位置的不确定性，再观察则重新配准并缩小它，形成预演、执行、更新、复查的闭环。模型属于场景，可供后续任务复用。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    状态机与L2WM都在潜在空间中预测，即把图像转成供网络计算的特征，但计算安排不同。状态机针对同一个未来反复生成中间表示和候选变化，将上一轮结果反馈给下一轮，最后才推进一次世界状态；跨步记忆另由保留、压缩和写入门更新。训练通过比较写入与不写入后的未来误差学习取舍，这些表示不等于人类可读的逻辑命题。L2WM则从近期历史生成低维读写方向，让动作只负责混合坐标，再把增量加回完整状态；动作部分可预先并行计算，方向随预测历史逐步调整。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    储层模型处理的是给定地下状态之后的演化，不负责从地震资料反演状态。输入包括起点饱和度、压力、气体密度、静态地质和注入控制。编码器只横向压缩，保留全部263层；转移网络递推潜在状态，再解码到约199万个网格。细化模块把起点压缩时丢失的细节按门控补回，帮助保留薄层羽流。起点之后不再输入模拟器真值，训练也使用自身递推，因此实验检验的是传播能力。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 结果说明了什么
+
+
+    Atlas的证据主要来自留出Minecraft村庄的脚本化返回测试，地图窗口覆盖32×32方块。Kept指标检查返回时是否恢复起始实体种类，并非整个世界状态完全正确。作者报告，短、长转身测试均为100%；窗口内走远再返回为77%，最强基线为21%；离开地图窗口后再返回降至42%，基线最高5%。这说明空间记忆改善了所测重访，但窗口外仍明显退化。移动羊实验增加了记忆运输步骤，颜色保留率为91%，关闭记忆为31%，不能据此认定任意屏外动态都已解决。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    > 证据提示：第2条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    > 证据提示：第3条引文被独立审阅判为未支持本段，请核对原文。
+
+
+    WorldRUA的优势需要按仿真和实体分别看。RoboTwin 2.0包含50项双臂任务，每项用五个固定种子，在干净与随机场景各运行250回合，单回合限时30分钟。相同Opus
+    5.5下，作者报告平均成功率90.6%，ORA为85.0%；平均耗时8.0分钟，对照12.7分钟。实体机器人三类多阶段任务各四次，完整无人工干预完成8次，对照最佳5次，但实体基线使用各自官方模型，不能完全隔离系统贡献。同一工作区连续20项任务中，第11项起完整记忆使平均时间从8.3分钟降到4.8分钟，支持熟悉场景中的成本摊薄。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    状态机在推物、双房间导航、机械臂到达和方块操作四项视觉控制中，每项另生成100个新任务。作者报告，约180万参数训练一轮后平均成功率82.00%，LeWM为65.75%，但收益集中于导航和方块操作，并非逐项领先。冻结并共享LeWM表征、匹配预测器参数的Push-T实验中，第三轮微调达到88%，对照76%；这是检查点峰值。固定权重与轮数后，强制各轮沿用首轮命题使成功率从69%降至40%，打乱内容降至9%，支持模型确实使用中间结果；但更换GPU后Push-T排序反转，结果仍受搜索实现影响。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    L2WM在同名四任务上采用另一套协议，不能与状态机直接排名。主实验每任务200个配对回合、三个训练种子，采用192维状态、32维更新和五步训练跨度；搜索后执行一段动作，再重规划一次。作者报告平均成功率93.3%、每次求解59.3毫秒，比LeWM快9.66倍，但计时从缓存特征开始，不含图像编码或模拟器推进。Cube上L2WM为84.3%，低于SALT的89.8%。固定权重并保持更新长度后，允许方向自适应带来平均5.9个百分点收益，支持方向调整有用，而非仅靠增加状态容量。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    储层实验用35组模拟训练、六组开发和六组测试，覆盖两个成熟羽流区间，各递推四步、最长约四年。空间质量误差将各网格质量差取绝对值后求和，再除以真实总质量，能惩罚位置错放。作者报告测试误差1.90%，保持起点并叠加训练平均趋势为12.04%，总量误差则只有0.38%；总量较准不能代替空间较准。压力和密度反而是平均趋势对照更好，因为开放边界与相同注入率使其变化高度相似。完整区间预测耗时0.7秒、显存1.3
+    GB，但与数小时全程模拟的覆盖时段不同，不能换算成同任务加速倍数。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 放在一起如何理解
+
+
+    这些结果支持按决策用途评价模型，而不能只看平均预测误差。Atlas的消融显示，不设写入门会覆盖不可见位置并丢失实体身份；L2WM则发现，保留响应方差并不保证动作排序正确，改进单步拟合也未必改善多步规划。状态机的内容干预提供了中间结果有用的证据，但参数更少不等于重复计算成本更低。因此，空间记忆、递归计算和低秩更新分别解决不同瓶颈，目前尚无统一实验说明哪种组合最优。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 哪些边界不能忽略
+
+
+    主要未决问题是训练条件变化后，这些结构还能否可靠工作。Atlas仍需验证从重建地图学习；WorldRUA对隐藏几何会使用猜测并以遇阻停止的运动试探，预演通过不构成现实零碰撞保证。状态机内部深度固定，最小有效规模未知；L2WM只覆盖四个模拟任务，复杂环境所需更新维数未知。储层结果仅来自单一结构、恒定注入和精确起点，没有强制质量守恒，也没有分离各模块贡献的消融；真实监测起点噪声可能被细化模块继续传递。以上均为原文阅读所得的作者报告，未独立复现实验。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 研究洞察：记忆更新可能应由决策风险决定，而不只由位置或时间决定
+
+
+    Atlas需要阻止不可见内容被误写，WorldRUA则只有在不确定性影响下一步判断时才补充观察。两者提示，保存更多信息与获取更多观察并不自动有利，关键是它们能否改变当前决策。
+
+
+    据此推测，可以把记忆可信度、观测成本与候选动作的敏感性联动：只精化会改变动作选择的状态。这可能减少无效读取和错误覆盖，但空间生成与机器人几何的不确定性形式不同，尚不能直接迁移。需要在相同计算预算下比较固定更新、可见性更新与风险驱动更新，并观察漏检和过度保守是否增加。
+
+
+    ## 研究洞察：递归推理与低秩更新可能互补，但应按动作排序收益分配计算
+
+
+    状态机通过多轮反馈改善预测，L2WM通过并行动作处理降低递推成本；不过L2WM剩余误差主要位于已经选中的子空间内部。这意味着进一步增加方向数量，未必比改善坐标预测更有效。
+
+
+    据此推测，可只对接近最优、排序不稳定的候选追加递归修正，尝试结合两种设计。意义是把计算集中到可能改变决策的分歧上，而非统一增加深度。但已有联合预测器改善单步误差却没有可靠规划收益，构成替代解释：瓶颈可能在误差累积或目标距离。验证应同时报告候选排序、闭环成功率和完整延迟。
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 原文依据
+
+
+    <details>
+
+    <summary>展开查看引文及核验状态</summary>
+
+
+    - **导读第1段第1条（待核实）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Atlas
+    jointly generates the first-person view and an abstract top-down map of the world,
+    conditioned on an expandable memory that spans the explored world.
+
+    - **导读第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：How
+    much to model: only enough to decide the next step, a criterion we call plan sufficiency,
+    which yields a foveated model, coarse everywhere and precise where the next contact
+    depends on it.
+
+    - **导读第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：The
+    machine generates, evaluates, compresses, and reuses intermediate propositions.
+
+    - **导读第1段第4条（待核实）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：We
+    show that these two requirements need not share the same dimensionality.
+
+    - **导读第1段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：A
+    time-conditioned latent transition advances the latent field under the prescribed
+    controls.
+
+    - **问题与背景第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：when
+    returning to a previously explored area, they generate a different world from
+    the one observed before.
+
+    - **问题与背景第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-edc9c2302646/original.md)：We
+    study Out-of-Sight State Evolution, predicting how previously observed states
+    have progressed when they return to view, requiring plausible state evolution
+    and consistent static attributes.
+
+    - **问题与背景第1段第3条（待核实）** · [已采集原文](../../../collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.md)：Yet
+    despite producing increasingly realistic videos, current world models often fail
+    to capture how small action changes affect future observations.
+
+    - **方法与机制第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Both
+    the generated map and the memory are kept in caches indexed by world coordinates.
+
+    - **方法与机制第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：The
+    generated pair supplies the clean writer with appearance information to update
+    memory, while the map updates cached layout. Reads and writes use the same crop
+    centered at r\_\{t\} \(blue boxes\), and the generated character marker determines
+    r\_\{t+1\} , which centers the next step’s crop.
+
+    - **方法与机制第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Dataset
+    visibility annotations provide binary labels y\_\{t+1\}\(p^\{l\}\) , with 1 indicating
+    a cell to write and 0 a cell to preserve.
+
+    - **方法与机制第2段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：During
+    rehearsal, \\mathcal\{W\} moves the robot along each step and measures the clearance
+    h\_\{j\} between the moving body and every entity j the step does not intend to
+    touch;
+
+    - **方法与机制第2段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：Only
+    the steps up to the first one that is not feasible run on the robot.
+
+    - **方法与机制第2段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：When
+    a gripper closes or opens on an object, \\mathcal\{W\} applies the expected outcome
+    and widens that object’s uncertainty by a bound on what such a contact can do
+    to its pose. When a camera sees the object again, \\mathcal\{W\} re-registers
+    it and narrows the uncertainty to the registration residual.
+
+    - **方法与机制第3段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：It
+    can thus revise its prediction of the same future state several times before advancing
+    the world once.
+
+    - **方法与机制第3段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：We
+    prescribe no semantics or physical interpretation for F\_\{t\} .
+
+    - **方法与机制第3段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：Both
+    branches start from the same predicted world and receive the same subsequent actions.
+    We measure L\_\{\\mathrm\{hold\}\} and L\_\{\\mathrm\{write\}\} against the same
+    observed future.
+
+    - **方法与机制第3段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：The
+    predicted state enters the next history, so the update subspace evolves over time.
+
+    - **方法与机制第3段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：MuLO
+    precomputes all candidate mixing matrices in one batched pass per CEM iteration
+    and reserves sequential rollouts for the history-conditioned factors
+
+    - **方法与机制第4段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：A
+    geology-conditioned state codec compresses the state laterally but keeps all 263
+    layers, because the plume is stored in thin layers.
+
+    - **方法与机制第4段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：The
+    anchor is encoded once, each latent step is decoded to the native grid and refined,
+    and no simulator state enters after the anchor.
+
+    - **方法与机制第4段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：a
+    lightweight native-resolution refinement head R\_\{\\phi\} \( \\approx 0.1 M parameters\)
+    re-injects the uncompressed anchor detail.
+
+    - **方法与机制第4段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：the
+    model advances a given reservoir state to the next survey, whereas inferring that
+    state from seismic and well data is a separate inverse problem.
+
+    - **结果与比较第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Kept
+    checks whether the mob in the start view reappears with the same kind on return
+
+    - **结果与比较第1段第2条（待核实）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Atlas
+    keeps the mob on every turn \(Kept 1.00\), at both short and long gaps, and on
+    in-map walks reaches Kept .77, where the strongest baseline reaches .21
+
+    - **结果与比较第1段第3条（待核实）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Atlas
+    reaches Kept .42, while the baselines reach at most .05.
+
+    - **结果与比较第1段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：On
+    held-out clips, a sheep that leaves the view and returns keeps its generated color
+    in 91% of returns, against 31% with memory withheld.
+
+    - **结果与比较第2段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：On
+    RoboTwin 2.0, every task runs with 5 fixed seeds in clean and in randomized scenes,
+    250 episodes each, with 30 minutes per episode.
+
+    - **结果与比较第2段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：On
+    RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, against 85.0% for the strongest
+    robot-use agent with the same agent model
+
+    - **结果与比较第2段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：episodes
+    of WorldRUA average 8.0 minutes with Opus 5.5 and 9.5 with DeepSeek, against 12.7
+    and 16.7 for ORA
+
+    - **结果与比较第2段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：the
+    same system completes 8 of 12 trials across three multi-stage tasks without human
+    intervention, against 5 for the best prior robot-use agent
+
+    - **结果与比较第2段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：Without
+    memory, per-episode time stays flat, averaging 8.3 minutes from the eleventh task
+    onward. Retaining the measured joint limits reduces this to 6.5 minutes
+
+    - **结果与比较第2段第6条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：Additionally
+    retaining the workspace and object geometries reduces it to 4.8 minutes
+
+    - **结果与比较第3段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：To
+    evaluate generalization we independently generate 100 new tasks per environment
+    and pair models by task.
+
+    - **结果与比较第3段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：After
+    one epoch, the state machine achieves 82.00% mean success on the four generalization
+    sets, exceeding LeWM by 16.25 percentage points
+
+    - **结果与比较第3段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：the
+    state machine reaches 88% generalization success at the third fine-tuning epoch,
+    12 percentage points above LeWM.
+
+    - **结果与比较第3段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：When
+    all rounds use the first round’s proposition content, success falls from 69% to
+    40%. Exchanging content between samples reduces success to 9%.
+
+    - **结果与比较第3段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：On
+    the same new tasks, E1 and LeWM achieve 69% and 77% on an RTX 4090 D. On an RTX
+    5060 Laptop GPU, the ordering reverses to 76% and 71%.
+
+    - **结果与比较第4段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：averaging
+    across three training seeds over 200 paired episodes per task
+
+    - **结果与比较第4段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：d=192
+    , r=32 , H=4 heads, history length L=3 , training horizon K=5 steps
+
+    - **结果与比较第4段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：Solve
+    latency times the search from cached embeddings, excluding image encoding and
+    simulator stepping
+
+    - **结果与比较第4段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：L2WM
+    reaches 93.3% mean success at 59.3 ms per solve
+
+    - **结果与比较第4段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：running
+    9.66\\times faster than LeWM
+
+    - **结果与比较第4段第6条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：\\mathbf\{89.8\\pm
+    0.8\} / 66.6
+
+    - **结果与比较第4段第7条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：84.3\\pm
+    1.0 / 60.3
+
+    - **结果与比较第4段第8条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：Adapting
+    the update directions raises mean planning success in Table 4 by 5.9 pp over the
+    length-matched start-fixed control
+
+    - **结果与比较第5段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：the
+    remaining 47 were split into 35 training, six development and six held-out test
+    realizations
+
+    - **结果与比较第5段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：On
+    six held-out realizations, the mean absolute total CO2 inventory error is 0.38%,
+    and the mean cell-wise inventory error is 1.90%, compared with 12.04% for persistence
+    plus the training-ensemble tendency.
+
+    - **结果与比较第5段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：For
+    pressure and density, it is more accurate than persistence and the compact latent
+    model but not than persistence plus tendency
+
+    - **结果与比较第5段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：a
+    complete interval forecast takes 0.7 s and 1.3 GB of memory
+
+    - **结果与比较第5段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：The
+    timings are not a like-for-like speed-up, because a simulation restarted at the
+    survey would cover only part of that period
+
+    - **综合判断第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Without
+    the write gate, every cell in the window is overwritten at every frame, including
+    cells the character cannot see.
+
+    - **综合判断第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：although
+    retaining variance alone does not guarantee accurate action ranking.
+
+    - **综合判断第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：the
+    joint MLP cuts one-step centered error substantially on both TwoRoom and PushT,
+    yet fails to improve five-step PushT error and yields negligible planning changes
+
+    - **综合判断第1段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：When
+    all rounds use the first round’s proposition content, success falls from 69% to
+    40%.
+
+    - **适用边界第1段第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Learning
+    from reconstructed rather than engine-rendered maps is a natural next step
+
+    - **适用边界第1段第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：the
+    agent guesses from common sense \[51\] and moves into the guessed space with a
+    guarded motion that stops at the first resistance.
+
+    - **适用边界第1段第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：Third,
+    the model uses a fixed internal depth.
+
+    - **适用边界第1段第4条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：a
+    fixed rank budget may limit capacity in environments with more complex local dynamics
+
+    - **适用边界第1段第5条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：All
+    quantitative findings refer to a synthetic ensemble with one structural model,
+    constant injection and exact initial states.
+
+    - **适用边界第1段第6条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：mass
+    conservation and the flow equations are not enforced.
+
+    - **适用边界第1段第7条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：The
+    refinement head passes the anchor residual into the forecast \(Eq. \(5\)\) and
+    may transmit anchor errors more directly than the latent transition.
+
+    - **洞察：记忆更新可能应由决策风险决定，而不只由位置或时间决定第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Without
+    the hard write cutoff, soft gates leak small writes into unseen cells, which slowly
+    erode stored content.
+
+    - **洞察：记忆更新可能应由决策风险决定，而不只由位置或时间决定第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)：a
+    model suffices for a step when its remaining uncertainty cannot change whether
+    the step is safe
+
+    - **洞察：递归推理与低秩更新可能互补，但应按动作排序收益分配计算第1条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)：Keeping
+    all rounds but withholding the candidate prediction from the next round still
+    costs 13 points overall.
+
+    - **洞察：递归推理与低秩更新可能互补，但应按动作排序收益分配计算第2条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：Under
+    true history, 71.0% to 92.2% of centered error lies inside the learned subspace,
+    making coordinate error dominant
+
+    - **洞察：递归推理与低秩更新可能互补，但应按动作排序收益分配计算第3条（逐字匹配且审阅支持）** · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)：the
+    joint MLP cuts one-step centered error substantially on both TwoRoom and PushT,
+    yet fails to improve five-step PushT error and yields negligible planning changes
+
+
+    </details>
+
+
+    ## 参考资料
+
+
+    - [Atlas: Persistent Spatial Memory for Map-Grounded World Generation](https://arxiv.org/abs/2612.35528v1)
+    · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)
+
+    - [WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model](https://arxiv.org/abs/2612.38306v1)
+    · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/original.md)
+
+    - [Rethinking World Models: Turning Intermediate Results into Premises](https://arxiv.org/abs/2612.35533v1)
+    · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/original.md)
+
+    - [An autoregressive latent world model for forecasting three-dimensional CO2
+    storage states between monitoring surveys](https://arxiv.org/abs/2612.33459v1)
+    · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)
+
+    - [The Geometry of Action-Induced Change in World Models](https://arxiv.org/abs/2612.39633v1)
+    · [已采集原文](../../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/original.md)
+
+    - [StateFlow: Modeling Out-of-Sight State Evolution of Video World Model](https://arxiv.org/abs/2612.31529v1)
+    · [已采集原文](../../../collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-edc9c2302646/original.md)
+
+    - [Learning What Actions Change: Action Effect Matching for Dynamics-Faithful
+    World Models](https://arxiv.org/abs/2611.25980v1) · [已采集原文](../../../collection/world-model/world-model-20261123-0900/items/arxiv-6c1cde3e03e1/original.md)
+
+
+    ## 内容完整性提示
+
+
+    - 状态机与L2WM的方法介绍没有交代如何从预测得到动作选择，读者难以理解预测误差与规划成功率的关系。R3第4.4节与R5第4节说明：搜索候选动作序列，以预测终点和目标图像表征的平方距离评分，执行动作后重新观察、重新规划。
+
+    - L2WM部分遗漏支撑核心设计的几何实验及重要对照。R5第2.1—2.3节、表1通过恢复相同模拟器状态并测试不同动作，发现局部响应所需维数明显低于整体状态，且方向随状态变化；第4.1节、表2还以相同WEMReg正则化的LeWM作对照，其平均成功率85.8%，L2WM为93.3%。这些内容关系到低秩设计的依据，以及收益能否归于动力学结构。
+
+    - WorldRUA只报告RoboTwin平均结果，遗漏另一主要任务设置中的较小收益，影响对优势适用范围的理解。R2第4.1—4.2节、表1在LIBERO-PRO的LIBERO-10位置扰动任务上，相同Opus
+    5.5下成功率为82.0%对80.6%；同节还分别报告RoboTwin干净场景96.4%对88.8%、随机场景84.8%对81.2%，说明收益随设置变化。
+
+    - 储层部分未说明质量指标只计算学习窗口内的游离相CO2，不包含溶解CO2，容易将“总量误差”理解为全部封存碳的误差；依据为R4第2.2节。此外，第2.5节和表2说明平均趋势及紧凑潜在模型使用20组训练实现，而完整模型转移使用35组；报告遗漏紧凑学习基线的测试空间误差9.61%及训练数据差异，使关键比较条件不完整。
+
+    '
+  articles/world-model/world-model-replay-20261224-2231-51605248584-topic-1.md: '---
+
+    schema_version: 2
+
+    topic: world-model
+
+    topics:
+
+    - world-model
+
+    cycle_id: world-model-replay-20261224-2231-51605248584
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-12-24''
+
+    kind: topic_proposal
+
+    id: formal-topic-world-model-world-model-replay-20261224-2231-51605248584-1
+
+    title: 待确认选题 1
+
+    status: proposed
+
+    evidence_ids:
+
+    - R1
+
+    - H1
+
+    approval_required: true
+
+    writing_started: false
+
+    publish_authorized: false
+
+    ---
+
+
+    # 待确认选题 1
+
+
+    待确认：保持实体身份与推进屏外变化应如何共同评测，才能区分真正的持续世界与反复恢复旧画面？
+
+
+    目标读者：读者待确认
+
+
+    ## 原文依据
+
+
+    - **选题第1条（逐字匹配且审阅支持）** · [已采集原文](../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)：Kept
+    checks whether the mob in the start view reappears with the same kind on return
+
+    - **选题第2条（逐字匹配且审阅支持）** · [已采集原文](../../collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-edc9c2302646/original.md)：Dynamic
+    states need plausible state evolution. When the scene comes back into view, the
+    dynamic states should have progressed in line with the observed history and the
+    elapsed time.
+
+
+    ## 参考资料
+
+
+    - [Atlas: Persistent Spatial Memory for Map-Grounded World Generation](https://arxiv.org/abs/2612.35528v1)
+    · [已采集原文](../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/original.md)
+
+    - [StateFlow: Modeling Out-of-Sight State Evolution of Video World Model](https://arxiv.org/abs/2612.31529v1)
+    · [已采集原文](../../collection/world-model/world-model-replay-20261223-0921-51217571558/items/arxiv-edc9c2302646/original.md)
+
+    '
+  articles/world-model/world-model-replay-20261224-2231-51605248584-topic-2.md: '---
+
+    schema_version: 2
+
+    topic: world-model
+
+    topics:
+
+    - world-model
+
+    cycle_id: world-model-replay-20261224-2231-51605248584
+
+    backend: codex
+
+    review_status: advisory
+
+    review_policy: advisory_review
+
+    production_accepted: true
+
+    created_at: ''2026-12-24''
+
+    kind: topic_proposal
+
+    id: formal-topic-world-model-world-model-replay-20261224-2231-51605248584-2
+
+    title: 待确认选题 2
+
+    status: proposed
+
+    evidence_ids:
+
+    - R4
+
+    approval_required: true
+
+    writing_started: false
+
+    publish_authorized: false
+
+    ---
+
+
+    # 待确认选题 2
+
+
+    待确认：储层起点细节既能提高空间预测，也可能传递监测误差，细化门在何种噪声水平下应减少沿用起点？
+
+
+    目标读者：读者待确认
+
+
+    > 证据提示：独立审阅认为整段关键判断缺少足够依据，请对照原文核实。
+
+
+    ## 原文依据
+
+
+    - **选题第1条（逐字匹配且审阅支持）** · [已采集原文](../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)：Forecasts
+    from anchors inverted from synthetic seismic data with realistic noise would show
+    how the forecast error scales with the anchor error, and training on such anchors
+    could teach the gate to discount unreliable detail.
+
+
+    ## 参考资料
+
+
+    - [An autoregressive latent world model for forecasting three-dimensional CO2
+    storage states between monitoring surveys](https://arxiv.org/abs/2612.33459v1)
+    · [已采集原文](../../collection/world-model/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/original.md)
+
+    '
+output_hashes:
+  insights/world-model/2026-12-24_记忆更新可能应由决策风险决定~world-model-replay-20261224-2231-51605248584/世界模型的关键分歧.md: 509ab6b0c9219ea386e320e0d70b88c95afa3b7e6bc9dfe54389d34d32fa496f
+  articles/world-model/world-model-replay-20261224-2231-51605248584-topic-1.md: 6ff935597f63f1bac674d104e093a76131d5d9badf6290a9f58a14c033e91b88
+  articles/world-model/world-model-replay-20261224-2231-51605248584-topic-2.md: 19ab16ae135e519153dd445d09f171cfd7ab8c356e462f887a84cb002b8725cf
+proof_hashes:
+  reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/accepted.yaml: 089cd57aa55c80645ca6fedce2cd6f581d7b496cc92982d5cd871fe1c0156971
+  reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/accepted.yaml.sha256: b2fdee51219095a5eb6c00a08541d9b098473efeff0105b64ea1fe300b34168c
+  reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/candidate.yaml: 1c173ce418bc1cad1bb179826faa26f17cddf93f0c2a510f3f7dff1a055c1919
+  reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/review.yaml: 13321363cb32c0efad90dbd5edb7da708cc1ab6bc2563dc029632d2dcb4dad64

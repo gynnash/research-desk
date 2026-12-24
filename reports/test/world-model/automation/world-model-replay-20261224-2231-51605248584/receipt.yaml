@@ -1,0 +1,47 @@
+schema_version: 1
+topic: world-model
+cycle_id: world-model-replay-20261224-2231-51605248584
+status: complete
+terminal: true
+receipt_path: null
+writing_started: false
+publish_authorized: false
+production_accepted: true
+config_fingerprint: cbbbf93abaa6fc4d07861c84bcdfbd9f7e02fd44b8c358cae3afeed99c8f4a79
+stages:
+  collection:
+    status: collected
+    count: 5
+    skipped_papers: 1
+    source_failures: 3
+  research:
+    status: complete
+    count: 5
+  insight:
+    status: complete
+    receipt_path: reports/test/world-model/codex-insight/world-model-replay-20261224-2231-51605248584/accepted.yaml
+  admission:
+    status: accepted
+    receipt_path: reports/world-model/admissions/world-model-replay-20261224-2231-51605248584/accepted.yaml
+collection_count: 5
+summary_count: 5
+context_path: reports/test/world-model/automation/world-model-replay-20261224-2231-51605248584/context.yaml
+context_sha256: e0a36fc1ebb4b76157aa0348659bfe4fa922c335383195c7a359ae81262053ed
+health:
+  membership_authorized: true
+  configured_models_available: true
+  sdk_live_ready: true
+  model_calls: 0
+research_reserved_calls: 12
+research_completed_calls: 12
+simulation: false
+insight_model_request_count: 26
+reserved_model_requests: 38
+admission_status: accepted
+admission_receipt_path: reports/world-model/admissions/world-model-replay-20261224-2231-51605248584/accepted.yaml
+research_reserved_requests: 12
+weekly_budget:
+  slot: replay-20261224-2231-51605248584
+  reserved_calls: 71
+  limit: 500
+attempt: 1

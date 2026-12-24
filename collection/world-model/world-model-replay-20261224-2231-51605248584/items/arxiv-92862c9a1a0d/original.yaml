@@ -1,0 +1,8479 @@
+schema_version: 1
+mode: extracted_original
+source:
+  adapter: arxiv
+  id: arxiv-92862c9a1a0d
+  kind: paper
+  url: https://arxiv.org/abs/2612.35533v1
+  evidence_max_chars: 200000
+  reading:
+    mode: full_text_required
+  archive: true
+candidate:
+  key: arxiv-92862c9a1a0d
+  kind: paper
+  topic: world-model
+  metadata:
+    title: 'Rethinking World Models: Turning Intermediate Results into Premises'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.35533
+    authors:
+    - Liu, Mohan
+    published_at: '2026-12-20'
+    arxiv_id: '2612.35533'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2612.35533
+    source_version: v1
+    content_hash: cdf1e0f01f2a071e5cfeb983afabba6c9a2795246f4efdb3a93f699f54a3d94b
+    evidence_sha256: b6967826306bf3d040e0fc61107d342058c4669300fa5b931ed6dfea435fe6bb
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/html/2612.35533v1; chars 1-115
+      text_sha256: af094c1dcca15aec112c1f27ddef34b0cedb53730dafc792e0df1728ae7c1186
+      quote: 'Mohan Liu Affiliation: Harbin Institute of Technology, Harbin, China
+        Correspondence to: 2025210693@stu.hit.edu.cn'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/html/2612.35533v1#abstract1; chars 1-740
+      text_sha256: 53e5c4d4c83e5d2c0b42896bbc041e6bdd3880a24643425dd392f32937b94459
+      quote: We ask how a neural network should organize its computation, and use
+        this
+    - id: A3
+      section_id: S3
+      location: https://arxiv.org/html/2612.35533v1; chars 1-149
+      text_sha256: a6b7f90ebbf8fed8e5106e199cfd3b00b0292313a8cbefa4f8faf3d692eb2b5f
+      quote: ''
+    - id: A4
+      section_id: S4
+      location: https://arxiv.org/html/2612.35533v1#S1; chars 1-1350
+      text_sha256: 8e81097d0d55d03049b8ad35bf8b92e74a13b9ce2bb068b3d32f2f7bb6eb76fb
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/html/2612.35533v1#S1; chars 1351-2741
+      text_sha256: 8d9a902bdae746254ee972dd142505aa8edd4585c0a866bd47dd839e83e3223a
+      quote: ''
+    - id: A6
+      section_id: S4
+      location: https://arxiv.org/html/2612.35533v1#S1; chars 2742-3469
+      text_sha256: 5f0dfda91a78a16dfdd65a7b9148e62583c3351238b6434cd6ed1dd07b667b33
+      quote: ''
+    - id: A7
+      section_id: S5
+      location: https://arxiv.org/html/2612.35533v1#S2; chars 1-1236
+      text_sha256: 5f7ec500945cf6c45c0f3346742303a187ad432f9ed3416a5e22a3cfac2af0f0
+      quote: ''
+    - id: A8
+      section_id: S5
+      location: https://arxiv.org/html/2612.35533v1#S2; chars 1237-1922
+      text_sha256: b8d6e9ebe59834466553261087746024b4ab87e55938944ed7f46bf59f4193f9
+      quote: ''
+    - id: A9
+      section_id: S6
+      location: https://arxiv.org/html/2612.35533v1#S3.SS1; chars 1-764
+      text_sha256: b11f887e1ccdcae88bd2bb4a45c2252bfe5c0c2fd60072f387abd811f88ca1f2
+      quote: ''
+    - id: A10
+      section_id: S7
+      location: https://arxiv.org/html/2612.35533v1#S3.SS2; chars 1-1386
+      text_sha256: 282505dbb8ef4858d983f6c806212b44747df7c9a1b897abbc92a5831905213d
+      quote: ''
+    - id: A11
+      section_id: S7
+      location: https://arxiv.org/html/2612.35533v1#S3.SS2; chars 1387-2268
+      text_sha256: 65c49cb3fbec4e5fe9d3b6daa85a54e9a1a86bd31c27cd19e46226dc7bbbb7a4
+      quote: ''
+    - id: A12
+      section_id: S8
+      location: https://arxiv.org/html/2612.35533v1#S3.SS3; chars 1-1235
+      text_sha256: cf7d41b163160547f1063feb9a51070e56df39e9c119a1213d89e0e24bbda9fb
+      quote: ''
+    - id: A13
+      section_id: S8
+      location: https://arxiv.org/html/2612.35533v1#S3.SS3; chars 1236-2610
+      text_sha256: 173a8fcb3f770f0ce3f4f47d750a3640fb4b62b11896925d444b90e94ed9a247
+      quote: ''
+    - id: A14
+      section_id: S8
+      location: https://arxiv.org/html/2612.35533v1#S3.SS3; chars 2611-3945
+      text_sha256: add86dc3be08d705def253578f0b26482a8f57f7d2aad575a9049137d766d88c
+      quote: ''
+    - id: A15
+      section_id: S9
+      location: https://arxiv.org/html/2612.35533v1#S4; chars 1-817
+      text_sha256: 9c727033ff2202f009f45f181f1e49617335206e24762e712422a6119e8aa327
+      quote: ''
+    - id: A16
+      section_id: S10
+      location: https://arxiv.org/html/2612.35533v1#S4.SS1; chars 1-1347
+      text_sha256: 651f636f48fdbb172cf10c180923944526d614653b49a7dd8e90378fff4c3e51
+      quote: ''
+    - id: A17
+      section_id: S10
+      location: https://arxiv.org/html/2612.35533v1#S4.SS1; chars 1348-2409
+      text_sha256: 46caf5b0278664907e7433794489010b68d6577f919d2ab8549ec623531a82c0
+      quote: ''
+    - id: A18
+      section_id: S11
+      location: https://arxiv.org/html/2612.35533v1#S4.SS2; chars 1-1339
+      text_sha256: f61c828cb01a7a0b58838f8b80c103c89d880f95a65a74c1832dd43af49e2ffc
+      quote: ''
+    - id: A19
+      section_id: S11
+      location: https://arxiv.org/html/2612.35533v1#S4.SS2; chars 1340-1561
+      text_sha256: 9818673ea3e65421225f5e458e9a956ffb8482b925eb6c7d3dd6d33df12cb28a
+      quote: ''
+    - id: A20
+      section_id: S12
+      location: https://arxiv.org/html/2612.35533v1#S4.SS3; chars 1-1368
+      text_sha256: 65963a8d0e9f26ac5c622f8bb7bdb1ed0aa1063b360ccbc60ce58ac10f9c4b11
+      quote: ''
+    - id: A21
+      section_id: S12
+      location: https://arxiv.org/html/2612.35533v1#S4.SS3; chars 1369-2652
+      text_sha256: 6fcc47aed9aab99bd1ab55fe4d0d864720f74617d12bcc8d77e413ce218820b1
+      quote: ''
+    - id: A22
+      section_id: S12
+      location: https://arxiv.org/html/2612.35533v1#S4.SS3; chars 2653-3594
+      text_sha256: 223cd1b7f0db2227f79c11732515c55996b890a6ed017b2ddbd0b73be2e87259
+      quote: ''
+    - id: A23
+      section_id: S13
+      location: https://arxiv.org/html/2612.35533v1#S4.SS4; chars 1-1007
+      text_sha256: 81e62df9ff30a49fcd7dc6b3f4f60fa397610aec1213c3d4758e16333b2baa26
+      quote: ''
+    - id: A24
+      section_id: S14
+      location: https://arxiv.org/html/2612.35533v1#S4.SS5; chars 1-1330
+      text_sha256: 3d01b13c273aa539fd430aec4435ddbcfa5c1923ebb871310dd7a0972ce9b529
+      quote: ''
+    - id: A25
+      section_id: S14
+      location: https://arxiv.org/html/2612.35533v1#S4.SS5; chars 1331-1742
+      text_sha256: 6afcf5bb74c409c4450cfb4c1f2be572623fb7359e074835c96dab1d005912c5
+      quote: ''
+    - id: A26
+      section_id: S15
+      location: https://arxiv.org/html/2612.35533v1#S5.SS1; chars 1-1381
+      text_sha256: 2a6d81b6629cf6af7dd51ac068a69891f0a612ffba6f55f73e05389746213ff2
+      quote: ''
+    - id: A27
+      section_id: S15
+      location: https://arxiv.org/html/2612.35533v1#S5.SS1; chars 1382-1983
+      text_sha256: 5bfc88756b3cc78e05a9cc11f668a3f4682912008b2744010a58758fc0ff95eb
+      quote: ''
+    - id: A28
+      section_id: S16
+      location: https://arxiv.org/html/2612.35533v1#S5.SS2; chars 1-1371
+      text_sha256: 825b038b8e0af25c2178c175dac7b934388bbbc07a0b03abd90bcbb777283e5c
+      quote: ''
+    - id: A29
+      section_id: S16
+      location: https://arxiv.org/html/2612.35533v1#S5.SS2; chars 1372-2296
+      text_sha256: bc10dac22b6705f567a6becf8be380540ae499692a86bd9782cddbfa4530df39
+      quote: ''
+    - id: A30
+      section_id: S17
+      location: https://arxiv.org/html/2612.35533v1#S5.SS3; chars 1-1310
+      text_sha256: f01227a648a6de3d2f455ed42b3ca830776ae3d8b98db1dcbbc0dfd7fced5799
+      quote: ''
+    - id: A31
+      section_id: S17
+      location: https://arxiv.org/html/2612.35533v1#S5.SS3; chars 1311-2699
+      text_sha256: a62d20e33554cc8fa8a288fe1b2cd51d478a3d5f7d9495188d9e94a75678043d
+      quote: ''
+    - id: A32
+      section_id: S17
+      location: https://arxiv.org/html/2612.35533v1#S5.SS3; chars 2700-3235
+      text_sha256: 2fad37bd5057455a0e585499aafa9ea430ae96893f92fbdfb2eb55f32f2ec7ec
+      quote: ''
+    - id: A33
+      section_id: S18
+      location: https://arxiv.org/html/2612.35533v1#S6; chars 1-1315
+      text_sha256: 6de8671a12fdb19c042cb97f7a18b6a02ac1b3ab703321ede484ed877f039a20
+      quote: ''
+    - id: A34
+      section_id: S18
+      location: https://arxiv.org/html/2612.35533v1#S6; chars 1316-1463
+      text_sha256: b1e6de8771fedb88b75980b50ea3e79747869c4ed2db73190080ea17c151bd00
+      quote: ''
+    - id: A35
+      section_id: S19
+      location: https://arxiv.org/html/2612.35533v1#S7; chars 1-1083
+      text_sha256: e55b3bc9da8128ef8266a5ad15fb97ae957790cb5ccf2a56144f03f127246009
+      quote: ''
+    abstract_content_hash: 56d000482c2c352bcdfdc546963d7f7f36d59823903a6cac332c0866c26a1d52
+    reading_profile: arxiv-fulltext-v2
+    format: html
+    document_url: https://arxiv.org/html/2612.35533v1
+    sections:
+    - id: S1
+      title: 'Rethinking World Models: Turning Intermediate Results into Premises'
+      location: https://arxiv.org/html/2612.35533v1
+      total_chars: 115
+      selected_chars: 115
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/html/2612.35533v1#abstract1
+      total_chars: 740
+      selected_chars: 740
+    - id: S3
+      title: 'Keywords:'
+      location: https://arxiv.org/html/2612.35533v1
+      total_chars: 149
+      selected_chars: 149
+    - id: S4
+      title: 1 Introduction
+      location: https://arxiv.org/html/2612.35533v1#S1
+      total_chars: 3469
+      selected_chars: 3469
+    - id: S5
+      title: 2 Related Work
+      location: https://arxiv.org/html/2612.35533v1#S2
+      total_chars: 1922
+      selected_chars: 1922
+    - id: S6
+      title: 3.1 Multi-step reasoning with shared parameters
+      location: https://arxiv.org/html/2612.35533v1#S3.SS1
+      total_chars: 764
+      selected_chars: 764
+    - id: S7
+      title: 3.2 Reading, generating, comparing, and compressing
+      location: https://arxiv.org/html/2612.35533v1#S3.SS2
+      total_chars: 2268
+      selected_chars: 2268
+    - id: S8
+      title: 3.3 From language supervision to proposition supervision
+      location: https://arxiv.org/html/2612.35533v1#S3.SS3
+      total_chars: 3945
+      selected_chars: 3945
+    - id: S9
+      title: 4 Implementing and Training the World Model
+      location: https://arxiv.org/html/2612.35533v1#S4
+      total_chars: 817
+      selected_chars: 817
+    - id: S10
+      title: 4.1 World prediction with recursive propositions
+      location: https://arxiv.org/html/2612.35533v1#S4.SS1
+      total_chars: 2409
+      selected_chars: 2409
+    - id: S11
+      title: 4.2 The proposition space and its update
+      location: https://arxiv.org/html/2612.35533v1#S4.SS2
+      total_chars: 1561
+      selected_chars: 1561
+    - id: S12
+      title: 4.3 World prediction and proposition supervision
+      location: https://arxiv.org/html/2612.35533v1#S4.SS3
+      total_chars: 3594
+      selected_chars: 3594
+    - id: S13
+      title: 4.4 Planning and decision-making in latent space
+      location: https://arxiv.org/html/2612.35533v1#S4.SS4
+      total_chars: 1007
+      selected_chars: 1007
+    - id: S14
+      title: 4.5 Fine-tuning with shared representations
+      location: https://arxiv.org/html/2612.35533v1#S4.SS5
+      total_chars: 1742
+      selected_chars: 1742
+    - id: S15
+      title: 5.1 Environments, baselines, and evaluation
+      location: https://arxiv.org/html/2612.35533v1#S5.SS1
+      total_chars: 1983
+      selected_chars: 1983
+    - id: S16
+      title: 5.2 Main results
+      location: https://arxiv.org/html/2612.35533v1#S5.SS2
+      total_chars: 2296
+      selected_chars: 2296
+    - id: S17
+      title: 5.3 Ablations and analysis of propositions
+      location: https://arxiv.org/html/2612.35533v1#S5.SS3
+      total_chars: 3235
+      selected_chars: 3235
+    - id: S18
+      title: 6 Limitations and Future Work
+      location: https://arxiv.org/html/2612.35533v1#S6
+      total_chars: 1463
+      selected_chars: 1463
+    - id: S19
+      title: 7 Conclusion
+      location: https://arxiv.org/html/2612.35533v1#S7
+      total_chars: 1083
+      selected_chars: 1083
+    total_chars: 34562
+    selected_chars: 34562
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  identity_keys:
+  - arxiv:2612.35533
+  - url:https://arxiv.org/abs/2612.35533
+  source_id: paper-a4652836-e859-48e1-8b4d-8c597198538a
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: cdf1e0f01f2a071e5cfeb983afabba6c9a2795246f4efdb3a93f699f54a3d94b
+  metadata_hash: b9534d5433183e2b4b3103270d4669833585dc30b48d603b7f154670dd193b24
+  upstream_updated_at: '2026-12-20'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2612.35533v1
+    status: success
+    reason: extracted
+material: '[S1] Rethinking World Models: Turning Intermediate Results into Premises
+  (https://arxiv.org/html/2612.35533v1)
+
+  A1: Mohan Liu
+
+
+  Affiliation: Harbin Institute of Technology, Harbin, China
+
+
+  Correspondence to: 2025210693@stu.hit.edu.cn
+
+  [S2] Abstract (https://arxiv.org/html/2612.35533v1#abstract1)
+
+  A2: We ask how a neural network should organize its computation, and use this question
+  to examine the design of world models. We propose an ideal state machine that can
+  discover and evaluate intermediate propositions or representations on its own. We
+  then train a neural network to approximate this machine directly. With about one
+  tenth as many parameters as LeWM (1.8M versus 18M) and just one epoch of training,
+  our model improves mean success on the generalization sets of four visual control
+  tasks by 16.25 percentage points. Fitting the state machine to LeWM’s representations
+  also substantially improves planning on Push-T. Experiments that intervene on the
+  intermediate propositions show that the machine makes use of what it generates.
+
+  [S3] Keywords: (https://arxiv.org/html/2612.35533v1)
+
+  A3: world models, intermediate representations, recursive reasoning, model predictive
+  control
+
+
+  Source code
+
+
+  github.com/3800656636/rethinking-world-models
+
+  [S4] 1 Introduction (https://arxiv.org/html/2612.35533v1#S1)
+
+  A4: A world model learns how an environment evolves so that an agent can predict
+  future states internally and use those predictions to plan and make decisions. Neural
+  world models have made considerable progress in visual prediction, robot control,
+  and reinforcement learning (Ha & Schmidhuber, 2018; Hafner et al., 2018; Hafner
+  et al., 2019; Hafner et al., 2023). Yet a neural network typically carries out a
+  forward pass through a fixed structure. The structure of the network and the resources
+  available to it limit how much reasoning it can perform in a single pass. For a
+  complex prediction, one pass may be insufficient to organize and use the information
+  at hand.
+
+
+  Can we increase the expressive power of a network by changing how it organizes computation
+  while keeping its parameter count fixed? Recurrence, weight sharing, and feedback
+  through continuous representations allow networks to reuse earlier results (Dehghani
+  et al., 2018; Geiping et al., 2025; Hao et al., 2024). We turn our attention to
+  the intermediate results themselves. Does a proposition generated by the network
+  help it reason further? How much should the network trust it? When memory is limited,
+  which of the existing propositions should it retain, compress, or update?
+
+
+  We propose a state machine, a general framework for computation through recursive
+  use of propositions.
+
+  A5:  The machine generates, evaluates, compresses, and reuses intermediate propositions.
+  By sharing parameters across rounds, it can carry out a sequence of inferences with
+  a fixed number of parameters and a finite memory. We first describe an ideal state
+  machine and then show how to approximate it with a neural network.
+
+
+  Intermediate propositions rarely come with labels. We propose to supervise their
+  value through the improvement they bring to a later prediction. Even if we cannot
+  specify what a correct intermediate proposition should be, we can observe whether
+  the prediction improves when the machine incorporates it. The same training data
+  can thus teach the network how to generate propositions and how to update them.
+
+
+  We apply the state machine to visual world models. It learns dynamics from offline
+  observations and actions and plans by model predictive control in latent space.
+  With approximately 1.8M parameters and one epoch of training, it achieves a mean
+  success rate of 82.00% across four generalization sets, 16.25 percentage points
+  above LeWM’s 65.75%. In a separate, parameter-matched Push-T experiment with shared
+  LeWM representations, success rises from 76% to a peak of 88%.
+
+
+  To understand the computation inside the machine, we follow its propositions through
+  successive rounds and intervene on their content. Mean prediction error falls over
+  the course of recursion.
+
+  A6:  Holding the weights and the number of rounds fixed, both freezing and shuffling
+  the propositions impair prediction and planning.
+
+
+  Our contributions are threefold.
+
+
+  •
+
+
+  We propose a state machine that extends the reasoning a network can perform in one
+  pass by generating intermediate propositions and reusing them as premises.
+
+
+  •
+
+
+  We introduce supervision for proposition value based on downstream improvement.
+  It lets a network learn to generate, evaluate, and update propositions without labels
+  for their content.
+
+
+  •
+
+
+  We instantiate this framework as a visual world model and study its dynamics and
+  decisions through latent-space planning, physical probes, surprise measurements,
+  and interventions on intermediate propositions.
+
+  [S5] 2 Related Work (https://arxiv.org/html/2612.35533v1#S2)
+
+  A7: Visual world models.
+
+
+  DINO-WM learns dynamics over pretrained visual features (Oquab et al., 2023; Zhou
+  et al., 2024). PLDM learns latent dynamics from reward-free offline trajectories
+  and plans in latent space (Sobal et al., 2025). LeWorldModel (LeWM) learns directly
+  from pixels by combining next-embedding prediction with a distributional regularizer
+  (Maes et al., 2026; Balestriero & LeCun, 2025). Within latent-space prediction and
+  planning, we study how the predictor can generate and use intermediate conditions
+  of its own.
+
+
+  Recursive computation.
+
+
+  Transformers use attention to organize information across positions (Vaswani et
+  al., 2017). Autoregressive generation appends each output to the context. The Universal
+  Transformer repeatedly applies the same transformation across depth to update the
+  representation at each position (Dehghani et al., 2018). Our state machine applies
+  shared computation repeatedly within a single world step and distinguishes feedback
+  within that step from memory carried across steps.
+
+
+  Prior work on depth has examined adaptive halting (Graves, 2016), the effect of
+  additional iterations on problem solving (Schwarzschild et al., 2021), and equilibria
+  of shared transformations (Bai et al., 2019).
+
+  A8:  Work on memory has studied differentiable reads and writes, repeated reads
+  (Graves et al., 2014; Sukhbaatar et al., 2015), and the compression and transfer
+  of information across sequences (Rae et al., 2019; Bulatov et al., 2022).
+
+
+  Reasoning in continuous space.
+
+
+  Coconut feeds the last hidden state of a language model back as its next input embedding,
+  allowing reasoning to continue in continuous space (Hao et al., 2024). We ask a
+  related question. When even the intermediate text is absent from the training data,
+  how can a machine learn which representations to keep? We compare the effects of
+  a memory update on a later prediction and learn a writing strategy from the difference.
+
+  [S6] 3.1 Multi-step reasoning with shared parameters (https://arxiv.org/html/2612.35533v1#S3.SS1)
+
+  A9: A neural network can approximate continuous functions on compact sets to arbitrary
+  accuracy under the conditions of the universal approximation theorem (Cybenko, 1989).
+  The networks we actually use have finite depth and width. Can a network go beyond
+  the approximation it can achieve in one forward pass without increasing either?
+
+
+  Suppose we are given M_{0}=\{A,B,C,D,E\} and seek P . If the network can first derive
+  F , then use F to derive G , it can organize a complex mapping as a series of local
+  inferences.
+
+
+  M_{0}\to F,\quad(M_{0},F)\to G,\quad(M_{0},F,G)\to P.
+
+
+  Each inference invokes the same network. Recursion changes the conditions under
+  which the next computation takes place. Weight sharing lets additional rounds extend
+  the depth of the computation.
+
+  [S7] 3.2 Reading, generating, comparing, and compressing (https://arxiv.org/html/2612.35533v1#S3.SS2)
+
+  A10: We want to construct a machine that can generate intermediate conditions and
+  use them on its own. We begin with three components.
+
+
+  (1) Reader. The reader takes the input data and selects and organizes information
+  from the available conditions that can help derive the target proposition P .
+
+
+  (2) Generator. Given the input and the conditions supplied by the reader, the generator
+  produces a new intermediate proposition together with its current prediction of
+  P .
+
+
+  (3) Comparator. The comparator evaluates the new proposition by comparing the results
+  of subsequent inferences with and without it. This comparison informs whether, and
+  to what extent, the machine should accept the proposition.
+
+
+  At each iteration, the machine reads the available conditions, generates a new proposition,
+  and updates the conditions according to the comparator’s evaluation. The updated
+  conditions serve as premises for the next iteration. Appendix F.1 establishes when
+  this process can realize a finite derivation.
+
+
+  As the number of iterations grows, so does the number of propositions the machine
+  generates. A network with fixed input width and limited memory cannot store and
+  read the entire history indefinitely. If a more compact proposition conveys the
+  information that several propositions express together, the machine can take it
+  as a premise without repeating the computation that established it.
+
+  A11:  This motivates a fourth component.
+
+
+  (4) Compressor. The compressor turns one or more existing propositions into a more
+  compact representation. It aims to preserve their use in later inferences while
+  making room for new propositions. Ideally, the compressed representation serves
+  the same or nearly the same function in subsequent computation (Appendix F.2).
+
+
+  Figure 1: One iteration of the state machine. The generator produces a candidate
+  answer and a new condition. The comparator informs how the machine updates its conditions.
+
+
+  We call the resulting recursive machine a state machine and the space in which it
+  maintains these conditions the proposition space, denoted by M (Figure 1). A proposition
+  can be an intermediate conclusion in natural language, a mathematical expression,
+  or a representation or regularity learned by the network that a human cannot interpret
+  directly.
+
+  [S8] 3.3 From language supervision to proposition supervision (https://arxiv.org/html/2612.35533v1#S3.SS3)
+
+  A12: We can view an autoregressive language model as a state machine that carries
+  intermediate propositions in text. Appendix G makes this correspondence precise.
+  Each new token becomes an input condition. The same network can read and reuse earlier
+  conclusions as generation proceeds. Increasing the generation length gives the model
+  more occasions to reason with a fixed set of parameters.
+
+
+  To communicate an intermediate proposition through text, the network maps an internal
+  continuous representation to discrete tokens and maps those tokens back into a continuous
+  space on a later pass. Must a representation the network has already formed pass
+  through human-readable text before the network can use it again?
+
+
+  In the general state machine, we can pass a continuous representation directly to
+  the next round as a new proposition. The network can determine both its content
+  and how to represent it.
+
+
+  Text, however, provides language models with something of great value for learning.
+  People have recorded many of the intermediate steps they took to get from a set
+  of conditions to a conclusion.
+
+
+  X\to q_{1}\to q_{2}\to\cdots\to q_{n}\to P.
+
+
+  When the full derivation appears in text, every valid prediction position supplies
+  supervision.
+
+  A13:  Even without an explicit account of why a particular proposition helps, next-token
+  prediction gives the network an opportunity to learn how people generate and use
+  such propositions (Nye et al., 2021; Wei et al., 2022).
+
+
+  Many problems lack a comparable record. Consider predicting the motion of an object.
+  We can observe its current state, the external action, and the state that follows.
+  We usually have no record of what a neural network should derive along the way.
+
+
+  X\to\underbrace{q_{1}\to q_{2}\to\cdots\to q_{n}}_{\text{no direct supervision}}\to
+  P.
+
+
+  We know X and P . Even a person who understands the solution may be unable to supply
+  the q_{i} in a form suited to a network that chooses its own representations.
+
+
+  We therefore supervise propositions through the results of later inferences. We
+  may not know what a correct proposition looks like, but we can ask whether introducing
+  it brings the machine closer to its goal.
+
+
+  Suppose M_{t}=\{A,B,C,D,E\} . The generator uses the current world W_{t} and these
+  conditions to produce a new proposition F and a prediction \hat{W}_{t+1} . We omit
+  actions for simplicity.
+
+
+  (F,\hat{W}_{t+1})=G_{\theta}(M_{t},W_{t}).
+
+
+  If the proposition space is full, writing F requires giving up a condition, say
+  A . We can construct two alternatives.
+
+
+  \displaystyle M_{\rm hold}
+
+
+  \displaystyle=\{A,B,C,D,E\},
+
+
+  \displaystyle M_{\rm write}
+
+
+
+  A14: \displaystyle=\{B,C,D,E,F\}.
+
+
+  We run the next inference from each alternative, holding \hat{W}_{t+1} , all subsequent
+  external inputs, and the parameters of the generator fixed. Let L_{\mathrm{hold}}
+  and L_{\mathrm{write}} be the resulting errors against the same observed future.
+  We define the value of this update as the reduction in downstream prediction error.
+
+
+  \boxed{V(A\to F\mid M_{t})=L_{\mathrm{hold}}-L_{\mathrm{write}}}
+
+
+  A positive value means that replacing A with F improves the next prediction. Value
+  depends on context. The same proposition can have very different values in different
+  proposition spaces. A previously important proposition may lose its use as the other
+  conditions change (Proposition 3, Appendix F.4).
+
+
+  Continuous representations also allow the machine to decide how much of a proposition
+  to accept. For example, relative improvement can guide the write strength.
+
+
+  g_{\rm rel}=\operatorname{clip}\left(\frac{L_{\mathrm{hold}}-L_{\mathrm{write}}}{L_{\mathrm{hold}}+\epsilon},0,1\right).
+
+
+  This example compares two choices. In the implemented model, the machine separately
+  controls how much it retains, compresses, and writes. By comparing the downstream
+  effects of different updates, it can learn how to evaluate and use its own propositions
+  even when none have direct annotations (Sections 4.2 and 4.3).
+
+  [S9] 4 Implementing and Training the World Model (https://arxiv.org/html/2612.35533v1#S4)
+
+  A15: We use a neural network to approximate the state machine of Section 3 and apply
+  it to visual world modeling. Learning is entirely offline and reward-free. Given
+  observations o_{1:T} and actions a_{1:T-1} , we seek to learn the dynamics of the
+  environment and to use the resulting model for planning. Training requires neither
+  the task goal nor physical states such as positions, velocities, or joint angles.
+
+
+  We use a joint-embedding predictive architecture (JEPA) (Assran et al., 2023; Bardes
+  et al., 2024; Assran et al., 2025). The state machine models the evolution of the
+  world in latent space (Figure 2).
+
+
+  Figure 2: A world model based on the state machine. Top, offline training. Bottom,
+  goal-conditioned planning. Five internal rounds produce one world transition. Five
+  transitions form a predicted trajectory.
+
+  [S10] 4.1 World prediction with recursive propositions (https://arxiv.org/html/2612.35533v1#S4.SS1)
+
+  A16: Visual and action encoders map the current observation o_{t} and action a_{t}
+  to
+
+
+  Z_{t}=E_{\phi}(o_{t}),\qquad U_{t}=E_{a}(a_{t}).
+
+
+  We preserve the spatial organization of Z_{t} so that the machine can generate propositions
+  at different locations and exchange information across locations in later rounds.
+  A proposition in the world model takes the form
+
+
+  P_{t}=[Z_{t},U_{t},F_{t}].
+
+
+  The network generates the content F_{t} on its own. Retaining Z_{t} and U_{t} makes
+  the conditions under which it generated the proposition available when it reuses
+  it. We prescribe no semantics or physical interpretation for F_{t} .
+
+
+  Before making predictions, the machine builds an initial proposition space from
+  the observation history. For each consecutive pair of observed states, it uses the
+  state representation, action, and observed change to generate an observation proposition.
+  It writes these propositions in chronological order.
+
+
+  For prediction, we split the generation process of Section 3 into a proposition
+  generator (the Writer) and a world generator (the Generator). The Writer produces
+  intermediate propositions. The Generator uses them to predict how the world changes.
+
+
+  Two time indices matter here. External time t tracks the evolution of the world.
+  Internal time k tracks the rounds of inference devoted to predicting the same future
+  world.
+
+
+
+  A17: At each round, the Writer reads the current world, the action, the proposition
+  space, and the result of the previous round. The Generator turns the resulting proposition
+  into a candidate change in the world. Both this candidate and the generated content
+  feed back into the next round.
+
+
+  \displaystyle F_{t}^{k}
+
+
+  \displaystyle=\operatorname{Writer}(Z_{t},U_{t},M_{t},D_{t}^{k-1},e_{t,k}),
+
+
+  (1)
+
+
+  \displaystyle P_{t}^{k}
+
+
+  \displaystyle=[Z_{t},U_{t},F_{t}^{k}],
+
+
+  \displaystyle\Delta Z_{t}^{k}
+
+
+  \displaystyle=\operatorname{Generator}(P_{t}^{k}),
+
+
+  \displaystyle D_{t}^{k}
+
+
+  \displaystyle=[\Delta Z_{t}^{k},U_{t},F_{t}^{k}].
+
+
+  Here D_{t}^{0}=0 . The encoding e_{t,k} distinguishes the position in the world
+  rollout from progress within the internal recursion. Throughout these rounds, Z_{t}
+  , U_{t} , and M_{t} remain fixed. All rounds share the same parameters. After K
+  rounds the machine commits a single prediction,
+
+
+  \boxed{\hat{Z}_{t+1}=Z_{t}+\Delta Z_{t}^{K}}.
+
+
+  It can thus revise its prediction of the same future state several times before
+  advancing the world once.
+
+  [S11] 4.2 The proposition space and its update (https://arxiv.org/html/2612.35533v1#S4.SS2)
+
+  A18: As the machine predicts the future, it keeps generating propositions. How much
+  completed computation it can reuse depends on how it preserves useful information
+  in a finite memory.
+
+
+  We organize M_{t} into parallel memory groups. Each group can decide how much to
+  retain and how strongly to write. The compressor first reads all groups together
+  and reorganizes their content,
+
+
+  \widetilde{M}_{t}=C_{\gamma}(M_{t}) .
+
+
+  The machine then uses the existing memory, the new proposition, and time information
+  to produce two sets of continuous gates,
+
+
+  (\alpha_{t},\beta_{t})=\operatorname{Gate}_{\psi}(M_{t},P_{t}^{K},e_{t}).
+
+
+  The retention gate \alpha_{t} determines how much of the old content passes through
+  directly. The write gate \beta_{t} determines how strongly the machine incorporates
+  the new proposition. For group i ,
+
+
+  \displaystyle M_{t+1,i}={}
+
+
+  \displaystyle\alpha_{t,i}\odot M_{t,i}
+
+
+  (2)
+
+
+  \displaystyle+(1-\alpha_{t,i})\odot\widetilde{M}_{t,i}+\beta_{t,i}\odot P_{t}^{K}.
+
+
+  One update thus retains, compresses, and writes information. Groups can develop
+  different update strategies, and a single group may update at different strengths
+  across locations.
+
+
+  To support continued use of memory as observations arrive, we vary history length
+  during training. The machine encounters memories that have undergone different numbers
+  of updates.
+
+  A19:  We calibrate the root mean square (RMS) magnitude of long-history memory against
+  that of short-history memory to reduce numerical drift. This allows the machine
+  to accumulate and reuse information within a fixed capacity.
+
+  [S12] 4.3 World prediction and proposition supervision (https://arxiv.org/html/2612.35533v1#S4.SS3)
+
+  A20: We use actual future observations to supervise both prediction and memory updates.
+  The first objective asks the machine to predict how the environment evolves. The
+  second asks it to generate and retain propositions that improve later predictions.
+
+
+  Prediction loss.
+
+
+  Given past observations and future actions, the machine predicts H future states
+  autoregressively. Each step uses the preceding predicted representation and the
+  updated proposition space. We minimize the mean squared error relative to representations
+  of actual future observations from a target encoder,
+
+
+  \mathcal{L}_{\rm pred}=\frac{1}{H}\sum_{h=1}^{H}\left\|\hat{Z}_{t+h}-\operatorname{sg}\big(E_{\xi}(o_{t+h})\big)\right\|_{2}^{2}.
+
+
+  (3)
+
+
+  Here \operatorname{sg} stops gradients. An exponential moving average of the online
+  encoder parameters updates the target encoder (Grill et al., 2020).
+
+
+  Masked prediction loss.
+
+
+  A trajectory offers another source of supervision. Given its endpoints and the intervening
+  actions, we can ask the machine to infer a state hidden inside the interval. We
+  randomly mask intermediate states and supply representations of both endpoints,
+  actions, and relative times. This task shares the core network with future prediction
+  and uses a separate, temporary proposition space. We denote the reconstruction error
+  by \mathcal{L}_{\rm mask} .
+
+
+  Proposition value supervision.
+
+
+
+  A21: Following Section 3.3, we select a memory update during the rollout and compare
+  keeping the old memory with writing the new one. Both branches start from the same
+  predicted world and receive the same subsequent actions. We measure L_{\mathrm{hold}}
+  and L_{\mathrm{write}} against the same observed future. To encourage propositions
+  that improve subsequent predictions by a relative margin m , we use
+
+
+  \mathcal{L}_{\rm hinge}=\mathbb{E}\big[\max\{0,L_{\mathrm{write}}-(1-m)\operatorname{sg}(L_{\mathrm{hold}})\}\big].
+
+
+  (4)
+
+
+  This comparison assesses an entire update. The groups may require different adjustments.
+  Even an update that helps overall can include individual writes that do not help.
+  We therefore compare the retention and write gates of each group independently.
+
+
+  Independent gate supervision.
+
+
+  For each gate g_{i} , we hold the remaining gates fixed and evaluate both
+
+
+  g_{i}^{\pm}=g_{i}\pm\delta_{i},\qquad\delta_{i}=g_{i}(1-g_{i}).
+
+
+  Let L_{i}^{+} and L_{i}^{-} be the downstream errors under these two choices. Their
+  difference determines the direction and magnitude of the target adjustment,
+
+
+  g_{i}^{*}=g_{i}+\delta_{i}\tanh\left(\frac{L_{i}^{-}-L_{i}^{+}}{\rho(L_{i}^{-}+L_{i}^{+})+\epsilon}\right).
+
+
+  (5)
+
+
+  The temperature \rho controls sensitivity to error differences.
+
+  A22:  For an interior gate, if increasing the gate improves prediction relative
+  to decreasing it, the target lies above its current value, and conversely. The target
+  stays in [0,1] (Appendix F.3). The gate network learns the update by minimizing
+
+
+  \mathcal{L}_{\rm imitate}=\operatorname{MSE}(g,\operatorname{sg}(g^{*})).
+
+
+  The comparator has no trainable parameters of its own. During training, subsequent
+  prediction outcomes teach the gate network to evaluate and update propositions.
+  At inference, the machine updates memory using only currently available information.
+  The full objective is
+
+
+  \displaystyle\mathcal{L}={}
+
+
+  \displaystyle\mathcal{L}_{\rm pred}+\lambda_{1}\mathcal{L}_{\rm mask}
+
+
+  (6)
+
+
+  \displaystyle+\lambda_{2}\mathcal{L}_{\rm hinge}+\lambda_{3}\mathcal{L}_{\rm imitate}.
+
+
+  On Two-Room, prediction alone achieves 82% generalization success (Appendix L),
+  and the shared-representation experiment in Section 4.5 uses only next-state MSE.
+
+  [S13] 4.4 Planning and decision-making in latent space (https://arxiv.org/html/2612.35533v1#S4.SS4)
+
+  A23: After training, we freeze all parameters. Given the current observation o_{t}
+  , memory M_{t} , and goal observation o_{g} , the machine simulates the consequences
+  of candidate action sequences. We seek the sequence whose predicted endpoint lies
+  closest to the goal representation. Writing \mathbf{a}=a_{t:t+H-1} , we solve
+
+
+  \mathbf{a}^{*}=\underset{\mathbf{a}}{\arg\min}\,\|\hat{Z}_{t+H}(\mathbf{a})-E_{\phi}(o_{g})\|_{2}^{2}.
+
+
+  (7)
+
+
+  We use the cross-entropy method (CEM) (de Boer et al., 2005). Each iteration samples
+  sequences from the current distribution, evaluates them with the world model, and
+  updates the distribution using the lowest-cost candidates. All candidates start
+  from the same world and memory. Each maintains its own propositions thereafter.
+
+
+  We use model predictive control (MPC) (Chua et al., 2018). After executing a sequence
+  of actions, the machine observes the environment again, writes the observed changes
+  to memory, and replans. This requires no additional policy or value network.
+
+  [S14] 4.5 Fine-tuning with shared representations (https://arxiv.org/html/2612.35533v1#S4.SS5)
+
+  A24: In the preceding setting the visual encoder, action encoder, and state machine
+  train together. Performance reflects both representation learning and dynamics prediction.
+  To study the predictor itself, we also conduct a parameter-matched experiment with
+  shared LeWM representations.
+
+
+  We retain the official visual encoder, action encoder, visual projection head, and
+  prediction projection head. We replace LeWM’s dynamics predictor with a state machine
+  that generates propositions, reasons recursively, compresses memory, and learns
+  to update it. Write the LeWM world and action representations as
+
+
+  Z_{t}=E_{\rm LeWM}(o_{t}),\qquad U_{t}=A_{\rm LeWM}(a_{t}).
+
+
+  A Transformer first encodes the context of states and actions. The state machine
+  then generates propositions and candidate predictions recursively with shared parameters,
+
+
+  (\hat{R}_{t+1},M_{t+1})=\operatorname{SM}_{\theta}(Z_{\leq t},U_{\leq t},M_{t}).
+
+
+  The original prediction projection head returns the result to the common space,
+  \hat{Z}_{t+1}=P_{\rm LeWM}(\hat{R}_{t+1}) .
+
+
+  We initialize the predictor from a separately pretrained state machine of matching
+  size. During fine-tuning we freeze every module taken from the official model and
+  update only the new predictor. With the target representation already specified,
+  we use just the next-state prediction error,
+
+
+
+  A25: \mathcal{L}_{\rm FT}=\mathbb{E}_{t}\left[\|\hat{Z}_{t+1}-\operatorname{sg}(Z_{t+1})\|_{2}^{2}\right].
+
+
+  (8)
+
+
+  The predictors now share the same visual and action representations, prediction
+  targets, and output mapping. We can compare prediction accuracy in a common latent
+  space and the planning performance that follows from it. Appendices H and I give
+  the architecture, training settings, and planning protocols.
+
+  [S15] 5.1 Environments, baselines, and evaluation (https://arxiv.org/html/2612.35533v1#S5.SS1)
+
+  A26: We evaluate the state machine on four visual control tasks. Push-T (Chi et
+  al., 2023) requires pushing an object, Two-Room requires spatial navigation, Reacher
+  (Tassa et al., 2018) requires arm control, and Cube (Park et al., 2024) requires
+  object manipulation.
+
+
+  We construct the original evaluation sets following the LeWM protocol. Some start
+  or goal states come from training trajectories. To evaluate generalization we independently
+  generate 100 new tasks per environment and pair models by task.
+
+
+  We compare LeWM (Maes et al., 2026), PLDM (Sobal et al., 2025), GCBC (Ghosh et al.,
+  2019), GCIQL (Kostrikov et al., 2021), GCIVL (Park et al., 2024), and random actions.
+  We measure closed-loop success using the same task settings and success criteria
+  for each model.
+
+
+  Our main experiments allow multiple frames of history so that models can use their
+  respective history mechanisms. Some baselines consequently score higher than in
+  the original paper. On Reacher, for instance, LeWM reaches 100% on the original
+  tasks, compared with the published 86% (Maes et al., 2026, Figure 6). The single-frame
+  experiment in Appendix I.4 shows how strongly planning on this task depends on history.
+  Appendix I details the datasets and evaluation protocol.
+
+
+  Table 1: Closed-loop success (%). SM denotes the state machine. E1 and E2 denote
+  training epochs. GCBC uses proprioception on Two-Room.
+
+  A27:  Means weight the environments equally and require all four results.
+
+
+  (a) Original tasks
+
+
+  Model
+
+
+  Push-T
+
+
+  Two-Room
+
+
+  Reacher
+
+
+  Cube
+
+
+  Random
+
+
+  8
+
+
+  18
+
+
+  6
+
+
+  46
+
+
+  GCBC
+
+
+  82
+
+
+  100
+
+
+  —
+
+
+  98
+
+
+  GCIQL
+
+
+  59
+
+
+  100
+
+
+  —
+
+
+  94
+
+
+  GCIVL
+
+
+  73
+
+
+  100
+
+
+  —
+
+
+  90
+
+
+  PLDM
+
+
+  98
+
+
+  88
+
+
+  96
+
+
+  60
+
+
+  LeWM
+
+
+  96
+
+
+  84
+
+
+  100
+
+
+  78
+
+
+  SM E1
+
+
+  86
+
+
+  99
+
+
+  90
+
+
+  90
+
+
+  SM E2
+
+
+  87
+
+
+  99
+
+
+  98
+
+
+  86
+
+
+  (b) Generalization tasks
+
+
+  Model
+
+
+  Push-T
+
+
+  Two-Room
+
+
+  Reacher
+
+
+  Cube
+
+
+  Mean
+
+
+  Random
+
+
+  1
+
+
+  6
+
+
+  12
+
+
+  14
+
+
+  8.25
+
+
+  GCBC
+
+
+  12
+
+
+  98
+
+
+  —
+
+
+  93
+
+
+  —
+
+
+  GCIQL
+
+
+  14
+
+
+  100
+
+
+  —
+
+
+  83
+
+
+  —
+
+
+  GCIVL
+
+
+  29
+
+
+  99
+
+
+  —
+
+
+  82
+
+
+  —
+
+
+  PLDM
+
+
+  65
+
+
+  47
+
+
+  97
+
+
+  23
+
+
+  58.00
+
+
+  LeWM
+
+
+  77
+
+
+  48
+
+
+  97
+
+
+  41
+
+
+  65.75
+
+
+  SM E1
+
+
+  69
+
+
+  84
+
+
+  93
+
+
+  82
+
+
+  82.00
+
+
+  SM E2
+
+
+  73
+
+
+  87
+
+
+  91
+
+
+  79
+
+
+  82.50
+
+  [S16] 5.2 Main results (https://arxiv.org/html/2612.35533v1#S5.SS2)
+
+  A28: We first evaluate the independently trained state machine. It has approximately
+  1.8M parameters, about one tenth as many as LeWM by our count of the official Push-T
+  weights (Appendix H.6). E1 and E2 denote checkpoints after one and two training
+  epochs.
+
+
+  Figure 3: Generalization success on 100 new tasks per environment. The final group
+  shows the unweighted mean. The state machine uses its first-epoch checkpoint.
+
+
+  After one epoch, the state machine achieves 82.00% mean success on the four generalization
+  sets, exceeding LeWM by 16.25 percentage points and PLDM by 24.00 points (Table
+  1, Figure 3). The mean reaches 82.50% after two epochs.
+
+
+  The advantage is particularly pronounced on Two-Room and Cube. In just one epoch,
+  success reaches 84% and 82%, respectively, exceeding LeWM by 36 and 41 percentage
+  points. Appendix K compares the robot’s trajectories on the same Cube tasks.
+
+
+  Push-T results are sensitive to the evaluation device. On the same new tasks, E1
+  and LeWM achieve 69% and 77% on an RTX 4090 D. On an RTX 5060 Laptop GPU, the ordering
+  reverses to 76% and 71%. We suspect that small differences in the distribution of
+  candidate actions during CEM search contribute to this reversal (Appendix J.3).
+
+
+  These results show that a small network can model dynamics and plan in complex visual
+  control tasks by generating and reusing intermediate propositions.
+
+
+
+  A29: Table 2: Push-T with a shared representation. MSE is measured 15 and 30 physical
+  steps ahead. FT denotes the fine-tuning epoch.
+
+
+  Model
+
+
+  Orig.
+
+
+  Gen.
+
+
+  MSE +15
+
+
+  MSE +30
+
+
+  LeWM
+
+
+  98%
+
+
+  76%
+
+
+  0.03978
+
+
+  0.11071
+
+
+  SM FT1
+
+
+  95%
+
+
+  70%
+
+
+  0.03723
+
+
+  0.11170
+
+
+  SM FT2
+
+
+  96%
+
+
+  80%
+
+
+  0.03542
+
+
+  0.09746
+
+
+  SM FT3
+
+
+  97%
+
+
+  88%
+
+
+  0.03303
+
+
+  0.07942
+
+
+  SM FT4
+
+
+  96%
+
+
+  80%
+
+
+  0.02702
+
+
+  0.08513
+
+
+  SM FT5
+
+
+  96%
+
+
+  86%
+
+
+  0.03094
+
+
+  0.07990
+
+
+  We next examine the state machine as a predictor on Push-T under the parameter-matched,
+  shared-representation setting of Section 4.5. Table 2 uses the LeWM score from this
+  paired evaluation. With the visual encoder, action encoder, and projection heads
+  fixed, the state machine reaches 88% generalization success at the third fine-tuning
+  epoch, 12 percentage points above LeWM. Its error 30 physical steps ahead falls
+  by 28.3%. Decoding the physical states also shows improvements in predicting future
+  object position and rotation (Appendix E).
+
+  [S17] 5.3 Ablations and analysis of propositions (https://arxiv.org/html/2612.35533v1#S5.SS3)
+
+  A30: Table 3: Push-T component ablations. Long denotes the 36 generalization tasks
+  that require at least 90 pixels of block displacement.
+
+
+  ID
+
+
+  Variant
+
+
+  Orig.
+
+
+  Gen.
+
+
+  Long
+
+
+  A0
+
+
+  Full model
+
+
+  84%
+
+
+  73%
+
+
+  69.44%
+
+
+  A1
+
+
+  No recursion
+
+
+  83%
+
+
+  55%
+
+
+  47.22%
+
+
+  A2
+
+
+  No memory
+
+
+  87%
+
+
+  64%
+
+
+  61.11%
+
+
+  A3
+
+
+  No compressor
+
+
+  81%
+
+
+  67%
+
+
+  58.33%
+
+
+  A4
+
+
+  No comparator
+
+
+  83%
+
+
+  69%
+
+
+  55.56%
+
+
+  A5
+
+
+  Static gates
+
+
+  85%
+
+
+  72%
+
+
+  63.89%
+
+
+  A6
+
+
+  No pred. feedback
+
+
+  82%
+
+
+  60%
+
+
+  50.00%
+
+
+  A7
+
+
+  No prop. feedback
+
+
+  83%
+
+
+  66%
+
+
+  52.78%
+
+
+  To measure the contribution of each component, we remove or change one mechanism
+  at a time and train each variant from scratch on Push-T. Table 3 compares all variants
+  with the full model on the same device and under the same protocol. Appendix J.3
+  identifies the baseline for each experiment.
+
+
+  The full model achieves the highest success on both the new tasks and their long-range
+  subset. All seven ablations reduce generalization performance on Push-T. Removing
+  internal recursion costs 18 percentage points overall and 22.22 points on long-range
+  tasks. Keeping all rounds but withholding the candidate prediction from the next
+  round still costs 13 points overall.
+
+
+  Figure 4: Proposition evolution and visual decoding. Top, cosine similarity between
+  successive propositions, relative change, world prediction error, and image reconstruction
+  error.
+
+  A31:  Bottom, the input for task 82, the five decoded propositions, and the actual
+  observation three physical steps later.
+
+
+  To observe the propositions directly, we freeze the full model, record its propositions
+  and candidate predictions, and train a separate decoder to recover future frames
+  from proposition content. Mean cosine similarity between successive propositions
+  rises from 0.788 to 0.961. Mean candidate prediction error drops by 21.8%, and the
+  final prediction improves on the first at 83% of prediction positions. The decoder
+  recovers visual information about the future from the generated content alone (Figure
+  4).
+
+
+  Table 4: Push-T interventions. Replay uses the same actions in all three conditions.
+
+
+  Condition
+
+
+  Gen.
+
+
+  Long
+
+
+  Replay MSE
+
+
+  Full model
+
+
+  69%
+
+
+  63.89%
+
+
+  0.6647
+
+
+  Fixed
+
+
+  40%
+
+
+  25.00%
+
+
+  1.5310
+
+
+  Shuffled
+
+
+  9%
+
+
+  2.78%
+
+
+  2.3646
+
+
+  Figure 5: Interventions on Push-T. Left, replay of the full model’s actions. Right,
+  replanning in each condition. Colors identify the full, fixed, and shuffled conditions.
+
+
+  We then intervene on the propositions while holding the weights, parameter count,
+  and number of rounds fixed. When all rounds use the first round’s proposition content,
+  success falls from 69% to 40%. Exchanging content between samples reduces success
+  to 9%. Even under replay of identical actions, shuffling raises MSE to 3.56 times
+  that of the full model (Table 4 and Figure 5).
+
+  A32:  The propositions carry information specific to the current world and action,
+  and subsequent computations use that information.
+
+
+  Finally, we ask whether value supervision affects how the machine assesses and updates
+  propositions. With comparator supervision, the fraction of updates that improve
+  the next prediction rises from 58.0% to 67.5%. The Spearman correlation between
+  write strength and measured benefit rises from 0.001 to 0.157. Appendices A–D report
+  paired outcomes, physical probes, surprise measurements, and interventions.
+
+  [S18] 6 Limitations and Future Work (https://arxiv.org/html/2612.35533v1#S6)
+
+  A33: Our experiments provide an initial test of the state machine in visual world
+  modeling. Several questions remain open.
+
+
+  First, the diversity of the training data may strongly influence the discovery of
+  useful intermediate propositions. When tasks and their solutions vary little, a
+  network may learn a direct mapping and have little incentive to develop a more involved
+  recursive procedure.
+
+
+  Second, we do not yet know the minimum model size at which networks develop the
+  ability to generate propositions and reason recursively. Can a generator of limited
+  capacity continue to improve as we allow more rounds? How does this ability depend
+  on parameter count?
+
+
+  Third, the model uses a fixed internal depth. Problems may differ substantially
+  in the amount of reasoning they require. A machine that decides for itself when
+  to continue and when to commit an answer could adapt its computation to each problem.
+
+
+  We plan to investigate comparators learned through deep learning and reinforcement
+  learning that can estimate the longer-term contributions of propositions. More diverse
+  multimodal data would let us examine whether propositions learned in different modalities
+  share representational structure and whether they transfer across tasks. This would
+  bring us closer to the ideal generator considered in Section 3.
+
+
+
+  A34: Finally, we plan to scale up the state machine and study how parameter count,
+  data volume, proposition space capacity, and recursive depth interact.
+
+  [S19] 7 Conclusion (https://arxiv.org/html/2612.35533v1#S7)
+
+  A35: We propose the state machine as a way to organize computation at a more fundamental
+  level. We approximate this ideal machine with a neural network. By generating, evaluating,
+  compressing, and reusing intermediate propositions, it builds new conditions from
+  those already available and carries out longer derivations with the same parameters.
+
+
+  We demonstrate this approach in visual world models. Even with shared representations
+  and the same parameter count, the state machine improves prediction and planning.
+  Analysis and direct interventions show how the machine uses its own intermediate
+  propositions.
+
+
+  We believe that the capacity of a neural network depends on more than how many parameters
+  it has and how much knowledge it has learned. It also depends on whether it can
+  discover new conditions, evaluate their worth, and turn completed computations into
+  premises for further reasoning.
+
+
+  This perspective opens a way to study how neural networks can organize their own
+  computation, accumulate intermediate results, and continue reasoning with knowledge
+  they produce themselves.'
+record:
+  kind: paper
+  metadata:
+    title: 'Rethinking World Models: Turning Intermediate Results into Premises'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2612.35533
+    authors:
+    - Liu, Mohan
+    published_at: '2026-12-20'
+    arxiv_id: '2612.35533'
+    source_version: v1
+  body_text: We ask how a neural network should organize its computation, and use
+    this question to examine the design of world models. We propose an ideal state
+    machine that can discover and evaluate intermediate propositions or representations
+    on its own. We then train a neural network to approximate this machine directly.
+    With about one tenth as many parameters as LeWM (1.8M versus 18M) and just one
+    epoch of training, our model improves mean success on the generalization sets
+    of four visual control tasks by 16.25 percentage points. Fitting the state machine
+    to LeWM's representations also substantially improves planning on Push-T. Experiments
+    that intervene on the intermediate propositions show that the machine makes use
+    of what it generates.
+  coverage: abstract_only
+  upstream_updated_at: '2026-12-20'
+  content_hash: 56d000482c2c352bcdfdc546963d7f7f36d59823903a6cac332c0866c26a1d52
+  discovery_mode: explicit_seed_fallback
+document:
+  sections:
+  - id: S1
+    title: 'Rethinking World Models: Turning Intermediate Results into Premises'
+    text: 'Mohan Liu
+
+
+      Affiliation: Harbin Institute of Technology, Harbin, China
+
+
+      Correspondence to: 2025210693@stu.hit.edu.cn'
+    location: https://arxiv.org/html/2612.35533v1
+  - id: S2
+    title: Abstract
+    text: We ask how a neural network should organize its computation, and use this
+      question to examine the design of world models. We propose an ideal state machine
+      that can discover and evaluate intermediate propositions or representations
+      on its own. We then train a neural network to approximate this machine directly.
+      With about one tenth as many parameters as LeWM (1.8M versus 18M) and just one
+      epoch of training, our model improves mean success on the generalization sets
+      of four visual control tasks by 16.25 percentage points. Fitting the state machine
+      to LeWM’s representations also substantially improves planning on Push-T. Experiments
+      that intervene on the intermediate propositions show that the machine makes
+      use of what it generates.
+    location: https://arxiv.org/html/2612.35533v1#abstract1
+  - id: S3
+    title: 'Keywords:'
+    text: 'world models, intermediate representations, recursive reasoning, model
+      predictive control
+
+
+      Source code
+
+
+      github.com/3800656636/rethinking-world-models'
+    location: https://arxiv.org/html/2612.35533v1
+  - id: S4
+    title: 1 Introduction
+    text: 'A world model learns how an environment evolves so that an agent can predict
+      future states internally and use those predictions to plan and make decisions.
+      Neural world models have made considerable progress in visual prediction, robot
+      control, and reinforcement learning (Ha & Schmidhuber, 2018; Hafner et al.,
+      2018; Hafner et al., 2019; Hafner et al., 2023). Yet a neural network typically
+      carries out a forward pass through a fixed structure. The structure of the network
+      and the resources available to it limit how much reasoning it can perform in
+      a single pass. For a complex prediction, one pass may be insufficient to organize
+      and use the information at hand.
+
+
+      Can we increase the expressive power of a network by changing how it organizes
+      computation while keeping its parameter count fixed? Recurrence, weight sharing,
+      and feedback through continuous representations allow networks to reuse earlier
+      results (Dehghani et al., 2018; Geiping et al., 2025; Hao et al., 2024). We
+      turn our attention to the intermediate results themselves. Does a proposition
+      generated by the network help it reason further? How much should the network
+      trust it? When memory is limited, which of the existing propositions should
+      it retain, compress, or update?
+
+
+      We propose a state machine, a general framework for computation through recursive
+      use of propositions. The machine generates, evaluates, compresses, and reuses
+      intermediate propositions. By sharing parameters across rounds, it can carry
+      out a sequence of inferences with a fixed number of parameters and a finite
+      memory. We first describe an ideal state machine and then show how to approximate
+      it with a neural network.
+
+
+      Intermediate propositions rarely come with labels. We propose to supervise their
+      value through the improvement they bring to a later prediction. Even if we cannot
+      specify what a correct intermediate proposition should be, we can observe whether
+      the prediction improves when the machine incorporates it. The same training
+      data can thus teach the network how to generate propositions and how to update
+      them.
+
+
+      We apply the state machine to visual world models. It learns dynamics from offline
+      observations and actions and plans by model predictive control in latent space.
+      With approximately 1.8M parameters and one epoch of training, it achieves a
+      mean success rate of 82.00% across four generalization sets, 16.25 percentage
+      points above LeWM’s 65.75%. In a separate, parameter-matched Push-T experiment
+      with shared LeWM representations, success rises from 76% to a peak of 88%.
+
+
+      To understand the computation inside the machine, we follow its propositions
+      through successive rounds and intervene on their content. Mean prediction error
+      falls over the course of recursion. Holding the weights and the number of rounds
+      fixed, both freezing and shuffling the propositions impair prediction and planning.
+
+
+      Our contributions are threefold.
+
+
+      •
+
+
+      We propose a state machine that extends the reasoning a network can perform
+      in one pass by generating intermediate propositions and reusing them as premises.
+
+
+      •
+
+
+      We introduce supervision for proposition value based on downstream improvement.
+      It lets a network learn to generate, evaluate, and update propositions without
+      labels for their content.
+
+
+      •
+
+
+      We instantiate this framework as a visual world model and study its dynamics
+      and decisions through latent-space planning, physical probes, surprise measurements,
+      and interventions on intermediate propositions.'
+    location: https://arxiv.org/html/2612.35533v1#S1
+  - id: S5
+    title: 2 Related Work
+    text: 'Visual world models.
+
+
+      DINO-WM learns dynamics over pretrained visual features (Oquab et al., 2023;
+      Zhou et al., 2024). PLDM learns latent dynamics from reward-free offline trajectories
+      and plans in latent space (Sobal et al., 2025). LeWorldModel (LeWM) learns directly
+      from pixels by combining next-embedding prediction with a distributional regularizer
+      (Maes et al., 2026; Balestriero & LeCun, 2025). Within latent-space prediction
+      and planning, we study how the predictor can generate and use intermediate conditions
+      of its own.
+
+
+      Recursive computation.
+
+
+      Transformers use attention to organize information across positions (Vaswani
+      et al., 2017). Autoregressive generation appends each output to the context.
+      The Universal Transformer repeatedly applies the same transformation across
+      depth to update the representation at each position (Dehghani et al., 2018).
+      Our state machine applies shared computation repeatedly within a single world
+      step and distinguishes feedback within that step from memory carried across
+      steps.
+
+
+      Prior work on depth has examined adaptive halting (Graves, 2016), the effect
+      of additional iterations on problem solving (Schwarzschild et al., 2021), and
+      equilibria of shared transformations (Bai et al., 2019). Work on memory has
+      studied differentiable reads and writes, repeated reads (Graves et al., 2014;
+      Sukhbaatar et al., 2015), and the compression and transfer of information across
+      sequences (Rae et al., 2019; Bulatov et al., 2022).
+
+
+      Reasoning in continuous space.
+
+
+      Coconut feeds the last hidden state of a language model back as its next input
+      embedding, allowing reasoning to continue in continuous space (Hao et al., 2024).
+      We ask a related question. When even the intermediate text is absent from the
+      training data, how can a machine learn which representations to keep? We compare
+      the effects of a memory update on a later prediction and learn a writing strategy
+      from the difference.'
+    location: https://arxiv.org/html/2612.35533v1#S2
+  - id: S6
+    title: 3.1 Multi-step reasoning with shared parameters
+    text: 'A neural network can approximate continuous functions on compact sets to
+      arbitrary accuracy under the conditions of the universal approximation theorem
+      (Cybenko, 1989). The networks we actually use have finite depth and width. Can
+      a network go beyond the approximation it can achieve in one forward pass without
+      increasing either?
+
+
+      Suppose we are given M_{0}=\{A,B,C,D,E\} and seek P . If the network can first
+      derive F , then use F to derive G , it can organize a complex mapping as a series
+      of local inferences.
+
+
+      M_{0}\to F,\quad(M_{0},F)\to G,\quad(M_{0},F,G)\to P.
+
+
+      Each inference invokes the same network. Recursion changes the conditions under
+      which the next computation takes place. Weight sharing lets additional rounds
+      extend the depth of the computation.'
+    location: https://arxiv.org/html/2612.35533v1#S3.SS1
+  - id: S7
+    title: 3.2 Reading, generating, comparing, and compressing
+    text: 'We want to construct a machine that can generate intermediate conditions
+      and use them on its own. We begin with three components.
+
+
+      (1) Reader. The reader takes the input data and selects and organizes information
+      from the available conditions that can help derive the target proposition P
+      .
+
+
+      (2) Generator. Given the input and the conditions supplied by the reader, the
+      generator produces a new intermediate proposition together with its current
+      prediction of P .
+
+
+      (3) Comparator. The comparator evaluates the new proposition by comparing the
+      results of subsequent inferences with and without it. This comparison informs
+      whether, and to what extent, the machine should accept the proposition.
+
+
+      At each iteration, the machine reads the available conditions, generates a new
+      proposition, and updates the conditions according to the comparator’s evaluation.
+      The updated conditions serve as premises for the next iteration. Appendix F.1
+      establishes when this process can realize a finite derivation.
+
+
+      As the number of iterations grows, so does the number of propositions the machine
+      generates. A network with fixed input width and limited memory cannot store
+      and read the entire history indefinitely. If a more compact proposition conveys
+      the information that several propositions express together, the machine can
+      take it as a premise without repeating the computation that established it.
+      This motivates a fourth component.
+
+
+      (4) Compressor. The compressor turns one or more existing propositions into
+      a more compact representation. It aims to preserve their use in later inferences
+      while making room for new propositions. Ideally, the compressed representation
+      serves the same or nearly the same function in subsequent computation (Appendix
+      F.2).
+
+
+      Figure 1: One iteration of the state machine. The generator produces a candidate
+      answer and a new condition. The comparator informs how the machine updates its
+      conditions.
+
+
+      We call the resulting recursive machine a state machine and the space in which
+      it maintains these conditions the proposition space, denoted by M (Figure 1).
+      A proposition can be an intermediate conclusion in natural language, a mathematical
+      expression, or a representation or regularity learned by the network that a
+      human cannot interpret directly.'
+    location: https://arxiv.org/html/2612.35533v1#S3.SS2
+  - id: S8
+    title: 3.3 From language supervision to proposition supervision
+    text: 'We can view an autoregressive language model as a state machine that carries
+      intermediate propositions in text. Appendix G makes this correspondence precise.
+      Each new token becomes an input condition. The same network can read and reuse
+      earlier conclusions as generation proceeds. Increasing the generation length
+      gives the model more occasions to reason with a fixed set of parameters.
+
+
+      To communicate an intermediate proposition through text, the network maps an
+      internal continuous representation to discrete tokens and maps those tokens
+      back into a continuous space on a later pass. Must a representation the network
+      has already formed pass through human-readable text before the network can use
+      it again?
+
+
+      In the general state machine, we can pass a continuous representation directly
+      to the next round as a new proposition. The network can determine both its content
+      and how to represent it.
+
+
+      Text, however, provides language models with something of great value for learning.
+      People have recorded many of the intermediate steps they took to get from a
+      set of conditions to a conclusion.
+
+
+      X\to q_{1}\to q_{2}\to\cdots\to q_{n}\to P.
+
+
+      When the full derivation appears in text, every valid prediction position supplies
+      supervision. Even without an explicit account of why a particular proposition
+      helps, next-token prediction gives the network an opportunity to learn how people
+      generate and use such propositions (Nye et al., 2021; Wei et al., 2022).
+
+
+      Many problems lack a comparable record. Consider predicting the motion of an
+      object. We can observe its current state, the external action, and the state
+      that follows. We usually have no record of what a neural network should derive
+      along the way.
+
+
+      X\to\underbrace{q_{1}\to q_{2}\to\cdots\to q_{n}}_{\text{no direct supervision}}\to
+      P.
+
+
+      We know X and P . Even a person who understands the solution may be unable to
+      supply the q_{i} in a form suited to a network that chooses its own representations.
+
+
+      We therefore supervise propositions through the results of later inferences.
+      We may not know what a correct proposition looks like, but we can ask whether
+      introducing it brings the machine closer to its goal.
+
+
+      Suppose M_{t}=\{A,B,C,D,E\} . The generator uses the current world W_{t} and
+      these conditions to produce a new proposition F and a prediction \hat{W}_{t+1}
+      . We omit actions for simplicity.
+
+
+      (F,\hat{W}_{t+1})=G_{\theta}(M_{t},W_{t}).
+
+
+      If the proposition space is full, writing F requires giving up a condition,
+      say A . We can construct two alternatives.
+
+
+      \displaystyle M_{\rm hold}
+
+
+      \displaystyle=\{A,B,C,D,E\},
+
+
+      \displaystyle M_{\rm write}
+
+
+      \displaystyle=\{B,C,D,E,F\}.
+
+
+      We run the next inference from each alternative, holding \hat{W}_{t+1} , all
+      subsequent external inputs, and the parameters of the generator fixed. Let L_{\mathrm{hold}}
+      and L_{\mathrm{write}} be the resulting errors against the same observed future.
+      We define the value of this update as the reduction in downstream prediction
+      error.
+
+
+      \boxed{V(A\to F\mid M_{t})=L_{\mathrm{hold}}-L_{\mathrm{write}}}
+
+
+      A positive value means that replacing A with F improves the next prediction.
+      Value depends on context. The same proposition can have very different values
+      in different proposition spaces. A previously important proposition may lose
+      its use as the other conditions change (Proposition 3, Appendix F.4).
+
+
+      Continuous representations also allow the machine to decide how much of a proposition
+      to accept. For example, relative improvement can guide the write strength.
+
+
+      g_{\rm rel}=\operatorname{clip}\left(\frac{L_{\mathrm{hold}}-L_{\mathrm{write}}}{L_{\mathrm{hold}}+\epsilon},0,1\right).
+
+
+      This example compares two choices. In the implemented model, the machine separately
+      controls how much it retains, compresses, and writes. By comparing the downstream
+      effects of different updates, it can learn how to evaluate and use its own propositions
+      even when none have direct annotations (Sections 4.2 and 4.3).'
+    location: https://arxiv.org/html/2612.35533v1#S3.SS3
+  - id: S9
+    title: 4 Implementing and Training the World Model
+    text: 'We use a neural network to approximate the state machine of Section 3 and
+      apply it to visual world modeling. Learning is entirely offline and reward-free.
+      Given observations o_{1:T} and actions a_{1:T-1} , we seek to learn the dynamics
+      of the environment and to use the resulting model for planning. Training requires
+      neither the task goal nor physical states such as positions, velocities, or
+      joint angles.
+
+
+      We use a joint-embedding predictive architecture (JEPA) (Assran et al., 2023;
+      Bardes et al., 2024; Assran et al., 2025). The state machine models the evolution
+      of the world in latent space (Figure 2).
+
+
+      Figure 2: A world model based on the state machine. Top, offline training. Bottom,
+      goal-conditioned planning. Five internal rounds produce one world transition.
+      Five transitions form a predicted trajectory.'
+    location: https://arxiv.org/html/2612.35533v1#S4
+  - id: S10
+    title: 4.1 World prediction with recursive propositions
+    text: 'Visual and action encoders map the current observation o_{t} and action
+      a_{t} to
+
+
+      Z_{t}=E_{\phi}(o_{t}),\qquad U_{t}=E_{a}(a_{t}).
+
+
+      We preserve the spatial organization of Z_{t} so that the machine can generate
+      propositions at different locations and exchange information across locations
+      in later rounds. A proposition in the world model takes the form
+
+
+      P_{t}=[Z_{t},U_{t},F_{t}].
+
+
+      The network generates the content F_{t} on its own. Retaining Z_{t} and U_{t}
+      makes the conditions under which it generated the proposition available when
+      it reuses it. We prescribe no semantics or physical interpretation for F_{t}
+      .
+
+
+      Before making predictions, the machine builds an initial proposition space from
+      the observation history. For each consecutive pair of observed states, it uses
+      the state representation, action, and observed change to generate an observation
+      proposition. It writes these propositions in chronological order.
+
+
+      For prediction, we split the generation process of Section 3 into a proposition
+      generator (the Writer) and a world generator (the Generator). The Writer produces
+      intermediate propositions. The Generator uses them to predict how the world
+      changes.
+
+
+      Two time indices matter here. External time t tracks the evolution of the world.
+      Internal time k tracks the rounds of inference devoted to predicting the same
+      future world.
+
+
+      At each round, the Writer reads the current world, the action, the proposition
+      space, and the result of the previous round. The Generator turns the resulting
+      proposition into a candidate change in the world. Both this candidate and the
+      generated content feed back into the next round.
+
+
+      \displaystyle F_{t}^{k}
+
+
+      \displaystyle=\operatorname{Writer}(Z_{t},U_{t},M_{t},D_{t}^{k-1},e_{t,k}),
+
+
+      (1)
+
+
+      \displaystyle P_{t}^{k}
+
+
+      \displaystyle=[Z_{t},U_{t},F_{t}^{k}],
+
+
+      \displaystyle\Delta Z_{t}^{k}
+
+
+      \displaystyle=\operatorname{Generator}(P_{t}^{k}),
+
+
+      \displaystyle D_{t}^{k}
+
+
+      \displaystyle=[\Delta Z_{t}^{k},U_{t},F_{t}^{k}].
+
+
+      Here D_{t}^{0}=0 . The encoding e_{t,k} distinguishes the position in the world
+      rollout from progress within the internal recursion. Throughout these rounds,
+      Z_{t} , U_{t} , and M_{t} remain fixed. All rounds share the same parameters.
+      After K rounds the machine commits a single prediction,
+
+
+      \boxed{\hat{Z}_{t+1}=Z_{t}+\Delta Z_{t}^{K}}.
+
+
+      It can thus revise its prediction of the same future state several times before
+      advancing the world once.'
+    location: https://arxiv.org/html/2612.35533v1#S4.SS1
+  - id: S11
+    title: 4.2 The proposition space and its update
+    text: 'As the machine predicts the future, it keeps generating propositions. How
+      much completed computation it can reuse depends on how it preserves useful information
+      in a finite memory.
+
+
+      We organize M_{t} into parallel memory groups. Each group can decide how much
+      to retain and how strongly to write. The compressor first reads all groups together
+      and reorganizes their content,
+
+
+      \widetilde{M}_{t}=C_{\gamma}(M_{t}) .
+
+
+      The machine then uses the existing memory, the new proposition, and time information
+      to produce two sets of continuous gates,
+
+
+      (\alpha_{t},\beta_{t})=\operatorname{Gate}_{\psi}(M_{t},P_{t}^{K},e_{t}).
+
+
+      The retention gate \alpha_{t} determines how much of the old content passes
+      through directly. The write gate \beta_{t} determines how strongly the machine
+      incorporates the new proposition. For group i ,
+
+
+      \displaystyle M_{t+1,i}={}
+
+
+      \displaystyle\alpha_{t,i}\odot M_{t,i}
+
+
+      (2)
+
+
+      \displaystyle+(1-\alpha_{t,i})\odot\widetilde{M}_{t,i}+\beta_{t,i}\odot P_{t}^{K}.
+
+
+      One update thus retains, compresses, and writes information. Groups can develop
+      different update strategies, and a single group may update at different strengths
+      across locations.
+
+
+      To support continued use of memory as observations arrive, we vary history length
+      during training. The machine encounters memories that have undergone different
+      numbers of updates. We calibrate the root mean square (RMS) magnitude of long-history
+      memory against that of short-history memory to reduce numerical drift. This
+      allows the machine to accumulate and reuse information within a fixed capacity.'
+    location: https://arxiv.org/html/2612.35533v1#S4.SS2
+  - id: S12
+    title: 4.3 World prediction and proposition supervision
+    text: 'We use actual future observations to supervise both prediction and memory
+      updates. The first objective asks the machine to predict how the environment
+      evolves. The second asks it to generate and retain propositions that improve
+      later predictions.
+
+
+      Prediction loss.
+
+
+      Given past observations and future actions, the machine predicts H future states
+      autoregressively. Each step uses the preceding predicted representation and
+      the updated proposition space. We minimize the mean squared error relative to
+      representations of actual future observations from a target encoder,
+
+
+      \mathcal{L}_{\rm pred}=\frac{1}{H}\sum_{h=1}^{H}\left\|\hat{Z}_{t+h}-\operatorname{sg}\big(E_{\xi}(o_{t+h})\big)\right\|_{2}^{2}.
+
+
+      (3)
+
+
+      Here \operatorname{sg} stops gradients. An exponential moving average of the
+      online encoder parameters updates the target encoder (Grill et al., 2020).
+
+
+      Masked prediction loss.
+
+
+      A trajectory offers another source of supervision. Given its endpoints and the
+      intervening actions, we can ask the machine to infer a state hidden inside the
+      interval. We randomly mask intermediate states and supply representations of
+      both endpoints, actions, and relative times. This task shares the core network
+      with future prediction and uses a separate, temporary proposition space. We
+      denote the reconstruction error by \mathcal{L}_{\rm mask} .
+
+
+      Proposition value supervision.
+
+
+      Following Section 3.3, we select a memory update during the rollout and compare
+      keeping the old memory with writing the new one. Both branches start from the
+      same predicted world and receive the same subsequent actions. We measure L_{\mathrm{hold}}
+      and L_{\mathrm{write}} against the same observed future. To encourage propositions
+      that improve subsequent predictions by a relative margin m , we use
+
+
+      \mathcal{L}_{\rm hinge}=\mathbb{E}\big[\max\{0,L_{\mathrm{write}}-(1-m)\operatorname{sg}(L_{\mathrm{hold}})\}\big].
+
+
+      (4)
+
+
+      This comparison assesses an entire update. The groups may require different
+      adjustments. Even an update that helps overall can include individual writes
+      that do not help. We therefore compare the retention and write gates of each
+      group independently.
+
+
+      Independent gate supervision.
+
+
+      For each gate g_{i} , we hold the remaining gates fixed and evaluate both
+
+
+      g_{i}^{\pm}=g_{i}\pm\delta_{i},\qquad\delta_{i}=g_{i}(1-g_{i}).
+
+
+      Let L_{i}^{+} and L_{i}^{-} be the downstream errors under these two choices.
+      Their difference determines the direction and magnitude of the target adjustment,
+
+
+      g_{i}^{*}=g_{i}+\delta_{i}\tanh\left(\frac{L_{i}^{-}-L_{i}^{+}}{\rho(L_{i}^{-}+L_{i}^{+})+\epsilon}\right).
+
+
+      (5)
+
+
+      The temperature \rho controls sensitivity to error differences. For an interior
+      gate, if increasing the gate improves prediction relative to decreasing it,
+      the target lies above its current value, and conversely. The target stays in
+      [0,1] (Appendix F.3). The gate network learns the update by minimizing
+
+
+      \mathcal{L}_{\rm imitate}=\operatorname{MSE}(g,\operatorname{sg}(g^{*})).
+
+
+      The comparator has no trainable parameters of its own. During training, subsequent
+      prediction outcomes teach the gate network to evaluate and update propositions.
+      At inference, the machine updates memory using only currently available information.
+      The full objective is
+
+
+      \displaystyle\mathcal{L}={}
+
+
+      \displaystyle\mathcal{L}_{\rm pred}+\lambda_{1}\mathcal{L}_{\rm mask}
+
+
+      (6)
+
+
+      \displaystyle+\lambda_{2}\mathcal{L}_{\rm hinge}+\lambda_{3}\mathcal{L}_{\rm
+      imitate}.
+
+
+      On Two-Room, prediction alone achieves 82% generalization success (Appendix
+      L), and the shared-representation experiment in Section 4.5 uses only next-state
+      MSE.'
+    location: https://arxiv.org/html/2612.35533v1#S4.SS3
+  - id: S13
+    title: 4.4 Planning and decision-making in latent space
+    text: 'After training, we freeze all parameters. Given the current observation
+      o_{t} , memory M_{t} , and goal observation o_{g} , the machine simulates the
+      consequences of candidate action sequences. We seek the sequence whose predicted
+      endpoint lies closest to the goal representation. Writing \mathbf{a}=a_{t:t+H-1}
+      , we solve
+
+
+      \mathbf{a}^{*}=\underset{\mathbf{a}}{\arg\min}\,\|\hat{Z}_{t+H}(\mathbf{a})-E_{\phi}(o_{g})\|_{2}^{2}.
+
+
+      (7)
+
+
+      We use the cross-entropy method (CEM) (de Boer et al., 2005). Each iteration
+      samples sequences from the current distribution, evaluates them with the world
+      model, and updates the distribution using the lowest-cost candidates. All candidates
+      start from the same world and memory. Each maintains its own propositions thereafter.
+
+
+      We use model predictive control (MPC) (Chua et al., 2018). After executing a
+      sequence of actions, the machine observes the environment again, writes the
+      observed changes to memory, and replans. This requires no additional policy
+      or value network.'
+    location: https://arxiv.org/html/2612.35533v1#S4.SS4
+  - id: S14
+    title: 4.5 Fine-tuning with shared representations
+    text: 'In the preceding setting the visual encoder, action encoder, and state
+      machine train together. Performance reflects both representation learning and
+      dynamics prediction. To study the predictor itself, we also conduct a parameter-matched
+      experiment with shared LeWM representations.
+
+
+      We retain the official visual encoder, action encoder, visual projection head,
+      and prediction projection head. We replace LeWM’s dynamics predictor with a
+      state machine that generates propositions, reasons recursively, compresses memory,
+      and learns to update it. Write the LeWM world and action representations as
+
+
+      Z_{t}=E_{\rm LeWM}(o_{t}),\qquad U_{t}=A_{\rm LeWM}(a_{t}).
+
+
+      A Transformer first encodes the context of states and actions. The state machine
+      then generates propositions and candidate predictions recursively with shared
+      parameters,
+
+
+      (\hat{R}_{t+1},M_{t+1})=\operatorname{SM}_{\theta}(Z_{\leq t},U_{\leq t},M_{t}).
+
+
+      The original prediction projection head returns the result to the common space,
+      \hat{Z}_{t+1}=P_{\rm LeWM}(\hat{R}_{t+1}) .
+
+
+      We initialize the predictor from a separately pretrained state machine of matching
+      size. During fine-tuning we freeze every module taken from the official model
+      and update only the new predictor. With the target representation already specified,
+      we use just the next-state prediction error,
+
+
+      \mathcal{L}_{\rm FT}=\mathbb{E}_{t}\left[\|\hat{Z}_{t+1}-\operatorname{sg}(Z_{t+1})\|_{2}^{2}\right].
+
+
+      (8)
+
+
+      The predictors now share the same visual and action representations, prediction
+      targets, and output mapping. We can compare prediction accuracy in a common
+      latent space and the planning performance that follows from it. Appendices H
+      and I give the architecture, training settings, and planning protocols.'
+    location: https://arxiv.org/html/2612.35533v1#S4.SS5
+  - id: S15
+    title: 5.1 Environments, baselines, and evaluation
+    text: 'We evaluate the state machine on four visual control tasks. Push-T (Chi
+      et al., 2023) requires pushing an object, Two-Room requires spatial navigation,
+      Reacher (Tassa et al., 2018) requires arm control, and Cube (Park et al., 2024)
+      requires object manipulation.
+
+
+      We construct the original evaluation sets following the LeWM protocol. Some
+      start or goal states come from training trajectories. To evaluate generalization
+      we independently generate 100 new tasks per environment and pair models by task.
+
+
+      We compare LeWM (Maes et al., 2026), PLDM (Sobal et al., 2025), GCBC (Ghosh
+      et al., 2019), GCIQL (Kostrikov et al., 2021), GCIVL (Park et al., 2024), and
+      random actions. We measure closed-loop success using the same task settings
+      and success criteria for each model.
+
+
+      Our main experiments allow multiple frames of history so that models can use
+      their respective history mechanisms. Some baselines consequently score higher
+      than in the original paper. On Reacher, for instance, LeWM reaches 100% on the
+      original tasks, compared with the published 86% (Maes et al., 2026, Figure 6).
+      The single-frame experiment in Appendix I.4 shows how strongly planning on this
+      task depends on history. Appendix I details the datasets and evaluation protocol.
+
+
+      Table 1: Closed-loop success (%). SM denotes the state machine. E1 and E2 denote
+      training epochs. GCBC uses proprioception on Two-Room. Means weight the environments
+      equally and require all four results.
+
+
+      (a) Original tasks
+
+
+      Model
+
+
+      Push-T
+
+
+      Two-Room
+
+
+      Reacher
+
+
+      Cube
+
+
+      Random
+
+
+      8
+
+
+      18
+
+
+      6
+
+
+      46
+
+
+      GCBC
+
+
+      82
+
+
+      100
+
+
+      —
+
+
+      98
+
+
+      GCIQL
+
+
+      59
+
+
+      100
+
+
+      —
+
+
+      94
+
+
+      GCIVL
+
+
+      73
+
+
+      100
+
+
+      —
+
+
+      90
+
+
+      PLDM
+
+
+      98
+
+
+      88
+
+
+      96
+
+
+      60
+
+
+      LeWM
+
+
+      96
+
+
+      84
+
+
+      100
+
+
+      78
+
+
+      SM E1
+
+
+      86
+
+
+      99
+
+
+      90
+
+
+      90
+
+
+      SM E2
+
+
+      87
+
+
+      99
+
+
+      98
+
+
+      86
+
+
+      (b) Generalization tasks
+
+
+      Model
+
+
+      Push-T
+
+
+      Two-Room
+
+
+      Reacher
+
+
+      Cube
+
+
+      Mean
+
+
+      Random
+
+
+      1
+
+
+      6
+
+
+      12
+
+
+      14
+
+
+      8.25
+
+
+      GCBC
+
+
+      12
+
+
+      98
+
+
+      —
+
+
+      93
+
+
+      —
+
+
+      GCIQL
+
+
+      14
+
+
+      100
+
+
+      —
+
+
+      83
+
+
+      —
+
+
+      GCIVL
+
+
+      29
+
+
+      99
+
+
+      —
+
+
+      82
+
+
+      —
+
+
+      PLDM
+
+
+      65
+
+
+      47
+
+
+      97
+
+
+      23
+
+
+      58.00
+
+
+      LeWM
+
+
+      77
+
+
+      48
+
+
+      97
+
+
+      41
+
+
+      65.75
+
+
+      SM E1
+
+
+      69
+
+
+      84
+
+
+      93
+
+
+      82
+
+
+      82.00
+
+
+      SM E2
+
+
+      73
+
+
+      87
+
+
+      91
+
+
+      79
+
+
+      82.50'
+    location: https://arxiv.org/html/2612.35533v1#S5.SS1
+  - id: S16
+    title: 5.2 Main results
+    text: 'We first evaluate the independently trained state machine. It has approximately
+      1.8M parameters, about one tenth as many as LeWM by our count of the official
+      Push-T weights (Appendix H.6). E1 and E2 denote checkpoints after one and two
+      training epochs.
+
+
+      Figure 3: Generalization success on 100 new tasks per environment. The final
+      group shows the unweighted mean. The state machine uses its first-epoch checkpoint.
+
+
+      After one epoch, the state machine achieves 82.00% mean success on the four
+      generalization sets, exceeding LeWM by 16.25 percentage points and PLDM by 24.00
+      points (Table 1, Figure 3). The mean reaches 82.50% after two epochs.
+
+
+      The advantage is particularly pronounced on Two-Room and Cube. In just one epoch,
+      success reaches 84% and 82%, respectively, exceeding LeWM by 36 and 41 percentage
+      points. Appendix K compares the robot’s trajectories on the same Cube tasks.
+
+
+      Push-T results are sensitive to the evaluation device. On the same new tasks,
+      E1 and LeWM achieve 69% and 77% on an RTX 4090 D. On an RTX 5060 Laptop GPU,
+      the ordering reverses to 76% and 71%. We suspect that small differences in the
+      distribution of candidate actions during CEM search contribute to this reversal
+      (Appendix J.3).
+
+
+      These results show that a small network can model dynamics and plan in complex
+      visual control tasks by generating and reusing intermediate propositions.
+
+
+      Table 2: Push-T with a shared representation. MSE is measured 15 and 30 physical
+      steps ahead. FT denotes the fine-tuning epoch.
+
+
+      Model
+
+
+      Orig.
+
+
+      Gen.
+
+
+      MSE +15
+
+
+      MSE +30
+
+
+      LeWM
+
+
+      98%
+
+
+      76%
+
+
+      0.03978
+
+
+      0.11071
+
+
+      SM FT1
+
+
+      95%
+
+
+      70%
+
+
+      0.03723
+
+
+      0.11170
+
+
+      SM FT2
+
+
+      96%
+
+
+      80%
+
+
+      0.03542
+
+
+      0.09746
+
+
+      SM FT3
+
+
+      97%
+
+
+      88%
+
+
+      0.03303
+
+
+      0.07942
+
+
+      SM FT4
+
+
+      96%
+
+
+      80%
+
+
+      0.02702
+
+
+      0.08513
+
+
+      SM FT5
+
+
+      96%
+
+
+      86%
+
+
+      0.03094
+
+
+      0.07990
+
+
+      We next examine the state machine as a predictor on Push-T under the parameter-matched,
+      shared-representation setting of Section 4.5. Table 2 uses the LeWM score from
+      this paired evaluation. With the visual encoder, action encoder, and projection
+      heads fixed, the state machine reaches 88% generalization success at the third
+      fine-tuning epoch, 12 percentage points above LeWM. Its error 30 physical steps
+      ahead falls by 28.3%. Decoding the physical states also shows improvements in
+      predicting future object position and rotation (Appendix E).'
+    location: https://arxiv.org/html/2612.35533v1#S5.SS2
+  - id: S17
+    title: 5.3 Ablations and analysis of propositions
+    text: 'Table 3: Push-T component ablations. Long denotes the 36 generalization
+      tasks that require at least 90 pixels of block displacement.
+
+
+      ID
+
+
+      Variant
+
+
+      Orig.
+
+
+      Gen.
+
+
+      Long
+
+
+      A0
+
+
+      Full model
+
+
+      84%
+
+
+      73%
+
+
+      69.44%
+
+
+      A1
+
+
+      No recursion
+
+
+      83%
+
+
+      55%
+
+
+      47.22%
+
+
+      A2
+
+
+      No memory
+
+
+      87%
+
+
+      64%
+
+
+      61.11%
+
+
+      A3
+
+
+      No compressor
+
+
+      81%
+
+
+      67%
+
+
+      58.33%
+
+
+      A4
+
+
+      No comparator
+
+
+      83%
+
+
+      69%
+
+
+      55.56%
+
+
+      A5
+
+
+      Static gates
+
+
+      85%
+
+
+      72%
+
+
+      63.89%
+
+
+      A6
+
+
+      No pred. feedback
+
+
+      82%
+
+
+      60%
+
+
+      50.00%
+
+
+      A7
+
+
+      No prop. feedback
+
+
+      83%
+
+
+      66%
+
+
+      52.78%
+
+
+      To measure the contribution of each component, we remove or change one mechanism
+      at a time and train each variant from scratch on Push-T. Table 3 compares all
+      variants with the full model on the same device and under the same protocol.
+      Appendix J.3 identifies the baseline for each experiment.
+
+
+      The full model achieves the highest success on both the new tasks and their
+      long-range subset. All seven ablations reduce generalization performance on
+      Push-T. Removing internal recursion costs 18 percentage points overall and 22.22
+      points on long-range tasks. Keeping all rounds but withholding the candidate
+      prediction from the next round still costs 13 points overall.
+
+
+      Figure 4: Proposition evolution and visual decoding. Top, cosine similarity
+      between successive propositions, relative change, world prediction error, and
+      image reconstruction error. Bottom, the input for task 82, the five decoded
+      propositions, and the actual observation three physical steps later.
+
+
+      To observe the propositions directly, we freeze the full model, record its propositions
+      and candidate predictions, and train a separate decoder to recover future frames
+      from proposition content. Mean cosine similarity between successive propositions
+      rises from 0.788 to 0.961. Mean candidate prediction error drops by 21.8%, and
+      the final prediction improves on the first at 83% of prediction positions. The
+      decoder recovers visual information about the future from the generated content
+      alone (Figure 4).
+
+
+      Table 4: Push-T interventions. Replay uses the same actions in all three conditions.
+
+
+      Condition
+
+
+      Gen.
+
+
+      Long
+
+
+      Replay MSE
+
+
+      Full model
+
+
+      69%
+
+
+      63.89%
+
+
+      0.6647
+
+
+      Fixed
+
+
+      40%
+
+
+      25.00%
+
+
+      1.5310
+
+
+      Shuffled
+
+
+      9%
+
+
+      2.78%
+
+
+      2.3646
+
+
+      Figure 5: Interventions on Push-T. Left, replay of the full model’s actions.
+      Right, replanning in each condition. Colors identify the full, fixed, and shuffled
+      conditions.
+
+
+      We then intervene on the propositions while holding the weights, parameter count,
+      and number of rounds fixed. When all rounds use the first round’s proposition
+      content, success falls from 69% to 40%. Exchanging content between samples reduces
+      success to 9%. Even under replay of identical actions, shuffling raises MSE
+      to 3.56 times that of the full model (Table 4 and Figure 5). The propositions
+      carry information specific to the current world and action, and subsequent computations
+      use that information.
+
+
+      Finally, we ask whether value supervision affects how the machine assesses and
+      updates propositions. With comparator supervision, the fraction of updates that
+      improve the next prediction rises from 58.0% to 67.5%. The Spearman correlation
+      between write strength and measured benefit rises from 0.001 to 0.157. Appendices
+      A–D report paired outcomes, physical probes, surprise measurements, and interventions.'
+    location: https://arxiv.org/html/2612.35533v1#S5.SS3
+  - id: S18
+    title: 6 Limitations and Future Work
+    text: 'Our experiments provide an initial test of the state machine in visual
+      world modeling. Several questions remain open.
+
+
+      First, the diversity of the training data may strongly influence the discovery
+      of useful intermediate propositions. When tasks and their solutions vary little,
+      a network may learn a direct mapping and have little incentive to develop a
+      more involved recursive procedure.
+
+
+      Second, we do not yet know the minimum model size at which networks develop
+      the ability to generate propositions and reason recursively. Can a generator
+      of limited capacity continue to improve as we allow more rounds? How does this
+      ability depend on parameter count?
+
+
+      Third, the model uses a fixed internal depth. Problems may differ substantially
+      in the amount of reasoning they require. A machine that decides for itself when
+      to continue and when to commit an answer could adapt its computation to each
+      problem.
+
+
+      We plan to investigate comparators learned through deep learning and reinforcement
+      learning that can estimate the longer-term contributions of propositions. More
+      diverse multimodal data would let us examine whether propositions learned in
+      different modalities share representational structure and whether they transfer
+      across tasks. This would bring us closer to the ideal generator considered in
+      Section 3.
+
+
+      Finally, we plan to scale up the state machine and study how parameter count,
+      data volume, proposition space capacity, and recursive depth interact.'
+    location: https://arxiv.org/html/2612.35533v1#S6
+  - id: S19
+    title: 7 Conclusion
+    text: 'We propose the state machine as a way to organize computation at a more
+      fundamental level. We approximate this ideal machine with a neural network.
+      By generating, evaluating, compressing, and reusing intermediate propositions,
+      it builds new conditions from those already available and carries out longer
+      derivations with the same parameters.
+
+
+      We demonstrate this approach in visual world models. Even with shared representations
+      and the same parameter count, the state machine improves prediction and planning.
+      Analysis and direct interventions show how the machine uses its own intermediate
+      propositions.
+
+
+      We believe that the capacity of a neural network depends on more than how many
+      parameters it has and how much knowledge it has learned. It also depends on
+      whether it can discover new conditions, evaluate their worth, and turn completed
+      computations into premises for further reasoning.
+
+
+      This perspective opens a way to study how neural networks can organize their
+      own computation, accumulate intermediate results, and continue reasoning with
+      knowledge they produce themselves.'
+    location: https://arxiv.org/html/2612.35533v1#S7
+  - id: S20
+    title: References
+    text: 'Alain & Bengio (2016)
+
+
+      Alain, G. and Bengio, Y.
+
+
+      Understanding intermediate layers using linear classifier probes.
+
+
+      arXiv preprint arXiv:1610.01644, 2016.
+
+
+      URL https://arxiv.org/abs/1610.01644.
+
+
+      Assran et al. (2023)
+
+
+      Assran, M., Duval, Q., Misra, I., Bojanowski, P., Vincent, P., Rabbat, M.,
+
+
+      LeCun, Y., and Ballas, N.
+
+
+      Self-Supervised Learning from Images with a Joint-Embedding
+
+
+      Predictive Architecture.
+
+
+      arXiv preprint arXiv:2301.08243, 2023.
+
+
+      URL https://arxiv.org/abs/2301.08243.
+
+
+      Assran et al. (2025)
+
+
+      Assran, M., Bardes, A., Fan, D., Garrido, Q., Howes, R., Mojtaba, Komeili,
+
+
+      Muckley, M., Rizvi, A., Roberts, C., Sinha, K., Zholus, A., Arnaud, S.,
+
+
+      Gejji, A., Martin, A., Hogan, F. R., Dugas, D., Bojanowski, P., Khalidov, V.,
+
+
+      Labatut, P., Massa, F., Szafraniec, M., Krishnakumar, K., Li, Y., Ma, X.,
+
+
+      Chandar, S., Meier, F., LeCun, Y., Rabbat, M., and Ballas, N.
+
+
+      V-JEPA 2: Self-Supervised Video Models Enable Understanding,
+
+
+      Prediction and Planning.
+
+
+      arXiv preprint arXiv:2506.09985, 2025.
+
+
+      URL https://arxiv.org/abs/2506.09985.
+
+
+      Ba et al. (2016)
+
+
+      Ba, J. L., Kiros, J. R., and Hinton, G. E.
+
+
+      Layer Normalization.
+
+
+      arXiv preprint arXiv:1607.06450, 2016.
+
+
+      URL https://arxiv.org/abs/1607.06450.
+
+
+      Bai et al. (2019)
+
+
+      Bai, S., Kolter, J. Z., and Koltun, V.
+
+
+      Deep Equilibrium Models.
+
+
+      arXiv preprint arXiv:1909.01377, 2019.
+
+
+      URL https://arxiv.org/abs/1909.01377.
+
+
+      Balestriero & LeCun (2025)
+
+
+      Balestriero, R. and LeCun, Y.
+
+
+      LeJEPA: Provable and Scalable Self-Supervised Learning Without the
+
+
+      Heuristics.
+
+
+      arXiv preprint arXiv:2511.08544, 2025.
+
+
+      URL https://arxiv.org/abs/2511.08544.
+
+
+      Bardes et al. (2024)
+
+
+      Bardes, A., Garrido, Q., Ponce, J., Chen, X., Rabbat, M., LeCun, Y., Assran,
+
+
+      M., and Ballas, N.
+
+
+      Revisiting Feature Prediction for Learning Visual Representations
+
+
+      from Video.
+
+
+      arXiv preprint arXiv:2404.08471, 2024.
+
+
+      URL https://arxiv.org/abs/2404.08471.
+
+
+      Bulatov et al. (2022)
+
+
+      Bulatov, A., Kuratov, Y., and Burtsev, M. S.
+
+
+      Recurrent Memory Transformer.
+
+
+      arXiv preprint arXiv:2207.06881, 2022.
+
+
+      URL https://arxiv.org/abs/2207.06881.
+
+
+      Chi et al. (2023)
+
+
+      Chi, C., Xu, Z., Feng, S., Cousineau, E., Du, Y., Burchfiel, B., Tedrake, R.,
+
+
+      and Song, S.
+
+
+      Diffusion Policy: Visuomotor Policy Learning via Action Diffusion.
+
+
+      arXiv preprint arXiv:2303.04137, 2023.
+
+
+      URL https://arxiv.org/abs/2303.04137.
+
+
+      Chua et al. (2018)
+
+
+      Chua, K., Calandra, R., McAllister, R., and Levine, S.
+
+
+      Deep Reinforcement Learning in a Handful of Trials using
+
+
+      Probabilistic Dynamics Models.
+
+
+      arXiv preprint arXiv:1805.12114, 2018.
+
+
+      URL https://arxiv.org/abs/1805.12114.
+
+
+      Cybenko (1989)
+
+
+      Cybenko, G.
+
+
+      Approximation by superpositions of a sigmoidal function.
+
+
+      Mathematics of Control, Signals and Systems, 2:303–314, 1989.
+
+
+      doi: 10.1007/BF02551274.
+
+
+      de Boer et al. (2005)
+
+
+      de Boer, P.-T., Kroese, D. P., Mannor, S., and Rubinstein, R. Y.
+
+
+      A tutorial on the cross-entropy method.
+
+
+      Annals of Operations Research, 134:19–67, 2005.
+
+
+      doi: 10.1007/s10479-005-5724-z.
+
+
+      Dehghani et al. (2018)
+
+
+      Dehghani, M., Gouws, S., Vinyals, O., Uszkoreit, J., and Kaiser, Ł.
+
+
+      Universal Transformers.
+
+
+      arXiv preprint arXiv:1807.03819, 2018.
+
+
+      URL https://arxiv.org/abs/1807.03819.
+
+
+      Devlin et al. (2018)
+
+
+      Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K.
+
+
+      BERT: Pre-training of Deep Bidirectional Transformers for Language
+
+
+      Understanding.
+
+
+      arXiv preprint arXiv:1810.04805, 2018.
+
+
+      URL https://arxiv.org/abs/1810.04805.
+
+
+      Elfwing et al. (2017)
+
+
+      Elfwing, S., Uchibe, E., and Doya, K.
+
+
+      Sigmoid-Weighted Linear Units for Neural Network Function
+
+
+      Approximation in Reinforcement Learning.
+
+
+      arXiv preprint arXiv:1702.03118, 2017.
+
+
+      URL https://arxiv.org/abs/1702.03118.
+
+
+      Garrido et al. (2025)
+
+
+      Garrido, Q., Ballas, N., Assran, M., Bardes, A., Najman, L., Rabbat, M.,
+
+
+      Dupoux, E., and LeCun, Y.
+
+
+      Intuitive physics understanding emerges from self-supervised
+
+
+      pretraining on natural videos.
+
+
+      arXiv preprint arXiv:2502.11831, 2025.
+
+
+      URL https://arxiv.org/abs/2502.11831.
+
+
+      Geiping et al. (2025)
+
+
+      Geiping, J., McLeish, S., Jain, N., Kirchenbauer, J., Singh, S., Bartoldson,
+
+
+      B. R., Kailkhura, B., Bhatele, A., and Goldstein, T.
+
+
+      Scaling up Test-Time Compute with Latent Reasoning: A Recurrent
+
+
+      Depth Approach.
+
+
+      arXiv preprint arXiv:2502.05171, 2025.
+
+
+      URL https://arxiv.org/abs/2502.05171.
+
+
+      Ghosh et al. (2019)
+
+
+      Ghosh, D., Gupta, A., Reddy, A., Fu, J., Devin, C., Eysenbach, B., and Levine,
+
+
+      S.
+
+
+      Learning to Reach Goals via Iterated Supervised Learning.
+
+
+      arXiv preprint arXiv:1912.06088, 2019.
+
+
+      URL https://arxiv.org/abs/1912.06088.
+
+
+      Graves (2016)
+
+
+      Graves, A.
+
+
+      Adaptive Computation Time for Recurrent Neural Networks.
+
+
+      arXiv preprint arXiv:1603.08983, 2016.
+
+
+      URL https://arxiv.org/abs/1603.08983.
+
+
+      Graves et al. (2014)
+
+
+      Graves, A., Wayne, G., and Danihelka, I.
+
+
+      Neural Turing Machines.
+
+
+      arXiv preprint arXiv:1410.5401, 2014.
+
+
+      URL https://arxiv.org/abs/1410.5401.
+
+
+      Grill et al. (2020)
+
+
+      Grill, J.-B., Strub, F., Altché, F., Tallec, C., Richemond, P. H.,
+
+
+      Buchatskaya, E., Doersch, C., Pires, B. A., Guo, Z. D., Azar, M. G., Piot,
+
+
+      B., Kavukcuoglu, K., Munos, R., and Valko, M.
+
+
+      Bootstrap your own latent: A new approach to self-supervised
+
+
+      Learning.
+
+
+      arXiv preprint arXiv:2006.07733, 2020.
+
+
+      URL https://arxiv.org/abs/2006.07733.
+
+
+      Ha & Schmidhuber (2018)
+
+
+      Ha, D. and Schmidhuber, J.
+
+
+      World Models.
+
+
+      arXiv preprint arXiv:1803.10122, 2018.
+
+
+      URL https://arxiv.org/abs/1803.10122.
+
+
+      Hafner et al. (2018)
+
+
+      Hafner, D., Lillicrap, T., Fischer, I., Villegas, R., Ha, D., Lee, H., and
+
+
+      Davidson, J.
+
+
+      Learning Latent Dynamics for Planning from Pixels.
+
+
+      arXiv preprint arXiv:1811.04551, 2018.
+
+
+      URL https://arxiv.org/abs/1811.04551.
+
+
+      Hafner et al. (2019)
+
+
+      Hafner, D., Lillicrap, T., Ba, J., and Norouzi, M.
+
+
+      Dream to Control: Learning Behaviors by Latent Imagination.
+
+
+      arXiv preprint arXiv:1912.01603, 2019.
+
+
+      URL https://arxiv.org/abs/1912.01603.
+
+
+      Hafner et al. (2023)
+
+
+      Hafner, D., Pasukonis, J., Ba, J., and Lillicrap, T.
+
+
+      Mastering Diverse Domains through World Models.
+
+
+      arXiv preprint arXiv:2301.04104, 2023.
+
+
+      URL https://arxiv.org/abs/2301.04104.
+
+
+      Hao et al. (2024)
+
+
+      Hao, S., Sukhbaatar, S., Su, D., Li, X., Hu, Z., Weston, J., and Tian, Y.
+
+
+      Training Large Language Models to Reason in a Continuous Latent
+
+
+      Space.
+
+
+      arXiv preprint arXiv:2412.06769, 2024.
+
+
+      URL https://arxiv.org/abs/2412.06769.
+
+
+      He et al. (2015)
+
+
+      He, K., Zhang, X., Ren, S., and Sun, J.
+
+
+      Deep Residual Learning for Image Recognition.
+
+
+      arXiv preprint arXiv:1512.03385, 2015.
+
+
+      URL https://arxiv.org/abs/1512.03385.
+
+
+      He et al. (2021)
+
+
+      He, K., Chen, X., Xie, S., Li, Y., Dollár, P., and Girshick, R.
+
+
+      Masked Autoencoders Are Scalable Vision Learners.
+
+
+      arXiv preprint arXiv:2111.06377, 2021.
+
+
+      URL https://arxiv.org/abs/2111.06377.
+
+
+      Hendrycks & Gimpel (2016)
+
+
+      Hendrycks, D. and Gimpel, K.
+
+
+      Gaussian Error Linear Units (GELUs).
+
+
+      arXiv preprint arXiv:1606.08415, 2016.
+
+
+      URL https://arxiv.org/abs/1606.08415.
+
+
+      Hewitt & Liang (2019)
+
+
+      Hewitt, J. and Liang, P.
+
+
+      Designing and Interpreting Probes with Control Tasks.
+
+
+      arXiv preprint arXiv:1909.03368, 2019.
+
+
+      URL https://arxiv.org/abs/1909.03368.
+
+
+      Ioffe & Szegedy (2015)
+
+
+      Ioffe, S. and Szegedy, C.
+
+
+      Batch Normalization: Accelerating Deep Network Training by Reducing
+
+
+      Internal Covariate Shift.
+
+
+      arXiv preprint arXiv:1502.03167, 2015.
+
+
+      URL https://arxiv.org/abs/1502.03167.
+
+
+      Kingma & Ba (2014)
+
+
+      Kingma, D. P. and Ba, J.
+
+
+      Adam: A Method for Stochastic Optimization.
+
+
+      arXiv preprint arXiv:1412.6980, 2014.
+
+
+      URL https://arxiv.org/abs/1412.6980.
+
+
+      Kostrikov et al. (2021)
+
+
+      Kostrikov, I., Nair, A., and Levine, S.
+
+
+      Offline Reinforcement Learning with Implicit Q-Learning.
+
+
+      arXiv preprint arXiv:2110.06169, 2021.
+
+
+      URL https://arxiv.org/abs/2110.06169.
+
+
+      Loshchilov & Hutter (2017)
+
+
+      Loshchilov, I. and Hutter, F.
+
+
+      Decoupled Weight Decay Regularization.
+
+
+      arXiv preprint arXiv:1711.05101, 2017.
+
+
+      URL https://arxiv.org/abs/1711.05101.
+
+
+      Maes et al. (2026)
+
+
+      Maes, L., Le Lidec, Q., Scieur, D., LeCun, Y., and Balestriero, R.
+
+
+      LeWorldModel: Stable End-to-End Joint-Embedding Predictive
+
+
+      Architecture from Pixels.
+
+
+      arXiv preprint arXiv:2603.19312, 2026.
+
+
+      URL https://arxiv.org/abs/2603.19312.
+
+
+      Nye et al. (2021)
+
+
+      Nye, M., Andreassen, A. J., Gur-Ari, G., Michalewski, H., Austin, J., Bieber,
+
+
+      D., Dohan, D., Lewkowycz, A., Bosma, M., Luan, D., Sutton, C., and Odena, A.
+
+
+      Show Your Work: Scratchpads for Intermediate Computation with
+
+
+      Language Models.
+
+
+      arXiv preprint arXiv:2112.00114, 2021.
+
+
+      URL https://arxiv.org/abs/2112.00114.
+
+
+      Oquab et al. (2023)
+
+
+      Oquab, M., Darcet, T., Moutakanni, T., Vo, H., Szafraniec, M., Khalidov, V.,
+
+
+      Fernandez, P., Haziza, D., Massa, F., El-Nouby, A., Assran, M., Ballas, N.,
+
+
+      Galuba, W., Howes, R., Huang, P.-Y., Li, S.-W., Misra, I., Rabbat, M.,
+
+
+      Sharma, V., Synnaeve, G., Xu, H., Jegou, H., Mairal, J., Labatut, P., Joulin,
+
+
+      A., and Bojanowski, P.
+
+
+      DINOv2: Learning Robust Visual Features without Supervision.
+
+
+      arXiv preprint arXiv:2304.07193, 2023.
+
+
+      URL https://arxiv.org/abs/2304.07193.
+
+
+      Park et al. (2024)
+
+
+      Park, S., Frans, K., Eysenbach, B., and Levine, S.
+
+
+      OGBench: Benchmarking Offline Goal-Conditioned RL.
+
+
+      arXiv preprint arXiv:2410.20092, 2024.
+
+
+      URL https://arxiv.org/abs/2410.20092.
+
+
+      Peng et al. (2019)
+
+
+      Peng, X. B., Kumar, A., Zhang, G., and Levine, S.
+
+
+      Advantage-Weighted Regression: Simple and Scalable Off-Policy
+
+
+      Reinforcement Learning.
+
+
+      arXiv preprint arXiv:1910.00177, 2019.
+
+
+      URL https://arxiv.org/abs/1910.00177.
+
+
+      PyTorch Contributors (n.d.)
+
+
+      PyTorch Contributors.
+
+
+      Numerical Accuracy.
+
+
+      PyTorch documentation, version 2.16, n.d.
+
+
+      URL
+
+
+      https://docs.pytorch.org/docs/2.16/notes/numerical_accuracy.html.
+
+
+      Rae et al. (2019)
+
+
+      Rae, J. W., Potapenko, A., Jayakumar, S. M., and Lillicrap, T. P.
+
+
+      Compressive Transformers for Long-Range Sequence Modelling.
+
+
+      arXiv preprint arXiv:1911.05507, 2019.
+
+
+      URL https://arxiv.org/abs/1911.05507.
+
+
+      Riochet et al. (2018)
+
+
+      Riochet, R., Castro, M. Y., Bernard, M., Lerer, A., Fergus, R., Izard, V., and
+
+
+      Dupoux, E.
+
+
+      IntPhys: A Framework and Benchmark for Visual Intuitive Physics
+
+
+      Reasoning.
+
+
+      arXiv preprint arXiv:1803.07616, 2018.
+
+
+      URL https://arxiv.org/abs/1803.07616.
+
+
+      Schwarzschild et al. (2021)
+
+
+      Schwarzschild, A., Borgnia, E., Gupta, A., Huang, F., Vishkin, U., Goldblum,
+
+
+      M., and Goldstein, T.
+
+
+      Can You Learn an Algorithm? Generalizing from Easy to Hard Problems
+
+
+      with Recurrent Networks.
+
+
+      arXiv preprint arXiv:2106.04537, 2021.
+
+
+      URL https://arxiv.org/abs/2106.04537.
+
+
+      Sobal et al. (2025)
+
+
+      Sobal, V., Zhang, W., Cho, K., Balestriero, R., Rudner, T. G. J., and LeCun,
+      Y.
+
+
+      Learning from Reward-Free Offline Data: A Case for Planning with
+
+
+      Latent Dynamics Models.
+
+
+      arXiv preprint arXiv:2502.14819, 2025.
+
+
+      URL https://arxiv.org/abs/2502.14819.
+
+
+      Sukhbaatar et al. (2015)
+
+
+      Sukhbaatar, S., Szlam, A., Weston, J., and Fergus, R.
+
+
+      End-To-End Memory Networks.
+
+
+      arXiv preprint arXiv:1503.08895, 2015.
+
+
+      URL https://arxiv.org/abs/1503.08895.
+
+
+      Tassa et al. (2018)
+
+
+      Tassa, Y., Doron, Y., Muldal, A., Erez, T., Li, Y., Casas, D. d. L., Budden,
+
+
+      D., Abdolmaleki, A., Merel, J., Lefrancq, A., Lillicrap, T., and Riedmiller,
+
+
+      M.
+
+
+      DeepMind Control Suite.
+
+
+      arXiv preprint arXiv:1801.00690, 2018.
+
+
+      URL https://arxiv.org/abs/1801.00690.
+
+
+      Vaswani et al. (2017)
+
+
+      Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N.,
+
+
+      Kaiser, L., and Polosukhin, I.
+
+
+      Attention Is All You Need.
+
+
+      arXiv preprint arXiv:1706.03762, 2017.
+
+
+      URL https://arxiv.org/abs/1706.03762.
+
+
+      Wei et al. (2022)
+
+
+      Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E.,
+      Le,
+
+
+      Q., and Zhou, D.
+
+
+      Chain-of-Thought Prompting Elicits Reasoning in Large Language
+
+
+      Models.
+
+
+      arXiv preprint arXiv:2201.11903, 2022.
+
+
+      URL https://arxiv.org/abs/2201.11903.
+
+
+      Zhang & Nanda (2023)
+
+
+      Zhang, F. and Nanda, N.
+
+
+      Towards Best Practices of Activation Patching in Language Models:
+
+
+      Metrics and Methods.
+
+
+      arXiv preprint arXiv:2309.16042, 2023.
+
+
+      URL https://arxiv.org/abs/2309.16042.
+
+
+      Zhou et al. (2024)
+
+
+      Zhou, G., Pan, H., LeCun, Y., and Pinto, L.
+
+
+      DINO-WM: World Models on Pre-trained Visual Features enable
+
+
+      Zero-shot Planning.
+
+
+      arXiv preprint arXiv:2411.04983, 2024.
+
+
+      URL https://arxiv.org/abs/2411.04983.'
+    location: https://arxiv.org/html/2612.35533v1#bib
+  - id: S21
+    title: A.1 Task choice and results by planning round
+    text: 'On Two-Room a direct prediction CNN trained for one epoch achieved 100%
+      success on the original tasks and 95% on the generalization set (RTX PRO 6000,
+      100 tasks each). The ceiling on the original set was one reason we chose Push-T
+      for the component ablations in the main text.
+
+
+      Table A1 breaks down the generalization results in Table 3 by round. We evaluated
+      the same 100 tasks on an RTX 5090. Round 2 counts only tasks that first succeeded
+      during the second round. The last column covers the 36 tasks requiring at least
+      90 pixels of T-block displacement.
+
+
+      Table A1: Push-T generalization successes by planning round. Long-range tasks
+      form a subset of the 100 tasks.
+
+
+      ID
+
+
+      First round
+
+
+      Added in round 2
+
+
+      Total
+
+
+      Long range
+
+
+      A0
+
+
+      48
+
+
+      25
+
+
+      73/100
+
+
+      25/36
+
+
+      A1
+
+
+      26
+
+
+      29
+
+
+      55/100
+
+
+      17/36
+
+
+      A2
+
+
+      45
+
+
+      19
+
+
+      64/100
+
+
+      22/36
+
+
+      A3
+
+
+      52
+
+
+      15
+
+
+      67/100
+
+
+      21/36
+
+
+      A4
+
+
+      43
+
+
+      26
+
+
+      69/100
+
+
+      20/36
+
+
+      A5
+
+
+      51
+
+
+      21
+
+
+      72/100
+
+
+      23/36
+
+
+      A6
+
+
+      31
+
+
+      29
+
+
+      60/100
+
+
+      18/36
+
+
+      A7
+
+
+      43
+
+
+      23
+
+
+      66/100
+
+
+      19/36
+
+
+      Without internal recursion, first-round successes fell from 48 to 26. Four additional
+      second-round recoveries left a net deficit of 18. Without learned compression,
+      first-round successes rose to 52, but the second round added only 15 for a total
+      of 67.'
+    location: https://arxiv.org/html/2612.35533v1#A1.SS1
+  - id: S22
+    title: A.2 Paired outcomes
+    text: 'Figure A1: Task-by-task comparison of the full model with each ablation.
+      Green counts successes unique to the full model and orange counts successes
+      unique to the ablation. The plots omit tasks with identical outcomes.
+
+
+      Static gates (A5) change the aggregate success rate by just one percentage point.
+      Yet outcomes differ on 23 tasks. The full model alone succeeds on 12 and A5
+      alone on 11.'
+    location: https://arxiv.org/html/2612.35533v1#A1.SS2
+  - id: S23
+    title: B.1 Probing physical quantities on Push-T
+    text: 'We freeze the independently trained state machine E1 and the official LeWM.
+      We fit separate readouts on 11,264 simulator images, split into 8,192 training,
+      1,024 validation, and 2,048 test images. For each property we fit ridge regression
+      and a multilayer perceptron with a single hidden layer of 128 units (Alain &
+      Bengio, 2016; Hewitt & Liang, 2019). We standardize inputs and targets using
+      statistics from the probe training set. We represent position by two coordinates
+      and orientation by its sine and cosine. The tables report MSE on standardized
+      targets and the mean Pearson correlation r across output components. Physical
+      state is available only for probe training and evaluation.
+
+
+      Table B1: Linear probes of physical quantities on Push-T. Lower MSE and higher
+      Pearson r indicate better readout.
+
+
+      Property
+
+
+      Ours MSE
+
+
+      LeWM MSE
+
+
+      Ours r
+
+
+      LeWM r
+
+
+      Pusher position
+
+
+      0.0293
+
+
+      0.0755
+
+
+      0.985
+
+
+      0.961
+
+
+      T-block position
+
+
+      0.0692
+
+
+      0.0151
+
+
+      0.965
+
+
+      0.992
+
+
+      T-block angle
+
+
+      0.5476
+
+
+      0.0897
+
+
+      0.676
+
+
+      0.954
+
+
+      Table B2: Nonlinear probes of physical quantities on Push-T.
+
+
+      Property
+
+
+      Ours MSE
+
+
+      LeWM MSE
+
+
+      Ours r
+
+
+      LeWM r
+
+
+      Pusher position
+
+
+      0.0150
+
+
+      0.0302
+
+
+      0.993
+
+
+      0.985
+
+
+      T-block position
+
+
+      0.0229
+
+
+      0.0051
+
+
+      0.989
+
+
+      0.997
+
+
+      T-block angle
+
+
+      0.1558
+
+
+      0.0324
+
+
+      0.919
+
+
+      0.984
+
+
+      We also transform the nonlinear probe outputs back to simulator units. We report
+      mean Euclidean position error and the shortest circular angular distance,
+
+
+      E_{\rm pos}=\frac{1}{N}\sum_{i}\|\hat{p}_{i}-p_{i}\|_{2},\qquad E_{\rm angle}=\frac{1}{N}\sum_{i}|\operatorname{atan2}(\sin\Delta\theta_{i},\cos\Delta\theta_{i})|,\qquad\Delta\theta_{i}=\hat{\theta}_{i}-\theta_{i}.
+
+
+      Angles are converted to degrees. Positions use the 512\times 512 simulator coordinate
+      system.
+
+
+      Table B3: Mean physical errors of the nonlinear probes.
+
+
+      Property
+
+
+      State machine
+
+
+      LeWM
+
+
+      Pusher position
+
+
+      15.06 px
+
+
+      20.69 px
+
+
+      T-block position
+
+
+      16.19 px
+
+
+      7.45 px
+
+
+      T-block angle
+
+
+      14.36∘
+
+
+      5.85∘
+
+
+      Both representations encode position and orientation. The state machine has
+      5.63 pixels less error on pusher position. LeWM has 8.74 pixels less error on
+      T-block position and 8.51^{\circ} less error on orientation. Appendix E measures
+      prediction of future physical states using a shared visual representation.'
+    location: https://arxiv.org/html/2612.35533v1#A2.SS1
+  - id: S24
+    title: B.2 Position information in Two-Room propositions
+    text: 'We freeze the 1,802,772-parameter E1 model and the official LeWM. We fit
+      linear probes using 8,192 training, 1,024 validation, and 2,048 test trajectories.
+      The current position is at physical step 15 and the future position at step
+      20. Errors are in pixels at 224\times 224 resolution. We probe the visual encoder
+      outputs, the generated content F , and the candidate change \Delta W that feeds
+      back during recursion.
+
+
+      Table B4: Two-Room position error at the current time (pixels).
+
+
+      Probe input
+
+
+      Mean
+
+
+      Median
+
+
+      P95
+
+
+      LeWM world state
+
+
+      4.13
+
+
+      3.52
+
+
+      9.23
+
+
+      State machine world state
+
+
+      0.18
+
+
+      0.13
+
+
+      0.48
+
+
+      Random visual encoder
+
+
+      0.63
+
+
+      0.35
+
+
+      2.07
+
+
+      Proposition content F
+
+
+      0.74
+
+
+      0.52
+
+
+      2.06
+
+
+      Prediction feedback \Delta W
+
+
+      2.09
+
+
+      1.63
+
+
+      5.52
+
+
+      The mean error when reading the current position from proposition content alone
+      is 0.74 pixels.
+
+
+      We next ask whether a proposition contains information about the future position
+      conditional on the action. To isolate the contribution of the generation process
+      from the presence of the action, we include a direct concatenation of state
+      and action as a control.
+
+
+      Table B5: Two-Room position error five physical steps ahead (pixels).
+
+
+      Probe input
+
+
+      Mean
+
+
+      Median
+
+
+      P95
+
+
+      LeWM current state
+
+
+      14.48
+
+
+      13.32
+
+
+      30.00
+
+
+      State machine current state
+
+
+      13.71
+
+
+      12.84
+
+
+      28.82
+
+
+      State and action [W,U]
+
+
+      2.11
+
+
+      1.10
+
+
+      7.77
+
+
+      Proposition content F
+
+
+      1.25
+
+
+      0.90
+
+
+      3.54
+
+
+      Prediction feedback \Delta W
+
+
+      1.50
+
+
+      1.14
+
+
+      3.92
+
+
+      Reading future position from the generated content reduces the mean error by
+      40.8% relative to direct concatenation. Shuffling the correspondence between
+      propositions and targets raises the error to 54.76 pixels. The generator reorganizes
+      available conditions into a form that is easier for a subsequent computation
+      to read.'
+    location: https://arxiv.org/html/2612.35533v1#A2.SS2
+  - id: S25
+    title: Appendix C Violation of expectation on Push-T
+    text: 'Following the expectation-violation experiments in LeWM and related work
+      on intuitive physics (Maes et al., 2026; Riochet et al., 2018; Garrido et al.,
+      2025), we perturb spatial position or visual appearance. For 256 independently
+      generated trajectories, we construct three outcomes after applying the action
+      at physical step 50 and before rendering that frame.
+
+
+      Normal motion. We leave the simulator state unchanged.
+
+
+      Teleportation. We move both the pusher and the T-block.
+
+
+      Recoloring. We leave the physical state unchanged and turn the T-block red.
+
+
+      The three conditions share the same history, actions, and prediction made 15
+      physical steps before the event. The predictor has no access to the event outcome.
+      For an event e , we define surprise as
+
+
+      S_{e}=\operatorname{MSE}\big(\hat{W}_{t+H},E(X^{e}_{t+H})\big).
+
+
+      Figure C1: Push-T violations of expectation. Top, one trajectory immediately
+      before the event and the three outcomes. Bottom, mean latent MSE for LeWM and
+      FT5 on 256 trajectories at a horizon of 15 physical steps. The horizontal axis
+      gives the target physical step. The vertical axis is logarithmic.
+
+
+      At step 50, the mean prediction error for both LeWM and FT5 is highest under
+      teleportation, followed by recoloring. Both perturbations change the image and
+      affect the surprise score. The score can respond to appearance as well as to
+      changes in physical state. We therefore also evaluate future motion against
+      simulator states in Appendix E.'
+    location: https://arxiv.org/html/2612.35533v1#A3
+  - id: S26
+    title: D.1 Evolution during recursion
+    text: 'We freeze the full Push-T model and replay the actions it executed in its
+      first planning round on each of the 100 generalization tasks. Five prediction
+      positions per task and five rounds per position yield 500 sequences and 2,500
+      candidate predictions. We flatten the spatial and channel dimensions of F^{k}
+      to calculate cosine similarity and relative change between successive propositions,
+
+
+      S_{k}=\frac{\langle F^{k},F^{k+1}\rangle}{\|F^{k}\|_{2}\|F^{k+1}\|_{2}+\epsilon},\qquad
+      R_{k}=\frac{\|F^{k+1}-F^{k}\|_{2}}{\|F^{k}\|_{2}+\epsilon}.
+
+
+      Candidate error is the MSE between the candidate world at that round and the
+      encoding of the actual future frame.
+
+
+      Table D1: Evolution of propositions and candidate predictions across internal
+      rounds.
+
+
+      Round
+
+
+      Adjacent cosine
+
+
+      Relative change
+
+
+      World MSE
+
+
+      Image MSE
+
+
+      1
+
+
+      —
+
+
+      —
+
+
+      0.3102
+
+
+      99.57
+
+
+      2
+
+
+      0.788
+
+
+      61.8%
+
+
+      0.3090
+
+
+      90.81
+
+
+      3
+
+
+      0.891
+
+
+      50.2%
+
+
+      0.2886
+
+
+      87.17
+
+
+      4
+
+
+      0.943
+
+
+      32.9%
+
+
+      0.2874
+
+
+      86.39
+
+
+      5
+
+
+      0.961
+
+
+      27.5%
+
+
+      0.2427
+
+
+      85.59
+
+
+      Successive propositions become more similar and mean world prediction error
+      falls by 21.8%. In 415 of 500 sequences the final prediction improves on the
+      first. The last round achieves the lowest error in 349 sequences. Only 47 improve
+      strictly at every round. The smallest change in proposition content occurs between
+      rounds four and five, yet it yields the largest drop in mean prediction error.
+      A small adjustment can have a large effect on the outcome.'
+    location: https://arxiv.org/html/2612.35533v1#A4.SS1
+  - id: S27
+    title: D.2 Recovering future frames from proposition content
+    text: 'We train a convolutional decoder on 4,096 independently generated trajectories
+      for 22 epochs. The same decoder serves every round. At training time we sample
+      a round at random for each target time. The decoder receives only F and predicts
+      the residual from the training-set mean background,
+
+
+      \hat{X}_{t+h}^{\,k}=D_{\psi}(F_{h}^{k})+\bar{X}_{\rm train}.
+
+
+      It has no direct access to the current frame, action encoding, or world representation.
+      Reconstructions are 64\times 64 while the world model still receives 224\times
+      224 RGB images.
+
+
+      On a 0–255 pixel scale, mean image MSE falls from 99.57 to 85.59, a reduction
+      of 14.0%. Keeping the prediction position and round fixed but shifting decoded
+      images by 50 tasks in cyclic order raises final-round MSE to 390.32, or 4.56
+      times the matched error. Proposition content thus retains visual information
+      about the future of the particular sample. Task 82 in Figure 4 ranks 50th out
+      of 100 by final-round decoding error at the first world step.
+
+
+      Figure D1: Decoding the future from proposition content. The left column shows
+      the input. For each example, the upper row shows observations and the lower
+      row shows frames decoded from round five. Columns give physical steps ahead.
+      We show ranks 25, 50, and 75 by mean decoding error across the five horizons.'
+    location: https://arxiv.org/html/2612.35533v1#A4.SS2
+  - id: S28
+    title: D.3 Recursion depth and the error distribution
+    text: 'To ask whether recursion amplifies error for a small number of samples,
+      we separate the distribution by round and physical horizon. Each world step
+      inherits the committed prediction and memory of the preceding step. Comparing
+      rounds within a step measures how the candidate changes for that same target.
+
+
+      Table D2: Distribution of candidate prediction errors, pooled across horizons.
+
+
+      Round
+
+
+      Mean
+
+
+      Median
+
+
+      P90
+
+
+      P95
+
+
+      P99
+
+
+      1
+
+
+      0.3102
+
+
+      0.1532
+
+
+      0.4389
+
+
+      0.5633
+
+
+      1.4022
+
+
+      2
+
+
+      0.3090
+
+
+      0.1548
+
+
+      0.4469
+
+
+      0.6493
+
+
+      1.5916
+
+
+      3
+
+
+      0.2886
+
+
+      0.1468
+
+
+      0.4102
+
+
+      0.5590
+
+
+      1.4780
+
+
+      4
+
+
+      0.2874
+
+
+      0.1466
+
+
+      0.3970
+
+
+      0.5401
+
+
+      1.5811
+
+
+      5
+
+
+      0.2427
+
+
+      0.1025
+
+
+      0.3297
+
+
+      0.4573
+
+
+      1.4584
+
+
+      Table D3: Distribution of final-round errors by physical prediction horizon.
+
+
+      Physical steps
+
+
+      Mean
+
+
+      Median
+
+
+      P90
+
+
+      P95
+
+
+      P99
+
+
+      +3
+
+
+      0.0463
+
+
+      0.0237
+
+
+      0.0996
+
+
+      0.1360
+
+
+      0.2439
+
+
+      +6
+
+
+      0.0937
+
+
+      0.0713
+
+
+      0.1852
+
+
+      0.2760
+
+
+      0.3940
+
+
+      +9
+
+
+      0.1482
+
+
+      0.1206
+
+
+      0.2827
+
+
+      0.3302
+
+
+      0.4450
+
+
+      +12
+
+
+      0.2603
+
+
+      0.1756
+
+
+      0.3804
+
+
+      0.6031
+
+
+      2.1352
+
+
+      +15
+
+
+      0.6647
+
+
+      0.1802
+
+
+      0.7115
+
+
+      1.1417
+
+
+      5.6821
+
+
+      Mean, median, P90, and P95 are all lower in round five than in round one. P99
+      fluctuates without increasing consistently. The tail changes more with the external
+      horizon. From 12 to 15 physical steps ahead, the median rises from 0.1756 to
+      0.1802 while the mean rises from 0.2603 to 0.6647.
+
+
+      Table D4: Refinement at each horizon. The last column gives the fraction for
+      which round 5 improves on round 1.
+
+
+      Physical steps
+
+
+      Round 1 MSE
+
+
+      Round 5 MSE
+
+
+      Improved
+
+
+      +3
+
+
+      0.1101
+
+
+      0.0463
+
+
+      94%
+
+
+      +6
+
+
+      0.1573
+
+
+      0.0937
+
+
+      88%
+
+
+      +9
+
+
+      0.1913
+
+
+      0.1482
+
+
+      82%
+
+
+      +12
+
+
+      0.3374
+
+
+      0.2603
+
+
+      83%
+
+
+      +15
+
+
+      0.7551
+
+
+      0.6647
+
+
+      68%
+
+
+      Mean
+
+
+      0.3102
+
+
+      0.2427
+
+
+      83%
+
+
+      Figure D2: Error distributions by internal round, pooled over five positions
+      (left), and by horizon at round five (right). The band spans the median to the
+      95th percentile.
+
+
+      Mean prediction error improves at all five horizons.'
+    location: https://arxiv.org/html/2612.35533v1#A4.SS3
+  - id: S29
+    title: D.4 Fixing and shuffling propositions on Push-T
+    text: 'We intervene on the content generated by the Writer. For general methodology
+      on interventions in intermediate activations, see Zhang & Nanda (2023).
+
+
+      Fixed. At each world step, we store the first round’s F^{1} . All subsequent
+      rounds still run the Writer, but the world generator always receives that step’s
+      F^{1} . At the next world step we obtain a new first-round proposition.
+
+
+      Shuffled. We pair tasks and exchange the proposition content of candidates with
+      the same index at every world step and internal round. The exchanged content
+      enters the next round’s feedback and the end-of-step memory update.
+
+
+      The three conditions use identical weights, parameter counts, internal depths,
+      and planning budgets. Each candidate comprises five world steps with five rounds
+      each.
+
+
+      Table D5: Closed-loop Push-T performance under proposition interventions. Round
+      counts are out of 100.
+
+
+      Condition
+
+
+      First round
+
+
+      Added in round 2
+
+
+      Success
+
+
+      Long range
+
+
+      Full model
+
+
+      46
+
+
+      23
+
+
+      69%
+
+
+      63.89%
+
+
+      Fixed
+
+
+      36
+
+
+      4
+
+
+      40%
+
+
+      25.00%
+
+
+      Shuffled
+
+
+      7
+
+
+      2
+
+
+      9%
+
+
+      2.78%
+
+
+      Fixing the content costs 29 percentage points of success. Shuffling costs 60
+      points.
+
+
+      To remove the effect of replanning, we replay the full model’s first 15 executed
+      actions on each generalization task. All branches share the same initial observations,
+      action sequence, and actual future. The shuffled branch retains the same sample
+      pairing as in closed-loop evaluation.
+
+
+      Table D6: Prediction MSE under replay of the full model’s actions.
+
+
+      Physical steps
+
+
+      Full model
+
+
+      Fixed
+
+
+      Shuffled
+
+
+      +3
+
+
+      0.0463
+
+
+      0.1101
+
+
+      0.1768
+
+
+      +6
+
+
+      0.0937
+
+
+      0.2163
+
+
+      0.4287
+
+
+      +9
+
+
+      0.1482
+
+
+      0.3853
+
+
+      0.7637
+
+
+      +12
+
+
+      0.2603
+
+
+      0.7582
+
+
+      1.3512
+
+
+      +15
+
+
+      0.6647
+
+
+      1.5310
+
+
+      2.3646
+
+
+      Both interventions increase the error at the first world step. By step 15, error
+      reaches 2.30 times the full model’s error under fixing and 3.56 times under
+      shuffling.'
+    location: https://arxiv.org/html/2612.35533v1#A4.SS4
+  - id: S30
+    title: D.5 Downstream value of a write
+    text: 'On each Push-T task, we study the first four write positions that can influence
+      the next prediction, giving 400 paired samples. For a proposition P=[W,U,F]
+      , where W is the world representation, U the action encoding, and F the generated
+      content, the regular update to group g is
+
+
+      M^{\prime g}=\alpha^{g}M^{g}+(1-\alpha^{g})C(M)^{g}+\beta^{g}P.
+
+
+      We hold the predicted world and next action fixed. We compare the full update
+      with keeping the old memory, removing the write while retaining compression,
+      and removing only F from the write term.
+
+
+      Table D7: Effect of writing a proposition on the next prediction, over 400 paired
+      comparisons.
+
+
+      Update
+
+
+      Next-step MSE
+
+
+      Full update wins
+
+
+      Full update
+
+
+      0.2915
+
+
+      —
+
+
+      Keep previous memory
+
+
+      0.3179
+
+
+      67.50%
+
+
+      Compress with \beta=0
+
+
+      0.3173
+
+
+      65.75%
+
+
+      Zero only F in the write term
+
+
+      0.3022
+
+
+      67.75%
+
+
+      The full update reduces error in 270 of 400 comparisons with keeping the old
+      memory. Removing only the generated content, while retaining the world, action,
+      and gate values, raises mean error from 0.2915 to 0.3022. This directly measures
+      the value of using generated content as a premise for the next computation.'
+    location: https://arxiv.org/html/2612.35533v1#A4.SS5
+  - id: S31
+    title: D.6 Learned gates and proposition value supervision
+    text: 'We hold the current proposition, old memory, and compressed representation
+      fixed, changing only the six gates for this update. Fixed gates use averages
+      over the first 512 training windows in training order. Uniform random gates
+      are independent draws from [0,1] . Shuffled gates exchange entire maps across
+      tasks at the same prediction position, preserving the distribution of values
+      and spatial structure. For both randomized conditions we repeat the intervention
+      32 times and average errors at each position before comparison.
+
+
+      Table D8: Next-step prediction with alternative gates. The last column reports
+      paired wins for the learned gates.
+
+
+      Gates
+
+
+      Next-step MSE
+
+
+      Learned gates win
+
+
+      Learned
+
+
+      0.2915
+
+
+      —
+
+
+      Training-set means
+
+
+      0.3052
+
+
+      73.25%
+
+
+      Uniform random
+
+
+      0.3009
+
+
+      72.75%
+
+
+      Shuffled across tasks
+
+
+      0.2972
+
+
+      68.50%
+
+
+      Can a gate assigned before writing indicate how much the write will help? To
+      reduce the influence of the learned gate magnitude on the measured benefit,
+      we fix all six gates at their training means and turn off one group’s write
+      gate at a time. The benefit of writing to group g at the reference strength
+      is
+
+
+      V_{g}=\mathcal{L}_{\beta_{g}=0}-\mathcal{L}_{\rm fixed}.
+
+
+      We rank samples using the spatial mean of the model’s write gate before intervention,
+
+
+      \bar{\beta}_{g}=N^{-1}\sum_{i=1}^{N}\beta_{i,g} ,
+
+
+      and compute its Spearman correlation with V_{g} . We calculate this correlation
+      separately for three memory groups and four prediction positions and average
+      the 12 results equally.
+
+
+      Table D9: Value supervision and the relation between write strength and measured
+      benefit.
+
+
+      Model
+
+
+      Updates that improve prediction
+
+
+      Spearman
+
+
+      Full model
+
+
+      67.5%
+
+
+      0.157
+
+
+      A4, no comparator supervision
+
+
+      58.0%
+
+
+      0.001
+
+
+      With comparator supervision, the fraction of writes that improve prediction
+      increases by 9.5 percentage points. Mean Spearman correlation rises from 0.001
+      to 0.157.
+
+
+      Figure D3: Spearman correlation between the write gate and benefit at reference
+      strength. Each cell uses the same 100 tasks. Rows index memory groups and columns
+      index write times. Benefit is measured three physical steps later.
+
+
+      By comparing downstream predictions, the machine learns an update signal associated
+      with the actual contribution of a proposition without direct labels for its
+      content. Tables D7–D9 use FP32 on an RTX 5060 Laptop GPU, with each model’s
+      own world representations and training-set gate statistics. Tables D5 and D6
+      use the original mixed-precision intervention records.'
+    location: https://arxiv.org/html/2612.35533v1#A4.SS6
+  - id: S32
+    title: E.1 Closed-loop performance during fine-tuning
+    text: 'We freeze LeWM’s encoders and projection heads and fit the state machine
+      predictor in the same space. We save five successive epochs as FT1 through FT5
+      and use LeWM’s public weights directly. All checkpoints have the same planning
+      budget and success criteria on 100 original and 100 new Push-T tasks.
+
+
+      Table E1: Closed-loop Push-T performance with shared representations. The last
+      three columns use the generalization set.
+
+
+      Model
+
+
+      Original
+
+
+      First round
+
+
+      Added in round 2
+
+
+      Final
+
+
+      LeWM
+
+
+      98%
+
+
+      52%
+
+
+      24
+
+
+      76%
+
+
+      SM FT1
+
+
+      95%
+
+
+      42%
+
+
+      28
+
+
+      70%
+
+
+      SM FT2
+
+
+      96%
+
+
+      52%
+
+
+      28
+
+
+      80%
+
+
+      SM FT3
+
+
+      97%
+
+
+      60%
+
+
+      28
+
+
+      88%
+
+
+      SM FT4
+
+
+      96%
+
+
+      60%
+
+
+      20
+
+
+      80%
+
+
+      SM FT5
+
+
+      96%
+
+
+      65%
+
+
+      21
+
+
+      86%
+
+
+      FT3 achieves the highest generalization success, 12 percentage points above
+      the paired LeWM baseline. FT5 solves 65 tasks in the first round, 13 more than
+      LeWM.'
+    location: https://arxiv.org/html/2612.35533v1#A5.SS1
+  - id: S33
+    title: E.2 Open-loop prediction
+    text: 'We sample one starting point from each of 256 validation trajectories.
+      Every model receives the same three past frames and corresponding actions, then
+      predicts six world steps autoregressively from recorded actions. Each step covers
+      five physical steps. No future observation is fed back. Sharing the embedding
+      space lets us compare MSE directly.
+
+
+      Table E2: Open-loop MSE in the common latent space. Horizons are in physical
+      steps.
+
+
+      Model
+
+
+      +5
+
+
+      +10
+
+
+      +15
+
+
+      +20
+
+
+      +25
+
+
+      +30
+
+
+      LeWM
+
+
+      0.00830
+
+
+      0.02269
+
+
+      0.03978
+
+
+      0.05945
+
+
+      0.08484
+
+
+      0.11071
+
+
+      SM FT1
+
+
+      0.00832
+
+
+      0.02030
+
+
+      0.03723
+
+
+      0.05907
+
+
+      0.08233
+
+
+      0.11170
+
+
+      SM FT2
+
+
+      0.00646
+
+
+      0.01999
+
+
+      0.03542
+
+
+      0.05303
+
+
+      0.07425
+
+
+      0.09746
+
+
+      SM FT3
+
+
+      0.00602
+
+
+      0.01863
+
+
+      0.03303
+
+
+      0.04599
+
+
+      0.06083
+
+
+      0.07942
+
+
+      SM FT4
+
+
+      0.00540
+
+
+      0.01455
+
+
+      0.02702
+
+
+      0.04271
+
+
+      0.06380
+
+
+      0.08513
+
+
+      SM FT5
+
+
+      0.00520
+
+
+      0.01645
+
+
+      0.03094
+
+
+      0.04612
+
+
+      0.05936
+
+
+      0.07990
+
+
+      At physical step 15, FT4 reduces MSE from 0.03978 to 0.02702 (32.1%). At step
+      30, FT3 reduces it from 0.11071 to 0.07942 (28.3%). From FT2 onward the mean
+      error at each of the six horizons is lower than the corresponding LeWM error.
+
+
+      Figure E1: Open-loop prediction and closed-loop planning with shared representations.
+      Left, latent MSE by physical horizon. Right, successes in the first round and
+      additional successes in the second.'
+    location: https://arxiv.org/html/2612.35533v1#A5.SS2
+  - id: S34
+    title: E.3 Decoding future physical states
+    text: 'On an RTX 5060 Laptop GPU, we freeze LeWM and FT3, FT4, and FT5. A single
+      readout serves all four. It has two hidden layers of width 256 and GELU activations
+      (Hendrycks & Gimpel, 2016). We fit it on 4,096 frames and select the training
+      epoch using 1,024 other frames. We split training, validation, and test data
+      by trajectory.
+
+
+      The readout D_{\psi} maps the predicted world representation to physical state,
+      \hat{S}_{t+h}=D_{\psi}(\hat{W}_{t+h}) . The model rolls out \hat{W}_{t+h} from
+      observation history and actions. Physical states are used only to fit the readout
+      and evaluate predictions.
+
+
+      Table E3: Mean physical prediction errors 15 steps ahead.
+
+
+      Model
+
+
+      Pusher (px)
+
+
+      T-block (px)
+
+
+      Angle (deg)
+
+
+      LeWM
+
+
+      9.10
+
+
+      7.63
+
+
+      3.348
+
+
+      SM FT3
+
+
+      8.83
+
+
+      6.09
+
+
+      2.995
+
+
+      SM FT4
+
+
+      8.59
+
+
+      5.95
+
+
+      2.995
+
+
+      SM FT5
+
+
+      8.36
+
+
+      5.98
+
+
+      3.096
+
+
+      Table E4: Mean physical prediction errors 30 steps ahead.
+
+
+      Model
+
+
+      Pusher (px)
+
+
+      T-block (px)
+
+
+      Angle (deg)
+
+
+      LeWM
+
+
+      11.34
+
+
+      11.01
+
+
+      5.381
+
+
+      SM FT3
+
+
+      11.18
+
+
+      9.03
+
+
+      4.995
+
+
+      SM FT4
+
+
+      10.84
+
+
+      9.32
+
+
+      5.247
+
+
+      SM FT5
+
+
+      11.12
+
+
+      9.08
+
+
+      4.865
+
+
+      Figure E2: Errors in predicted pusher position, T-block position, and T-block
+      angle. Each point uses the same readout and the same 256 trajectories.
+
+
+      At both horizons, all three checkpoints have lower mean errors than LeWM for
+      all three properties. At step 15, FT4 reduces T-block position error from 7.63
+      to 5.95 pixels (22.0%). At step 30, FT3 reduces it from 11.01 to 9.03 pixels
+      (18.0%). The open-loop and closed-loop results together show gains in dynamics
+      prediction and planning under a shared visual representation.'
+    location: https://arxiv.org/html/2612.35533v1#A5.SS3
+  - id: S35
+    title: Appendix F Properties of the State Machine
+    text: We formalize the ideal state machine, the effect of compressing its propositions,
+      and the supervision of proposition value.
+    location: https://arxiv.org/html/2612.35533v1#A6
+  - id: S36
+    title: F.1 Recursive realization of a finite derivation
+    text: Let M_{0} contain the initial conditions and P be the target. Consider a
+      finite derivation q_{1},q_{2},\ldots,q_{n}=P . The premises needed for step
+      i form a set S_{i}\subseteq M_{0}\cup\{q_{1},\ldots,q_{i-1}\} .
+    location: https://arxiv.org/html/2612.35533v1#A6.SS1
+  - id: S37
+    title: Proposition 1 (Recursive realization) .
+    text: 'A state machine can derive P in at most n iterations if the following conditions
+      hold.
+
+
+      1.
+
+
+      The reader can retrieve S_{i} from the current proposition space, or a representation
+      that is equivalent for that step.
+
+
+      2.
+
+
+      Given these premises and the current input, the shared generator can produce
+      q_{i} .
+
+
+      3.
+
+
+      Comparison, updating, and compression preserve access to all premises still
+      needed later, or their equivalents.'
+    location: https://arxiv.org/html/2612.35533v1#Thmproposition1
+  - id: S38
+    title: Proof.
+    text: 'At the first step S_{1}\subseteq M_{0} , so the reader has access to the
+      required initial conditions. By the second assumption the generator can produce
+      q_{1} . The third assumption keeps the conditions needed later accessible in
+      the updated space.
+
+
+      Suppose the machine has completed i steps and retains access to the previously
+      established premises that later steps need. Since S_{i+1}\subseteq M_{0}\cup\{q_{1},\ldots,q_{i}\}
+      , the reader can supply the premises for step i+1 . The generator produces q_{i+1}
+      and the update preserves access to the remaining required conditions. By induction
+      the machine can produce each intermediate proposition and obtain q_{n}=P .
+
+
+      ∎
+
+
+      The generator’s parameters stay fixed. As the proposition space changes, the
+      same generator operates under different conditions at successive stages. The
+      proposition gives sufficient conditions for an ideal machine to realize a given
+      derivation. The neural implementation learns to read, generate, and update from
+      data.'
+    location: https://arxiv.org/html/2612.35533v1#A6.SS1.2
+  - id: S39
+    title: F.2 Compression and equivalence for subsequent reasoning
+    text: Let M be the current proposition space and C(M) its compressed form. Write
+      G_{h}(X,M) for the output after h computations starting from M and receiving
+      subsequent inputs X .
+    location: https://arxiv.org/html/2612.35533v1#A6.SS2
+  - id: S40
+    title: Definition 1 (Functional equivalence) .
+    text: 'Fix an admissible input set \mathcal{X} , a horizon H , and an output distance
+      d . We call C(M) an \epsilon -equivalent compression of M over this range if
+
+
+      d(G_{h}(X,M),G_{h}(X,C(M)))\leq\epsilon\quad\text{for all }X\in\mathcal{X},\quad
+      1\leq h\leq H.
+
+
+      When \epsilon=0 and d is a metric, the two spaces are exactly functionally equivalent.
+
+
+      The compressor may change the internal form of a proposition as long as the
+      result supports the corresponding subsequent computations.'
+    location: https://arxiv.org/html/2612.35533v1#Thmdefinition1
+  - id: S41
+    title: Proposition 2 (Error under repeated compression) .
+    text: 'Let s_{t} include the world, the proposition space, and any other internal
+      state that affects subsequent computation. Starting from the same state and
+      with identical inputs, consider
+
+
+      s_{t+1}=T_{x_{t}}(s_{t}),\qquad\tilde{s}_{t+1}=\tilde{T}_{x_{t}}(\tilde{s}_{t}),
+
+
+      where T is the reference transition and \tilde{T} includes approximate compression.
+      Assume that for all relevant reachable states and admissible inputs x ,
+
+
+      \|T_{x}(s)-T_{x}(s^{\prime})\|\leq L\|s-s^{\prime}\|,\qquad\|T_{x}(s)-\tilde{T}_{x}(s)\|\leq\delta.
+
+
+      If the readout R has Lipschitz constant at most B , the output error after h
+      transitions satisfies
+
+
+      \|R(s_{h})-R(\tilde{s}_{h})\|\leq B\delta\sum_{j=0}^{h-1}L^{j}.'
+    location: https://arxiv.org/html/2612.35533v1#Thmproposition2
+  - id: S42
+    title: Proof.
+    text: 'Set e_{t}=\|s_{t}-\tilde{s}_{t}\| . The triangle inequality gives
+
+
+      e_{t+1}\leq\|T_{x_{t}}(s_{t})-T_{x_{t}}(\tilde{s}_{t})\|+\|T_{x_{t}}(\tilde{s}_{t})-\tilde{T}_{x_{t}}(\tilde{s}_{t})\|\leq
+      Le_{t}+\delta.
+
+
+      Since e_{0}=0 , repeated substitution gives e_{h}\leq\delta\sum_{j=0}^{h-1}L^{j}
+      . Applying the Lipschitz condition on R gives the result.
+
+
+      ∎
+
+
+      For \delta=0 the outputs agree at every step. For 0\leq L<1 the error is bounded
+      by B\delta/(1-L) , relating local compression error to the error over an extended
+      derivation.'
+    location: https://arxiv.org/html/2612.35533v1#A6.SS2.2
+  - id: S43
+    title: F.3 Bounds on gate perturbations and targets
+    text: 'For g\in[0,1] , let \delta_{g}=g(1-g) and g^{\pm}=g\pm\delta_{g} . With
+      downstream errors L^{-} and L^{+} , define
+
+
+      g^{\star}=g+\delta_{g}\tanh\left(\frac{L^{-}-L^{+}}{\rho(L^{-}+L^{+})+\epsilon}\right),\qquad\rho>0,\quad\epsilon>0.'
+    location: https://arxiv.org/html/2612.35533v1#A6.SS3
+  - id: S44
+    title: Lemma 1 (Range and direction) .
+    text: For nonnegative L^{-} and L^{+} , 0\leq g^{-}\leq g^{\star}\leq g^{+}\leq
+      1 . If 0<g<1 , the sign of g^{\star}-g equals the sign of L^{-}-L^{+} .
+    location: https://arxiv.org/html/2612.35533v1#Thmlemma1
+  - id: S45
+    title: Proof.
+    text: 'We have g^{-}=g^{2} and g^{+}=1-(1-g)^{2} , so 0\leq g^{-}\leq g\leq g^{+}\leq
+      1 . Since |\tanh z|\leq 1 , the target lies between g-\delta_{g} and g+\delta_{g}
+      . The denominator is positive, and \tanh is strictly increasing through zero.
+      For an interior gate \delta_{g}>0 , so \operatorname{sign}(g^{\star}-g)=\operatorname{sign}(L^{-}-L^{+})
+      .
+
+
+      ∎
+
+
+      The perturbation shrinks near the boundaries. The relative performance of the
+      branches determines the direction of supervision.'
+    location: https://arxiv.org/html/2612.35533v1#A6.SS3.2
+  - id: S46
+    title: F.4 Value depends on the existing conditions
+    text: 'For memory M , new proposition F , update U(M,F) , later task X , and target
+      Y , define
+
+
+      V(F\mid M,X,Y)=\mathcal{L}(G(M,X),Y)-\mathcal{L}(G(U(M,F),X),Y).'
+    location: https://arxiv.org/html/2612.35533v1#A6.SS4
+  - id: S47
+    title: Proposition 3 (Context-dependent value) .
+    text: 'There exist F , M_{1} , and M_{2} with the same subsequent task and target
+      for which
+
+
+      V(F\mid M_{1},X,Y)\neq V(F\mid M_{2},X,Y) .'
+    location: https://arxiv.org/html/2612.35533v1#Thmproposition3
+  - id: S48
+    title: Proof.
+    text: 'Consider a binary prediction with Y=1 . Let F supply the information needed
+      to infer this value. Let G return one if F or equivalent information is present
+      and zero otherwise. Use squared error and an update that adds F . If M_{1} lacks
+      the information, the error falls from one to zero, giving V(F\mid M_{1},X,Y)=1
+      . If M_{2} already contains equivalent information, both errors are zero and
+      V(F\mid M_{2},X,Y)=0 .
+
+
+      ∎
+
+
+      With finite capacity, adding a proposition may also replace or compress existing
+      information. The comparator assesses the contribution of the entire update under
+      the conditions at hand.'
+    location: https://arxiv.org/html/2612.35533v1#A6.SS4.2
+  - id: S49
+    title: Appendix G Equivalence of Autoregressive Generation and a State Machine
+    text: 'An autoregressive language model can be viewed as a state machine whose
+      intermediate conditions are discrete tokens. Given an initial input X , the
+      model factorizes the conditional probability of an output sequence as
+
+
+      p_{\theta}(x_{1},\ldots,x_{n}\mid X)=\prod_{t=1}^{n}p_{\theta}(x_{t}\mid X,x_{<t}).
+
+
+      Each generated token becomes a condition available to later computation. Let
+      M_{t} denote the state before token t , including visible context, positions,
+      and any state needed by the decoding rule. Denote the distribution induced by
+      the model and its decoding policy together by K_{\theta}(\cdot\mid M_{t}) .
+      With the original context update U , generation takes the form
+
+
+      x_{t}\sim K_{\theta}(\cdot\mid M_{t}),\qquad M_{t+1}=U(M_{t},x_{t}).
+
+
+      For greedy decoding, the kernel assigns all mass to the selected token. For
+      random sampling, it includes the temperature transformation and the sampling
+      rule.
+
+
+      Table G1: Correspondence between a state machine and an autoregressive language
+      model.
+
+
+      State machine
+
+
+      Autoregressive language model
+
+
+      Initial conditions
+
+
+      Input text and initial context
+
+
+      Reader
+
+
+      Attention and context processing
+
+
+      Generator
+
+
+      Language model with shared parameters and a decoder
+
+
+      Intermediate proposition
+
+
+      Generated token or intermediate text
+
+
+      Proposition space
+
+
+      Visible context and associated state
+
+
+      Comparator
+
+
+      Accept the token selected by the decoding rule
+
+
+      Write operation
+
+
+      Append the new token to the context
+
+
+      Compression and retention
+
+
+      Keep all tokens or apply the existing window update rule
+
+
+      Recursion
+
+
+      Invoke the same language model repeatedly
+
+
+      Stopping rule
+
+
+      End token or length limit'
+    location: https://arxiv.org/html/2612.35533v1#A7
+  - id: S50
+    title: Proposition 4 (Equivalent realization of autoregressive generation) .
+    text: For a given autoregressive language model and its decoding policy, there
+      exists a state machine using the same model parameters and writing one token
+      at a time that assigns the same probability to every finite output sequence.
+    location: https://arxiv.org/html/2612.35533v1#Thmproposition4
+  - id: S51
+    title: Proof.
+    text: 'Give the two processes the same initial state M_{1} , conditional distribution
+      K_{\theta} , update rule U , and stopping condition. The first-token distributions
+      agree because the states agree. Given the same first token, the updated states
+      agree.
+
+
+      Suppose the two processes have the same M_{t} for every reachable prefix of
+      length t-1 . They then have the same distribution for x_{t} . Given the same
+      x_{t} , both enter M_{t+1}=U(M_{t},x_{t}) . Induction gives equality at every
+      reachable prefix. By the chain rule the probability of each such finite prefix
+      equals
+
+
+      \prod_{t=1}^{n}K_{\theta}(x_{t}\mid M_{t})
+
+
+      for both processes. The common stopping rule gives equal probabilities for complete
+      outputs as well.
+
+
+      ∎
+
+
+      When consecutive tokens express a complete intermediate conclusion, we can group
+      them as q_{i} . This gives the abstraction
+
+
+      q_{i+1}=G_{\theta}(X,q_{1},\ldots,q_{i}),\qquad M_{i+1}=M_{i}\oplus q_{i+1},
+
+
+      where \oplus denotes appending. Grouping preserves the original conditional
+      dependencies between tokens within each proposition.
+
+
+      This construction realizes autoregressive language generation as a particular
+      state machine. The general machine can also generate continuous propositions
+      directly and learn how to retain, compress, and write them from their contributions
+      to later computation.'
+    location: https://arxiv.org/html/2612.35533v1#A7.2
+  - id: S52
+    title: H.1 Visual and action encoders
+    text: 'We use Z for the world representation (also denoted by W ). Tables H1–H3
+      specify the independent model. In the visual encoder, two branches process the
+      same RGB image. The main branch uses strided convolutions and residual blocks
+      (He et al., 2015). Each spatial residual block uses two 3\times 3 convolutions
+      with channel widths 192\to 48\to 192 and adds the residual with weight 0.5 .
+      The second branch uses max pooling to preserve local detail. We concatenate
+      the two outputs, flatten the 8\times 8\times 24 tensor, apply batch normalization
+      (Ioffe & Szegedy, 2015) to its 1,536 entries without a learnable affine transform,
+      and restore the spatial layout.
+
+
+      Table H1: Dimensions of the independently trained state machine.
+
+
+      Setting
+
+
+      Value
+
+
+      Input image
+
+
+      224 \times 224 \times 3
+
+
+      Spatial resolution
+
+
+      8 \times 8
+
+
+      Spatial positions N
+
+
+      64
+
+
+      World dimension d_{W}
+
+
+      24
+
+
+      Action dimension d_{U}
+
+
+      48
+
+
+      Content dimension d_{F}
+
+
+      120
+
+
+      Full proposition dimension d_{P}
+
+
+      192
+
+
+      Memory groups G
+
+
+      3
+
+
+      Memory dimension per position
+
+
+      576
+
+
+      Time encoding dimension
+
+
+      8
+
+
+      Internal depth K
+
+
+      5
+
+
+      Rollout horizon H
+
+
+      5
+
+
+      History frames
+
+
+      4
+
+
+      Internal depth for masked prediction
+
+
+      2
+
+
+      Table H2: Visual encoder. BN denotes batch normalization. Spatial shapes are
+      height by width by channels.
+
+
+      Branch
+
+
+      Operation
+
+
+      Output
+
+
+      Main
+
+
+      7 \times 7 Conv, stride 7, BN, SiLU
+
+
+      32 \times 32 \times 80
+
+
+      Main
+
+
+      3 \times 3 Conv, stride 2, BN, SiLU
+
+
+      16 \times 16 \times 152
+
+
+      Main
+
+
+      3 \times 3 Conv, stride 2, BN, SiLU
+
+
+      8 \times 8 \times 192
+
+
+      Main
+
+
+      Spatial residual block, bottleneck 48
+
+
+      8 \times 8 \times 192
+
+
+      Main
+
+
+      1 \times 1 Conv
+
+
+      8 \times 8 \times 12
+
+
+      Local
+
+
+      7 \times 7 Conv, stride 7, BN, SiLU
+
+
+      32 \times 32 \times 80
+
+
+      Local
+
+
+      4 \times 4 MaxPool
+
+
+      8 \times 8 \times 80
+
+
+      Local
+
+
+      1 \times 1 Conv
+
+
+      8 \times 8 \times 12
+
+
+      Merge
+
+
+      Channel concatenation, non-affine BN
+
+
+      8 \times 8 \times 24
+
+
+      A world step groups s consecutive physical actions of dimension d_{a} . We standardize
+      the action components using training statistics. The grid positions x_{i} lie
+      on the Cartesian product of eight equally spaced coordinates from -1.75 to 1.75
+      on each axis. For action group a_{t} we compute offsets and proximity features
+
+
+      o_{ij}=\operatorname{Proj}_{j}(a_{t})-x_{i},\qquad n_{ij}=\exp(-1.55\|o_{ij}\|_{2}^{2}).
+
+
+      The action encoder maps the grid coordinates, standardized actions, offsets
+      and proximity features at each position to 48 channels. The grid is fixed and
+      requires no object coordinates from the simulator.
+
+
+      Table H3: Action grouping, input dimensions per spatial position, and model
+      sizes.
+
+
+      Environment
+
+
+      Action dim.
+
+
+      Steps per group
+
+
+      Grouped dim.
+
+
+      Input dim.
+
+
+      Parameters
+
+
+      Push-T
+
+
+      2
+
+
+      3
+
+
+      6
+
+
+      17
+
+
+      1,800,784
+
+
+      Two-Room
+
+
+      2
+
+
+      5
+
+
+      10
+
+
+      27
+
+
+      1,802,772
+
+
+      Reacher
+
+
+      2
+
+
+      5
+
+
+      10
+
+
+      27
+
+
+      1,802,772
+
+
+      Cube
+
+
+      5
+
+
+      5
+
+
+      25
+
+
+      42
+
+
+      1,805,802'
+    location: https://arxiv.org/html/2612.35533v1#A8.SS1
+  - id: S53
+    title: H.2 Proposition generation and memory
+    text: 'The feedforward modules use SiLU (Elfwing et al., 2017) and layer normalization
+      (Ba et al., 2016). With biases included in the affine maps L , a residual module
+      computes
+
+
+      h=\operatorname{SiLU}(L_{\rm in}(x)),\qquad\tilde{h}=h+0.5L_{2}(\operatorname{SiLU}(L_{1}(\operatorname{LN}(h)))),\qquad
+      y=L_{\rm out}(\tilde{h}).
+
+
+      Table H4: Feedforward networks in the state machine.
+
+
+      Module
+
+
+      Input
+
+
+      Hidden
+
+
+      Bottleneck
+
+
+      Output
+
+
+      Action encoder (Push-T)
+
+
+      17
+
+
+      192
+
+
+      64
+
+
+      48
+
+
+      Observation writer
+
+
+      96
+
+
+      192
+
+
+      96
+
+
+      120
+
+
+      Recursive writer
+
+
+      848
+
+
+      336
+
+
+      160
+
+
+      120
+
+
+      Compressor
+
+
+      576
+
+
+      48
+
+
+      64
+
+
+      576
+
+
+      Gating network
+
+
+      776
+
+
+      80
+
+
+      80
+
+
+      6
+
+
+      The observation writer maps [Z_{t},U_{t},Z_{t+1}-Z_{t}] to 120 channels. For
+      the recursive writer in Eq. (1), the world, action, memory, feedback and time
+      code occupy 24+48+576+192+8=848 channels. At rollout position h and internal
+      round k , we use
+
+
+      e_{h,k}=[h/5,0,\sin h,\cos h,0,1,0,k/K].
+
+
+      The world generator applies an affine map and SiLU, a 3\times 3 convolution
+      and a spatial residual block. Its final projection produces two 24-dimensional
+      vectors d and g , giving \Delta Z=d\odot\sigma(g-1) . The model feeds [\Delta
+      Z,U,F] into the next internal round. Only the final change advances the world.
+
+
+      Each of the 64 positions holds three groups of 192 channels. The compressor
+      jointly reads the 576 channels, projects them to 48 dimensions, applies a residual
+      transformation and projects back to 576 channels followed by \tanh . In Eq.
+      (2), the gate network adds (1.8,0,-1.8,-1.8,0,1.8) to the logits for the three
+      retention and three writing gates, respectively, before applying the sigmoid.
+      Each scalar gate applies to all channels in its group at that location.'
+    location: https://arxiv.org/html/2612.35533v1#A8.SS2
+  - id: S54
+    title: H.3 Optimization and supervision
+    text: 'We use AdamW (Loshchilov & Hutter, 2017), which decouples weight decay
+      from the adaptive updates of Adam (Kingma & Ba, 2014). At update j of the first
+      epoch with S updates, the learning rate is
+
+
+      \eta_{j}=6\times 10^{-4}\min(j/150,1)\,[0.55+0.45\cos(\pi j/S)].
+
+
+      The second epoch uses a cosine schedule with a base rate of 6\times 10^{-5}
+      . The visual encoder uses 0.15 times the corresponding rate. We update the target
+      encoder as \xi\leftarrow 0.996\xi+0.004\phi .
+
+
+      Table H5: Hyperparameters for independent training.
+
+
+      Hyperparameter
+
+
+      Value
+
+
+      Optimizer
+
+
+      AdamW
+
+
+      Batch size
+
+
+      128
+
+
+      Base learning rate
+
+
+      6\times 10^{-4}
+
+
+      Visual encoder rate multiplier
+
+
+      0.15
+
+
+      AdamW (\beta_{1},\beta_{2})
+
+
+      0.9, 0.98
+
+
+      Weight decay
+
+
+      0.02
+
+
+      Gradient norm clipping
+
+
+      1.0
+
+
+      Warmup
+
+
+      150 steps
+
+
+      Schedule
+
+
+      Cosine annealing
+
+
+      EMA update coefficient
+
+
+      0.004
+
+
+      Training seed
+
+
+      3072
+
+
+      Prediction horizon
+
+
+      5
+
+
+      Internal rounds
+
+
+      5
+
+
+      Prediction loss weight
+
+
+      1.0
+
+
+      Masked prediction weight
+
+
+      0.3
+
+
+      Hinge loss weight
+
+
+      0.5
+
+
+      Gate imitation weight
+
+
+      0.25
+
+
+      Relative margin
+
+
+      0.02
+
+
+      Gate temperature \rho
+
+
+      0.03
+
+
+      Stabilizer \epsilon
+
+
+      10^{-6}
+
+
+      The prediction term averages the mean squared errors over five world steps.
+      For each sample we select one of the first four writes and compare next-step
+      prediction errors under the two memories. The hinge term uses [L_{\mathrm{write}}-0.98\,\operatorname{sg}(L_{\mathrm{hold}})]_{+}
+      . For each gate we separately test both perturbations in Eq. (5). Spatial positions
+      share the direction of adjustment for that gate within a sample. Their current
+      gate values determine the local adjustment magnitudes. We detach the inputs
+      to the gate network for the imitation term so that this term updates only the
+      gate network.
+
+
+      For masked prediction (Devlin et al., 2018; He et al., 2021), we choose positions
+      \ell<m<r from nine successive world states, with m-\ell and r-m each between
+      one and three. The two endpoints, intervening actions and relative times initialize
+      a temporary proposition space. Starting from a linear interpolation between
+      the endpoint representations, the machine uses two internal rounds to predict
+      the missing representation. We compute its mean squared error against the stop-gradient
+      target. The task shares the core parameters with forward prediction and keeps
+      its temporary memory separate. The total loss is
+
+
+      \mathcal{L}=\mathcal{L}_{\rm pred}+0.3\mathcal{L}_{\rm mask}+0.5\mathcal{L}_{\rm
+      hinge}+0.25\mathcal{L}_{\rm imitate}.'
+    location: https://arxiv.org/html/2612.35533v1#A8.SS3
+  - id: S55
+    title: H.4 Long histories and memory calibration
+    text: 'Four observations give three observed transitions. In 601,726 of the 1,589,802
+      Push-T training windows we also read five earlier observations, extending the
+      history from 9 to 24 physical steps. For each group g we compute the root mean
+      square over locations and channels and rescale the long history,
+
+
+      R(X)=\sqrt{\max\left(\operatorname{mean}_{i,c}X_{ic}^{2},10^{-16}\right)},\qquad\widetilde{M}_{\rm
+      long}^{g}=M_{\rm long}^{g}\frac{R(M_{\rm short}^{g})}{R(M_{\rm long}^{g})}.
+
+
+      This preserves the direction of the long-history representation. Before the
+      second planning round, we assimilate the new observations into the existing
+      memory and apply the same calibration with the latest four observations.'
+    location: https://arxiv.org/html/2612.35533v1#A8.SS4
+  - id: S56
+    title: H.5 Planning budgets
+    text: 'We minimize the mean squared distance from the predicted endpoint to the
+      online encoding of the goal. Each plan uses 30 CEM iterations, 300 candidates
+      per iteration and 30 elites. Table H6 gives the budgets for the independent
+      model. On Push-T the state machine uses five groups of three physical actions.
+      LeWM uses three groups of five, giving both a horizon of 15 physical steps.
+
+
+      Table H6: Planning budgets for the four environments.
+
+
+      Setting
+
+
+      Push-T
+
+
+      Two-Room
+
+
+      Reacher
+
+
+      Cube
+
+
+      Candidates per iteration
+
+
+      300
+
+
+      300
+
+
+      300
+
+
+      300
+
+
+      Elites
+
+
+      30
+
+
+      30
+
+
+      30
+
+
+      30
+
+
+      CEM iterations
+
+
+      30
+
+
+      30
+
+
+      30
+
+
+      30
+
+
+      Physical steps per plan
+
+
+      15
+
+
+      25
+
+
+      25
+
+
+      25
+
+
+      World steps per plan
+
+
+      5
+
+
+      5
+
+
+      5
+
+
+      5
+
+
+      Candidates per plan
+
+
+      9,000
+
+
+      9,000
+
+
+      9,000
+
+
+      9,000
+
+
+      Maximum planning rounds
+
+
+      2
+
+
+      2
+
+
+      2
+
+
+      2
+
+
+      Interaction budget
+
+
+      30
+
+
+      50
+
+
+      50
+
+
+      50'
+    location: https://arxiv.org/html/2612.35533v1#A8.SS5
+  - id: S57
+    title: H.6 Parameter-matched predictor on frozen LeWM representations
+    text: 'The official Push-T checkpoint has 5,501,376 visual encoder parameters,
+      156,206 action encoder parameters, 10,791,360 dynamics parameters and 792,768
+      parameters in each of its two projection heads. We replace the dynamics module
+      with an equally sized state machine, retaining 18,034,478 total parameters.
+
+
+      Table H7: Architecture of the predictor with frozen LeWM representations.
+
+
+      Component
+
+
+      Setting
+
+
+      World dimension
+
+
+      192
+
+
+      Action dimension
+
+
+      192
+
+
+      Context width
+
+
+      384
+
+
+      Context length
+
+
+      3
+
+
+      Transformer layers
+
+
+      4
+
+
+      Attention heads
+
+
+      6
+
+
+      Feedforward width
+
+
+      1,536
+
+
+      Activation
+
+
+      GELU
+
+
+      Dropout
+
+
+      0.1
+
+
+      Proposition content dimension
+
+
+      192
+
+
+      Memory groups
+
+
+      3
+
+
+      Internal rounds
+
+
+      5
+
+
+      Writer
+
+
+      1352\to 1544\to 192
+
+
+      World generator
+
+
+      576\to 1024\to 192
+
+
+      Compressor
+
+
+      576\to 184\to 576
+
+
+      Gating network
+
+
+      768\to 198\to 6
+
+
+      A causal Transformer processes up to three concatenated world and action embeddings
+      to produce context c_{t} . Each action embedding covers five physical steps.
+      We initialize F^{0}=\Delta Z^{0}=0 and use four sine-cosine pairs to encode
+      the internal round. The updates are
+
+
+      F^{k}=\operatorname{Writer}(c_{t},M_{t},F^{k-1},\Delta Z^{k-1},e_{k}),\qquad\Delta
+      Z^{k}=\operatorname{Generator}(c_{t},F^{k}).
+
+
+      After five rounds we update the three memory groups and apply the frozen prediction
+      projection to Z_{t}+\Delta Z^{5} .
+
+
+      Table H8: Fine-tuning with shared representations.
+
+
+      Hyperparameter
+
+
+      Value
+
+
+      Trainable parameters
+
+
+      10,791,360
+
+
+      Frozen parameters
+
+
+      7,243,118
+
+
+      Training windows
+
+
+      782,605
+
+
+      Transitions per window
+
+
+      6
+
+
+      Physical steps per world step
+
+
+      5
+
+
+      Batch size
+
+
+      64
+
+
+      Updates per epoch
+
+
+      12,229
+
+
+      Fine-tuning epochs
+
+
+      5
+
+
+      Optimizer
+
+
+      AdamW
+
+
+      Learning rate
+
+
+      5\times 10^{-5}
+
+
+      Weight decay
+
+
+      0.001
+
+
+      Gradient norm clipping
+
+
+      1.0
+
+
+      Objective
+
+
+      Next-state MSE
+
+
+      The predictor comes from a separate ten-epoch pretraining run. During fine-tuning
+      we feed the frozen representations of real observations at each of six successive
+      transitions, propagate memory, and average the next-state losses. We save a
+      checkpoint after each epoch. For open-loop evaluation we start with three observed
+      frames and then feed predictions back to evaluate horizons from 5 to 30 physical
+      steps.'
+    location: https://arxiv.org/html/2612.35533v1#A8.SS6
+  - id: S58
+    title: I.1 Training windows
+    text: 'We follow the public window indexing and split procedure with seed 3072.
+      We then select windows that supply the history and prediction spans of the state
+      machine. We retain the final partial batch. Table I1 reports counts before and
+      after this selection. The goal-conditioned value-learning baselines GCIQL and
+      GCIVL use advantage-weighted regression (Maes et al., 2026; Peng et al., 2019).
+
+
+      Table I1: Raw window counts, split sizes, usable training windows and optimization
+      steps per epoch.
+
+
+      Environment
+
+
+      Total
+
+
+      Training
+
+
+      Validation
+
+
+      Usable
+
+
+      Steps/epoch
+
+
+      Push-T
+
+
+      1,981,721
+
+
+      1,783,549
+
+
+      198,172
+
+
+      1,589,802
+
+
+      12,421
+
+
+      Two-Room
+
+
+      730,809
+
+
+      657,729
+
+
+      73,080
+
+
+      422,872
+
+
+      3,304
+
+
+      Reacher
+
+
+      1,820,000
+
+
+      1,638,001
+
+
+      181,999
+
+
+      1,402,597
+
+
+      10,958
+
+
+      Cube
+
+
+      1,820,000
+
+
+      1,638,001
+
+
+      181,999
+
+
+      1,402,597
+
+
+      10,958'
+    location: https://arxiv.org/html/2612.35533v1#A9.SS1
+  - id: S59
+    title: I.2 Original and generalization tasks
+    text: 'The original tasks follow the archived evaluation configurations. Some
+      start and goal states come from training trajectories. For generalization we
+      construct a separate set of 100 tasks per environment and fix the start and
+      goal of each task before evaluation. The planners receive the same available
+      history and goal. Actions used to construct a reachable goal remain hidden.
+
+
+      Table I2: Task counts, interaction budgets and success criteria.
+
+
+      Environment
+
+
+      Original
+
+
+      New
+
+
+      Step limit
+
+
+      Success criterion
+
+
+      Push-T
+
+
+      100
+
+
+      100
+
+
+      30
+
+
+      Position and angle thresholds met jointly
+
+
+      Two-Room
+
+
+      100
+
+
+      100
+
+
+      50
+
+
+      Goal distance <16 px
+
+
+      Reacher
+
+
+      50
+
+
+      100
+
+
+      50
+
+
+      Both joint errors <0.05
+
+
+      Cube
+
+
+      50
+
+
+      100
+
+
+      50
+
+
+      3D goal distance \leq 0.04 m
+
+
+      Push-T. We use 100 consecutive, predetermined seeds and set the goal 15 physical
+      steps after the starting observation. In 36 tasks the block must move at least
+      90 pixels. The Euclidean error of the concatenated pusher and block positions
+      in \mathbb{R}^{4} must be below 20 pixels and the wrapped angular error below
+      \pi/9 at the same step.
+
+
+      Two-Room. We take steps 15 and 40 of noisy expert trajectories as the start
+      and goal. The endpoints are at least 32 pixels apart and each lies at least
+      10 pixels from the dividing wall. Fifty tasks stay in the same room and fifty
+      cross between rooms.
+
+
+      Reacher. From random initial conditions we generate continuous actions, record
+      the observation after 15 steps and take the goal 24 steps later. We exclude
+      tasks already solved at the start.
+
+
+      Cube. We use the single-cube random environment in OGBench. The controller generates
+      at least 15 steps of history and a reachable goal 24 physical steps later. We
+      exclude initially solved pairs.'
+    location: https://arxiv.org/html/2612.35533v1#A9.SS2
+  - id: S60
+    title: I.3 Scoring
+    text: A task succeeds if the environment criterion is met at least once within
+      its interaction budget. For n tasks and budget B the success rate is n^{-1}\sum_{i=1}^{n}\max_{1\leq
+      t\leq B}\mathbf{1}\{\text{success at }(i,t)\} . We weight the four environments
+      equally when computing the mean.
+    location: https://arxiv.org/html/2612.35533v1#A9.SS3
+  - id: S61
+    title: I.4 Observation history in LeWM
+    text: 'We compare LeWM with a single frame, no preceding actions and no history
+      carried across planning rounds against LeWM with observation history, holding
+      the other settings fixed. On Reacher, history improves success by 20 percentage
+      points on the original tasks and 18 on the generalization tasks. It adds five
+      points on Push-T generalization. Table 1 uses the history setting.
+
+
+      Table I3: LeWM success with one frame and with observation history.
+
+
+      Environment
+
+
+      Orig., one frame
+
+
+      Orig., history
+
+
+      New, one frame
+
+
+      New, history
+
+
+      Push-T
+
+
+      98%
+
+
+      96%
+
+
+      72%
+
+
+      77%
+
+
+      Two-Room
+
+
+      82%
+
+
+      84%
+
+
+      49%
+
+
+      48%
+
+
+      Reacher
+
+
+      80%
+
+
+      100%
+
+
+      79%
+
+
+      97%
+
+
+      Cube
+
+
+      78%
+
+
+      78%
+
+
+      42%
+
+
+      41%'
+    location: https://arxiv.org/html/2612.35533v1#A9.SS4
+  - id: S62
+    title: J.1 Width and depth on Push-T
+    text: 'The deeper model allocates 523,792 parameters to additional residual transformations.
+      Its total differs from that of the wider model by only 368 parameters. On the
+      RTX 4090 D, their generalization scores differ by one point after 6,000 steps
+      and by 15 points after the full 12,421 steps. On the laptop GPU the full-epoch
+      difference is 26 points.
+
+
+      Table J1: Widths and internal recursion depths of the Push-T models.
+
+
+      Model
+
+
+      Parameters
+
+
+      d_{W}
+
+
+      d_{U}
+
+
+      d_{F}
+
+
+      d_{P}
+
+
+      K
+
+
+      Base (0.9M)
+
+
+      912,198
+
+
+      20
+
+
+      40
+
+
+      100
+
+
+      160
+
+
+      4
+
+
+      Wide (1.8M)
+
+
+      1,800,416
+
+
+      28
+
+
+      56
+
+
+      140
+
+
+      224
+
+
+      5
+
+
+      Deep (1.8M)
+
+
+      1,800,784
+
+
+      24
+
+
+      48
+
+
+      120
+
+
+      192
+
+
+      5
+
+
+      Table J2: Push-T generalization success by GPU and optimization step. The 5060
+      is the laptop GPU.
+
+
+      Model
+
+
+      4090 D, 6k
+
+
+      4090 D, 12,421
+
+
+      5060, 6k
+
+
+      5060, 12,421
+
+
+      Base (0.9M)
+
+
+      55%
+
+
+      52%
+
+
+      53%
+
+
+      47%
+
+
+      Wide (1.8M)
+
+
+      58%
+
+
+      54%
+
+
+      49%
+
+
+      50%
+
+
+      Deep (1.8M)
+
+
+      59%
+
+
+      69%
+
+
+      56%
+
+
+      76%'
+    location: https://arxiv.org/html/2612.35533v1#A10.SS1
+  - id: S63
+    title: J.2 Smaller state machine
+    text: 'The 0.9M model uses four internal rounds and three memory groups. After
+      one epoch its mean generalization success is 76.75%. Moving to the deeper 1.8M
+      model improves Push-T by 17 points and Cube by five.
+
+
+      Table J3: Success by model size. A dash indicates an unavailable result.
+
+
+      Environment
+
+
+      Orig., 0.9M
+
+
+      Orig., 1.8M
+
+
+      New, 0.9M
+
+
+      New, 1.8M
+
+
+      Push-T
+
+
+      —
+
+
+      86%
+
+
+      52%
+
+
+      69%
+
+
+      Two-Room
+
+
+      100%
+
+
+      99%
+
+
+      85%
+
+
+      84%
+
+
+      Reacher
+
+
+      92%
+
+
+      90%
+
+
+      93%
+
+
+      93%
+
+
+      Cube
+
+
+      80%
+
+
+      90%
+
+
+      77%
+
+
+      82%
+
+
+      Mean
+
+
+      —
+
+
+      —
+
+
+      76.75%
+
+
+      82.00%'
+    location: https://arxiv.org/html/2612.35533v1#A10.SS2
+  - id: S64
+    title: J.3 Device-specific results
+    text: 'With fixed checkpoints and tasks, the Push-T difference between the state
+      machine and LeWM changes from -8 to +5 percentage points for E1 and from -4
+      to +4 for E2 when moving from the RTX 4090 D to the RTX 5060 Laptop GPU. Small
+      numerical differences across platforms (PyTorch Contributors, n.d.) could change
+      membership near the CEM elite cutoff and hence later sampling distributions.
+      We report each comparison on its own hardware. The four-environment evaluation
+      uses EGL rendering on Reacher.
+
+
+      Table J4: Success on the same generalization tasks with the same checkpoints
+      across devices.
+
+
+      Environment
+
+
+      Model
+
+
+      RTX 4090 D
+
+
+      RTX 5060 Laptop
+
+
+      Push-T
+
+
+      LeWM
+
+
+      77%
+
+
+      71%
+
+
+      Push-T
+
+
+      SM E1
+
+
+      69%
+
+
+      76%
+
+
+      Push-T
+
+
+      SM E2
+
+
+      73%
+
+
+      75%
+
+
+      Two-Room
+
+
+      LeWM
+
+
+      48%
+
+
+      50%
+
+
+      Two-Room
+
+
+      SM E2
+
+
+      87%
+
+
+      88%
+
+
+      Table J5: Evaluation hardware and matched Push-T baselines for each experiment.
+
+
+      Experiment
+
+
+      GPU
+
+
+      Model
+
+
+      Push-T success
+
+
+      Four environments
+
+
+      RTX 4090 D
+
+
+      SM E1
+
+
+      69%
+
+
+      Four environments
+
+
+      RTX 4090 D
+
+
+      SM E2
+
+
+      73%
+
+
+      Four environments
+
+
+      RTX 4090 D
+
+
+      LeWM
+
+
+      77%
+
+
+      Push-T ablations
+
+
+      RTX 5090
+
+
+      SM A0
+
+
+      73%
+
+
+      Proposition interventions
+
+
+      RTX 4090 D
+
+
+      Full model
+
+
+      69%
+
+
+      Width and depth
+
+
+      RTX 5060 Laptop
+
+
+      SM E1
+
+
+      76%
+
+
+      Shared representation
+
+
+      RTX 4090 D
+
+
+      LeWM
+
+
+      76%
+
+
+      Shared representation
+
+
+      RTX 4090 D
+
+
+      SM FT3
+
+
+      88%'
+    location: https://arxiv.org/html/2612.35533v1#A10.SS3
+  - id: S65
+    title: Appendix K Paired robot-arm trajectories on Cube
+    text: 'Of the 100 generalization tasks, both models succeed on 39, only the one-epoch
+      state machine succeeds on 43, only LeWM succeeds on two, and neither succeeds
+      on 16. This gives 82 successes for the state machine and 41 for LeWM. Figure
+      K1 shows the three groups in which at least one model succeeds. Within each
+      group we sort by initial cube-to-goal distance and choose the upper median case.
+
+
+      Figure K1: Matched Cube rollouts from the generalization evaluation. Each pair
+      begins with the same scene and shares the goal at right. Columns show physical
+      steps at the same times for both models. The frames are simulator renderings
+      of the recorded states along the executed trajectories.
+
+
+      In case 75 the state machine first brings the cube within 4 cm of the target
+      at step 24. In case 9 both models reach the target, at steps 19 and 24 respectively.
+      In case 86 only LeWM reaches it, at step 20. A frame after the first hit may
+      show the cube outside the target region again. This is why a single final image
+      cannot recover the success rate in Table 1.'
+    location: https://arxiv.org/html/2612.35533v1#A11
+  - id: S66
+    title: Appendix L Loss ablations on Two-Room
+    text: 'We keep the architecture and the weights of the remaining loss terms fixed.
+      Each variant trains for one epoch. We use the same 100 original tasks and 100
+      generalization tasks for every row. New R1 counts generalization tasks solved
+      within the first 25 physical steps. New final counts tasks solved within 50
+      steps.
+
+
+      Table L1: Two-Room success by training objective. The identifiers in this appendix
+      refer to Two-Room. C4 reuses the run without comparator supervision.
+
+
+      ID
+
+
+      Pred
+
+
+      Mask
+
+
+      Hinge
+
+
+      Imitate
+
+
+      Original
+
+
+      New R1
+
+
+      New final
+
+
+      A0
+
+
+      Yes
+
+
+      Yes
+
+
+      Yes
+
+
+      Yes
+
+
+      99%
+
+
+      80%
+
+
+      84%
+
+
+      C1
+
+
+      Yes
+
+
+      —
+
+
+      Yes
+
+
+      Yes
+
+
+      100%
+
+
+      82%
+
+
+      83%
+
+
+      C2
+
+
+      Yes
+
+
+      Yes
+
+
+      —
+
+
+      Yes
+
+
+      100%
+
+
+      80%
+
+
+      85%
+
+
+      C3
+
+
+      Yes
+
+
+      Yes
+
+
+      Yes
+
+
+      —
+
+
+      100%
+
+
+      82%
+
+
+      82%
+
+
+      C4
+
+
+      Yes
+
+
+      Yes
+
+
+      —
+
+
+      —
+
+
+      100%
+
+
+      79%
+
+
+      82%
+
+
+      C5
+
+
+      Yes
+
+
+      —
+
+
+      —
+
+
+      —
+
+
+      100%
+
+
+      80%
+
+
+      82%
+
+
+      C5 retains proposition generation, recursion, compression and dynamic gates.
+      All trainable modules learn from the same five-step prediction loss. C5 solves
+      82 generalization tasks after one epoch and 84 after two. The full objective
+      solves 84 and 87, respectively. The highest one-epoch score in Table L1 is 85
+      for C2, which omits the hinge term.
+
+
+      Table L2: Prediction alone and the full objective on Two-Room. LeWM uses its
+      official weights with observation history.
+
+
+      Model
+
+
+      Epoch
+
+
+      Original
+
+
+      New R1
+
+
+      New final
+
+
+      LeWM
+
+
+      Official
+
+
+      84%
+
+
+      35%
+
+
+      48%
+
+
+      Prediction only
+
+
+      1
+
+
+      100%
+
+
+      80%
+
+
+      82%
+
+
+      Full objective
+
+
+      1
+
+
+      99%
+
+
+      80%
+
+
+      84%
+
+
+      Prediction only
+
+
+      2
+
+
+      100%
+
+
+      83%
+
+
+      84%
+
+
+      Full objective
+
+
+      2
+
+
+      99%
+
+
+      87%
+
+
+      87%'
+    location: https://arxiv.org/html/2612.35533v1#A12
+  format: html
+  coverage: full_text
+  source_url: https://arxiv.org/html/2612.35533v1
+  attempts:
+  - format: html
+    url: https://arxiv.org/html/2612.35533v1
+    status: success
+    reason: extracted
+  text_sha256: cdf1e0f01f2a071e5cfeb983afabba6c9a2795246f4efdb3a93f699f54a3d94b
+  total_chars: 94487
+  limitations:
+  - Text extraction does not verify figures, layout, or faithful mathematical rendering.
+  extraction_scope: complete extracted document text including available references
+  back_matter_sections:
+  - S20
+  - S21
+  - S22
+  - S23
+  - S24
+  - S25
+  - S26
+  - S27
+  - S28
+  - S29
+  - S30
+  - S31
+  - S32
+  - S33
+  - S34
+  - S35
+  - S36
+  - S37
+  - S38
+  - S39
+  - S40
+  - S41
+  - S42
+  - S43
+  - S44
+  - S45
+  - S46
+  - S47
+  - S48
+  - S49
+  - S50
+  - S51
+  - S52
+  - S53
+  - S54
+  - S55
+  - S56
+  - S57
+  - S58
+  - S59
+  - S60
+  - S61
+  - S62
+  - S63
+  - S64
+  - S65
+  - S66
+  http:
+    url: https://arxiv.org/html/2612.35533v1
+    requested_url: https://arxiv.org/html/2612.35533v1
+    content_type: text/html
+    fetched_at: '2026-12-24T15:16:02.102196+00:00'
+    sha256: 602818d5aefa517ba47c5a81547b189a212f422f3b50b81583cae603058f31fb
+responses:
+- url: https://arxiv.org/abs/2612.35533v1
+  requested_url: https://arxiv.org/abs/2612.35533v1
+  content_type: text/html
+  fetched_at: '2026-12-24T15:15:52.284831+00:00'
+  status: 200
+  redirects: []
+  sha256: eef5197fa475a0b32845c1b85abaa722c28616b31327355d63b038cecf254ed5
+- url: https://arxiv.org/html/2612.35533v1
+  requested_url: https://arxiv.org/html/2612.35533v1
+  content_type: text/html
+  fetched_at: '2026-12-24T15:16:02.102196+00:00'
+  status: 200
+  redirects: []
+  sha256: 602818d5aefa517ba47c5a81547b189a212f422f3b50b81583cae603058f31fb
+captured_at: '2026-12-24T15:16:28.337187+00:00'

@@ -1,0 +1,61 @@
+binding: 36042e5eab39b762e85e3bd84a2a8ff68dda2584228c49c2cbcca7b85279e9a4
+result:
+  text: '{"claims":[{"section":"overview","kind":"author_claim","text":"作者研究的是：视觉世界模型能否完整保留环境状态，却只用少量方向预测动作带来的变化。世界模型在这里指根据当前图像和候选动作预测未来状态、辅助选择动作的模型。作者提出局部线性世界模型L2WM，将高维状态保留与低秩更新分开，并让动作计算并行执行。在四个模拟控制任务中，作者报告平均规划成功率为93.3%，平均求解耗时59.3毫秒；结论支持这种结构在所测任务中的价值，而非说明所有环境都适合固定的小更新空间。","evidence":[{"evidence_id":"A3","quote":"This
+    separation lets candidate actions be encoded in parallel without discarding recurrent
+    state updates."},{"evidence_id":"A8","quote":"We show that L2WM reaches 93.3%
+    mean planning success at 59.3 ms per solve and 80.8% in ten-step open-loop planning
+    across three seeds,"}]},{"section":"problem","kind":"author_claim","text":"作者指出，原有方法的困难在于状态信息与预测成本之间的取舍。相同手部位置可能对应不同机械臂姿态，而关节转动的效果取决于完整姿态，因此不能简单压缩掉状态细节。但规划需要模拟数千条候选轨迹，逐步用稠密网络更新完整状态又很昂贵。直接从动作前缀预测终点的方法省去中间更新，却失去沿途状态反馈。本文因此追问：能否只压缩每一步的变化，而不压缩被保留的状态？","evidence":[{"evidence_id":"A5","quote":"Discarding
+    pose yields wrong motion predictions, yet once the pose is known, immediate responses
+    to joint rotations span far fewer directions than all possible arm configurations."},{"evidence_id":"A6","quote":"We
+    ask whether visual WMs can retain a high-dimensional state while restricting local
+    action-induced updates to a low-dimensional, state-dependent subspace."}]},{"section":"method","kind":"author_claim","text":"作者用反事实模拟探测同一状态下不同动作的后果，而不只分析日志中实际发生的一次转移。在TwoRoom、PushT、Reacher和Cube中，每个任务恢复96个状态，每个状态施加256个五控制动作块，并按128个拟合、128个留出评估划分。冻结的LeWM编码器把图像转成192维潜在状态；后继状态减去起始状态得到响应，再减去跨动作平均值，隔离动作之间的差异。作者用“遗漏能量”衡量投影丢失的响应方差，但明确指出保留方差不等于正确排列动作优劣。","evidence":[{"evidence_id":"A9","quote":"we
+    restore each simulator to 96 reset states per task and apply 256 diverse five-control
+    action blocks per state, using 128/128 splits for held-out basis evaluation"},{"evidence_id":"A10","quote":"although
+    retaining variance alone does not guarantee accurate action ranking."}]},{"section":"results","kind":"author_claim","text":"作者报告，局部响应所需方向远少于状态本身，而且这些方向会随配置旋转。按覆盖95%方差计算，四个任务的状态维数分别为87、87、73、99，同一状态下响应的平均维数仅为18.4、5.2、4.5、13.6；把不同状态的响应混在一起后，又升至83、71、66、93。在32维预算下，方向不对齐解释了共享基底额外损失的94%以上。这个结果支持“按状态选择更新方向”，而不只是为所有状态寻找同一个低维压缩空间。","evidence":[{"evidence_id":"A13","quote":"r_{95}
+    counts the directions capturing 95% of variance, with local values averaged over
+    states."},{"evidence_id":"A13","quote":"At rank r=32 , Figure 2(b) shows that
+    directional misalignment explains over 94% of the sharing cost,"}]},{"section":"method","kind":"author_claim","text":"作者提出的核心模块MuLO，即多头低秩算子，把一次预测分成读取、混合和写回。近期状态历史生成读取矩阵V和写入矩阵U：V从当前高维状态提取少量特征，动作编码器生成矩阵D，在这些特征之间进行非线性动作混合，U再把结果写回高维空间。更新量通过残差连接加到原状态上，因此未被更新的状态信息仍然保留。预测状态随后进入历史，下一步重新生成读写方向；同一历史下的不同候选动作共享写入子空间，但不同预测分支可以逐步形成不同子空间。","evidence":[{"evidence_id":"A18","quote":"the
+    action encoder outputs a mixer D_{\\theta}(\\boldsymbol{a}_{t})\\in\\mathbb{R}^{r\\times
+    r} combining the r read features before writing the residual back into \\mathbb{R}^{d}
+    ."},{"evidence_id":"A19","quote":"The predicted state enters the next history,
+    so the update subspace evolves over time."}]},{"section":"method","kind":"author_claim","text":"作者把可并行的动作处理从必须顺序执行的状态更新中拆开。由于D只依赖动作，规划器可预先批量计算所有候选序列的混合矩阵，再逐步更新历史相关的U和V。多头分组让读写矩阵呈块对角结构，动作混合矩阵仍连接所有头，从而降低运算量。训练时，图像编码器与预测器联合优化多步潜在状态误差，并用WEMReg正则项防止表征坍缩，即不同观测被编码成几乎相同的表示。","evidence":[{"evidence_id":"A19","quote":"MuLO
+    precomputes all candidate mixing matrices in one batched pass per CEM iteration
+    and reserves sequential rollouts for the history-conditioned factors"},{"evidence_id":"A23","quote":"Encoder
+    and predictor are trained jointly against encoded targets with WEMReg"}]},{"section":"results","kind":"author_claim","text":"作者强调，局部低秩并不意味着多步未来只能落在同一个低维平面。其理论命题给出一个构造：两次秩一、依状态变化的更新就能产生满秩终点协方差，但这不是对任意动力学的保证。另一个受控实验说明，是否需要调整方向取决于轨迹是否跨区域：两个响应平面夹角为55度时，共享平面都损失10.7%的能量；五步轨迹跨区时，固定初始平面选中最佳序列的比例仅41.6%，起点远到无法跨区后却恢复为100%。","evidence":[{"evidence_id":"A22","quote":"two
+    applications of a smooth state-dependent residual operator of rank at most one
+    can yield endpoint covariance I_{d}/d"},{"evidence_id":"A15","quote":"holding
+    the initial plane fixed selects the best sequence in only 41.6% of cases, whereas
+    moving starts beyond the five-step reachable distance restores top-1 agreement
+    to 100% at the same global sharing cost."}]},{"section":"results","kind":"author_claim","text":"主要比较采用三个训练随机种子，每个任务200个配对回合，对照包括PLDM、两种正则化的LeWM、Fast-LeWM和SALT。L2WM使用ViT-Tiny编码器，状态维数192、更新秩32、四个头、三步历史和五步训练跨度。交叉熵方法CEM通过反复采样与筛选动作序列搜索目标：每轮评估300条五块序列，共30轮，执行25个控制后再规划一次，总计50个控制。耗时从缓存好的图像表征开始计算，不包含图像编码和模拟器推进，因此不能直接当作完整系统的端到端延迟。","evidence":[{"evidence_id":"A24","quote":"averaging
+    across three training seeds over 200 paired episodes per task"},{"evidence_id":"A24","quote":"Solve
+    latency times the search from cached embeddings, excluding image encoding and
+    simulator stepping,"}]},{"section":"results","kind":"author_claim","text":"作者报告L2WM在统一协议下取得最好的平均成功率和求解速度，但并非每项任务都最佳。其93.3%平均成功率比LeWM的SIGReg版本高10.0个百分点，比同用WEMReg的版本高7.5个百分点；平均耗时59.3毫秒，相对LeWM加速9.66倍，相对Fast-LeWM加速2.43倍。L2WM在前三个任务领先，但Cube成功率84.3%，低于SALT的89.8%。作者还报告，动作预计算耗时9.2毫秒、五步低秩递归耗时43.0毫秒，说明速度收益与计算拆分相吻合。","evidence":[{"evidence_id":"A26","quote":"L2WM
+    still surpasses LeWMWEMReg by 7.5 pp and Fast-LeWM by 7.9 pp while running 9.66\\times
+    faster than LeWM and 2.43\\times faster than Fast-LeWM."},{"evidence_id":"A27","quote":"SALT
+    leads overall on Cube while L2WM leads all baselines on TwoRoom, PushT (Chi et
+    al., 2023), and Reacher"}]},{"section":"results","kind":"author_claim","text":"作者用超过训练跨度的测试检查外推能力。每个任务另取1,024条互不重叠的50控制步日志轨迹，在不重新规划的情况下评估预测；作者报告L2WM误差增长斜率最低，并指出原始潜在均方误差受编码器尺度影响，另以尺度归一化误差作补充。十步开环规划中，L2WM平均成功率为80.8%±0.6%，高于Fast-LeWM的58.0%和LeWM
+    WEMReg版本的74.2%。这支持所测十步范围内的外推优势，不能据此推断任意长时域稳定性。","evidence":[{"evidence_id":"A28","quote":"On
+    1,024 disjoint 50-step logged trajectories per task,"},{"evidence_id":"A28","quote":"L2WM
+    reaching 80.8% mean success across three seeds, surpassing every baseline on average
+    and widening its margin to 22.8 pp over Fast-LeWM and 6.6 pp over LeWMWEMReg."}]},{"section":"results","kind":"author_claim","text":"状态维数消融支持“保留丰富状态”与“限制更新秩”是不同选择。作者冻结编码器，在嵌套主成分空间中重新拟合预测器，并匹配计算量。在更新秩均为32时，192维状态比32维状态使PushT成功率提高8.2个百分点、Cube提高5.2个百分点；TwoRoom和Reacher的95%区间则跨过零，没有可靠差异。因而高维状态的收益主要出现在这些涉及配置与接触的任务中，而不是四个任务都必需。","evidence":[{"evidence_id":"A29","quote":"At
+    matched computation and r=32 , Figure 7(b) shows d=192 improving PushT by 8.2
+    pp and Cube by 5.2 pp over d=32 , whereas TwoRoom and Reacher show no reliable
+    difference with 95% intervals spanning zero."}]},{"section":"results","kind":"author_claim","text":"固定权重干预为方向自适应提供了比跨模型比较更直接的证据。作者保持编码器、权重和搜索随机样本不变，把后续更新投影到起始子空间，并设置保持更新长度的对照。自适应版本平均成功率为93.4%，保持长度的固定方向版本为87.5%，配对差值5.9个百分点，95%区间为4.0至7.8。另在每任务96个状态、32个留出目标和224条序列上，五步前五名集合重合率从49.5%升至54.6%，相对遗憾从13.2%降至9.3%。不过Reacher成功率增益区间跨零，方向变化的收益并不处处同样确定。","evidence":[{"evidence_id":"A31","quote":"Adapting
+    the update directions raises mean planning success in Table 4 by 5.9 pp over the
+    length-matched start-fixed control"},{"evidence_id":"A32","quote":"Ranking 224
+    sequences against 32 held-out goals at 96 states per task under identical weights
+    with and without length-matched start-fixed projection."}]},{"section":"results","kind":"author_claim","text":"作者发现，剩余预测误差主要来自已选子空间内的坐标预测，而不全是漏选方向。在真实历史条件下，这部分占中心化响应误差的71.0%至92.2%；Cube仍有较大的子空间选择改进空间。为此，作者冻结编码器和写入方向，改用参数量匹配、同时读取状态与动作的多层感知机预测坐标。虽然单步误差下降，TwoRoom和PushT规划成功率变化仅为+1.0和−1.8个百分点，95%区间均跨零。这说明改善单步拟合未必改善多步动作选择，也未显示值得放弃并行动作预计算的规划收益。","evidence":[{"evidence_id":"A34","quote":"Under
+    true history, 71.0% to 92.2% of centered error lies inside the learned subspace"},{"evidence_id":"A35","quote":"yields
+    negligible planning changes of +1.0 pp on TwoRoom and -1.8 pp on PushT with 95%
+    intervals spanning zero."}]},{"section":"limits","kind":"author_claim","text":"作者承认，证据仅覆盖四个模拟视觉控制任务，测量的是表征中的响应方差，而非真实可达状态流形的内在维数；更复杂环境需要多大更新秩仍未解决。遗漏能量也不是动作排序的充分指标：路径遗漏能量与排序收益在三个任务中相关，在Reacher却不相关；TwoRoom联合训练后甚至接近全局方向对齐。应据此把本文理解为一种有任务边界的结构设计原则，而非“自适应低秩总是更好”。正文虽转述多项附录结果，当前材料未包含相应附录内容，这些实现与统计细节仍不能视为已逐项核验。","evidence":[{"evidence_id":"A39","quote":"Our
+    geometric study covers four simulated visual control benchmarks and measures response
+    variance rather than intrinsic reachable manifold dimension."},{"evidence_id":"A39","quote":"a
+    fixed rank budget may limit capacity in environments with more complex local dynamics,
+    leaving how required update rank scales with environment complexity open."},{"evidence_id":"A33","quote":"but
+    not on Reacher at \\rho=-0.15 ."}]}]}'
+  model: gpt-6.1-sol
+  response_id: resp_0068715d05295a27016b2d386dcd5487d0bd231d72da7f2cf2
+  usage:
+    input_tokens: 15265
+    output_tokens: 3538
+    total_tokens: 18803

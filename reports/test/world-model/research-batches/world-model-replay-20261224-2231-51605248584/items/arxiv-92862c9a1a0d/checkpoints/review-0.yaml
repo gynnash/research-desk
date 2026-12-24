@@ -1,0 +1,159 @@
+binding: 83e5f96e75b1c4fcaf9416cad56e92a895251fbb2487cdc580c6e4d124e9165d
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A5\",\n          \"quote\": \"The machine generates, evaluates, compresses,\
+    \ and reuses intermediate propositions.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A5\",\n          \"quote\"\
+    : \"With approximately 1.8M parameters and one epoch of training, it achieves\
+    \ a mean success rate of 82.00% across four generalization sets, 16.25 percentage\
+    \ points above LeWM’s 65.75%.\",\n          \"verdict\": \"supported\"\n     \
+    \   }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A4\",\n          \"quote\": \"For a complex prediction, one pass may be insufficient\
+    \ to organize and use the information at hand.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A13\",\n          \"quote\"\
+    : \"We usually have no record of what a neural network should derive along the\
+    \ way.\",\n          \"verdict\": \"supported\"\n        },\n        {\n     \
+    \     \"evidence_id\": \"A5\",\n          \"quote\": \"We propose to supervise\
+    \ their value through the improvement they bring to a later prediction.\",\n \
+    \         \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n    \
+    \  \"claim_index\": 2,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A10\",\n          \"quote\": \"At\
+    \ each iteration, the machine reads the available conditions, generates a new\
+    \ proposition, and updates the conditions according to the comparator’s evaluation.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A11\",\n          \"quote\": \"The compressor turns one or more existing propositions\
+    \ into a more compact representation.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A11\",\n          \"quote\"\
+    : \"A proposition can be an intermediate conclusion in natural language, a mathematical\
+    \ expression, or a representation or regularity learned by the network that a\
+    \ human cannot interpret directly.\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A15\",\n          \"quote\": \"Learning is entirely offline and reward-free.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A15\",\n          \"quote\": \"Training requires neither the task goal nor\
+    \ physical states such as positions, velocities, or joint angles.\",\n       \
+    \   \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A16\",\n          \"quote\": \"For each consecutive pair of observed states,\
+    \ it uses the state representation, action, and observed change to generate an\
+    \ observation proposition. It writes these propositions in chronological order.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A17\",\n          \"quote\": \"Throughout\
+    \ these rounds, Z_{t} , U_{t} , and M_{t} remain fixed. All rounds share the same\
+    \ parameters.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A18\",\n          \"quote\": \"One update thus retains,\
+    \ compresses, and writes information.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A19\",\n          \"quote\"\
+    : \"We calibrate the root mean square (RMS) magnitude of long-history memory against\
+    \ that of short-history memory to reduce numerical drift.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A21\",\n          \"quote\": \"Both branches start from\
+    \ the same predicted world and receive the same subsequent actions. We measure\
+    \ L_{\\\\mathrm{hold}} and L_{\\\\mathrm{write}} against the same observed future.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A22\",\n          \"quote\": \"The comparator has no trainable parameters\
+    \ of its own.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A22\",\n          \"quote\": \"At inference, the\
+    \ machine updates memory using only currently available information.\",\n    \
+    \      \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 6,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A23\",\n          \"quote\": \"Each iteration\
+    \ samples sequences from the current distribution, evaluates them with the world\
+    \ model, and updates the distribution using the lowest-cost candidates.\",\n \
+    \         \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A23\",\n          \"quote\": \"After executing a sequence of actions, the\
+    \ machine observes the environment again, writes the observed changes to memory,\
+    \ and replans. This requires no additional policy or value network.\",\n     \
+    \     \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 7,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"To evaluate\
+    \ generalization we independently generate 100 new tasks per environment and pair\
+    \ models by task.\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"Our main experiments\
+    \ allow multiple frames of history so that models can use their respective history\
+    \ mechanisms.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A26\",\n          \"quote\": \"GCBC uses proprioception\
+    \ on Two-Room.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A27\",\n          \"quote\": \"Means weight the\
+    \ environments equally and require all four results.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 8,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A28\",\n          \"quote\": \"It has approximately 1.8M\
+    \ parameters, about one tenth as many as LeWM by our count of the official Push-T\
+    \ weights (Appendix H.6).\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A27\",\n          \"quote\": \"SM E1\\\
+    n\\n69\\n\\n84\\n\\n93\\n\\n82\\n\\n82.00\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A28\",\n          \"quote\"\
+    : \"The mean reaches 82.50% after two epochs.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A24\",\n          \"quote\": \"We initialize the predictor from a separately\
+    \ pretrained state machine of matching size.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A24\",\n          \"quote\"\
+    : \"During fine-tuning we freeze every module taken from the official model and\
+    \ update only the new predictor.\",\n          \"verdict\": \"supported\"\n  \
+    \      },\n        {\n          \"evidence_id\": \"A29\",\n          \"quote\"\
+    : \"With the visual encoder, action encoder, and projection heads fixed, the state\
+    \ machine reaches 88% generalization success at the third fine-tuning epoch, 12\
+    \ percentage points above LeWM. Its error 30 physical steps ahead falls by 28.3%.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 10,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A30\",\n          \"quote\": \"To\
+    \ measure the contribution of each component, we remove or change one mechanism\
+    \ at a time and train each variant from scratch on Push-T.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A30\",\n\
+    \          \"quote\": \"Long denotes the 36 generalization tasks that require\
+    \ at least 90 pixels of block displacement.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A30\",\n          \"quote\"\
+    : \"Removing internal recursion costs 18 percentage points overall and 22.22 points\
+    \ on long-range tasks. Keeping all rounds but withholding the candidate prediction\
+    \ from the next round still costs 13 points overall.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A31\",\n          \"quote\": \"Mean candidate prediction\
+    \ error drops by 21.8%, and the final prediction improves on the first at 83%\
+    \ of prediction positions.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A31\",\n          \"quote\": \"When all\
+    \ rounds use the first round’s proposition content, success falls from 69% to\
+    \ 40%. Exchanging content between samples reduces success to 9%.\",\n        \
+    \  \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A32\",\n          \"quote\": \"With comparator supervision, the fraction of\
+    \ updates that improve the next prediction rises from 58.0% to 67.5%. The Spearman\
+    \ correlation between write strength and measured benefit rises from 0.001 to\
+    \ 0.157.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A33\",\n          \"quote\"\
+    : \"When tasks and their solutions vary little, a network may learn a direct mapping\
+    \ and have little incentive to develop a more involved recursive procedure.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A33\",\n          \"quote\": \"Second, we do not yet know the minimum model\
+    \ size at which networks develop the ability to generate propositions and reason\
+    \ recursively.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A33\",\n          \"quote\": \"Third, the model\
+    \ uses a fixed internal depth.\",\n          \"verdict\": \"supported\"\n    \
+    \    },\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\":\
+    \ \"Finally, we plan to scale up the state machine and study how parameter count,\
+    \ data volume, proposition space capacity, and recursive depth interact.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 13,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A9\",\n          \"quote\": \"Weight\
+    \ sharing lets additional rounds extend the depth of the computation.\",\n   \
+    \       \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A28\",\n          \"quote\": \"On the same new tasks, E1 and LeWM achieve\
+    \ 69% and 77% on an RTX 4090 D. On an RTX 5060 Laptop GPU, the ordering reverses\
+    \ to 76% and 71%.\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A28\",\n          \"quote\": \"We suspect\
+    \ that small differences in the distribution of candidate actions during CEM search\
+    \ contribute to this reversal (Appendix J.3).\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\",\n  \"quality_issues\"\
+    : []\n}"
+  model: gpt-6-astra
+  response_id: resp_0141244e2d55f73b016b2d3a56225087d0997e8066dccba30d
+  usage:
+    input_tokens: 16469
+    output_tokens: 2621
+    total_tokens: 19090

@@ -1,0 +1,131 @@
+binding: 1059fb49184034b4542d1b69a5a18a95ce9f9486b5b9d8f476b7a10727157a27
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"WorldRUA, which rehearses every program in this\
+    \ model and runs on the robot only the steps that the rehearsal certifies as safe.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A33\",\n          \"quote\": \"With the agent model fixed, it succeeds in\
+    \ 90.6% of RoboTwin 2.0 episodes, against 85.0% for the strongest agent without\
+    \ a world model.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n\
+    \    },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"supported\",\n\
+    \      \"evidence\": [\n        {\n          \"evidence_id\": \"A5\",\n      \
+    \    \"quote\": \"The physical world, however, has no undo.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A5\",\n \
+    \         \"quote\": \"First, the twin mostly serves to check a plan before execution.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A5\",\n          \"quote\": \"Third, the twin is built before the tasks and\
+    \ is not refined by them\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A12\",\n   \
+    \       \"quote\": \"arms moves the arms and grippers. model answers geometric\
+    \ queries, such as where an object can be grasped. look captures from the cameras\
+    \ the agent chooses.\",\n          \"verdict\": \"supported\"\n        },\n  \
+    \      {\n          \"evidence_id\": \"A13\",\n          \"quote\": \"The same\
+    \ program therefore serves both rehearsal and execution.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A13\",\n          \"quote\": \"A step is feasible if every\
+    \ clearance exceeds its margin, infeasible if some clearance is negative, and\
+    \ undecided otherwise.\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A13\",\n          \"quote\": \"Only the\
+    \ steps up to the first one that is not feasible run on the robot.\",\n      \
+    \    \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 4,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A14\",\n          \"quote\": \"When a camera sees\
+    \ the object again, \\\\mathcal{W} re-registers it and narrows the uncertainty\
+    \ to the registration residual.\",\n          \"verdict\": \"supported\"\n   \
+    \     },\n        {\n          \"evidence_id\": \"A14\",\n          \"quote\"\
+    : \"The agent then continues from the real state.\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n  \
+    \    \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n         \
+    \ \"evidence_id\": \"A15\",\n          \"quote\": \"Each entity e_{i} has observed\
+    \ points, a pose, and an uncertainty \\\\sigma_{i} that bounds the position error\
+    \ of its surface.\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A17\",\n          \"quote\": \"If \\\\sigma^{\\\
+    \\star}_{j} is below what a close look can deliver, the step needs more room or\
+    \ a declared contact instead of a look.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A17\",\n          \"quote\"\
+    : \"There, the agent guesses from common sense [51] and moves into the guessed\
+    \ space with a guarded motion that stops at the first resistance.\",\n       \
+    \   \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 6,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A18\",\n          \"quote\": \"Entities that agree\
+    \ need not be looked at again, entities that have moved are re-posed, and new\
+    \ ones are added.\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A18\",\n          \"quote\": \"The agent adds\
+    \ to it at the end of a task and reads it at the start of the next.\",\n     \
+    \     \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"\
+    claim_index\": 7,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n\
+    \        {\n          \"evidence_id\": \"A21\",\n          \"quote\": \"On RoboTwin\
+    \ 2.0, every task runs with 5 fixed seeds in clean and in randomized scenes, 250\
+    \ episodes each, with 30 minutes per episode.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\"\
+    : \"An episode that reaches its limit counts as a failure, and Time is the mean\
+    \ over all episodes, failed ones included.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A21\",\n          \"quote\"\
+    : \"outside Sec. 5.3 every episode starts with an empty model and notebook.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 8,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A22\",\n          \"quote\": \"On\
+    \ RoboTwin 2.0, WorldRUA succeeds in 96.4% of clean and 84.8% of randomized episodes,\
+    \ and ORA with the same Opus 5.5 in 88.8% and 81.2%\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A22\",\n\
+    \          \"quote\": \"On LIBERO-PRO (LIBERO-10) the two are closer, 82.0% against\
+    \ 80.6%\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A22\",\n          \"quote\": \"With DeepSeek, WorldRUA\
+    \ reaches 77.0% on RoboTwin 2.0 and 71.4% on LIBERO-PRO, against 73.4% and 66.4%\
+    \ for ORA.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 9,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A23\",\n          \"quote\"\
+    : \"WorldRUA takes 1,061 environment steps per episode where ORA takes 2,533,\
+    \ 58% fewer, and finishes in 12.9 minutes instead of 19.2, with 54.9 model calls\
+    \ instead of 65.7.\",\n          \"verdict\": \"supported\"\n        },\n    \
+    \    {\n          \"evidence_id\": \"A29\",\n          \"quote\": \"on LIBERO-PRO\
+    \ its environment steps rise by only a tenth\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A29\",\n          \"quote\"\
+    : \"makes about twice the model calls\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 10,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A25\",\n          \"quote\": \"WorldRUA completes pipetting in 75% of trials,\
+    \ egg placement in 50%, and block stacking in 75%, with no human intervention\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A25\",\n          \"quote\": \"When a subtask fails, we reset the scene and\
+    \ evaluate the later stages, so every subtask is scored over all four trials.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A25\",\n          \"quote\": \"Counted per subtask, WorldRUA succeeds in 43\
+    \ of 48 attempts, ORA in 32, and OpenRUA in 27.\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n \
+    \     \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n        \
+    \  \"evidence_id\": \"A27\",\n          \"quote\": \"WorldRUA maintains 86% success\
+    \ even on tasks requiring five or more touches\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A27\",\n          \"quote\"\
+    : \"WorldRUA stays at 82% even under <5 mm clearances\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A28\",\n\
+    \          \"quote\": \"the first wrist-camera look (Eq. 2) cuts uncertainty roughly\
+    \ in half.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A31\",\n          \"quote\"\
+    : \"Without memory, per-episode time stays flat, averaging 8.3 minutes from the\
+    \ eleventh task onward. Retaining the measured joint limits reduces this to 6.5\
+    \ minutes\",\n          \"verdict\": \"supported\"\n        },\n        {\n  \
+    \        \"evidence_id\": \"A32\",\n          \"quote\": \"Additionally retaining\
+    \ the workspace and object geometries reduces it to 4.8 minutes, 1.7 \\\\times\
+    \ faster than without memory\",\n          \"verdict\": \"supported\"\n      \
+    \  }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A14\",\n          \"quote\": \"When the robot disagrees with \\\\mathcal{W} ,\
+    \ for example when a grasp misses or a guarded move meets resistance, the program\
+    \ stops\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A17\",\n          \"quote\": \"Some space cannot be\
+    \ seen until an object is moved, such as the back of a mug.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A24\",\n\
+    \          \"quote\": \"Real-robot success rates (%), 4 trials per task.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\"\
+    : \"pass\",\n  \"quality_issues\": []\n}"
+  model: gpt-6-astra
+  response_id: resp_0a0d59ba04a302de016b2d37aa306087d08810e169a932f752
+  usage:
+    input_tokens: 16692
+    output_tokens: 2336
+    total_tokens: 19028

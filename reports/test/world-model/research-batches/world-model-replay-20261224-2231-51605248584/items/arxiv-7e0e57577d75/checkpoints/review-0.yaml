@@ -1,0 +1,121 @@
+binding: a6fc68b486b4cfa01d4e23c36d82121943ca9ca30b8a504c36b9a0aba0b2ffbf
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A3\",\n          \"quote\": \"This separation lets candidate actions be encoded\
+    \ in parallel without discarding recurrent state updates.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A8\",\n \
+    \         \"quote\": \"We show that L2WM reaches 93.3% mean planning success at\
+    \ 59.3 ms per solve and 80.8% in ten-step open-loop planning across three seeds,\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 1,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A5\",\n          \"quote\": \"Discarding\
+    \ pose yields wrong motion predictions, yet once the pose is known, immediate\
+    \ responses to joint rotations span far fewer directions than all possible arm\
+    \ configurations.\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A6\",\n          \"quote\": \"We ask whether\
+    \ visual WMs can retain a high-dimensional state while restricting local action-induced\
+    \ updates to a low-dimensional, state-dependent subspace.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 2,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A9\",\n          \"quote\": \"we restore each simulator\
+    \ to 96 reset states per task and apply 256 diverse five-control action blocks\
+    \ per state, using 128/128 splits for held-out basis evaluation\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A10\",\n          \"quote\": \"although retaining variance alone does not\
+    \ guarantee accurate action ranking.\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A13\",\n          \"quote\": \"r_{95} counts the directions capturing 95%\
+    \ of variance, with local values averaged over states.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A13\",\n\
+    \          \"quote\": \"At rank r=32 , Figure 2(b) shows that directional misalignment\
+    \ explains over 94% of the sharing cost,\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A18\",\n          \"quote\": \"the action encoder outputs a mixer D_{\\\\\
+    theta}(\\\\boldsymbol{a}_{t})\\\\in\\\\mathbb{R}^{r\\\\times r} combining the\
+    \ r read features before writing the residual back into \\\\mathbb{R}^{d} .\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A19\",\n          \"quote\": \"The predicted state enters the next history,\
+    \ so the update subspace evolves over time.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A19\",\n          \"quote\": \"MuLO precomputes all candidate mixing matrices\
+    \ in one batched pass per CEM iteration and reserves sequential rollouts for the\
+    \ history-conditioned factors\",\n          \"verdict\": \"supported\"\n     \
+    \   },\n        {\n          \"evidence_id\": \"A23\",\n          \"quote\": \"\
+    Encoder and predictor are trained jointly against encoded targets with WEMReg\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 6,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A22\",\n          \"quote\": \"two\
+    \ applications of a smooth state-dependent residual operator of rank at most one\
+    \ can yield endpoint covariance I_{d}/d\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A15\",\n          \"quote\"\
+    : \"holding the initial plane fixed selects the best sequence in only 41.6% of\
+    \ cases, whereas moving starts beyond the five-step reachable distance restores\
+    \ top-1 agreement to 100% at the same global sharing cost.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A24\",\n          \"quote\": \"averaging across three training\
+    \ seeds over 200 paired episodes per task\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A24\",\n          \"quote\"\
+    : \"Solve latency times the search from cached embeddings, excluding image encoding\
+    \ and simulator stepping,\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 8,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A26\",\n   \
+    \       \"quote\": \"L2WM still surpasses LeWMWEMReg by 7.5 pp and Fast-LeWM by\
+    \ 7.9 pp while running 9.66\\\\times faster than LeWM and 2.43\\\\times faster\
+    \ than Fast-LeWM.\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A27\",\n          \"quote\": \"SALT leads\
+    \ overall on Cube while L2WM leads all baselines on TwoRoom, PushT (Chi et al.,\
+    \ 2023), and Reacher\",\n          \"verdict\": \"supported\"\n        }\n   \
+    \   ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A28\",\n   \
+    \       \"quote\": \"On 1,024 disjoint 50-step logged trajectories per task,\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A28\",\n          \"quote\": \"L2WM reaching 80.8% mean success across three\
+    \ seeds, surpassing every baseline on average and widening its margin to 22.8\
+    \ pp over Fast-LeWM and 6.6 pp over LeWMWEMReg.\",\n          \"verdict\": \"\
+    supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 10,\n \
+    \     \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n        \
+    \  \"evidence_id\": \"A29\",\n          \"quote\": \"At matched computation and\
+    \ r=32 , Figure 7(b) shows d=192 improving PushT by 8.2 pp and Cube by 5.2 pp\
+    \ over d=32 , whereas TwoRoom and Reacher show no reliable difference with 95%\
+    \ intervals spanning zero.\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 11,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A31\",\n   \
+    \       \"quote\": \"Adapting the update directions raises mean planning success\
+    \ in Table 4 by 5.9 pp over the length-matched start-fixed control\",\n      \
+    \    \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A32\",\n          \"quote\": \"Ranking 224 sequences against 32 held-out goals\
+    \ at 96 states per task under identical weights with and without length-matched\
+    \ start-fixed projection.\",\n          \"verdict\": \"supported\"\n        }\n\
+    \      ]\n    },\n    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A34\",\n   \
+    \       \"quote\": \"Under true history, 71.0% to 92.2% of centered error lies\
+    \ inside the learned subspace\",\n          \"verdict\": \"supported\"\n     \
+    \   },\n        {\n          \"evidence_id\": \"A35\",\n          \"quote\": \"\
+    yields negligible planning changes of +1.0 pp on TwoRoom and -1.8 pp on PushT\
+    \ with 95% intervals spanning zero.\",\n          \"verdict\": \"supported\"\n\
+    \        }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A39\",\n          \"quote\": \"Our geometric study covers four simulated visual\
+    \ control benchmarks and measures response variance rather than intrinsic reachable\
+    \ manifold dimension.\",\n          \"verdict\": \"supported\"\n        },\n \
+    \       {\n          \"evidence_id\": \"A39\",\n          \"quote\": \"a fixed\
+    \ rank budget may limit capacity in environments with more complex local dynamics,\
+    \ leaving how required update rank scales with environment complexity open.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A33\",\n          \"quote\": \"but not on Reacher at \\\\rho=-0.15 .\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\"\
+    : \"fail\",\n  \"quality_issues\": [\n    \"第12段的动作排序结果及第14段的边界遗漏了一项会改变机制解释的反向干预：A33报告，在保持误差方向不变、统一候选预测误差长度后，自适应方法的平均前五名重合率优势反转为−2.0个百分点。应补充这一结果，并明确区分“保持状态更新长度”的规划对照与“统一预测误差长度”的排序对照；排序改善涉及误差大小和结构，不能仅归因于方向自适应。\"\
+    ,\n    \"第4段的几何结果和第14段的适用边界尚未交代表征依赖性。应补充A13的关键对照：局部基底优势在均匀随机控制及RGB patches、DINOv2、Fast-LeWM表征中仍存在，但在未训练ViT中消失。这样才能避免读者把所测潜在空间中的局部低秩现象理解为与编码器无关的普遍事实。\"\
+    ,\n    \"第5段从中心化动作响应直接转入完整残差更新，漏掉两者之间的重要条件。应补充A18的说明：限制整个更新比限制中心化响应更强，因为平均位移也必须落在该子空间内；正文报告，中心化响应拟合的子空间捕获超过98%的留出平均位移能量，学习到的L2WM子空间在四任务中均超过91%。这能补足几何观测如何支持实际更新结构的关键衔接。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0a41e2f8298c89c6016b2d38b9153487d0823dc2e893309d9f
+  usage:
+    input_tokens: 18458
+    output_tokens: 2404
+    total_tokens: 20862

@@ -1,0 +1,1593 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: world-model
+batch_id: world-model-replay-20261224-2231-51605248584
+status: test_accepted
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-7df509c8004c
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: ad626c9e65399ffeae1e64b505fc1fe5e0be48645481f58c262afd7f18fad3c2
+    review_sha256: e6946fb609a76415f8ad8381716d4986f5d6290d8d4bcc6b3023ac313e7be851
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 WorldRUA，让无需机器人数据或专门训练的语言模型智能体，在操控机器人时建立自己的世界模型。这里的世界模型主要是可查询、可检查运动可行性的场景与机器人状态表示，而不是生成未来视频的模型。核心办法是先在模型中预演程序，只执行通过检查的步骤，并把观察和接触反馈写回模型。作者报告，在相同语言模型下，RoboTwin
+        2.0 的平均成功率从基线的85.0%升至90.6%；但这些结论对应指定机械臂、相机和操作任务，不能视为任意环境中的安全保证。
+      evidence_ids:
+      - A2
+      - A33
+      evidence:
+      - evidence_id: A2
+        quote: WorldRUA, which rehearses every program in this model and runs on the
+          robot only the steps that the rehearsal certifies as safe.
+        status: supported
+      - evidence_id: A33
+        quote: With the agent model fixed, it succeeds in 90.6% of RoboTwin 2.0 episodes,
+          against 85.0% for the strongest agent without a world model.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的是：机器人如何在不能撤销错误的物理世界里试验计划，同时避免每个任务都重新认识场景。现有机器人使用智能体通常采取“行动、观察、纠正”的循环，碰撞或掉落却无法像代码修改那样回滚。作者认为，先重建数字孪生再规划也不充分：全场景重建成本高，执行中暴露的抓取偏差未必写回模型，模型也往往不能随任务积累。因此，研究问题不仅是有没有模型，还包括建到多精细、何时补看，以及哪些知识应当保留。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: The physical world, however, has no undo.
+        status: supported
+      - evidence_id: A5
+        quote: First, the twin mostly serves to check a plan before execution.
+        status: supported
+      - evidence_id: A5
+        quote: Third, the twin is built before the tasks and is not refined by them
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把系统组织成三个程序接口，共同读写一个场景模型。输入是语言任务以及头部、腕部RGB-D相机提供的彩色图像和深度信息；机器人配置为一个或多个机械臂及平行夹爪。智能体通过
+        arms 控制机械臂和夹爪，通过 model 查询抓取位置等几何信息，通过 look 选择相机获取观察。程序不写死目标位姿，而是在运行时查询模型，因此同一段程序既能预演，也能实际执行；相较直接调用机器人工具，新增的是统一的执行前检查层。
+      evidence_ids:
+      - A12
+      - A13
+      evidence:
+      - evidence_id: A12
+        quote: arms moves the arms and grippers. model answers geometric queries,
+          such as where an object can be grasped. look captures from the cameras the
+          agent chooses.
+        status: supported
+      - evidence_id: A13
+        quote: The same program therefore serves both rehearsal and execution.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用运动路径与障碍物之间的净空，决定每一步能否执行。程序先声明允许发生的接触，预演则检查运动部件与其他实体的间距。安全余量等于物体表面位置不确定性、机械臂误差和手持物不确定性之和，再乘置信系数，实验中系数固定为2。所有净空超过余量才判为可行；存在负净空则不可行；其余情况为尚不能判断。机器人只执行到首个未通过步骤之前，后续步骤须在观察更新模型后重新检查，而不是一次通过就整段开环执行。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: A step is feasible if every clearance exceeds its margin, infeasible
+          if some clearance is negative, and undecided otherwise.
+        status: supported
+      - evidence_id: A13
+        quote: Only the steps up to the first one that is not feasible run on the
+          robot.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者通过“接触后放宽误差、重看后收紧误差”维持模型与现实同步。夹爪闭合或松开时，模型先写入预期结果，同时扩大相关物体的位置不确定性，以容纳接触造成的位姿变化；再次看见物体后，系统重新配准，也就是把新观察与已有几何对齐，并用配准残差更新不确定性。如果抓取落空或受保护运动遇到阻力，程序停止，模型记录失败揭示的信息，智能体再从实际状态继续。因此，模型既供规划读取，也持续接受执行反馈。
+      evidence_ids:
+      - A14
+      evidence:
+      - evidence_id: A14
+        quote: When a camera sees the object again, \mathcal{W} re-registers it and
+          narrows the uncertainty to the registration residual.
+        status: supported
+      - evidence_id: A14
+        quote: The agent then continues from the real state.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者以“计划充分性”决定精度：只要剩余误差不会改变当前步骤的可行性判断，模型就已经够用。模型从一帧头部相机观察开始，为每个物体保存观测点、位姿和表面位置不确定性；误差包含随距离平方增长的深度误差，以及接触引入的误差。远离路径的物体保持粗糙表示，狭窄接触附近才补看。检查无法判断时，系统告诉智能体哪个物体需要看得多精确，由它选择腕部视角和距离。若近看仍无法达到要求，就应增加净空或声明接触；遮挡区域则可能依靠常识猜测，并以遇阻即停的运动探索。
+      evidence_ids:
+      - A15
+      - A17
+      evidence:
+      - evidence_id: A15
+        quote: Each entity e_{i} has observed points, a pose, and an uncertainty \sigma_{i}
+          that bounds the position error of its surface.
+        status: supported
+      - evidence_id: A17
+        quote: If \sigma^{\star}_{j} is below what a close look can deliver, the step
+          needs more room or a declared contact instead of a look.
+        status: supported
+      - evidence_id: A17
+        quote: There, the agent guesses from common sense [51] and moves into the
+          guessed space with a guarded motion that stops at the first resistance.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把跨任务记忆分成机器人、工作区和文字笔记三部分。机器人部分通过带接触保护的关节检查，记录说明书未体现的实际运动限制；工作区部分保留物体几何和位姿，新任务用一帧头部图像核对，未变物体沿用、移动物体重新定位、新物体加入模型；文字笔记保存夹爪抓细物体、选择相机等经验，在任务结束时写入、下次开始时读取。因而，持久状态不只是聊天记录，还包括能直接约束下一次规划的度量几何。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: Entities that agree need not be looked at again, entities that have
+          moved are re-posed, and new ones are added.
+        status: supported
+      - evidence_id: A18
+        quote: The agent adds to it at the end of a task and reads it at the start
+          of the next.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: results
+      text: 实验设置覆盖两套仿真基准和一台实体双臂机器人。RoboTwin 2.0有50项任务，干净、随机化场景各用5个固定种子，共各250回合，每回合限时30分钟；LIBERO-PRO选取10项长时程任务的位置扰动版本，每项50次，共500回合，限时40分钟。成功按各基准标准判定，超时算失败，平均时间包括失败回合。对照为无场景模型的OpenRUA和ORA，其中ORA另用与WorldRUA相同的Opus
+        5.5运行；除专门的记忆实验外，各回合均从空模型和空笔记开始。
+      evidence_ids:
+      - A21
+      evidence:
+      - evidence_id: A21
+        quote: On RoboTwin 2.0, every task runs with 5 fixed seeds in clean and in
+          randomized scenes, 250 episodes each, with 30 minutes per episode.
+        status: supported
+      - evidence_id: A21
+        quote: An episode that reaches its limit counts as a failure, and Time is
+          the mean over all episodes, failed ones included.
+        status: supported
+      - evidence_id: A21
+        quote: outside Sec. 5.3 every episode starts with an empty model and notebook.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，固定语言模型后，成功率提升在两套基准上幅度不同。使用Opus 5.5时，WorldRUA在RoboTwin干净和随机化场景分别达到96.4%和84.8%，ORA为88.8%和81.2%，平均提升5.6个百分点；LIBERO-PRO则是82.0%对80.6%，仅提升1.4个百分点。换成DeepSeek后，WorldRUA在两套基准的平均成功率为77.0%和71.4%，ORA为73.4%和66.4%。LIBERO位置扰动下，榜单训练策略中最好结果仅8.0%，但这只能支持该扰动设置下的比较，不能推出所有训练策略都不如语言智能体。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: On RoboTwin 2.0, WorldRUA succeeds in 96.4% of clean and 84.8% of randomized
+          episodes, and ORA with the same Opus 5.5 in 88.8% and 81.2%
+        status: supported
+      - evidence_id: A22
+        quote: On LIBERO-PRO (LIBERO-10) the two are closer, 82.0% against 80.6%
+        status: supported
+      - evidence_id: A22
+        quote: With DeepSeek, WorldRUA reaches 77.0% on RoboTwin 2.0 and 71.4% on
+          LIBERO-PRO, against 73.4% and 66.4% for ORA.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，效率收益不只是成功率变化，也体现为较少的环境交互。LIBERO-PRO同用DeepSeek时，WorldRUA每回合平均1061个环境步，ORA为2533个，减少58%；时间从19.2降至12.9分钟，模型调用从65.7降至54.9次。RoboTwin同用Opus
+        5.5时，平均时间从12.7降至8.0分钟，约减少37%。在WorldRUA内部，DeepSeek相对Opus 5.5约需两倍模型调用，但LIBERO环境步只增加约一成。作者据此解释，较弱模型的额外试错更多发生在预演中；这并不意味着其总推理成本也更低。
+      evidence_ids:
+      - A23
+      - A29
+      evidence:
+      - evidence_id: A23
+        quote: WorldRUA takes 1,061 environment steps per episode where ORA takes
+          2,533, 58% fewer, and finishes in 12.9 minutes instead of 19.2, with 54.9
+          model calls instead of 65.7.
+        status: supported
+      - evidence_id: A29
+        quote: on LIBERO-PRO its environment steps rise by only a tenth
+        status: supported
+      - evidence_id: A29
+        quote: makes about twice the model calls
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，实体ARX X5双臂机器人无需修改运行框架和手册，就能执行移液、鸡蛋放置和积木堆叠，但完整任务仍会失败。三类任务各4次，WorldRUA无人工干预完成率分别为75%、50%、75%，合计8次成功；ORA合计5次，OpenRUA合计3次。WorldRUA子任务成功43/48次，高于ORA的32/48和OpenRUA的27/48，但子任务失败后会重置场景再测后续阶段，不能把43/48解释为连续长任务成功率。此外，实体基线使用各自官方语言模型，不是固定模型的纯框架比较。
+      evidence_ids:
+      - A25
+      evidence:
+      - evidence_id: A25
+        quote: WorldRUA completes pipetting in 75% of trials, egg placement in 50%,
+          and block stacking in 75%, with no human intervention
+        status: supported
+      - evidence_id: A25
+        quote: When a subtask fails, we reset the scene and evaluate the later stages,
+          so every subtask is scored over all four trials.
+        status: supported
+      - evidence_id: A25
+        quote: Counted per subtask, WorldRUA succeeds in 43 of 48 attempts, ORA in
+          32, and OpenRUA in 27.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者用接触次数、净空和观测前后误差分析局部精细建模的作用。需要至少五次接触的任务成功率仍为86%，净空小于5毫米时为82%。远离交互的物体通常保留3—6毫米的头部相机不确定性，首次腕部近看约能将不确定性减半，后续观察收益递减。这些记录与“只精化关键区域”的机制一致，但原文没有在此给出各分组样本数，也没有通过逐项移除局部精细建模和主动观察，分别量化二者的独立贡献。
+      evidence_ids:
+      - A27
+      - A28
+      evidence:
+      - evidence_id: A27
+        quote: WorldRUA maintains 86% success even on tasks requiring five or more
+          touches
+        status: supported
+      - evidence_id: A27
+        quote: WorldRUA stays at 82% even under <5 mm clearances
+        status: supported
+      - evidence_id: A28
+        quote: the first wrist-camera look (Eq. 2) cuts uncertainty roughly in half.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的持久记忆消融在同一实体工作区连续进行20项任务，显示复用知识可摊薄建模成本。从第11项任务起，无记忆平均每回合8.3分钟，仅保留实测关节限制降至6.5分钟，再保留工作区和物体几何降至4.8分钟，约为无记忆速度的1.7倍。收益在前十项内趋于饱和。这项结果支持熟悉工作区内的几何复用价值，但实验分组没有单独隔离文字笔记的效果，也没有证明换场景后仍有同样加速。
+      evidence_ids:
+      - A31
+      - A32
+      evidence:
+      - evidence_id: A31
+        quote: Without memory, per-episode time stays flat, averaging 8.3 minutes
+          from the eleventh task onward. Retaining the measured joint limits reduces
+          this to 6.5 minutes
+        status: supported
+      - evidence_id: A32
+        quote: Additionally retaining the workspace and object geometries reduces
+          it to 4.8 minutes, 1.7 \times faster than without memory
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从所给正文判断，WorldRUA的“通过安全检查”应理解为在当前几何表示、误差界和已声明接触下可行，而非现实中绝不会碰撞：接触结果可能偏离预期，隐藏几何还可能依靠猜测。已展示任务主要是配备RGB-D相机的机械臂操作，尚不足以验证对快速动态环境、复杂形变或长期场景变化的适应性；实体实验每类仅4次，也限制了稳定性判断。本文解读覆盖已抽取正文，但不代表图像、公式排版及附录均已核验；主要结果仍是作者报告，而非独立复现。
+      evidence_ids:
+      - A14
+      - A17
+      - A24
+      evidence:
+      - evidence_id: A14
+        quote: When the robot disagrees with \mathcal{W} , for example when a grasp
+          misses or a guarded move meets resistance, the program stops
+        status: supported
+      - evidence_id: A17
+        quote: Some space cannot be seen until an object is moved, such as the back
+          of a mug.
+        status: supported
+      - evidence_id: A24
+        quote: Real-robot success rates (%), 4 trials per task.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-bbbdd709-af62-4882-86c6-d5dd3fd7d2f3
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7df509c8004c/report.md
+  report_sha256: 1ac0a759dc02c25ba48fb62dff77ced5933eba725da130d2876acbc44c42b769
+  finished_at: '2026-12-24T15:18:52.212157+00:00'
+  production_accepted: false
+- key: arxiv-354d56bd9bc2
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 923b75af9b533968b60f8ec61e35a4c3caa1245610b990304b5a42b2d5f12a7f
+    review_sha256: 5d57fad9ae03ea1abe1fa35ff157945ab0ecb4bb2c9e78d967e656a963218840
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 Atlas，研究交互式视频世界模型如何在角色离开后返回时，仍生成同一个地方、同一类实体，而不是重新编造场景。核心办法是同时生成第一人称画面和俯视地图，再把外观记忆绑定到地图位置，让记忆随探索空间扩展，而非随视频时长不断堆积。作者报告，在
+        Minecraft 村庄中，地图窗口内往返后的实体种类保持率达到77%，对照方法最高为21%。这一结论主要适用于本文的受控村庄与返回测试，不能直接视为任意开放世界中的长期一致性保证。
+      evidence_ids:
+      - A2
+      evidence:
+      - evidence_id: A2
+        quote: Atlas jointly generates the first-person view and an abstract top-down
+          map of the world, conditioned on an expandable memory that spans the explored
+          world.
+        status: supported
+      - evidence_id: A2
+        quote: restoring the identity of the mob seen before in 77% of returns within
+          the map, against at most 21% for the baselines.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者认为，原有记忆方案的关键困难是按时间存储观察，而重访一致性需要按空间保存状态。检索历史帧会反复保存同一地点，存储需求随生成长度增长；实体移动后，旧画面又会过时。缓存注意力计算中的键和值也有类似问题，因为缓存内容不会随世界变化自动更新。本文要回答的是：模型能否自己生成空间参照，在正确位置读取旧信息，并用新观察原位更新，而不是每次从历史视频重新推断世界。
+      evidence_ids:
+      - A3
+      evidence:
+      - evidence_id: A3
+        quote: The underlying problem is that all of these memories are organized
+          by time, storing what was seen at each step, whereas consistency on revisits
+          is a property of space.
+        status: supported
+      - evidence_id: A3
+        quote: Moreover, stored frames are momentary observations of the world.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: Atlas 把世界状态分成布局和外观两部分。作者使用扩散 Transformer，即通过迭代去噪生成内容的网络，根据前两组画面—地图、角色动作和已存记忆，联合生成下一组画面与地图。地图只表示布局、实体位置和角色朝向，不提供颜色、纹理等外观，因此另设按世界坐标索引的外观记忆。动作包括停留、前进、左右转及其组合；地图缓存和外观缓存共同提供超出短期画面上下文的信息。
+      evidence_ids:
+      - A10
+      - A13
+      evidence:
+      - evidence_id: A10
+        quote: The map is an image that places the layout and entities at their world
+          locations.
+        status: supported
+      - evidence_id: A10
+        quote: Both the generated map and the memory are kept in caches indexed by
+          world coordinates.
+        status: supported
+      - evidence_id: A13
+        quote: the latents of the two previous joint frames
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 地图既约束重访布局，也承担推理时的定位。作者让局部窗口保持固定朝向，每次生成期间固定窗口中心，把重新进入窗口的旧地图单元注入去噪过程，但排除角色标记及视锥附近，以便角色移动和转向。生成结束后，检测地图中的角色标记，决定下一步窗口中心；当前读写仍使用旧中心。这样不必把“前进”动作直接当成实际位移，避免角色撞墙时仍错误推进坐标。离开窗口的布局继续保存在全局缓存中。
+      evidence_ids:
+      - A12
+      - A14
+      evidence:
+      - evidence_id: A12
+        quote: After generation, we read the new marker position and use it to choose
+          the next window center
+        status: supported
+      - evidence_id: A14
+        quote: Rather than using the input actions, which ignore the world state (e.g.,
+          moving forward while facing a wall), we detect the character motion in the
+          map.
+        status: supported
+      - evidence_id: A14
+        quote: The current map and memory reads and writes still use r_{t}
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 外观写入依赖地图特征把第一人称内容关联到位置。作者在生成完成后，把干净的画面和地图再次送入同一个网络，不加噪声，并使用空动作和中性记忆；地图特征通过注意力获取画面信息，再投影为各位置的候选外观编码。学习到的写入门控制新旧编码的混合比例，低于0.5的门值直接停止写入，防止微弱更新逐渐冲淡旧记忆。窗口外或写入门关闭的位置保持不变，因此当前看不到的内容不必被新画面覆盖。
+      evidence_ids:
+      - A16
+      - A17
+      evidence:
+      - evidence_id: A16
+        quote: map-token features attend to view tokens while retaining their spatial
+          addresses.
+        status: supported
+      - evidence_id: A16
+        quote: with no added noise, a null action, and empty memory filled with u
+        status: supported
+      - evidence_id: A17
+        quote: Closed gates and cells outside the window preserve their codes.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 读取记忆时，作者按地图使用的同一世界地址取回外观编码，并让记忆单元借用对应地图单元的注意力“键”，也就是决定应关注哪个位置的匹配信息；记忆自身提供承载外观的“值”。这种设计复用地图与画面的对应关系，而不是另加独立的记忆检索网络。只进入过地图、却未进入第一人称视野的位置，可以有布局缓存而没有外观记忆。每轮去噪都从同一份已读编码开始，只有完整画面生成后的独立写入操作才改变持久状态。
+      evidence_ids:
+      - A18
+      evidence:
+      - evidence_id: A18
+        quote: Memory tokens therefore borrow the keys of the map tokens at the same
+          cells
+        status: supported
+      - evidence_id: A18
+        quote: A cell that entered the map window but never the view thus has a cached
+          layout while its memory code is still u .
+        status: supported
+      - evidence_id: A18
+        quote: The persistent memory \mathcal{Z}_{t} is updated only by the separate
+          write operation on the completed joint frame.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者不提供标准外观记忆答案，而是通过后续生成是否正确来学习该存什么。训练先学习双向联合生成，再学习动作条件下的因果预测，最后加入记忆。长片段的各帧先独立产生候选写入，再按时间累积；预测目标帧时只读取此前观察，避免把目标自身写入答案。生成损失训练外观编码及写入特征，数据集可见性标签单独训练写入门，推理时无需这些标签。作者还遮蔽近期画面上下文，并在一半样例中使用模型生成的上下文，促使模型使用记忆并适应自身误差。
+      evidence_ids:
+      - A21
+      - A22
+      evidence:
+      - evidence_id: A21
+        quote: Ground-truth memory is unavailable during training.
+        status: supported
+      - evidence_id: A21
+        quote: the generation loss backpropagates through the accumulated writes into
+          the candidate values and writer features
+        status: supported
+      - evidence_id: A22
+        quote: We additionally mask recent RGB context to encourage memory use and
+          train with model-generated context (in half of the examples) for robustness.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 实验主要使用 Minecraft 引擎中的平坦村庄，包含建筑和静止的羊、牛、村民等实体，并将完整世界留作评测。作者记录每秒20帧、分辨率均为256×256的画面和地图；地图覆盖32×32方块，刻意使用单色，使实体种类只能从画面获知。模型从
+        Wan2.1-T2V-1.3B 初始化，每段81帧压缩成21个潜在帧；训练依次进行1.5万步双向训练、3000步因果训练及3.6万步记忆训练，使用
+        AdamW，学习率为0.0001。
+      evidence_ids:
+      - A25
+      - A26
+      evidence:
+      - evidence_id: A25
+        quote: holding out entire worlds for evaluation.
+        status: supported
+      - evidence_id: A25
+        quote: The map is deliberately monochrome.
+        status: supported
+      - evidence_id: A26
+        quote: Training clips have 81 frames, encoded into 21 latent frames, and memory
+          is trained over this full clip length.
+        status: supported
+      - evidence_id: A26
+        quote: We first train for 15k bidirectional and 3k causal steps, then 36k
+          steps with memory on Minecraft village data, using AdamW
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 返回测试衡量的是生成世界的自洽性，而不是复原真实世界的准确率。作者让角色转开再转回，或走远再返回起点；短、长转向分别让起始画面消失0.6—3秒、3—15秒，步行则区分起点是否离开地图窗口。Kept
+        表示返回后是否出现与起始画面同种的实体，并非细粒度个体身份识别；LPIPS 衡量返回画面与自身起始画面的感知差异，也会受到姿态漂移影响。对照包括8帧近期缓存、WorldMem
+        历史帧检索、PERSIST 三维体素状态和 WorldWeaver 循环隐变量；PERSIST 额外获得含实体种类的真实初始三维状态。
+      evidence_ids:
+      - A27
+      - A29
+      evidence:
+      - evidence_id: A27
+        quote: We score each model against itself.
+        status: supported
+      - evidence_id: A27
+        quote: Kept checks whether the mob in the start view reappears with the same
+          kind on return
+        status: supported
+      - evidence_id: A29
+        quote: In Tab. 1 it is given the true initial 3D voxel state, which includes
+          mob identities that our map does not provide.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，Atlas 在短、长转向中的 Kept 均为100%，PERSIST 分别为76%和73%，WorldMem 为46%和43%。地图内步行时，Atlas
+        为77%，PERSIST 为21%，WorldMem 为10%；起点离开窗口后，Atlas 降至42%，对照最高为5%。这说明空间记忆在这些路径上更能保留实体种类，但跨窗口仍明显困难。Atlas
+        的步行 LPIPS 最低，转向则不及 PERSIST；其视频质量指标 FVD 为160，对照为315—437，关闭记忆后为290，均以更低为优。不能据此声称
+        Atlas 在所有视觉指标上都领先。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A31
+        quote: Atlas keeps the mob on every turn (Kept 1.00), at both short and long
+          gaps, and on in-map walks reaches Kept .77, where the strongest baseline
+          reaches .21
+        status: unsupported
+      - evidence_id: A31
+        quote: It also achieves the lowest LPIPS on walks, and the second lowest on
+          turns after PERSIST
+        status: supported
+      - evidence_id: A32
+        quote: Lastly, Atlas achieves the best FVD (160 vs. 315–437 for the baselines),
+          and memory itself improves visual quality over the memory-off variant (290).
+        status: unsupported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 作者观察到，对照失败不只是因为历史信息完全不存在。WorldMem 转向后能检索到起始帧，却仍有超过一半情况未恢复实体；步行后则往往取回近期帧。近期缓存会随着起始画面退出上下文而遗忘，PERSIST
+        会在步行中丢失表示实体的少量体素。Atlas 关闭记忆并重新训练后，Kept 最高只有10%，但地图仍可恢复布局。这组结果支持将“记住位置布局”和“记住那里看起来是什么”分开处理，而不是认为有地图就自然保留了外观。
+      evidence_ids: []
+      evidence:
+      - evidence_id: A31
+        quote: After turns, WorldMem’s retrieval does select the start frame (Fig.
+          4, insets), yet it reproduces the mob in fewer than half of the cases.
+        status: supported
+      - evidence_id: A31
+        quote: PERSIST loses the few voxels that encode a mob over a walk.
+        status: unsupported
+      - evidence_id: A31
+        quote: Kept drops to at most .10, while the generated map still restores the
+          layout.
+        status: unsupported
+      evidence_status: unsupported
+      evidence_note: 独立审阅认为现有引文未能支持整段或其中的细节；本段保留，内容待核实。
+    - kind: author_claim
+      section: results
+      text: 消融实验说明，记忆能否被正确训练和保护，比单纯增加存储更重要。各变体只使用相同的前7000步记忆训练预算，完整模型的转向、地图内步行 Kept
+        为83%、48%；取消近期上下文噪声遮蔽后降为3%、6%，取消写入门后为6%、2%，保留记忆但取消地图后为4%、0%。这些数值不能与完整训练结果直接混比。作者还报告，不设硬写入阈值时，长转向保持率从81%降至62%；取消地图缓存回填，则窗口外步行从42%降至21%，表明微弱误写和布局漂移都会损害长期保持。
+      evidence_ids:
+      - A30
+      - A36
+      evidence:
+      - evidence_id: A30
+        quote: all variants are trained from the same initialization with the same
+          budget, the first 7k steps of memory training.
+        status: supported
+      - evidence_id: A36
+        quote: Removing the context noise mask is equally harmful (.03).
+        status: supported
+      - evidence_id: A36
+        quote: Without the write gate, every cell in the window is overwritten at
+          every frame, including cells the character cannot see.
+        status: supported
+      - evidence_id: A36
+        quote: Without map-cache inpainting, the full model keeps turns and in-map
+          walks but halves Kept beyond the map (.21 vs. .42).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 动态实体和多角色共享展示了空间记忆的扩展方式，但证据强度不同。动态版本在写入前增加学习到的局部搬运步骤，根据连续地图把记忆随实体移动；作者报告，留出片段中羊离开视野再回来时，91%的返回保留生成颜色，关闭记忆则为31%。多角色版本让各角色读写同一缓存，使后来者使用先前角色看到的信息；共享只在推理时启用。后者主要提供场景示例，没有给出与动态颜色测试同等的定量成功率。
+      evidence_ids:
+      - A34
+      - A35
+      evidence:
+      - evidence_id: A34
+        quote: before each write, a learned local transport step uses consecutive
+          generated maps to move memory codes along with moving entities
+        status: supported
+      - evidence_id: A34
+        quote: a sheep that leaves the view and returns keeps its generated color
+          in 91% of returns, against 31% with memory withheld.
+        status: supported
+      - evidence_id: A35
+        quote: 'Memory is never shared between characters during training: each training
+          clip has its own memory, and sharing is applied only at inference.'
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从现有材料看，Atlas 更适合被理解为受控环境中空间记忆机制的验证，而非通用世界模型的完成方案。训练地图来自引擎状态，作者也把从重建地图学习列为下一步，因此地图有误、真实场景观测不完整时的可靠性仍待验证。正文没有交代测试样本总量、误差区间或存储与速度实测，不能判断统计稳定性及实际扩展成本。本次材料覆盖已抽取正文，但未包含作者指向的限制附录，也未独立核验图像和补充视频；补充说明提到自然地形、失败案例等，不等于这些场景已经得到充分验证。
+      evidence_ids:
+      - A25
+      - A37
+      - A38
+      evidence:
+      - evidence_id: A25
+        quote: The map is rendered from the engine’s world state
+        status: supported
+      - evidence_id: A37
+        quote: Learning from reconstructed rather than engine-rendered maps is a natural
+          next step, and further limitations are discussed in Appendix A.
+        status: supported
+      - evidence_id: A38
+        quote: failure cases, ablations, natural terrain and the Memory Maze environment.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-209fe986-6901-4e9e-ba3f-ed241f591f36
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-354d56bd9bc2/report.md
+  report_sha256: 826705c0cabe2fdf2383f1210f4c2658b08c9fb43d5c09b4386adf1c36668a06
+  finished_at: '2026-12-24T15:21:13.619351+00:00'
+  production_accepted: false
+- key: arxiv-7e0e57577d75
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 1eb423ce71be5d89342df0959007dbfc174bf2376cd1686999820d4f1b364ff2
+    review_sha256: 565e0e84d08eb9439a73dce4810df411191278a4a310f7da1fa380b4ae33e7cf
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究视觉世界模型能否保留丰富的环境状态，同时低成本预测大量候选动作的后果。世界模型在这里指根据图像和动作预测未来状态、辅助规划的模型。作者提出局部线性世界模型L2WM：不压缩完整状态，只限制每步更新所占的方向，并让这些方向随状态变化、动作计算并行执行。在四个模拟任务中，作者报告平均规划成功率93.3%、求解耗时59.3毫秒。其结论是在所测条件下，状态容量与即时变化的维数可以分开设计，而非所有环境都适合固定的小更新空间。
+      evidence_ids:
+      - A3
+      - A8
+      evidence:
+      - evidence_id: A3
+        quote: This separation lets candidate actions be encoded in parallel without
+          discarding recurrent state updates.
+        status: supported
+      - evidence_id: A8
+        quote: We show that L2WM reaches 93.3% mean planning success at 59.3 ms per
+          solve and 80.8% in ten-step open-loop planning across three seeds,
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者指出，已有方法的困难是保留状态细节与降低轨迹预测成本之间的取舍。机械臂手部位置相同，完整姿态仍可能不同，关节动作的效果也随之改变，因而不能随意丢掉姿态信息。但规划要模拟数千条轨迹，逐步用稠密网络更新完整状态很昂贵；直接从动作前缀预测终点虽省去中间更新，却失去沿途状态反馈。本文追问的是：能否保留高维状态，仅把当前动作带来的变化限制在随状态调整的少量方向内？
+      evidence_ids:
+      - A5
+      - A6
+      evidence:
+      - evidence_id: A5
+        quote: Discarding pose yields wrong motion predictions, yet once the pose
+          is known, immediate responses to joint rotations span far fewer directions
+          than all possible arm configurations.
+        status: supported
+      - evidence_id: A6
+        quote: We ask whether visual WMs can retain a high-dimensional state while
+          restricting local action-induced updates to a low-dimensional, state-dependent
+          subspace.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者先用反事实模拟探测同一状态下不同动作的后果，而非只分析日志中发生的一次转移。在TwoRoom、PushT、Reacher和Cube中，每任务恢复96个状态，每状态施加256个五控制动作块，128个用于拟合基底、128个用于留出评估。冻结的LeWM编码器把图像转为192维潜在状态；后继状态减去初始状态得到响应，再减去跨动作平均值，隔离候选动作之间的差别。“遗漏能量”指投影丢失的响应方差比例，衡量动作后果被压缩后损失多少差异，但不保证动作优劣排序正确。
+      evidence_ids:
+      - A9
+      - A10
+      evidence:
+      - evidence_id: A9
+        quote: we restore each simulator to 96 reset states per task and apply 256
+          diverse five-control action blocks per state, using 128/128 splits for held-out
+          basis evaluation
+        status: supported
+      - evidence_id: A10
+        quote: although retaining variance alone does not guarantee accurate action
+          ranking.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，响应在单个状态附近呈低秩，即主要沿少量方向变化，但这些方向会随配置旋转。覆盖95%方差时，四任务的状态维数依次为87、87、73、99，平均局部响应维数仅18.4、5.2、4.5、13.6；跨状态汇总响应后则升至83、71、66、93。在32维预算下，方向不对齐解释共享基底额外损失的94%以上。作者还报告，局部基底优势在均匀随机控制、RGB图像块、DINOv2和Fast-LeWM表征中仍存在，却在未训练的视觉Transformer中消失，因此不能把它理解为与表征方式无关的普遍规律。
+      evidence_ids:
+      - A13
+      evidence:
+      - evidence_id: A13
+        quote: r_{95} counts the directions capturing 95% of variance, with local
+          values averaged over states.
+        status: supported
+      - evidence_id: A13
+        quote: At rank r=32 , Figure 2(b) shows that directional misalignment explains
+          over 94% of the sharing cost,
+        status: supported
+      - evidence_id: A13
+        quote: this local advantage persists under uniform random controls and across
+          RGB patches, DINOv2 (Oquab et al., 2024), and Fast-LeWM (Gao and Xu, 2026),
+          whereas it vanishes for an untrained vision transformer (ViT).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者提出的MuLO，即多头低秩算子，把预测拆为读取、混合和写回：近期状态历史生成读取矩阵V与写入矩阵U，V从当前状态读出少量特征，动作编码器生成矩阵D混合这些特征，U把结果写回高维空间，再加到原状态上。预测状态进入下一步历史，读写方向随之重算。这比只限制中心化响应更强，因为平均位移也必须落入同一子空间。作者为此报告：仅用中心化响应拟合的子空间，已捕获超过98%的留出平均位移能量；L2WM学习到的子空间在四任务中均捕获超过91%。
+      evidence_ids:
+      - A18
+      - A19
+      evidence:
+      - evidence_id: A18
+        quote: Restricting the full residual update is stronger than constraining
+          centered action responses alone because it also confines the mean displacement
+          to the same rank- r subspace.
+        status: supported
+      - evidence_id: A18
+        quote: rank- r subspaces fitted strictly to centered responses already capture
+          over 98% of held-out mean-displacement energy, and learned L2WM subspaces
+          recover over 91% across all four tasks.
+        status: supported
+      - evidence_id: A19
+        quote: The predicted state enters the next history, so the update subspace
+          evolves over time.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者把可并行的动作处理从顺序状态更新中拆开：D只依赖动作，因此每轮搜索可批量预计算全部候选序列的混合矩阵，再逐步计算历史相关的U和V。多头结构把读写通道分组，但D仍跨组混合；主配置相对稠密算子减少九倍残差乘加运算。训练时，图像编码器与预测器共同优化最多五步的自回归预测，并用WEMReg正则项防止表征坍缩，即不同观测被编码成近乎相同的状态。模型保留递归反馈，却避免反复顺序编码动作。
+      evidence_ids:
+      - A19
+      - A24
+      - A23
+      evidence:
+      - evidence_id: A19
+        quote: MuLO precomputes all candidate mixing matrices in one batched pass
+          per CEM iteration and reserves sequential rollouts for the history-conditioned
+          factors
+        status: supported
+      - evidence_id: A24
+        quote: cutting residual multiply-accumulate operations by 9\times over a dense
+          d\times d operator
+        status: supported
+      - evidence_id: A23
+        quote: Encoder and predictor are trained jointly against encoded targets with
+          WEMReg
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者通过理论构造和受控实验区分局部更新秩与多步表达能力。理论命题表明，两次随状态变化的秩一更新可以产生满秩终点协方差，但不是任意动力学都可如此建模的保证。两个响应平面夹角55度的实验中，共享平面损失10.7%响应能量；五步轨迹能够跨区时，固定初始平面选中最佳序列的比例仅41.6%，起点远到无法跨区后则为100%。用沿途离开初始子空间的“路径遗漏能量”预测自适应收益，平均绝对误差从全局共享代价指标的20.1降至5.6个百分点，说明轨迹实际经过哪里比全局差异更关键。
+      evidence_ids:
+      - A22
+      - A15
+      - A16
+      evidence:
+      - evidence_id: A22
+        quote: two applications of a smooth state-dependent residual operator of rank
+          at most one can yield endpoint covariance I_{d}/d
+        status: supported
+      - evidence_id: A15
+        quote: holding the initial plane fixed selects the best sequence in only 41.6%
+          of cases, whereas moving starts beyond the five-step reachable distance
+          restores top-1 agreement to 100% at the same global sharing cost.
+        status: supported
+      - evidence_id: A16
+        quote: cuts mean absolute error from 20.1 to 5.6 percentage points (pp) relative
+          to global sharing cost.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 主实验采用三个训练随机种子、每任务200个配对回合，对照包括PLDM、两种正则化的LeWM、Fast-LeWM和SALT。L2WM使用ViT-Tiny编码器，状态维数192、更新秩32、四个头、三步历史和五步训练跨度。交叉熵方法CEM通过反复采样筛选动作序列，每轮评估300条五块序列，共30轮；执行25个控制后重规划一次，总计50个控制。求解耗时从缓存图像表征开始，不含图像编码和模拟器推进，因而不是完整系统的端到端延迟。
+      evidence_ids:
+      - A24
+      evidence:
+      - evidence_id: A24
+        quote: averaging across three training seeds over 200 paired episodes per
+          task
+        status: supported
+      - evidence_id: A24
+        quote: evaluating 300 five-block sequences across 30 iterations before executing
+          25 controls and replanning once for 50 controls total.
+        status: supported
+      - evidence_id: A24
+        quote: Solve latency times the search from cached embeddings, excluding image
+          encoding and simulator stepping,
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告L2WM平均成功率与速度均优于对照，但不是每任务都最佳。其平均成功率93.3%±0.1%，比LeWM的SIGReg版本高10.0个百分点，比同用WEMReg的版本高7.5个百分点；59.3毫秒平均耗时相对LeWM加速9.66倍，相对Fast-LeWM加速2.43倍。前三个任务由L2WM领先，但Cube上其84.3%低于SALT的89.8%。动作预计算耗时9.2毫秒、五步低秩递归43.0毫秒，对照LeWM顺序Transformer展开559.8毫秒，支持计算拆分是速度收益的重要来源。
+      evidence_ids:
+      - A26
+      - A27
+      evidence:
+      - evidence_id: A26
+        quote: L2WM still surpasses LeWMWEMReg by 7.5 pp and Fast-LeWM by 7.9 pp while
+          running 9.66\times faster than LeWM and 2.43\times faster than Fast-LeWM.
+        status: supported
+      - evidence_id: A26
+        quote: L2WM precomputes candidate action mixers in 9.2 ms in parallel and
+          spends 43.0 ms on five recurrent low-rank steps, compared with 559.8 ms
+          of sequential transformer rollouts in LeWM.
+        status: supported
+      - evidence_id: A27
+        quote: SALT leads overall on Cube while L2WM leads all baselines on TwoRoom,
+          PushT (Chi et al., 2023), and Reacher
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在超过训练跨度的测试中报告外推优势。每任务使用1,024条互不重叠的50控制步日志轨迹，不重规划地评估预测，L2WM误差增长斜率最低；由于原始潜在均方误差受编码尺度影响，正文还报告了尺度归一化误差对照。十步开环规划中，L2WM平均成功率80.8%±0.6%，高于Fast-LeWM的58.0%和LeWM
+        WEMReg版本的74.2%。这些结果支持所测十步范围的外推能力，不能据此保证任意长时域稳定性。
+      evidence_ids:
+      - A28
+      evidence:
+      - evidence_id: A28
+        quote: On 1,024 disjoint 50-step logged trajectories per task,
+        status: supported
+      - evidence_id: A28
+        quote: Because raw MSE reflects encoder scale, Table 10 in Appendix B confirms
+          that L2WM also maintains lower scale-normalized ten-step error than LeWM
+          across all tasks.
+        status: supported
+      - evidence_id: A28
+        quote: L2WM reaching 80.8% mean success across three seeds, surpassing every
+          baseline on average and widening its margin to 22.8 pp over Fast-LeWM and
+          6.6 pp over LeWMWEMReg.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 状态维数消融支持保留状态容量与限制更新秩是不同选择。作者冻结编码器，在嵌套主成分空间中重新拟合预测器并匹配计算量。更新秩均为32时，192维状态比32维状态使PushT成功率提高8.2个百分点、Cube提高5.2个百分点；TwoRoom与Reacher的95%区间跨零，没有可靠差异。在PushT上，把更新秩从8提高至32明显改善成功率，继续到64则收益较小。因此，丰富状态主要在所测接触配置复杂的任务中体现价值，并非四任务都需要同等容量。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: On PushT at d=192 , raising r from 8 to 32 lifts success substantially
+          with smaller returns at r=64
+        status: supported
+      - evidence_id: A29
+        quote: At matched computation and r=32 , Figure 7(b) shows d=192 improving
+          PushT by 8.2 pp and Cube by 5.2 pp over d=32 , whereas TwoRoom and Reacher
+          show no reliable difference with 95% intervals spanning zero.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 固定权重干预支持更新方向自适应有用，但动作排序收益不能只归因于方向。作者保持权重、编码器和搜索样本不变，把更新投影到起始子空间，并保持状态更新长度；自适应成功率93.4%，该对照87.5%，配对增益5.9个百分点，95%区间4.0至7.8，Reacher单项区间则跨零。每任务96个状态、32个目标和224条序列的五步排序中，前五名重合率从49.5%升至54.6%，相对遗憾从13.2%降至9.3%。但另一项不同的干预——保持预测误差方向、统一候选误差长度——使平均重合率优势反转为−2.0个百分点，表明排序改善涉及误差大小和结构。
+      evidence_ids:
+      - A31
+      - A32
+      - A33
+      evidence:
+      - evidence_id: A31
+        quote: Adapting the update directions raises mean planning success in Table
+          4 by 5.9 pp over the length-matched start-fixed control
+        status: supported
+      - evidence_id: A32
+        quote: Ranking 224 sequences against 32 held-out goals at 96 states per task
+          under identical weights with and without length-matched start-fixed projection.
+        status: supported
+      - evidence_id: A33
+        quote: Equalizing candidate error lengths at fixed error directions reverses
+          the mean top-5 advantage to -2.0 pp in Appendix F.3, showing adaptation
+          improves ranking through both error magnitude and structure.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者发现，剩余误差主要来自已选子空间内的坐标预测，而非单纯漏选方向。真实历史条件下，子空间内误差占中心化响应误差的71.0%至92.2%，Cube仍有改善方向选择的空间。作者冻结编码器和写入方向，改用参数量匹配、同时读取历史与动作的多层感知机预测坐标。虽然TwoRoom和PushT单步误差下降，五步PushT误差未改善，规划成功率变化仅+1.0和−1.8个百分点，95%区间均跨零。这未显示值得放弃并行动作预计算的规划收益，也说明单步拟合改善不等于多步决策改善。
+      evidence_ids:
+      - A34
+      - A35
+      evidence:
+      - evidence_id: A34
+        quote: Under true history, 71.0% to 92.2% of centered error lies inside the
+          learned subspace
+        status: supported
+      - evidence_id: A35
+        quote: the joint MLP cuts one-step centered error substantially on both TwoRoom
+          and PushT, yet fails to improve five-step PushT error and yields negligible
+          planning changes of +1.0 pp on TwoRoom and -1.8 pp on PushT with 95% intervals
+          spanning zero.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，证据仅覆盖四个模拟视觉控制任务，测量的是表征中的响应方差，而非可达状态流形的内在维数；固定更新秩能否应对更复杂环境、所需秩如何增长仍未知。遗漏能量也不是目标导向排序的充分指标：路径遗漏能量与排序收益在三个任务中相关，在Reacher却不相关；TwoRoom联合训练后甚至接近全局方向对齐，稠密全局投影的规划表现略胜自适应模型。因此，本文支持有任务与表征条件的结构设计原则，而不是“低秩自适应总是更好”的普遍结论。
+      evidence_ids:
+      - A39
+      - A33
+      - A31
+      evidence:
+      - evidence_id: A39
+        quote: Our geometric study covers four simulated visual control benchmarks
+          and measures response variance rather than intrinsic reachable manifold
+          dimension.
+        status: supported
+      - evidence_id: A39
+        quote: a fixed rank budget may limit capacity in environments with more complex
+          local dynamics, leaving how required update rank scales with environment
+          complexity open.
+        status: supported
+      - evidence_id: A33
+        quote: but not on Reacher at \rho=-0.15 .
+        status: supported
+      - evidence_id: A31
+        quote: On TwoRoom, dense global projection slightly edges out L2WM
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: limits
+      text: 本次材料覆盖已抽取的正文，但未提供正文多次援引的附录，也不代表图形、排版与数学渲染已经核验。因此，上述附录实验只能按正文中的作者报告解读，不能视为对其实现、证明和统计细节的独立复核。
+      evidence_ids: []
+      evidence: []
+      evidence_status: missing
+      evidence_note: 未提供可核查的原文引文；本段保留，内容待核实。
+  source_id: paper-cb656943-66c4-46e4-8d10-b70052004863
+  coverage: full_text
+  revision_count: 1
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 4
+  completed_calls: 4
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-7e0e57577d75/report.md
+  report_sha256: 0d7cb5034d61d2e39f494a06c2bbc5381c9f98c16e6f66ec828538e6716c5844
+  finished_at: '2026-12-24T15:25:48.525232+00:00'
+  production_accepted: false
+- key: arxiv-3f52c9534d7a
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 5aed1d84233fe31b6474d991d813b9d28ecc18adb5f4a8e84f3bb127dc5abd72
+    review_sha256: 1bcf6528dac03f4beec1b4aec1550f7e66dc120f196916eef01024073d909f89
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究的是两次监测之间地下二氧化碳储层如何演化，而不是如何从监测数据反演储层。作者提出潜在世界模型：把三维储层压缩成内部状态，再让模型逐步预测未来，避免反复求解流动方程。它用35组数值模拟训练，在约199万个网格上预测气体饱和度、压力和气相二氧化碳密度。作者报告，留出测试的空间质量分布误差为1.90%，一次完整区间预测不到一秒；但结论只适用于同一地质结构、恒定注入和精确初始状态的合成场景。
+      evidence_ids:
+      - A3
+      - A39
+      evidence:
+      - evidence_id: A3
+        quote: The model is trained on 35 numerical realizations of a geologically
+          layered, Sleipner-inspired CO2 storage system
+        status: supported
+      - evidence_id: A39
+        quote: These findings hold for a single structural model, a constant injection
+          rate and exactly known initial states.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者认为，监测更新需要的是从当前状态向前预测，而传统替代模型常常重算整段注入历史。地震监测间隔数年，储层却持续变化；许多已有方法把地质参数和注入控制映射到完整时空轨迹，新监测只能通过调整地质参数间接进入模型。本文要回答两个更具体的问题：压缩后的状态能否在多年递推中保留薄层羽流和质量分布，以及它能否胜过几乎免费的参照——直接保持当前状态，或叠加训练集合的平均变化。
+      evidence_ids:
+      - A9
+      - A12
+      evidence:
+      - evidence_id: A9
+        quote: Each evaluation reproduces the whole injection history, although only
+          the interval to the next survey is needed
+        status: supported
+      - evidence_id: A12
+        quote: A learned model is useful only where it improves on such references.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者构造的是受控模拟基准，而非真实场地监测数据集。基于Sleipner基准地质模型，OPM Flow在开放侧边界下模拟1996—2010年约每年100万吨的恒定注入；各实现改变渗透率、孔隙度等属性。48组实现经筛查保留47组，分为35组训练、6组开发和6组测试。学习窗口为64×118×263个网格，每组提供17个报告状态。预测从注入约7年或11年后的完整模拟状态出发，各递推四步，分别覆盖1461天和1157天。
+      evidence_ids:
+      - A15
+      - A17
+      - A19
+      evidence:
+      - evidence_id: A15
+        quote: an idealized schedule shared by all realizations rather than the historical
+          operational record.
+        status: supported
+      - evidence_id: A17
+        quote: the remaining 47 were split into 35 training, six development and six
+          held-out test realizations
+        status: supported
+      - evidence_id: A19
+        quote: 'I: day 2586 \rightarrow 4047 (4 steps, 1461 days); II: day 4047 \rightarrow
+          5204 (4 steps, 1157 days; final step 61 days)'
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用地质条件编码器把大网格写入较小的潜在状态，同时保留全部263层。输入包括当前饱和度、压力、密度，以及孔隙度、渗透率、深度和地层类别等静态信息；编码器只在水平方向压缩，输出263×30×16、每格16通道的潜在场。压力和密度先减去各自注入前的背景值，使模型关注较小的注入扰动，解码时再加回背景。这样既减少计算量，也避免在状态压缩时合并决定二氧化碳储存位置的薄层。
+      evidence_ids:
+      - A22
+      evidence:
+      - evidence_id: A22
+        quote: A 4\times 4 lateral stride yields a 16-channel latent field on 263\times
+          30\times 16 cells
+        status: supported
+      - evidence_id: A22
+        quote: This isolates the small injection-induced changes from the depth-dependent
+          hydrostatic background.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者让约240万参数的三维U-Net预测潜在状态的增量，而非每步重建完整历史。该多尺度网络读取当前潜在场、地质信息、注入位置和注入率，并用步长及注入以来的时间调节特征；预测增量按步长缩放后加到当前状态，因此能处理最后61天这样的非等长步。起点只编码一次，后续递推不再读取模拟器真值；每一步都将潜在状态解码回原始网格，供输出和评价使用。
+      evidence_ids:
+      - A23
+      - A21
+      evidence:
+      - evidence_id: A23
+        quote: Scaling the update by the step length makes the map the identity as
+          \Delta t_{n}\to 0 and accommodates unequal steps
+        status: supported
+      - evidence_id: A21
+        quote: The anchor is encoded once, each latent step is decoded to the native
+          grid and refined, and no simulator state enters after the anchor.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者另设细化模块，把压缩时丢失的起点细节补回预测。它先计算起点状态与其编码、解码重建之间的差，再根据预测状态、起点、地质和预测时长，逐网格决定保留多少残差并增加局部修正；这些细节用于修正输出，而不是用未来真值更新潜在状态。编码器、转移网络和细化模块依次训练，前面的模块保持冻结。转移训练使用一至四步自身递推，不用真实中间状态替换预测；损失同时约束潜在表示、原网格变量、羽流边缘和质量清单。
+      evidence_ids:
+      - A25
+      - A26
+      evidence:
+      - evidence_id: A25
+        quote: The gate decides, cell by cell, how much anchor detail is carried forward.
+        status: supported
+      - evidence_id: A26
+        quote: The components are trained in sequence (codec, transition, refinement
+          head), each with the preceding ones frozen.
+        status: supported
+      - evidence_id: A26
+        quote: the transition is trained on its own predictions, as in a forecast.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的主要评价指标检查质量放在哪里，而不只检查总量。空间清单误差把各网格预测与真值的二氧化碳质量差取绝对值后求和，再除以真实总质量；柱、层指标则先沿相应方向汇总，因而可能抵消局部错位。每个评价集包含6组实现、2个区间、每区间4个目标，共48个预测状态。对照包括保持起点不变、保持起点并叠加平均趋势，以及紧凑潜在模型。后两者使用20组训练实现，完整模型的转移网络使用35组，因此学习模型间并非等数据量比较。
+      evidence_ids:
+      - A28
+      - A29
+      evidence:
+      - evidence_id: A28
+        quote: which penalizes misplaced CO2 mass both where it is absent and where
+          it is in excess.
+        status: supported
+      - evidence_id: A29
+        quote: Summary metrics are unweighted means over the 48 forecast states of
+          each evaluation split.
+        status: supported
+      - evidence_id: A28
+        quote: trained with the same autoregressive window schedule and objective
+          on the 20-realization training subset
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，主要优势确实体现在空间质量分布。开发集空间误差为2.00%，三个对照依次为17.23%、10.92%和8.95%；测试集则为1.90%，对照为17.10%、12.04%和9.61%。测试集柱、层和总量误差分别为1.18%、0.58%和0.38%，各实现平均空间误差为1.71%—2.25%。测试误差从第一报告时刻的1.43%增至第四时刻的2.32%，支持在已测四步区间内误差增长较慢，但不能据此断言更长递推仍然稳定。
+      evidence_ids:
+      - A31
+      - A37
+      evidence:
+      - evidence_id: A31
+        quote: Its mean spatial inventory error on the development set is 2.00%, against
+          17.23% for persistence, 10.92% for persistence plus tendency and 8.95% for
+          the compact latent model
+        status: supported
+      - evidence_id: A37
+        quote: The column, layer and total-inventory errors are 1.18%, 0.58% and 0.38%
+        status: supported
+      - evidence_id: A37
+        quote: The error grows from 1.43% at the first forecast report to 2.32% at
+          the fourth.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告的空间案例说明，小总量误差仍可能掩盖羽流错位。一个训练前已指定的开发案例在四步后空间误差为3.13%，预测保留了页岩下的薄层高饱和区，剩余差异主要集中在层边缘和羽流边界。开发集各含气砂层的质量误差均小于平均趋势对照；起点到目标的窗口质量变化误差为3.1%，对照为10.2%。不过这些实现的二氧化碳主要停留在底部砂层，L6—L9没有游离相二氧化碳，因此结果没有检验向上贯穿所有砂层的能力。
+      evidence_ids:
+      - A34
+      - A36
+      - A35
+      evidence:
+      - evidence_id: A34
+        quote: The example was specified before the world model was trained, not chosen
+          for its error.
+        status: supported
+      - evidence_id: A34
+        quote: The remaining saturation differences are concentrated at layer edges
+          and plume margins
+        status: supported
+      - evidence_id: A36
+        quote: The world model forecasts this change with a mean relative error of
+          3.1%, against 10.2% for persistence plus tendency
+        status: supported
+      - evidence_id: A35
+        quote: units L6–L9 hold none.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者明确报告，模型并非所有变量都优于简单对照。测试集压力均方根误差为0.0129 bar，气体密度为0.071千克/立方米；平均趋势对照分别只有0.0053
+        bar和0.041千克/立方米。作者解释，开放含水层支持使压力接近静水背景，而各实现共享注入率，压力和密度变化因而高度相似，集合平均趋势已经能很好捕捉。世界模型的增益主要来自各地质实现特有的羽流形状，而非这种共同响应。
+      evidence_ids:
+      - A37
+      - A45
+      evidence:
+      - evidence_id: A37
+        quote: For pressure and density, persistence plus tendency again remains more
+          accurate (0.0053 bar and 0.041 kg m-3, against 0.0129 bar and 0.071 kg m-3).
+        status: supported
+      - evidence_id: A45
+        quote: its change of a few hundredths of a bar between reports is set mainly
+          by the common injection rate and boundary.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告的推理成本很低，但不能直接换算成同任务加速倍数。RTX 2080 Ti上完整四步预测耗时0.7秒、峰值显存1.3 GB，包括编码、递推、解码和细化，不含磁盘加载。对比模拟耗时2.1—6.6小时，使用16个MPI进程，却覆盖完整14.25年；从监测起点重启的模拟只需覆盖其中一段。训练转移网络和细化模块分别约7.9小时与6.7小时，此外还需编码器训练及生成模拟集合的成本。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: On one RTX 2080 Ti GPU, a complete interval forecast takes 0.7 s with
+          a peak memory of 1.3 GB.
+        status: supported
+      - evidence_id: A38
+        quote: the two timings indicate the scale of the difference rather than a
+          like-for-like speed-up.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者认为，最优先需要验证的是真实监测起点的不确定性。本文从精确模拟状态出发，真实状态却需由地震和井数据估计；细化模块直接沿用起点残差，可能把起点误差一起传到未来。合成羽流也比真实Sleipner更偏向底层和侧向扩展，不能把模拟准确率视为现场准确率。此外，训练只覆盖恒定注入和成熟羽流阶段，虽然注入率是输入，模型从未见过它变化，变速、停注、注入后演化及早期突破均未测试。
+      evidence_ids:
+      - A51
+      - A50
+      - A52
+      evidence:
+      - evidence_id: A51
+        quote: the absolute errors are likely to be optimistic.
+        status: supported
+      - evidence_id: A50
+        quote: The reported accuracy therefore describes how well the model learns
+          this simulator’s dynamics, not the field.
+        status: supported
+      - evidence_id: A52
+        quote: The rate is a model input but never varied in training.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，现有结果尚不能证明各模块的独立贡献，也不提供严格物理保证。模型约束饱和度范围及压力、密度为正，但没有强制质量守恒或流动方程，也不预测溶解二氧化碳和温度。研究没有组件消融，紧凑模型又同时改变容量和训练数据，不能据此把优势单独归功于细化模块。性能只来自一个训练实例；测试仍限于相同结构和参数范围，且测试集曾用于三轮研究，紧凑模型检查点的报告修订发生在看到测试结果之后。
+      evidence_ids:
+      - A53
+      - A41
+      - A54
+      - A18
+      evidence:
+      - evidence_id: A53
+        quote: mass conservation and the flow equations are not enforced.
+        status: supported
+      - evidence_id: A41
+        quote: Without an ablation, the contributions of codec, transition and head
+          to the accuracy are not separated
+        status: supported
+      - evidence_id: A54
+        quote: The reported performance is based on one trained world-model instance
+          and does not quantify run-to-run variability.
+        status: supported
+      - evidence_id: A18
+        quote: This reporting revision was made after those test results were available;
+          it does not constitute a new selection made before test evaluation.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: limits
+      text: 复现材料仍有明确边界。正文声明，代码、检查点、模拟元数据和图表数值记录将在文章发表时发布，但约22 GB的47组模拟状态不存入公共仓库；重新训练或在原始网格上重评，需要重新生成模拟集合。本次输入包含完整抽取正文及部分表格数值和图注，不包含附录，也不等于已经核验图像或数学排版。因此这里能够解读正文报告的机制与结果，不能确认附录中的全部实现设置已经足以独立复现。
+      evidence_ids:
+      - A61
+      evidence:
+      - evidence_id: A61
+        quote: will be released on Zenodo
+        status: supported
+      - evidence_id: A61
+        quote: The simulated states themselves (47 realizations, about 22 GB) are
+          not deposited in a public repository.
+        status: supported
+      - evidence_id: A61
+        quote: retraining the models or re-evaluating them on the native grid requires
+          the ensemble to be simulated again following the description above.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-50f14c82-c78c-4fa6-bf9c-f4ccbfed2280
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-3f52c9534d7a/report.md
+  report_sha256: 27c20bb96b4bb788af9ef22710c27753a2a9e80bdaf73143a6c4ef43b733fec0
+  finished_at: '2026-12-24T15:27:59.204513+00:00'
+  production_accepted: false
+- key: arxiv-92862c9a1a0d
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 01b2aa7ef5966bb02a63665eba456cc03582942ba7e4da8629907bd6fe89cc1f
+    review_sha256: 3f158f03be4fcc6744471ab17fbf495377af4458e5d973e31f116a45d7423880
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究的不是如何让世界模型生成更逼真的画面，而是如何组织预测过程中的计算。世界模型通过学习环境如何变化，为行动规划提供内部预测；本文提出让网络生成、评估、压缩和复用“中间命题”，即供后续计算使用的连续表示。作者报告，一个约180万参数、训练一轮的实现，在四项视觉控制任务的新任务集上取得82.00%的平均成功率，比LeWM高16.25个百分点。不过，这一平均优势并不覆盖每项任务，证据也主要限于本文的视觉控制设置。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: The machine generates, evaluates, compresses, and reuses intermediate
+          propositions.
+        status: supported
+      - evidence_id: A5
+        quote: With approximately 1.8M parameters and one epoch of training, it achieves
+          a mean success rate of 82.00% across four generalization sets, 16.25 percentage
+          points above LeWM’s 65.75%.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的困难是：固定深度和宽度的网络，一次前向计算未必足以整理复杂预测所需的信息；但仅增加重复计算，也没有回答中间结果是否有用、应该保留多少。视觉动力学数据通常只有观测、动作和后续状态，没有适合网络的中间推导标签。因此，本文的核心问题是：在参数共享、记忆有限的条件下，网络能否自行产生有用的中间表示，并从后续预测效果中学会取舍，而不依赖人工标注其内容。
+      evidence_ids:
+      - A4
+      - A13
+      - A5
+      evidence:
+      - evidence_id: A4
+        quote: For a complex prediction, one pass may be insufficient to organize
+          and use the information at hand.
+        status: supported
+      - evidence_id: A13
+        quote: We usually have no record of what a neural network should derive along
+          the way.
+        status: supported
+      - evidence_id: A5
+        quote: We propose to supervise their value through the improvement they bring
+          to a later prediction.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者先提出一个理想状态机，把推理拆成读取、生成、比较和压缩四种操作。读取器从现有条件中组织相关信息，生成器产出新命题和当前答案，比较器考察加入新命题后是否改善后续推断，压缩器则把已有信息整理成更紧凑的表示。新结果由此成为下一轮的前提。这里的“命题”不必是文字或可解释的物理规律，也可以是人无法直接读懂的网络表示；这一区别避免了把模型的连续向量误当成人类逻辑陈述。
+      evidence_ids:
+      - A10
+      - A11
+      evidence:
+      - evidence_id: A10
+        quote: At each iteration, the machine reads the available conditions, generates
+          a new proposition, and updates the conditions according to the comparator’s
+          evaluation.
+        status: supported
+      - evidence_id: A11
+        quote: The compressor turns one or more existing propositions into a more
+          compact representation.
+        status: supported
+      - evidence_id: A11
+        quote: A proposition can be an intermediate conclusion in natural language,
+          a mathematical expression, or a representation or regularity learned by
+          the network that a human cannot interpret directly.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 视觉实现从离线观测和动作序列学习，不使用奖励、任务目标或位置、速度等物理状态标签。编码器把图像和动作变成潜在表示，即供网络计算的特征，并保留图像特征的空间布局。每条命题同时携带当前状态、动作和网络自行生成的内容，便于复用时知道它产生于什么条件。预测前，模型先根据相邻历史观测、动作和实际变化生成观测命题，按时间顺序写入记忆。
+      evidence_ids:
+      - A15
+      - A16
+      evidence:
+      - evidence_id: A15
+        quote: Learning is entirely offline and reward-free.
+        status: supported
+      - evidence_id: A15
+        quote: Training requires neither the task goal nor physical states such as
+          positions, velocities, or joint angles.
+        status: supported
+      - evidence_id: A16
+        quote: For each consecutive pair of observed states, it uses the state representation,
+          action, and observed change to generate an observation proposition. It writes
+          these propositions in chronological order.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者明确区分“同一步内反复修改预测”和“跨环境步保存记忆”。在一个环境步内，写入器读取当前状态、动作、记忆和上一轮反馈，生成中间内容；世界生成器据此预测状态变化，再把候选变化和中间内容反馈给下一轮。各轮共享参数，当前状态、动作和跨步记忆保持不变，最后才提交一次状态预测。跨步更新时，压缩器先读取全部记忆组，再由各组的保留门和写入门决定保留旧内容、采用压缩内容和加入新命题的强度；训练还通过变化历史长度和校准记忆幅度减轻累积漂移。
+      evidence_ids:
+      - A17
+      - A18
+      - A19
+      evidence:
+      - evidence_id: A17
+        quote: Throughout these rounds, Z_{t} , U_{t} , and M_{t} remain fixed. All
+          rounds share the same parameters.
+        status: supported
+      - evidence_id: A18
+        quote: One update thus retains, compresses, and writes information.
+        status: supported
+      - evidence_id: A19
+        quote: We calibrate the root mean square (RMS) magnitude of long-history memory
+          against that of short-history memory to reduce numerical drift.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 命题价值通过受控的后续预测比较来学习，而不是直接判断向量内容对不对。作者在同一预测状态处分出“保留旧记忆”和“写入新记忆”两条分支，给它们相同的后续动作，以同一真实未来衡量误差；写入后误差更低，就说明该更新在此上下文中有价值。训练还逐一增减各个门的强度，让门网络模仿效果更好的调整方向。总目标结合未来预测、遮蔽中间状态重建、更新收益和门控模仿；比较器本身没有可训练参数，推理时也不需要访问真实未来。
+      evidence_ids:
+      - A21
+      - A22
+      evidence:
+      - evidence_id: A21
+        quote: Both branches start from the same predicted world and receive the same
+          subsequent actions. We measure L_{\mathrm{hold}} and L_{\mathrm{write}}
+          against the same observed future.
+        status: supported
+      - evidence_id: A22
+        quote: The comparator has no trainable parameters of its own.
+        status: supported
+      - evidence_id: A22
+        quote: At inference, the machine updates memory using only currently available
+          information.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 训练完成后，作者冻结模型，在潜在空间中搜索行动，而不另训策略网络。交叉熵搜索反复采样动作序列，用世界模型预测终点，保留与目标图像特征最接近的候选来更新采样分布。所有候选从相同状态和记忆出发，但各自维护后续命题。随后采用模型预测控制：执行一段动作，重新观察环境，把实际变化写入记忆，再规划下一段。这样，中间命题既参与未来模拟，也随真实反馈更新。
+      evidence_ids:
+      - A23
+      evidence:
+      - evidence_id: A23
+        quote: Each iteration samples sequences from the current distribution, evaluates
+          them with the world model, and updates the distribution using the lowest-cost
+          candidates.
+        status: supported
+      - evidence_id: A23
+        quote: After executing a sequence of actions, the machine observes the environment
+          again, writes the observed changes to memory, and replans. This requires
+          no additional policy or value network.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在Push-T推物体、Two-Room导航、Reacher机械臂控制和Cube物体操作上评估闭环成功率，每个环境另生成100个新任务，并让模型按相同任务配对比较。对照包括LeWM、PLDM、三种目标条件控制方法和随机动作。主实验允许多帧历史，因此不能直接套用基线原论文的分数：例如LeWM在原始Reacher任务上达到100%，而其已发表分数为86%。四环境均值等权计算，缺少某项结果的方法不计算完整均值；GCBC在Two-Room还使用了本体感知信息。
+      evidence_ids:
+      - A26
+      - A27
+      evidence:
+      - evidence_id: A26
+        quote: To evaluate generalization we independently generate 100 new tasks
+          per environment and pair models by task.
+        status: supported
+      - evidence_id: A26
+        quote: Our main experiments allow multiple frames of history so that models
+          can use their respective history mechanisms.
+        status: supported
+      - evidence_id: A26
+        quote: GCBC uses proprioception on Two-Room.
+        status: supported
+      - evidence_id: A27
+        quote: Means weight the environments equally and require all four results.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 独立训练的结果支持“较小模型可以取得更高平均泛化成功率”，但不支持逐任务全面领先。作者按官方Push-T权重计数，状态机约180万参数，约为LeWM的十分之一；训练一轮后，新任务上的Push-T、Two-Room、Reacher和Cube成功率依次为69%、84%、93%和82%，LeWM则为77%、48%、97%和41%。收益主要来自导航和Cube操作，而Push-T与Reacher较低。状态机平均82.00%，PLDM为58.00%；训练两轮后均值仅升至82.50%，也并非所有任务都继续改善。
+      evidence_ids:
+      - A28
+      - A27
+      evidence:
+      - evidence_id: A28
+        quote: It has approximately 1.8M parameters, about one tenth as many as LeWM
+          by our count of the official Push-T weights (Appendix H.6).
+        status: supported
+      - evidence_id: A27
+        quote: SM E1 69 84 93 82 82.00
+        status: supported
+      - evidence_id: A28
+        quote: The mean reaches 82.50% after two epochs.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 共享表示实验进一步检验收益是否来自预测器，而不只是图像编码更好。作者保留并冻结LeWM的视觉编码器、动作编码器和投影头，以参数匹配的状态机替换动力学预测器；新预测器从另行预训练的状态机初始化，只用下一状态均方误差微调。配对Push-T评估中，第三轮微调的新任务成功率达到88%，高于LeWM的76%；提前30个物理步的潜在预测均方误差从0.11071降至0.07942，下降28.3%。但第一轮成功率只有70%，后续也有波动，因此这是检查点峰值，而非持续单调提升。
+      evidence_ids:
+      - A24
+      - A29
+      evidence:
+      - evidence_id: A24
+        quote: We initialize the predictor from a separately pretrained state machine
+          of matching size.
+        status: supported
+      - evidence_id: A24
+        quote: During fine-tuning we freeze every module taken from the official model
+          and update only the new predictor.
+        status: supported
+      - evidence_id: A29
+        quote: With the visual encoder, action encoder, and projection heads fixed,
+          the state machine reaches 88% generalization success at the third fine-tuning
+          epoch, 12 percentage points above LeWM. Its error 30 physical steps ahead
+          falls by 28.3%.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 消融结果表明，递归和反馈对这组Push-T实验尤其重要。作者每次移除一种机制并从头训练，在同一设备和协议下比较：完整模型新任务成功率为73%，去掉内部递归降至55%，去掉记忆降至64%，去掉压缩器降至67%，去掉比较器降至69%；保留轮数但不给下一轮候选预测，成功率降至60%。在36个要求物体至少移动90像素的长距离任务上，去掉递归使成功率从69.44%降至47.22%。这些结果支持组件在该设置中的贡献，但不能直接推广为所有任务上的固定收益。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: To measure the contribution of each component, we remove or change
+          one mechanism at a time and train each variant from scratch on Push-T.
+        status: supported
+      - evidence_id: A30
+        quote: Long denotes the 36 generalization tasks that require at least 90 pixels
+          of block displacement.
+        status: supported
+      - evidence_id: A30
+        quote: Removing internal recursion costs 18 percentage points overall and
+          22.22 points on long-range tasks. Keeping all rounds but withholding the
+          candidate prediction from the next round still costs 13 points overall.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 直接干预比单看表示变化更有力地说明模型确实使用了中间内容。作者报告，递归过程中候选预测平均误差下降21.8%，83%的预测位置最终优于首轮；固定权重和轮数后，强制各轮使用首轮命题，成功率从69%降至40%，跨样本打乱命题则降至9%。即使回放完全相同的动作，打乱后的均方误差仍为完整模型的3.56倍。价值监督也使有益更新比例从58.0%升至67.5%，但写入强度与收益的Spearman相关系数仅从0.001升至0.157，说明评估能力仍有限。这组干预与前述消融使用不同基线分数，不宜混算。
+      evidence_ids:
+      - A31
+      - A32
+      evidence:
+      - evidence_id: A31
+        quote: Mean candidate prediction error drops by 21.8%, and the final prediction
+          improves on the first at 83% of prediction positions.
+        status: supported
+      - evidence_id: A31
+        quote: When all rounds use the first round’s proposition content, success
+          falls from 69% to 40%. Exchanging content between samples reduces success
+          to 9%.
+        status: supported
+      - evidence_id: A32
+        quote: With comparator supervision, the fraction of updates that improve the
+          next prediction rises from 58.0% to 67.5%. The Spearman correlation between
+          write strength and measured benefit rises from 0.001 to 0.157.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，这仍是视觉世界建模中的初步验证。训练数据缺乏多样性时，网络可能直接学习输入到输出的映射，没有动力发展递归过程；出现这种能力所需的最小模型规模，以及增加轮数能否持续改善小模型，都尚不清楚。当前内部深度固定，不能按问题难度决定何时停止；更长期的命题价值、多模态表示共享、跨任务迁移，以及参数量、数据量、记忆容量和递归深度之间的关系，均留待验证。
+      evidence_ids:
+      - A33
+      - A34
+      evidence:
+      - evidence_id: A33
+        quote: When tasks and their solutions vary little, a network may learn a direct
+          mapping and have little incentive to develop a more involved recursive procedure.
+        status: supported
+      - evidence_id: A33
+        quote: Second, we do not yet know the minimum model size at which networks
+          develop the ability to generate propositions and reason recursively.
+        status: supported
+      - evidence_id: A33
+        quote: Third, the model uses a fixed internal depth.
+        status: supported
+      - evidence_id: A34
+        quote: Finally, we plan to scale up the state machine and study how parameter
+          count, data volume, proposition space capacity, and recursive depth interact.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 综合来看，本文更有力地支持“复用中间表示可以改善特定预测器”，尚不能证明它获得了通用推理能力，或在相同计算预算下更高效。共享参数减少参数量，却不等于减少重复推断和规划的运行成本。结果还对设备敏感：同一批Push-T新任务上，换用另一款GPU后，状态机与LeWM的优劣顺序反转；作者关于候选动作分布差异的解释仍是猜测。本次材料虽覆盖抽取正文，但不包含附录，也未独立核验图像、公式呈现、完整数据规模和规划预算，因此不能视为独立复现。
+      evidence_ids:
+      - A9
+      - A28
+      evidence:
+      - evidence_id: A9
+        quote: Weight sharing lets additional rounds extend the depth of the computation.
+        status: supported
+      - evidence_id: A28
+        quote: On the same new tasks, E1 and LeWM achieve 69% and 77% on an RTX 4090
+          D. On an RTX 5060 Laptop GPU, the ordering reverses to 76% and 71%.
+        status: supported
+      - evidence_id: A28
+        quote: We suspect that small differences in the distribution of candidate
+          actions during CEM search contribute to this reversal (Appendix J.3).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-a4652836-e859-48e1-8b4d-8c597198538a
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/items/arxiv-92862c9a1a0d/report.md
+  report_sha256: 4819856b4e80c6a8459820b706db94223d4fac254251b109f9fd2b2d04bd1229
+  finished_at: '2026-12-24T15:30:19.119798+00:00'
+  production_accepted: false
+reserved_calls: 12
+completed_calls: 12
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 13226
+  output_tokens: 3764
+  total_tokens: 16990
+- input_tokens: 16692
+  output_tokens: 2336
+  total_tokens: 19028
+- input_tokens: 14819
+  output_tokens: 3660
+  total_tokens: 18479
+- input_tokens: 18241
+  output_tokens: 2884
+  total_tokens: 21125
+- input_tokens: 15265
+  output_tokens: 3538
+  total_tokens: 18803
+- input_tokens: 18458
+  output_tokens: 2404
+  total_tokens: 20862
+- input_tokens: 20847
+  output_tokens: 4212
+  total_tokens: 25059
+- input_tokens: 19175
+  output_tokens: 2583
+  total_tokens: 21758
+- input_tokens: 21749
+  output_tokens: 3553
+  total_tokens: 25302
+- input_tokens: 25033
+  output_tokens: 2521
+  total_tokens: 27554
+- input_tokens: 12907
+  output_tokens: 3764
+  total_tokens: 16671
+- input_tokens: 16469
+  output_tokens: 2621
+  total_tokens: 19090
+monthly_reserved_calls: 0
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/world-model/research-batches/world-model-replay-20261224-2231-51605248584/receipt-attempt-1.yaml
+finished_at: '2026-12-24T15:30:20.133083+00:00'
+weekly_budget:
+  slot: replay-20261224-2231-51605248584
+  reserved_calls: 45
+  limit: 500
