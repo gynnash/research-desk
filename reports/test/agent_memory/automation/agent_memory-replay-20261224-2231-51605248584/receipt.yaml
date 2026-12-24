@@ -1,0 +1,49 @@
+schema_version: 1
+topic: agent_memory
+cycle_id: agent_memory-replay-20261224-2231-51605248584
+status: partial
+terminal: true
+receipt_path: null
+writing_started: false
+publish_authorized: false
+production_accepted: true
+config_fingerprint: b8b2fe8157a97a55e6877b76d14b0cc3bf668d86c9f7471c836a75a2de3b21dc
+stages:
+  collection:
+    status: collected
+    count: 5
+    source_failures: 2
+  research:
+    status: partial
+    count: 4
+  insight:
+    status: complete
+    receipt_path: reports/test/agent_memory/codex-insight/agent_memory-replay-20261224-2231-51605248584/accepted.yaml
+  admission:
+    status: accepted
+    receipt_path: reports/agent_memory/admissions/agent_memory-replay-20261224-2231-51605248584/accepted.yaml
+collection_count: 5
+summary_count: 4
+context_path: reports/test/agent_memory/automation/agent_memory-replay-20261224-2231-51605248584/context.yaml
+context_sha256: f1f98ebb31ac16e6b559b4f7920afd903cc9d5554cc31d916fc4172f16ec4757
+health:
+  membership_authorized: true
+  configured_models_available: true
+  sdk_live_ready: true
+  model_calls: 0
+research_reserved_calls: 11
+research_completed_calls: 11
+research_item_failures:
+- status: deferred
+  key: arxiv-db0cdf77d7a4
+simulation: false
+insight_model_request_count: 22
+reserved_model_requests: 33
+admission_status: accepted
+admission_receipt_path: reports/agent_memory/admissions/agent_memory-replay-20261224-2231-51605248584/accepted.yaml
+research_reserved_requests: 11
+weekly_budget:
+  slot: replay-20261224-2231-51605248584
+  reserved_calls: 33
+  limit: 500
+attempt: 1

@@ -1,0 +1,818 @@
+candidate:
+  key: arxiv-b428be3094dc
+  kind: paper
+  topic: agent_memory
+  metadata:
+    title: 'Double counting in LLM evidence fusion: exact posteriors separate rule
+      compliance from posterior gain'
+    source: arXiv
+    source_url: https://arxiv.org/abs/2611.27138
+    authors:
+    - Shao, Tengfei
+    - Rezaei, Asma
+    - Kamali, Ali Reza
+    published_at: '2026-11-20'
+    arxiv_id: '2611.27138'
+    source_version: v1
+  evidence:
+    coverage: full_text
+    extraction_coverage: full_text
+    source_url: https://arxiv.org/abs/2611.27138
+    source_version: v1
+    content_hash: 601c1108fbebc6e4938e976a6f96d910a024baa26aba089c0fc2b213e4f3ca2e
+    evidence_sha256: 8419d19bf0dca832b88f4319c2690cb8975913f536a30f960d86d758972b1fe5
+    locators:
+    - id: A1
+      section_id: S1
+      location: https://arxiv.org/pdf/2611.27138v1#page=1; chars 1-533
+      text_sha256: 49e3762cfd935ee1b0f27cce03b4a24bd362de880e6f302ada2522adb5ae1077
+      quote: '1 Double counting in LLM evidence fusion: exact posteriors separate
+        rule compliance from posterior gain Tengfei Shaoa, Asma Rezaeib, Ali Reza
+        Kamalic a Global Education'
+    - id: A2
+      section_id: S2
+      location: https://arxiv.org/pdf/2611.27138v1#page=1; chars 1-1347
+      text_sha256: 0d985918b0f3bca0186879a9fc686f87fd632b876b336101864fc2d92c035bb2
+      quote: ''
+    - id: A3
+      section_id: S2
+      location: https://arxiv.org/pdf/2611.27138v1#page=1; chars 1348-1777
+      text_sha256: 0dd9a2184d726a5c84121fd457475ae4b14fc2044007524d1b6cdd66dff776af
+      quote: ''
+    - id: A4
+      section_id: S3
+      location: https://arxiv.org/pdf/2611.27138v1#page=1; chars 1-408
+      text_sha256: 4180f1baeaaf2704a8b853bbdca0f63fb63b45a5c9686cfaf53bb33a00bce0d3
+      quote: ''
+    - id: A5
+      section_id: S4
+      location: https://arxiv.org/pdf/2611.27138v1#page=2; chars 1-1347
+      text_sha256: e7f49ad7841e7b6cfb6b6bb3d74841dd2b066efa6d06455ab5198c596967f374
+      quote: ''
+    - id: A6
+      section_id: S4
+      location: https://arxiv.org/pdf/2611.27138v1#page=2; chars 1348-2692
+      text_sha256: b77830ec4d562233b03dcf2fe317bb8efb9a49d6ccab4e076667d5579fd73a47
+      quote: ''
+    - id: A7
+      section_id: S4
+      location: https://arxiv.org/pdf/2611.27138v1#page=2; chars 2693-3538
+      text_sha256: 0ca7efd47014803defd56d6b2249b7c305f742d86388a95df4ec08c3a9121691
+      quote: ''
+    - id: A8
+      section_id: S5
+      location: https://arxiv.org/pdf/2611.27138v1#page=3; chars 1-1348
+      text_sha256: 9991ef1d07b3b13f2b36b41b0499d8b2bae385093a55efc691e6c5610bf5e67b
+      quote: ''
+    - id: A9
+      section_id: S5
+      location: https://arxiv.org/pdf/2611.27138v1#page=3; chars 1349-1725
+      text_sha256: cc10791280ed83bea7548cbcffa90e5a305ec0156bee5984cee7880f47066877
+      quote: ''
+    - id: A10
+      section_id: S6
+      location: https://arxiv.org/pdf/2611.27138v1#page=4; chars 1-1349
+      text_sha256: 77a16feb195964b64a7a5a87f3e925ec0e48b79833a246da68de9cbdff4615b7
+      quote: ''
+    - id: A11
+      section_id: S6
+      location: https://arxiv.org/pdf/2611.27138v1#page=4; chars 1350-2001
+      text_sha256: 42bb7677e39f917cd483a989947fe92bacab271575e3e9eab42edac79a65e4c8
+      quote: ''
+    - id: A12
+      section_id: S7
+      location: https://arxiv.org/pdf/2611.27138v1#page=5; chars 1-1379
+      text_sha256: bdf3c98e456b8900ecbd3bb620f15bd41b555fae2a022b536d85b5e296bc66a9
+      quote: ''
+    - id: A13
+      section_id: S8
+      location: https://arxiv.org/pdf/2611.27138v1#page=5; chars 1-15
+      text_sha256: bbec65534e3e02ae04c1542f73372894d6f301459ec7b312b0eb1421a88e089b
+      quote: ''
+    - id: A14
+      section_id: S9
+      location: https://arxiv.org/pdf/2611.27138v1#page=5; chars 1-1396
+      text_sha256: a8232d26e610d5485605738a1b07d62661f313da11e3598de63c7120aa73afce
+      quote: ''
+    - id: A15
+      section_id: S9
+      location: https://arxiv.org/pdf/2611.27138v1#page=5; chars 1397-1845
+      text_sha256: 613f40860c9affbb958cf81228525a1651de33ef03d9f9e934b21e55717a1551
+      quote: ''
+    - id: A16
+      section_id: S10
+      location: https://arxiv.org/pdf/2611.27138v1#page=6; chars 1-1105
+      text_sha256: 9884ba02c72acd0d1b8d9a2a1f6fa2fe923d64d364e4ccd09b561c88c8a2dc96
+      quote: ''
+    - id: A17
+      section_id: S11
+      location: https://arxiv.org/pdf/2611.27138v1#page=6; chars 1-1349
+      text_sha256: 9890df0cfa98161668fce96c1b4de5da59bff6e07e3927ec55c1aa5e1a4285fc
+      quote: ''
+    - id: A18
+      section_id: S11
+      location: https://arxiv.org/pdf/2611.27138v1#page=6; chars 1350-1682
+      text_sha256: 8cc6b3f7ba9468f2302b851de26700b8996744b6cafeb1cbe1ef8ac851a599e9
+      quote: ''
+    - id: A19
+      section_id: S12
+      location: https://arxiv.org/pdf/2611.27138v1#page=7; chars 1-1397
+      text_sha256: 267ae5bbf1cda779679335ffe12e7676816a801adfd95edeb745da95dca486ad
+      quote: ''
+    - id: A20
+      section_id: S12
+      location: https://arxiv.org/pdf/2611.27138v1#page=7; chars 1398-2707
+      text_sha256: 4f56279ff67dd5b807a4101b8ddda0fef725b0ca8c43258325e078628d6e77da
+      quote: ''
+    - id: A21
+      section_id: S12
+      location: https://arxiv.org/pdf/2611.27138v1#page=7; chars 2708-3626
+      text_sha256: 74040ff1214d7f41b039e7992e98d2e233e34f8efe447c5f2ed97d45d2f89bb9
+      quote: ''
+    - id: A22
+      section_id: S13
+      location: https://arxiv.org/pdf/2611.27138v1#page=8; chars 1-1
+      text_sha256: 2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3
+      quote: ''
+    - id: A23
+      section_id: S14
+      location: https://arxiv.org/pdf/2611.27138v1#page=8; chars 1-40
+      text_sha256: ff9295364e0edc9ead3a0b27d7b361846e4f4a82eb7a2586956914aa8ba20596
+      quote: ''
+    - id: A24
+      section_id: S15
+      location: https://arxiv.org/pdf/2611.27138v1#page=8; chars 1-806
+      text_sha256: 54b1af3f23bb39c6c73151730aa5e7816a7eb081bb18ada318c80be4c0c88f1f
+      quote: ''
+    - id: A25
+      section_id: S16
+      location: https://arxiv.org/pdf/2611.27138v1#page=9; chars 1-1363
+      text_sha256: e5eec32221871a5e7a364c4a04595aff4a1f566cf895d3e25c9e8e00b3c3c3ff
+      quote: ''
+    - id: A26
+      section_id: S16
+      location: https://arxiv.org/pdf/2611.27138v1#page=9; chars 1364-2339
+      text_sha256: ade4f44cae3fbf62deca4ec399283c49b5417f4a45d7953e3c32ed110341198c
+      quote: ''
+    - id: A27
+      section_id: S17
+      location: https://arxiv.org/pdf/2611.27138v1#page=10; chars 1-754
+      text_sha256: 21e0a9c430dfb788e0c95ae95b40be43cb7dc29baaf6709cde82adc85ac8168c
+      quote: ''
+    - id: A28
+      section_id: S18
+      location: https://arxiv.org/pdf/2611.27138v1#page=10; chars 1-1228
+      text_sha256: 36c2d503271ba026b3b8b1b69ebc3af4d5d8fa17b9d4e88298f8d40de445ea2c
+      quote: ''
+    - id: A29
+      section_id: S19
+      location: https://arxiv.org/pdf/2611.27138v1#page=10; chars 1-1152
+      text_sha256: a0be3d10bac570b4b76d62cd13e729c7222886744a5b49fec713f8ba01f9cd76
+      quote: ''
+    - id: A30
+      section_id: S20
+      location: https://arxiv.org/pdf/2611.27138v1#page=11; chars 1-140
+      text_sha256: 4d202b669d2b5ae9e7ae7399a13ccae4f11ee417944fe2c67f0eeac1fbf94470
+      quote: ''
+    - id: A31
+      section_id: S21
+      location: https://arxiv.org/pdf/2611.27138v1#page=11; chars 1-1391
+      text_sha256: 68f94a2ebf66ee9a69efa400eacde541563460750f6ecdcbd320c28080c0107a
+      quote: ''
+    - id: A32
+      section_id: S21
+      location: https://arxiv.org/pdf/2611.27138v1#page=11; chars 1392-1513
+      text_sha256: 7095a889bcb03ceef915649c8a22eb073cbb079c7e123913870498bc128ed39e
+      quote: ''
+    - id: A33
+      section_id: S22
+      location: https://arxiv.org/pdf/2611.27138v1#page=11; chars 1-27
+      text_sha256: 133c00e7a8cb2705157153f28d642ecd1114e5fc712bf1402942f5e3b09931fc
+      quote: ''
+    - id: A34
+      section_id: S23
+      location: https://arxiv.org/pdf/2611.27138v1#page=11; chars 1-1312
+      text_sha256: 755809cc02e5a6d93c2417f4884244f3d679784fa360b5608777b53dddf893fc
+      quote: ''
+    - id: A35
+      section_id: S24
+      location: https://arxiv.org/pdf/2611.27138v1#page=12; chars 1-1340
+      text_sha256: 54e85ea0e03ac306ee09eba4027fde0beddcd85ff1d34aa6445d5d2515bb8f3e
+      quote: ''
+    - id: A36
+      section_id: S24
+      location: https://arxiv.org/pdf/2611.27138v1#page=12; chars 1341-1524
+      text_sha256: 6da6185dbd67d15daf3572defb7db8f4fd76bc9c28cf48c3e5934458600f30ec
+      quote: ''
+    - id: A37
+      section_id: S25
+      location: https://arxiv.org/pdf/2611.27138v1#page=12; chars 1-941
+      text_sha256: 6a9a2e27691f169e3139c787bbbd4ee895d56f90099e07790ea885592460a363
+      quote: ''
+    - id: A38
+      section_id: S26
+      location: https://arxiv.org/pdf/2611.27138v1#page=13; chars 1-1398
+      text_sha256: cf151b4a4c35d0271d6ef431e5bd38d02ca18bae0332cf8cb03ae34aec6bc681
+      quote: ''
+    - id: A39
+      section_id: S26
+      location: https://arxiv.org/pdf/2611.27138v1#page=13; chars 1399-2394
+      text_sha256: bcf197363982142c5cd14a43b93d0953ba849eebd1bdbe1628567ed676bb9556
+      quote: ''
+    - id: A40
+      section_id: S27
+      location: https://arxiv.org/pdf/2611.27138v1#page=13; chars 1-1334
+      text_sha256: 1e286257102340e478eac73baab9faa0c5339fc876a9e45ce0dc670959b29f8d
+      quote: ''
+    - id: A41
+      section_id: S28
+      location: https://arxiv.org/pdf/2611.27138v1#page=13; chars 1-99
+      text_sha256: 32e3da891ed060385203ae848ff1749c893f80b4aa76ff5e3367e43d5847e301
+      quote: ''
+    - id: A42
+      section_id: S29
+      location: https://arxiv.org/pdf/2611.27138v1#page=14; chars 1-1355
+      text_sha256: 88812370ad64b0329701623e5a4006b8452ec1f9c3a20f02a2694b9f1579cb8d
+      quote: ''
+    - id: A43
+      section_id: S30
+      location: https://arxiv.org/pdf/2611.27138v1#page=14; chars 1-893
+      text_sha256: f10e7085d272484171762c50fd4063ce92596129a7be401cf0967a9bf61bd640
+      quote: ''
+    - id: A44
+      section_id: S31
+      location: https://arxiv.org/pdf/2611.27138v1#page=14; chars 1-818
+      text_sha256: 2b9c8843919714353b066d2491609d41ae6d45d89c0f51fede92f03b38591e71
+      quote: ''
+    - id: A45
+      section_id: S32
+      location: https://arxiv.org/pdf/2611.27138v1#page=15; chars 1-1390
+      text_sha256: 9a7365a68e0cb1d7dfb4e20c5998374282dd60c3fdb1c388413e3ee050526717
+      quote: ''
+    - id: A46
+      section_id: S32
+      location: https://arxiv.org/pdf/2611.27138v1#page=15; chars 1391-2784
+      text_sha256: a96219c4f7a49ad893c30c04471d726c062623efed555ab9713574f26c495adb
+      quote: ''
+    - id: A47
+      section_id: S32
+      location: https://arxiv.org/pdf/2611.27138v1#page=15; chars 2785-3580
+      text_sha256: 38ee0152a78008ae8ff0a1ea6071d9106192d08ffa4fcd3108ec7e6aaeb1c601
+      quote: ''
+    - id: A48
+      section_id: S33
+      location: https://arxiv.org/pdf/2611.27138v1#page=16; chars 1-1372
+      text_sha256: 267ab97b6777c57242440e7bf36adbcb8791877b76378071495be2cd9217816d
+      quote: ''
+    - id: A49
+      section_id: S33
+      location: https://arxiv.org/pdf/2611.27138v1#page=16; chars 1373-1943
+      text_sha256: d798671c8b0008668a4130573c86eebbbdd4652b06424c046f81d15abd3c1266
+      quote: ''
+    - id: A50
+      section_id: S34
+      location: https://arxiv.org/pdf/2611.27138v1#page=17; chars 1-881
+      text_sha256: 799887270838ac276373d7283339048e1fb04b484a1389fe209193ab4e043b83
+      quote: ''
+    - id: A51
+      section_id: S35
+      location: https://arxiv.org/pdf/2611.27138v1#page=17; chars 1-579
+      text_sha256: 8b876daa3b6c84a47ad1c21a1e9ab8668f08007f6c14396a85a6c39e7963fb77
+      quote: ''
+    - id: A52
+      section_id: S36
+      location: https://arxiv.org/pdf/2611.27138v1#page=18; chars 1-1366
+      text_sha256: b067c0e23c82a7d60171fe8d228438c5c78edef36188c24dbbed18e43db6b381
+      quote: ''
+    - id: A53
+      section_id: S36
+      location: https://arxiv.org/pdf/2611.27138v1#page=18; chars 1367-1559
+      text_sha256: 6ab52f4103c24de8d317320495ab4838ea3d3c2ca9b9d1fb9ab661754c43a2bb
+      quote: ''
+    - id: A54
+      section_id: S37
+      location: https://arxiv.org/pdf/2611.27138v1#page=18; chars 1-1049
+      text_sha256: 4aae6410fd912c689fc2499d56651aaba458509edb62342b5491fdeee25a885e
+      quote: ''
+    - id: A55
+      section_id: S38
+      location: https://arxiv.org/pdf/2611.27138v1#page=18; chars 1-426
+      text_sha256: 71cea79a827ed8a3262f8192910dc10e767384ae91f0d9e96ca735a3f2626916
+      quote: ''
+    - id: A56
+      section_id: S39
+      location: https://arxiv.org/pdf/2611.27138v1#page=19; chars 1-754
+      text_sha256: 10d42c5828bf331be76de4ef8a788ae4203ff71ee61ec46f2c4d69652d31777b
+      quote: ''
+    - id: A57
+      section_id: S40
+      location: https://arxiv.org/pdf/2611.27138v1#page=19; chars 1-1059
+      text_sha256: 8e3cc33a6b2b28c28ac6382996fb5d8208dc7bd65ba3fd9acecf8a1568145508
+      quote: ''
+    - id: A58
+      section_id: S41
+      location: https://arxiv.org/pdf/2611.27138v1#page=19; chars 1-1228
+      text_sha256: f9322d94d4edf69859611c7122379b9e13c3088f2b1d1fd9f6a74665086555ef
+      quote: ''
+    - id: A59
+      section_id: S42
+      location: https://arxiv.org/pdf/2611.27138v1#page=19; chars 1-325
+      text_sha256: dec45441660cd9eedbbda96193bac9f823d02dbc2595f066ddbc0a2173b041e0
+      quote: ''
+    - id: A60
+      section_id: S43
+      location: https://arxiv.org/pdf/2611.27138v1#page=20; chars 1-1285
+      text_sha256: 3e87de1c22b049f61f4376546900fe97f0bcd17a33339316aaae7bf2f94c5133
+      quote: ''
+    - id: A61
+      section_id: S44
+      location: https://arxiv.org/pdf/2611.27138v1#page=20; chars 1-1226
+      text_sha256: 6ec5c8b98d66075a765be864701ef757b9cef55312fb28a6f367f9084c52ece0
+      quote: ''
+    - id: A62
+      section_id: S45
+      location: https://arxiv.org/pdf/2611.27138v1#page=20; chars 1-681
+      text_sha256: 640e28c04ead0a83671a37f974e04a236082148ada077313bc8be8e9791239e8
+      quote: ''
+    - id: A63
+      section_id: S46
+      location: https://arxiv.org/pdf/2611.27138v1#page=21; chars 1-2
+      text_sha256: 6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443
+      quote: ''
+    - id: A64
+      section_id: S47
+      location: https://arxiv.org/pdf/2611.27138v1#page=21; chars 1-923
+      text_sha256: ae1f1a0eb9b5565695b62c95a9c3db6068fe10d2c41509ab750a15fa122459d0
+      quote: ''
+    - id: A65
+      section_id: S48
+      location: https://arxiv.org/pdf/2611.27138v1#page=21; chars 1-1082
+      text_sha256: 8e496aa0338569fbe2c142924c5acfd41f1193a0343202d234a47ee5317ada68
+      quote: ''
+    - id: A66
+      section_id: S49
+      location: https://arxiv.org/pdf/2611.27138v1#page=21; chars 1-1216
+      text_sha256: 8e5a155a55d0b4aeedd8eb00cd840cc34d34164c3cfef341667bdc0ce9cbab1e
+      quote: ''
+    - id: A67
+      section_id: S50
+      location: https://arxiv.org/pdf/2611.27138v1#page=22; chars 1-616
+      text_sha256: 9e1de4990ec57565e5c3fed5993b2b32f1d04750c7667298b94a460746f2caf8
+      quote: ''
+    - id: A68
+      section_id: S51
+      location: https://arxiv.org/pdf/2611.27138v1#page=22; chars 1-13
+      text_sha256: efd81dc2fb8297111f4226430e04de507cd355ca6a6028dbdfcfdae4fd7148af
+      quote: ''
+    - id: A69
+      section_id: S52
+      location: https://arxiv.org/pdf/2611.27138v1#page=22; chars 1-1341
+      text_sha256: d900cb16cca542771e7894674b6ec2471f240e1d065194f1c83b2b9224d71257
+      quote: ''
+    - id: A70
+      section_id: S52
+      location: https://arxiv.org/pdf/2611.27138v1#page=22; chars 1342-1845
+      text_sha256: 47eca083a9c8b5a9617d99841125dd47e948f84860e4daec880ec0f53ca6e587
+      quote: ''
+    - id: A71
+      section_id: S53
+      location: https://arxiv.org/pdf/2611.27138v1#page=22; chars 1-534
+      text_sha256: 4432e63a20fd8bb9b1440d168fdfacbedacf7faf59cf66be82ebaa12d3a915a1
+      quote: ''
+    - id: A72
+      section_id: S54
+      location: https://arxiv.org/pdf/2611.27138v1#page=23; chars 1-1399
+      text_sha256: d7b7bcccd0b05ec8c15ff3232684a05b99511624ab082c1db5dec15d537b41c7
+      quote: ''
+    - id: A73
+      section_id: S54
+      location: https://arxiv.org/pdf/2611.27138v1#page=23; chars 1400-2078
+      text_sha256: 8e2843b94890b079e6f5a38da8deb10f3937dbf8fe83e6660f7362443b1ccc3b
+      quote: ''
+    - id: A74
+      section_id: S55
+      location: https://arxiv.org/pdf/2611.27138v1#page=23; chars 1-881
+      text_sha256: cc7f91ec96557da548c0115a599e537bef46652b3401f149a2b4893d08d69181
+      quote: ''
+    - id: A75
+      section_id: S56
+      location: https://arxiv.org/pdf/2611.27138v1#page=23; chars 1-288
+      text_sha256: 82c455019e07406de15f98e20a6a3cef8b8b34b65c2d72e1dd7e791189eccee8
+      quote: ''
+    - id: A76
+      section_id: S57
+      location: https://arxiv.org/pdf/2611.27138v1#page=24; chars 1-1082
+      text_sha256: f8ac105ea976ed3146d79d693f2103befa4066876931f40325e8ebaa749ba950
+      quote: ''
+    - id: A77
+      section_id: S58
+      location: https://arxiv.org/pdf/2611.27138v1#page=24; chars 1-1374
+      text_sha256: 6dd147588ef1790267c910dc06f9157f89096fbbe34e6dd4d2ef40866bf7f1aa
+      quote: ''
+    - id: A78
+      section_id: S58
+      location: https://arxiv.org/pdf/2611.27138v1#page=24; chars 1375-1940
+      text_sha256: eaf4a9f12ad47d80f47e109da6916a1ec63c2c94089e0351b6aad1bac85bc01c
+      quote: ''
+    - id: A79
+      section_id: S59
+      location: https://arxiv.org/pdf/2611.27138v1#page=24; chars 1-352
+      text_sha256: 0dcb348647293e640b2642b80b5e96de82d30f60a99872be61d2417bc00f54d7
+      quote: ''
+    - id: A80
+      section_id: S60
+      location: https://arxiv.org/pdf/2611.27138v1#page=25; chars 1-1312
+      text_sha256: 582023eaa47d9f05b6717596edcd542a4fa2d1e00beb06eb04943ec322c12048
+      quote: ''
+    - id: A81
+      section_id: S60
+      location: https://arxiv.org/pdf/2611.27138v1#page=25; chars 1313-2691
+      text_sha256: 45ab35d183667da59b1ec958be98d77453f7335fdd6d1897948cb814a2af3671
+      quote: ''
+    - id: A82
+      section_id: S60
+      location: https://arxiv.org/pdf/2611.27138v1#page=25; chars 2692-3027
+      text_sha256: b6e837d2e673a85f97ce5dc3f7d4602a5811487dc84e0a75ea2692c91b349368
+      quote: ''
+    - id: A83
+      section_id: S61
+      location: https://arxiv.org/pdf/2611.27138v1#page=25; chars 1-417
+      text_sha256: eb9c1f98403bc3ef5cf7ac33facf3de0006ffaff22e7a233cfe971a754d51361
+      quote: ''
+    - id: A84
+      section_id: S62
+      location: https://arxiv.org/pdf/2611.27138v1#page=26; chars 1-1392
+      text_sha256: f1cf52cbdde09d4e2ed1de485eaab3ce8d1dc76c00a6521754d221065eb39e59
+      quote: ''
+    - id: A85
+      section_id: S62
+      location: https://arxiv.org/pdf/2611.27138v1#page=26; chars 1393-2602
+      text_sha256: 189a4a54f36f542885c588965d6080550d9bc51caf68f84e73114a74772a7d3a
+      quote: ''
+    - id: A86
+      section_id: S63
+      location: https://arxiv.org/pdf/2611.27138v1#page=27; chars 1-2
+      text_sha256: 670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf
+      quote: ''
+    abstract_content_hash: 2549ea465db076e7e05ac05ed39e1066ef47fd0d28b8b89289006166edc55dc6
+    reading_profile: arxiv-fulltext-v2
+    format: pdf
+    document_url: https://arxiv.org/pdf/2611.27138v1
+    sections:
+    - id: S1
+      title: Page 1
+      location: https://arxiv.org/pdf/2611.27138v1#page=1
+      total_chars: 533
+      selected_chars: 533
+    - id: S2
+      title: Abstract
+      location: https://arxiv.org/pdf/2611.27138v1#page=1
+      total_chars: 1777
+      selected_chars: 1777
+    - id: S3
+      title: 1. Introduction
+      location: https://arxiv.org/pdf/2611.27138v1#page=1
+      total_chars: 408
+      selected_chars: 408
+    - id: S4
+      title: 1. Introduction (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=2
+      total_chars: 3538
+      selected_chars: 3538
+    - id: S5
+      title: 1. Introduction (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=3
+      total_chars: 1725
+      selected_chars: 1725
+    - id: S6
+      title: 1. Introduction (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=4
+      total_chars: 2001
+      selected_chars: 2001
+    - id: S7
+      title: 1. Introduction (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=5
+      total_chars: 1379
+      selected_chars: 1379
+    - id: S8
+      title: 2. Related work
+      location: https://arxiv.org/pdf/2611.27138v1#page=5
+      total_chars: 15
+      selected_chars: 15
+    - id: S9
+      title: 2.1 Fusion of correlated and non-distinct sources
+      location: https://arxiv.org/pdf/2611.27138v1#page=5
+      total_chars: 1845
+      selected_chars: 1845
+    - id: S10
+      title: 2.1 Fusion of correlated and non-distinct sources (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=6
+      total_chars: 1105
+      selected_chars: 1105
+    - id: S11
+      title: 2.2 LLM aggregation of repeated and dependent evidence
+      location: https://arxiv.org/pdf/2611.27138v1#page=6
+      total_chars: 1682
+      selected_chars: 1682
+    - id: S12
+      title: 2.2 LLM aggregation of repeated and dependent evidence (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=7
+      total_chars: 3626
+      selected_chars: 3626
+    - id: S13
+      title: 2.2 LLM aggregation of repeated and dependent evidence (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=8
+      total_chars: 1
+      selected_chars: 1
+    - id: S14
+      title: 3. The graded-dependence exact reference
+      location: https://arxiv.org/pdf/2611.27138v1#page=8
+      total_chars: 40
+      selected_chars: 40
+    - id: S15
+      title: 3.1 The generator and the dependence gradient
+      location: https://arxiv.org/pdf/2611.27138v1#page=8
+      total_chars: 806
+      selected_chars: 806
+    - id: S16
+      title: 3.1 The generator and the dependence gradient (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=9
+      total_chars: 2339
+      selected_chars: 2339
+    - id: S17
+      title: 3.1 The generator and the dependence gradient (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=10
+      total_chars: 754
+      selected_chars: 754
+    - id: S18
+      title: 3.2 The exact posterior and the mismatch score
+      location: https://arxiv.org/pdf/2611.27138v1#page=10
+      total_chars: 1228
+      selected_chars: 1228
+    - id: S19
+      title: 3.3 Presentation arms and the first-child rule
+      location: https://arxiv.org/pdf/2611.27138v1#page=10
+      total_chars: 1152
+      selected_chars: 1152
+    - id: S20
+      title: 3.3 Presentation arms and the first-child rule (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=11
+      total_chars: 140
+      selected_chars: 140
+    - id: S21
+      title: 3.4 What a count-once instruction costs before any model call
+      location: https://arxiv.org/pdf/2611.27138v1#page=11
+      total_chars: 1513
+      selected_chars: 1513
+    - id: S22
+      title: 4. The paired gain protocol
+      location: https://arxiv.org/pdf/2611.27138v1#page=11
+      total_chars: 27
+      selected_chars: 27
+    - id: S23
+      title: 4.1 Agreement, mismatch and paired gain on one set of worlds
+      location: https://arxiv.org/pdf/2611.27138v1#page=11
+      total_chars: 1312
+      selected_chars: 1312
+    - id: S24
+      title: 4.1 Agreement, mismatch and paired gain on one set of worlds (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=12
+      total_chars: 1524
+      selected_chars: 1524
+    - id: S25
+      title: 4.2 Configurations and panels
+      location: https://arxiv.org/pdf/2611.27138v1#page=12
+      total_chars: 941
+      selected_chars: 941
+    - id: S26
+      title: 4.2 Configurations and panels (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=13
+      total_chars: 2394
+      selected_chars: 2394
+    - id: S27
+      title: 4.3 Registered status and inference
+      location: https://arxiv.org/pdf/2611.27138v1#page=13
+      total_chars: 1334
+      selected_chars: 1334
+    - id: S28
+      title: 0.428. The second is the endpoint difference of the grouping effect across
+        the dependence gradient,
+      location: https://arxiv.org/pdf/2611.27138v1#page=13
+      total_chars: 99
+      selected_chars: 99
+    - id: S29
+      title: 0.428. The second is the endpoint difference of the grouping effect across
+        the dependence gradient, (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=14
+      total_chars: 1355
+      selected_chars: 1355
+    - id: S30
+      title: 4.4 Registration, data status and deviations
+      location: https://arxiv.org/pdf/2611.27138v1#page=14
+      total_chars: 893
+      selected_chars: 893
+    - id: S31
+      title: 5. Raw baselines and the registered family
+      location: https://arxiv.org/pdf/2611.27138v1#page=14
+      total_chars: 818
+      selected_chars: 818
+    - id: S32
+      title: 5. Raw baselines and the registered family (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=15
+      total_chars: 3580
+      selected_chars: 3580
+    - id: S33
+      title: 5. Raw baselines and the registered family (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=16
+      total_chars: 1943
+      selected_chars: 1943
+    - id: S34
+      title: 5. Raw baselines and the registered family (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=17
+      total_chars: 881
+      selected_chars: 881
+    - id: S35
+      title: 6. Instruction gain and rule agreement separate in both directions
+      location: https://arxiv.org/pdf/2611.27138v1#page=17
+      total_chars: 579
+      selected_chars: 579
+    - id: S36
+      title: 6. Instruction gain and rule agreement separate in both directions (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=18
+      total_chars: 1559
+      selected_chars: 1559
+    - id: S37
+      title: '6.1 High agreement with a loss: Opus and Sol'
+      location: https://arxiv.org/pdf/2611.27138v1#page=18
+      total_chars: 1049
+      selected_chars: 1049
+    - id: S38
+      title: '6.2 Low agreement with a gain: Luna'
+      location: https://arxiv.org/pdf/2611.27138v1#page=18
+      total_chars: 426
+      selected_chars: 426
+    - id: S39
+      title: '6.2 Low agreement with a gain: Luna (continued)'
+      location: https://arxiv.org/pdf/2611.27138v1#page=19
+      total_chars: 754
+      selected_chars: 754
+    - id: S40
+      title: '6.3 A reversal with dependence: Haiku'
+      location: https://arxiv.org/pdf/2611.27138v1#page=19
+      total_chars: 1059
+      selected_chars: 1059
+    - id: S41
+      title: 6.4 One expansion reads all three patterns
+      location: https://arxiv.org/pdf/2611.27138v1#page=19
+      total_chars: 1228
+      selected_chars: 1228
+    - id: S42
+      title: 6.5 The four-configuration mean and TCO
+      location: https://arxiv.org/pdf/2611.27138v1#page=19
+      total_chars: 325
+      selected_chars: 325
+    - id: S43
+      title: 6.5 The four-configuration mean and TCO (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=20
+      total_chars: 1285
+      selected_chars: 1285
+    - id: S44
+      title: 6.6 Open-weight paired-gain reproduction under a different answer template
+      location: https://arxiv.org/pdf/2611.27138v1#page=20
+      total_chars: 1226
+      selected_chars: 1226
+    - id: S45
+      title: '7. Controls: evidence type, reliability level, model family and prompt
+        condition'
+      location: https://arxiv.org/pdf/2611.27138v1#page=20
+      total_chars: 681
+      selected_chars: 681
+    - id: S46
+      title: '7. Controls: evidence type, reliability level, model family and prompt
+        condition (continued)'
+      location: https://arxiv.org/pdf/2611.27138v1#page=21
+      total_chars: 2
+      selected_chars: 2
+    - id: S47
+      title: 7.1 New child reports against copies and paraphrases
+      location: https://arxiv.org/pdf/2611.27138v1#page=21
+      total_chars: 923
+      selected_chars: 923
+    - id: S48
+      title: 7.2 A second reliability level and open-weight configurations
+      location: https://arxiv.org/pdf/2611.27138v1#page=21
+      total_chars: 1082
+      selected_chars: 1082
+    - id: S49
+      title: 7.3 Post-registration conditions A and B
+      location: https://arxiv.org/pdf/2611.27138v1#page=21
+      total_chars: 1216
+      selected_chars: 1216
+    - id: S50
+      title: 7.3 Post-registration conditions A and B (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=22
+      total_chars: 616
+      selected_chars: 616
+    - id: S51
+      title: 8. Discussion
+      location: https://arxiv.org/pdf/2611.27138v1#page=22
+      total_chars: 13
+      selected_chars: 13
+    - id: S52
+      title: 8.1 The information cost of counting once
+      location: https://arxiv.org/pdf/2611.27138v1#page=22
+      total_chars: 1845
+      selected_chars: 1845
+    - id: S53
+      title: 8.2 The receiver is part of the prescription
+      location: https://arxiv.org/pdf/2611.27138v1#page=22
+      total_chars: 534
+      selected_chars: 534
+    - id: S54
+      title: 8.2 The receiver is part of the prescription (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=23
+      total_chars: 2078
+      selected_chars: 2078
+    - id: S55
+      title: 8.3 From the exact reference to deployment
+      location: https://arxiv.org/pdf/2611.27138v1#page=23
+      total_chars: 881
+      selected_chars: 881
+    - id: S56
+      title: 1. Reference path. Pipelines that estimate source reliability and dependence
+        upstream and pass the
+      location: https://arxiv.org/pdf/2611.27138v1#page=23
+      total_chars: 288
+      selected_chars: 288
+    - id: S57
+      title: 1. Reference path. Pipelines that estimate source reliability and dependence
+        upstream and pass the (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=24
+      total_chars: 1082
+      selected_chars: 1082
+    - id: S58
+      title: 2. Labelled path. It needs a receiver that reports a probability or a
+        decision for each labelled
+      location: https://arxiv.org/pdf/2611.27138v1#page=24
+      total_chars: 1940
+      selected_chars: 1940
+    - id: S59
+      title: 8.4 Design scope and the next prescriptions to price
+      location: https://arxiv.org/pdf/2611.27138v1#page=24
+      total_chars: 352
+      selected_chars: 352
+    - id: S60
+      title: 8.4 Design scope and the next prescriptions to price (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=25
+      total_chars: 3027
+      selected_chars: 3027
+    - id: S61
+      title: 9. Conclusion
+      location: https://arxiv.org/pdf/2611.27138v1#page=25
+      total_chars: 417
+      selected_chars: 417
+    - id: S62
+      title: 9. Conclusion (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=26
+      total_chars: 2602
+      selected_chars: 2602
+    - id: S63
+      title: 9. Conclusion (continued)
+      location: https://arxiv.org/pdf/2611.27138v1#page=27
+      total_chars: 2
+      selected_chars: 2
+    total_chars: 73779
+    selected_chars: 73779
+    truncated: false
+    extraction_scope: complete extracted paper body; references, acknowledgments,
+      and appendices omitted when identified
+    limitations:
+    - PDF sections use recognized standalone headings with page locations; unrecognized
+      headings retain page or continued-section labels. Column order, equations, figures,
+      and layout may be imperfect.
+  identity_keys:
+  - arxiv:2611.27138
+  - url:https://arxiv.org/abs/2611.27138
+  source_id: paper-81adea5b-07ad-4947-8333-15a7fcd11306
+  existing_source_path: null
+  existing_source_metadata: null
+  content_hash: 601c1108fbebc6e4938e976a6f96d910a024baa26aba089c0fc2b213e4f3ca2e
+  metadata_hash: f4ca15a415d49c43c207ef1518daee89cf78331810080be7772eb4abe2b527cf
+  upstream_updated_at: '2026-11-20'
+  acquisition_attempts:
+  - format: html
+    url: https://arxiv.org/html/2611.27138v1
+    status: failed
+    reason: Public source HTTP 404
+  - format: pdf
+    url: https://arxiv.org/pdf/2611.27138v1
+    status: success
+    reason: extracted
+  archive:
+    path: collection/agent_memory/agent_memory-replay-20261224-2231-51605248584/items/arxiv-b428be3094dc/original.yaml
+    sha256: 380f21122157ed18f390e495e68c0651f9ac6e70c3fccaacdb253e76d9236b74
+    markdown_path: collection/agent_memory/agent_memory-replay-20261224-2231-51605248584/items/arxiv-b428be3094dc/original.md
+    markdown_sha256: a587747499d5c7f79bde2404fc2f5a3c1f61617d285db5941bd7b2bb2b51f72f
+material_sha256: 8419d19bf0dca832b88f4319c2690cb8975913f536a30f960d86d758972b1fe5
+action: research
+reason: no_completed_real_research

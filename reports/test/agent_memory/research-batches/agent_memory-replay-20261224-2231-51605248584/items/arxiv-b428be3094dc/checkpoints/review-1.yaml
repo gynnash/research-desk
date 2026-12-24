@@ -1,0 +1,155 @@
+binding: bf87ba1f875cf0058de1d9968ea1e08a0ebc4c3e0ea363982a29a5f60921ea4f
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"Language models fuse reports in retrieval, multi-agent\
+    \ consensus and agent memory, where treating\\nshared-source reports as independent\
+    \ can double count evidence.\",\n          \"verdict\": \"supported\"\n      \
+    \  },\n        {\n          \"evidence_id\": \"A9\",\n          \"quote\": \"\
+    The same instruction\\nis therefore worth a different amount to each receiver,\
+    \ and the amount depends jointly on the\\nreceiver's raw baseline and its response\
+    \ to the instruction.\",\n          \"verdict\": \"supported\"\n        }\n  \
+    \    ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A6\",\n    \
+    \      \"quote\": \"A noisy report from a shared source has a finite increment,\
+    \ so counting once\\ndiscards some evidence, and an instruction can err by over-counting\
+    \ or over-discounting.\",\n          \"verdict\": \"supported\"\n        }\n \
+    \     ]\n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A24\",\n   \
+    \       \"quote\": \"Two sources Z1\\nand Z2 are independent given Y, and each\
+    \ equals Y with probability a.\",\n          \"verdict\": \"supported\"\n    \
+    \    },\n        {\n          \"evidence_id\": \"A25\",\n          \"quote\":\
+    \ \"Reliability r = 0.65 is fixed and dependence δ takes the values 0, 0.3, 0.6\
+    \ and 1.\",\n          \"verdict\": \"supported\"\n        },\n        {\n   \
+    \       \"evidence_id\": \"A27\",\n          \"quote\": \"At δ = 0, a = 1 and\
+    \ e = 0.35, so each source equals Y and the reports are independent given Y.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 3,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A28\",\n          \"quote\": \"All\
+    \ 64 patterns\\nare enumerated, and b is defined for the patterns that have positive\
+    \ likelihood.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A29\",\n          \"quote\": \"All six reports\\\
+    nremain on the page. The instruction sets reports aside, and the layout keeps\
+    \ them.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A29\",\n          \"quote\": \"Arm DA adds a\\nnote,\
+    \ without numbers, that a copy or rewording adds no new information and that the\
+    \ contribution\\nof different original reports from one source is set by the generating\
+    \ process, so the receiver should\\navoid both over- and under-counting.\",\n\
+    \          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n   \
+    \   \"claim_index\": 4,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\": \"Agreement\
+    \ counts describe this quota sample. Risks and gains average over the\\nnatural\
+    \ distribution.\",\n          \"verdict\": \"supported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A35\",\n          \"quote\": \"The CO risk is\
+    \ thus the rule's target risk plus the squared deviation plus the cross term 2E[η(qFC\
+    \ −\\nb)], which is negative when deviations point towards b and positive when\
+    \ they point away.\",\n          \"verdict\": \"supported\"\n        }\n     \
+    \ ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A77\",\n   \
+    \       \"quote\": \"The Brier difference between\\nthe arms estimates the paired\
+    \ gain directly, without δ or an exact posterior.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A77\",\n    \
+    \      \"quote\": \"Adopt the instruction when the gain\\ninterval lies above\
+    \ this margin.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A77\",\n          \"quote\": \"For a nearly deterministic\
+    \ receiver, rare deviations misplace the tails\\nof within-cell percentile intervals\
+    \ (Supplementary Section S3.3). The interval compared with the\\nmargin is then\
+    \ the one widened by a deviation budget as in Table S3k.\",\n          \"verdict\"\
+    : \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\": 6,\n\
+    \      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n       \
+    \   \"evidence_id\": \"A34\",\n          \"quote\": \"The sample contains 744\
+    \ worlds per δ and\\n2,976 overall.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A37\",\n          \"quote\"\
+    : \"Each\\nrequest is the full rendered prompt as a user message in a fresh context,\
+    \ with no study-supplied\\nsystem message, tools or memory.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A39\",\n\
+    \          \"quote\": \"closed-weight total is USD 99.45.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A42\",\n\
+    \          \"quote\": \"Intervals and tests use a world bootstrap stratified by\
+    \ δ × π × L × cell, with B = 10,000 resamples,\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 7,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"the first-child rule has population\\nmismatch\
+    \ 0.0447, 0.0235, 0.0117 and 0 at δ = 0, 0.3, 0.6 and 1\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A31\",\n\
+    \          \"quote\": \"full count: 0, 0.0092, 0.0209 and 0.0296\",\n        \
+    \  \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A31\",\n          \"quote\": \"Root majority has\\nmismatch 0.0188, 0.0052,\
+    \ 0.0012 and 0: smaller than that of first child at each δ below 1\",\n      \
+    \    \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 8,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n  \
+    \        \"evidence_id\": \"A54\",\n          \"quote\": \"Opus and Sol agreed\
+    \ with the rule's output within 0.001 in all 744 worlds at every δ (2,976 of\\\
+    n2,976).\",\n          \"verdict\": \"supported\"\n        },\n        {\n   \
+    \       \"evidence_id\": \"A54\",\n          \"quote\": \"Their paired gains are\
+    \ negative wherever the rule's target risk is positive, −0.0440 [−0.0481,\\n−0.0401]\
+    \ and −0.0441 [−0.0481, −0.0401] at δ = 0,\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A56\",\n          \"quote\": \"was +0.0140 [0.0064, 0.0219]\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A56\",\n          \"quote\": \"Of the 165 agreements, 164 fell in worlds where\
+    \ the\\nrule's output equals the prior.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A72\",\n          \"quote\"\
+    : \"For Luna\\nat δ = 0.3, 0.6 and 1 the interval includes 0\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A57\",\n          \"quote\": \"its gain is −0.0295, −0.0066,\\n+0.0095 and +0.0302\
+    \ at δ = 0, 0.3, 0.6 and 1, and all four intervals exclude 0\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n      \"claim_index\"\
+    : 10,\n      \"verdict\": \"supported\",\n      \"evidence\": [\n        {\n \
+    \         \"evidence_id\": \"A44\",\n          \"quote\": \"DR = 0.25941, with\
+    \ a 95% interval of [0.1824, 0.3369].\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A47\",\n          \"quote\"\
+    : \"A positive DR therefore comes mainly from Opus and Sol.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A44\",\n\
+    \          \"quote\": \"TG =\\n0.00037, with a 95% interval of [−0.0023, 0.0031]\
+    \ and p = 0.7958.\",\n          \"verdict\": \"supported\"\n        },\n     \
+    \   {\n          \"evidence_id\": \"A59\",\n          \"quote\": \"The endpoint\
+    \ contrast is TCO = 0.0342 [0.0303, 0.0382]\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 11,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A61\",\n          \"quote\": \"including δ = 0, where its raw risk\\nlies\
+    \ below the rule's target risk.\",\n          \"verdict\": \"supported\"\n   \
+    \     },\n        {\n          \"evidence_id\": \"A61\",\n          \"quote\"\
+    : \"At δ = 0.3 Gemma pairs a raw risk\\nabove the rule's target risk with a negative\
+    \ gain.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A64\",\n          \"quote\": \"A new child report has\
+    \ a positive exact increment, and the exact copy-minus-paraphrase\\ndifference\
+    \ is 0.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A60\",\n          \"quote\": \"its\\nsmallest point\
+    \ gain across the 16 cells of the four closed-weight configurations is −0.0002,\
+    \ against\\n−0.0441 for CO.\",\n          \"verdict\": \"supported\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"claim_index\": 12,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A80\",\n          \"quote\": \"Disclosure separates evidence weighting from the\
+    \ estimation of source reliability and correlation,\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A66\",\n\
+    \          \"quote\": \"Each contrast with the main run is a joint difference\
+    \ in prompt and run period,\",\n          \"verdict\": \"supported\"\n       \
+    \ },\n        {\n          \"evidence_id\": \"A81\",\n          \"quote\": \"\
+    The third is unknown δ together with an imperfect source map.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A82\",\n          \"quote\": \"The fifth is repeated counting across hops of memory,\\\
+    nretrieval and message passing\",\n          \"verdict\": \"supported\"\n    \
+    \    }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A70\",\n          \"quote\": \"Deduplication is exact for zero-increment copies\
+    \ and approximate for new reports from a shared\\nsource.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A43\",\n\
+    \          \"quote\": \"Supplementary Section S6 documents eight post-registration\
+    \ deviations from the registered rules\\n(D1–D8) and six corrections to the registered\
+    \ code (C1–C6)\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A85\",\n          \"quote\": \"On acceptance, the\
+    \ archive will be deposited\\npublicly with a DOI.\",\n          \"verdict\":\
+    \ \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\": \"pass\"\
+    ,\n  \"quality_issues\": [\n    \"方法第5段建议首次出现“规则的目标风险”时明确说明：它是程序规则输出与精确后验之间平方差的加权平均；并区分对所有报告模式和到达顺序求平均的总体风险，与当前抽样世界上的目标风险。这样可避免读者把后文0.0447与约0.0441视为数值冲突。\"\
+    ,\n    \"结果第11段建议把“不同类型证据”具体写为“三条报告一致的来源与内部呈2∶1分歧的来源”，并注明权重对比考察δ为0.3和0.6的两个中间水平；目前方向解释正确，但指标的实际含义仍略抽象。\"\
+    ,\n    \"结果第12段可补充复制与改写控制的实测结果：Opus和Sol对新增子报告的响应为精确变化的1.00倍，复制与改写之间的差异至多0.0006。现有文字交代了控制目的，但没有展示支撑其解释的模型观测数值。\"\
+    ,\n    \"边界部分可增加一句回答格式敏感性的实例：条件B下Haiku接近精确后验的回答由375/998降至75/998，同时注明提示配置与运行时期共同变化，不能作单因素因果解释。这能更具体地说明为什么应按模型与提示配置重新审计。\"\
+    \n  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_0e56723e80629e05016b2d324221e487d0a4ac296a8ed93246
+  usage:
+    input_tokens: 34916
+    output_tokens: 3078
+    total_tokens: 37994

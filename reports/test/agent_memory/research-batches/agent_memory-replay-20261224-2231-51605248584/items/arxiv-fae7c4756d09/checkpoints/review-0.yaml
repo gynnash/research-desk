@@ -1,0 +1,154 @@
+binding: e0c0bf2390b1b4dbc310b9f8dd3f8ff4e89bdf21a5e0ad5bead0e5eaed290554
+result:
+  text: "{\n  \"checks\": [\n    {\n      \"claim_index\": 0,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A2\",\n          \"quote\": \"We introduce MemFolder, a structure-guided memory\
+    \ folding framework that sequentially reduces record count and context length.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A3\",\n          \"quote\": \"Notably, on Mem0, RecordFolder retains 99.0%\
+    \ of the original average performance across the three text-based benchmarks with\
+    \ 50% fewer records, exceeding the strongest baseline by 1.9 percentage points\
+    \ in performance retention.\",\n          \"verdict\": \"supported\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"claim_index\": 1,\n      \"verdict\": \"\
+    supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\": \"\
+    A5\",\n          \"quote\": \"On LoCoMo (Maharana et al., 2024), when 50% of records\
+    \ are retained, units produced by MemForest and ToMe (Bolya et al., 2023) average\
+    \ 2.12\\\\times and 2.48\\\\times the original record length, respectively.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A5\",\n          \"quote\": \"With a fixed top- k retrieval budget, fewer\
+    \ units can still yield a longer context.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 2,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A9\",\n          \"quote\": \"Rather than introducing another memory architecture,\
+    \ MemFolder compresses these records within existing systems while preserving\
+    \ text for retrieval and generation.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A9\",\n          \"quote\"\
+    : \"We study post-construction compression before retrieval, so compressed records\
+    \ can be reused across queries.\",\n          \"verdict\": \"supported\"\n   \
+    \     },\n        {\n          \"evidence_id\": \"A18\",\n          \"quote\"\
+    : \"Singleton records remain unchanged, and we embed all resulting units for downstream\
+    \ retrieval and later query answering.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 3,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A15\",\n          \"quote\": \"Within each session, we process records together\
+    \ to resolve references in context, then process sessions chronologically while\
+    \ carrying earlier labels forward in a registry.\",\n          \"verdict\": \"\
+    supported\"\n        },\n        {\n          \"evidence_id\": \"A17\",\n    \
+    \      \"quote\": \"The novelty term favors candidates farther from existing anchors,\
+    \ encouraging complementary coverage.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A17\",\n          \"quote\"\
+    : \"Nearest-anchor assignment yields the initial partition \\\\pi_{0} , with a_{0}(i)\
+    \ denoting the anchor of m_{i} .\",\n          \"verdict\": \"supported\"\n  \
+    \      }\n      ]\n    },\n    {\n      \"claim_index\": 4,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A17\",\n          \"quote\": \"The affinity upweights rare shared entities\
+    \ and equals cosine similarity when \\\\mu_{ij}=0 .\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A18\",\n\
+    \          \"quote\": \"Hungarian matching maximizes total gain between predecessor\
+    \ and successor copies, allowing each record at most one incoming and one outgoing\
+    \ edge.\",\n          \"verdict\": \"supported\"\n        },\n        {\n    \
+    \      \"evidence_id\": \"A18\",\n          \"quote\": \"An LLM consolidates each\
+    \ multi-record group in one call, reading members chronologically and resolving\
+    \ relative dates from their timestamps.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 5,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A20\",\n          \"quote\": \"These records are the planner’s only source;\
+    \ downstream test queries and answers do not enter the process.\",\n         \
+    \ \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A21\",\n          \"quote\": \"Non-inferable high-importance facts are always\
+    \ required.\",\n          \"verdict\": \"supported\"\n        },\n        {\n\
+    \          \"evidence_id\": \"A21\",\n          \"quote\": \"The encoding uses\
+    \ @YYYY-MM-DD for event dates, A -> B for state changes, and E: x for attributes.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 6,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A19\",\n          \"quote\": \"a\
+    \ blind verifier that tests recovery over up to three rounds.\",\n          \"\
+    verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\": \"\
+    A21\",\n          \"quote\": \"A blind reader receives the encoding, grammar legend,\
+    \ and verification questions, but not the source records or expected answers.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A22\",\n          \"quote\": \"If the selected encoding is no shorter than\
+    \ S_{G} , we use the shortest candidate below S_{G} , even if it misses required\
+    \ facts.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 7,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A23\",\n          \"quote\"\
+    : \"For each benchmark and memory framework, all methods start from the same store\
+    \ constructed from the original interaction histories.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A23\",\n\
+    \          \"quote\": \"All experimental results are averaged over three runs.\"\
+    ,\n          \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A4\",\n          \"quote\": \"Our uncompressed stores contain 6,817 records\
+    \ totaling 61,273 tokens across all ten LoCoMo samples (Maharana et al., 2024),\
+    \ and 310,120 records totaling 3.7M tokens across LongMemEval (Wu et al., 2025).\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 8,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A24\",\n          \"quote\": \"67.9\\\
+    n\\n61.1\\n\\n100.0\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A25\",\n          \"quote\": \"67.2\\n\\\
+    n60.5\\n\\n99.0\",\n          \"verdict\": \"supported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A26\",\n          \"quote\": \"At 70%, these\
+    \ values are 96.6% and 93.3%, respectively.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A26\",\n          \"quote\"\
+    : \"At 50% reduction, RecordFolder scores 55.0 on LongMemEval, versus 51.8 for\
+    \ MemForest and 50.8 for ToMe.\",\n          \"verdict\": \"supported\"\n    \
+    \    }\n      ]\n    },\n    {\n      \"claim_index\": 9,\n      \"verdict\":\
+    \ \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A30\",\n          \"quote\": \"On MemOS, it retains 91.0% and 84.8% of original\
+    \ performance with 50% and 70% fewer records.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A30\",\n          \"quote\"\
+    : \"On M3-Agent, mean accuracy across the robot and web subsets rises from 39.1\
+    \ without compression to 39.6 and 40.1 at these reduction ratios.\",\n       \
+    \   \"verdict\": \"supported\"\n        },\n        {\n          \"evidence_id\"\
+    : \"A29\",\n          \"quote\": \"31.6\\n\\n42.6\\n\\n23.9\\n\\n43.4\\n\\n57.1\\\
+    n\\n51.5\\n\\n46.5\",\n          \"verdict\": \"supported\"\n        }\n     \
+    \ ]\n    },\n    {\n      \"claim_index\": 10,\n      \"verdict\": \"supported\"\
+    ,\n      \"evidence\": [\n        {\n          \"evidence_id\": \"A27\",\n   \
+    \       \"quote\": \"After RecordFolder halves the record count, ContextFolder\
+    \ further reduces tokens per record by 40.3% and 37.9% on the two benchmarks,\
+    \ respectively.\",\n          \"verdict\": \"supported\"\n        },\n       \
+    \ {\n          \"evidence_id\": \"A32\",\n          \"quote\": \"The full model\
+    \ achieves 56.6 and 51.8 accuracy with 12.31 and 13.40 tokens per record on LoCoMo\
+    \ and LongMemEval.\",\n          \"verdict\": \"supported\"\n        },\n    \
+    \    {\n          \"evidence_id\": \"A27\",\n          \"quote\": \"51.8% at 13.4\
+    \ tokens per record, versus 45.8% at 17.2.\",\n          \"verdict\": \"supported\"\
+    \n        },\n        {\n          \"evidence_id\": \"A30\",\n          \"quote\"\
+    : \"BabelTele achieves higher accuracy at 32.13% but uses 30.2 tokens per record.\"\
+    ,\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n    {\n \
+    \     \"claim_index\": 11,\n      \"verdict\": \"supported\",\n      \"evidence\"\
+    : [\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\": \"The\
+    \ full model averages 57.2; removing cosine similarity causes the largest drop\
+    \ of 3.4 points, compared with 1.9, 1.1, and 0.6 points for gain gating, entity\
+    \ affinity, and temporal chaining.\",\n          \"verdict\": \"supported\"\n\
+    \        },\n        {\n          \"evidence_id\": \"A32\",\n          \"quote\"\
+    : \"Merging averages 57.2, 6.1 points above pruning and only 0.9 and 0.2 points\
+    \ below the uncompressed scores on LoCoMo and LongMemEval.\",\n          \"verdict\"\
+    : \"supported\"\n        },\n        {\n          \"evidence_id\": \"A32\",\n\
+    \          \"quote\": \"removing the verifier saves tokens but costs 1.9 and 1.4\
+    \ points.\",\n          \"verdict\": \"supported\"\n        }\n      ]\n    },\n\
+    \    {\n      \"claim_index\": 12,\n      \"verdict\": \"supported\",\n      \"\
+    evidence\": [\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\"\
+    : \"Mean speedups rise from 1.41 – 1.86\\\\times at 50% retention to 1.88–5.34\
+    \ \\\\times at 30%.\",\n          \"verdict\": \"supported\"\n        },\n   \
+    \     {\n          \"evidence_id\": \"A34\",\n          \"quote\": \"PersonaMem\
+    \ falls from 1,900 to 538 ms.\",\n          \"verdict\": \"supported\"\n     \
+    \   },\n        {\n          \"evidence_id\": \"A34\",\n          \"quote\": \"\
+    while tail latency falls from 97.5 to 15.5 ms.\",\n          \"verdict\": \"supported\"\
+    \n        }\n      ]\n    },\n    {\n      \"claim_index\": 13,\n      \"verdict\"\
+    : \"supported\",\n      \"evidence\": [\n        {\n          \"evidence_id\"\
+    : \"A22\",\n          \"quote\": \"the blind verification loop acts as an asymmetric\
+    \ failure-detection heuristic that guards against silent loss of required names,\
+    \ dates, and state changes\",\n          \"verdict\": \"supported\"\n        },\n\
+    \        {\n          \"evidence_id\": \"A20\",\n          \"quote\": \"For each\
+    \ group G , an LLM extracts atomic facts from its member records and writes a\
+    \ verification question with an expected answer for each fact.\",\n          \"\
+    verdict\": \"supported\"\n        }\n      ]\n    }\n  ],\n  \"article_quality\"\
+    : \"pass\",\n  \"quality_issues\": [\n    \"第7段可进一步说明加权恢复率是“被判定可恢复的事实权重占全部事实权重的比例”，并补充提前停止需同时满足必保事实全部通过和软预算容差要求，便于读者理解验证与长度约束的相互作用。\"\
+    ,\n    \"第13段建议在 PersonaMem 和 LongMemEval 的具体延迟数字前明确重复“保留30%记录时”，避免读者将这些数字误归到前述保留一半记录的设置。\"\
+    ,\n    \"第13段最后一句建议改为“正文未报告包含压缩阶段模型调用成本的端到端成本或摊销测量”，更清楚地区分检索延迟测量与尚未评估的总体成本。\"\n\
+    \  ]\n}"
+  model: gpt-6-astra
+  response_id: resp_022d240e794bfcab016b2d3116528c87d0ac774f4c5c0c2fc1
+  usage:
+    input_tokens: 20752
+    output_tokens: 2858
+    total_tokens: 23610

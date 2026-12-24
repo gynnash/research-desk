@@ -1,0 +1,1360 @@
+schema_version: 1
+mode: research_batch_test
+backend: chatgpt_plan
+topic: agent_memory
+batch_id: agent_memory-replay-20261224-2231-51605248584
+status: partial
+production_accepted: false
+models: &id001
+  research: gpt-6.1-sol
+  review: gpt-6-astra
+authorization:
+  authenticated: true
+  plan_permission: true
+  authorization: official_chatgpt_oauth
+  account_fingerprint: 4be5bc45c39fc32a
+items:
+- key: arxiv-71ceb4b6707d
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: e90f2cafde025402fa78bf394e9d5588660a2af13d59f8a84c8bd79660a5dd31
+    review_sha256: b8bc4a55fcf34fcfb19c78ea0e7b7cde8b64dba1e73e30d67abbf3da00c4329f
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 GrepMem，研究长时间运行的大模型智能体如何在上下文装不下全部历史后，仍能找回早先见过的细节。方法把两件事分开：用摘要维持较短的工作上下文，用完整文本日志保存历史，再按需搜索。作者报告，该方法在精确查值和日志检索任务上优势明显，但在摘要已能保留所需信息的任务上，收益很小，额外检索反而增加成本。因此，这项研究支持的是一种简单的记忆基线，而不是所有任务都应保存并频繁检索全部历史。
+      evidence_ids:
+      - A35
+      - A36
+      evidence:
+      - evidence_id: A35
+        quote: We introduce GrepMem, a simple, lossless, and index-free memory mechanism
+          that combines context summarization with a complete, searchable interaction
+          history.
+        status: supported
+      - evidence_id: A36
+        quote: 'Finally, the benefits of lossless recall depend on the task: when
+          summaries retain sufficient information, additional retrieval may introduce
+          unnecessary overhead.'
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的核心困难不是单纯缩短上下文，而是压缩时还不知道未来会需要什么。研究型智能体可能先读到一个标识符，经过多次搜索后才发现它有用；摘要或隐藏旧工具输出可能已经删掉它。结构化记忆则需要提前决定提取哪些内容、怎样组织与检索。论文因此追问：能否不建立结构化存储或检索索引，只保留完整数字记录，并用简单搜索恢复过去的信息？
+      evidence_ids:
+      - A4
+      - A5
+      evidence:
+      - evidence_id: A4
+        quote: An identifier or fact encountered early may become relevant only after
+          several later searches, making it difficult to decide which details to retain
+          when reducing context.
+        status: supported
+      - evidence_id: A5
+        quote: can a complete digital record and a simple search tool provide effective
+          agent memory without a structured store or retrieval index?
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者提出的写入机制是在 SUPO 的摘要循环之外，增加自动追加的历史日志。一次任务开始时，工作上下文与日志都包含系统提示和任务；随后，智能体回复、工具调用、工具返回与摘要都写入日志。上下文接近上限时，模型生成摘要，再从原始提示、任务和摘要继续执行，旧记录仍留在日志里。这里“无损”指历史保存不丢内容，并不意味着摘要无损，也不保证每次都能找对答案；相对
+        SUPO，关键改变是被摘要省略的细节仍可恢复。
+      evidence_ids:
+      - A6
+      - A15
+      evidence:
+      - evidence_id: A6
+        quote: GrepMem extends this loop by automatically appending every message
+          and tool output to a persistent plain-text log.
+        status: supported
+      - evidence_id: A15
+        quote: nothing is discarded, even after the working context is compacted.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用 grep_history 完成读取，并在首次上下文压缩后才开放这一工具。智能体自行决定何时调用，以不区分大小写的正则表达式匹配日志；正则表达式就是描述待查文本模式的规则。工具按时间顺序返回命中行、邻近内容和原始位置，结果分页，也可只返回命中行数。因此它适合查名称、键值、标识符和计数，但不是按语义相似度找内容：模型必须构造能匹配原文的模式。该机制不需要向量表示、检索索引、记忆提取或额外模型。
+      evidence_ids:
+      - A17
+      - A6
+      evidence:
+      - evidence_id: A17
+        quote: The tool searches the persistent history log using case-insensitive
+          regular expressions.
+        status: supported
+      - evidence_id: A17
+        quote: The tool also supports a count-only mode that reports the total number
+          of matching lines without returning their contents.
+        status: supported
+      - evidence_id: A6
+        quote: No embeddings, retrieval index, memory extraction, or additional models
+          are required.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者通过强化学习联合训练任务行动、摘要与历史检索，整段任务共享奖励，没有单独标注摘要或搜索查询。五种策略分别使用开启思考模式的 Qwen3.5-9B、相同的
+        GRPO 强化学习方案、32,768 token 上下文和相同交互预算。训练集有4,000个任务回合：70%为单问题研究，15%为三问题研究，15%为合成的长流输入。对照包括保留历史直到窗口满的
+        ReAct、隐藏旧工具输出的 Masking、仅摘要续跑的 SUPO，以及包含便笺、可搜索消息历史和归档记忆的 MemGPT 风格实现。
+      evidence_ids:
+      - A18
+      - A21
+      - A20
+      evidence:
+      - evidence_id: A18
+        quote: without separate supervision for summaries or grep queries.
+        status: supported
+      - evidence_id: A21
+        quote: All strategies use a 32,768-token context window and the same interaction
+          budgets.
+        status: supported
+      - evidence_id: A21
+        quote: 'Our training set contains 4,000 episodes: 70% single-question OpenResearcher
+          tasks (Li et al., 2026b), 15% three-question sessions constructed from the
+          OpenResearcher training split, and 15% synthetic ContextBench-style streams
+          (Shao et al., 2026).'
+        status: supported
+      - evidence_id: A20
+        quote: MemGPT-style memory (Packer et al., 2024) combines a notepad with searchable
+          message history and archival memory.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: results
+      text: 评测首先区分“事先知道问题”与“读完才知道问题”。BCP-Multi 把828道题组成276组三题任务，在10万篇文档上以60轮预算共同作答，检验研究期间能否保留早先发现。AMA-Bench
+        file 使用208条已记录的智能体轨迹，每条12问，共2,496问，每次会话同样限60轮。这个设置中，所有策略都能使用 grep_trajectory
+        搜索外部原始轨迹；它与搜索智能体自身历史的 grep_history 不同，因而不能把优势简单归因于某一种策略独有的搜索权限。
+      evidence_ids:
+      - A23
+      - A24
+      evidence:
+      - evidence_id: A23
+        quote: All three questions are provided together in the initial prompt and
+          are answered together within 60 turns over the original 100K-document corpus.
+        status: supported
+      - evidence_id: A23
+        quote: We evaluate 208 trajectories, with the agent answering all 12 questions
+          for each trajectory in a single session with a shared budget of 60 turns.
+        status: supported
+      - evidence_id: A24
+        quote: Unlike grep_history, which searches the agent’s own interaction history,
+          grep_trajectory searches the benchmark-provided fixed source trajectory.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: fact
+      section: results
+      text: 后置问题评测要求模型在不知道未来问题时处理输入。ContextBench 分键值存储与服务日志两项，分别测试精确查值、定位记录和条件计数；输入从33K到968K
+        token，覆盖11个长度档，每档4个随机种子，读完后回答24问。AMA-Bench stream 则把189条、每条不超过128K token的轨迹分块输入，再复制最终上下文与记忆状态，分别独立回答12问。研究题和轨迹题由模型对照参考答案评分，ContextBench
+        使用程序评分；报告的95%置信区间反映测试题差异，而非多次训练的波动。
+      evidence_ids:
+      - A25
+      - A26
+      evidence:
+      - evidence_id: A25
+        quote: We evaluate input sequences ranging from 33K to 968K tokens across
+          11 length levels, with four random seeds per level.
+        status: supported
+      - evidence_id: A25
+        quote: Each of the trajectory’s 12 questions is then answered independently,
+          starting from an independent copy of the final context and memory state.
+        status: supported
+      - evidence_id: A26
+        quote: These intervals reflect variation across test items, not across training
+          runs.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，在需要反复压缩的多问题研究中，完整历史有实际收益。强化学习后的 GrepMem 在 BCP-Multi 上准确率为46.9%，比
+        SUPO 高8.8个百分点，比 MemGPT 高7.0个百分点；SUPO 与 GrepMem 每回合平均压缩25—27次，说明比较涉及多次摘要后能否恢复发现。相反，在所有策略都能重查原始材料的
+        AMA-Bench file 上，除 ReAct 外表现接近：GrepMem 为46.3%，MemGPT 为46.4%。这支持的是“信息不再直接可用时，搜索自身历史更有价值”，而非所有研究任务均有显著提升。
+      evidence_ids:
+      - A29
+      evidence:
+      - evidence_id: A29
+        quote: On BCP-Multi, the RL-trained GrepMem achieves 46.9% accuracy, outperforming
+          SUPO by 8.8 percentage points and MemGPT by 7.0 points.
+        status: supported
+      - evidence_id: A29
+        quote: SUPO and GrepMem average 25–27 context compactions per episode, testing
+          whether these findings remain accessible after repeated summarization.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，最大优势出现在不能只靠概括保留答案的精确记忆任务。强化学习后，GrepMem 在 ContextBench 键值存储上的准确率为97.4%，日志任务为95.3%，而
+        SUPO 与 Masking 在这两项上仅为6.6%—20.7%。但 GrepMem 并非每项最优：MemGPT 的键值存储准确率达到99.9%，高于
+        GrepMem，日志任务则只有50.0%。随输入增长，作者观察到 GrepMem 保持较高表现，而摘要与遮蔽策略在部分长度条件下接近零；这说明完整历史尤其有助于保留单条细节，但不能据此宣称它全面胜过其他记忆系统。
+      evidence_ids:
+      - A30
+      - A27
+      - A33
+      evidence:
+      - evidence_id: A30
+        quote: After RL, GrepMem achieves 97.4% accuracy on KV Store and 95.3% on
+          Log Triage, compared with just 6.6–20.7% for SUPO and Masking.
+        status: supported
+      - evidence_id: A27
+        quote: MemGPT 39.9 46.4 45.4 99.9 50.0 56.3
+        status: supported
+      - evidence_id: A33
+        quote: In contrast, SUPO and masking exhibit substantial performance degradation
+          as stream length grows, with accuracy approaching zero in some settings.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者也给出了无损记忆收益有限的反例：在 AMA-Bench stream 上，强化学习后除 ReAct 外，各策略准确率相差不超过1.2个百分点。GrepMem
+        为46.1%，对 SUPO 的领先仅0.9个百分点，即使只看超过上下文窗口的轨迹，优势也没有统计显著性。作者解释，许多问题问的是原因或状态变化，摘要已能保留这些信息。因此，“问题事后才揭晓”不足以预测无损记忆是否有用，关键仍是答案是否依赖摘要遗漏的具体细节。
+      evidence_ids:
+      - A30
+      evidence:
+      - evidence_id: A30
+        quote: On AMA-Bench stream, all strategies except ReAct differ in accuracy
+          by at most 1.2 percentage points after RL, and GrepMem’s lead over SUPO
+          narrows from 4.1 points before RL to 0.9 points after RL.
+        status: supported
+      - evidence_id: A30
+        quote: Even on trajectories exceeding the context window, the gain is not
+          statistically significant.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，强化学习提高了 GrepMem 的五任务平均准确率，但作用并不均匀：从60.5%升至66.4%，增加5.9个百分点；其中日志任务增加20.3个百分点，键值存储增加3.5个百分点，BCP-Multi
+        增加6.0个百分点，两个 AMA-Bench 设置则几乎不变。作者推测，训练改善了查询构造、检索时机和证据汇总，但这些是机制解释，现有训练前后比较并未分别隔离它们的贡献；尤其不能把准确率提高全部解释为摘要变好或搜索变好。
+      evidence_ids:
+      - A31
+      - A32
+      evidence:
+      - evidence_id: A31
+        quote: with GrepMem gaining 5.9 percentage points to achieve the highest post-RL
+          average accuracy of 66.4%.
+        status: supported
+      - evidence_id: A31
+        quote: RL may improve query formulation and evidence aggregation, enabling
+          GrepMem to retrieve and utilize historical information more effectively.
+        status: supported
+      - evidence_id: A32
+        quote: In contrast, AMA-Bench file and stream show almost no improvement after
+          RL (-0.6 and +0.3 points, respectively).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者按所有模型调用累计的输入和生成 token 计费，包括摘要与召回，并报告 GrepMem 在五项设置上都处于准确率—token成本的帕累托前沿，即受测方法中没有一种同时更便宜且更准确。相对
+        SUPO，BCP-Multi 多用6% token，AMA-Bench file 少用5%；在 ContextBench 上多用19%，但仅为 MemGPT
+        用量的29%。代价最不划算的是 AMA-Bench stream：每条轨迹约调用19次搜索，用量为 SUPO 的2.3倍，准确率却只略高。因此，处于前沿不等于每个任务的额外开销都值得。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: no evaluated strategy is both cheaper and more accurate
+        status: supported
+      - evidence_id: A34
+        quote: On ContextBench, it substantially outperforms SUPO with only 19% additional
+          token usage and consumes only 29% as many tokens as MemGPT.
+        status: supported
+      - evidence_id: A34
+        quote: The notable exception is AMA-Bench stream, where GrepMem uses 2.3×
+          as many tokens as SUPO for a small improvement in accuracy and calls grep
+          roughly 19 times per trajectory.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者明确承认，证据来自受控基准和单一模型，尚不能保证推广到更广泛的智能体环境。词面检索也有边界：若相关内容难以用明确文本模式定位，保存了原文仍可能找不到。作者并不主张替代所有复杂记忆系统，而把选择性召回列为后续方向。此外，完整历史在真实部署中可能包含敏感内容，需要访问控制与数据保留政策；论文实验没有收集新的个人数据，也未验证现实部署中的这些治理措施。
+      evidence_ids:
+      - A36
+      - A37
+      evidence:
+      - evidence_id: A36
+        quote: Our evaluation focuses on controlled benchmarks and a single model,
+          leaving open how GrepMem generalizes to broader agent settings.
+        status: supported
+      - evidence_id: A36
+        quote: GrepMem also relies on lexical search, which may be less effective
+          when relevant information cannot be identified through explicit search patterns.
+        status: supported
+      - evidence_id: A37
+        quote: As with any persistent memory mechanism, appropriate access controls
+          and data retention policies should be applied according to the deployment
+          setting.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从本文展示的机制与实验可推断，GrepMem 更直接解决的是“过去观察能否恢复”，而不是完整的长期记忆治理。持续追加不会自动判断旧信息是否过时，也不等于实现跨会话个性化、冲突消解或主动遗忘；本次材料没有给出这些能力的专门验证。解读范围还需收窄：所供正文提到了工具输出限制、实现和训练附录，但附录未包含在材料中，图形也未独立核验。因此，现有结论可依据正文和表格复述，不能声称已核实全部实现细节、图中趋势或复现配置。
+      evidence_ids:
+      - A15
+      - A17
+      - A21
+      evidence:
+      - evidence_id: A15
+        quote: GrepMem revisits the relationship between short-term context management
+          and long-term memory by maintaining a bounded working context alongside
+          a lossless interaction history.
+        status: supported
+      - evidence_id: A17
+        quote: Appendices A and B give the tool schema, output limits, and examples.
+        status: supported
+      - evidence_id: A21
+        quote: Details on optimization, data construction, and interaction budgets
+          appear in Appendix D.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-577d1880-0c6e-4977-a758-efd4d89a1c3c
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261224-2231-51605248584/items/arxiv-71ceb4b6707d/report.md
+  report_sha256: 10684f72b5adb391b3ab2bf60fba94b0b6ec945cd7dd005b6f851e6fe2e8bea3
+  finished_at: '2026-12-24T14:44:28.815434+00:00'
+  production_accepted: false
+- key: arxiv-bfad962f2641
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 82dc005b841eae5e4853bdf606d08549d7e1ecb1645ee0ee884ebd942dba73ee
+    review_sha256: fad91ea0f4046f26bb73019889ca293cdb36c73b45cbc199e6ad04230308d5b3
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究的是长任务中“怎样读取记忆”，而不只是“保存或找回哪些记忆”。他们提出 Resolution as Attention（RAA，以分辨率分配注意力）：将过去交互渲染成图片，每次决策前，把重要交互显示得更清楚，把次要交互缩小，以减少视觉
+        token，即模型读取图片时消耗的输入单位。作者报告，在 ClawGym-Bench 的三个视觉智能体上，每任务历史 token 减少超过一半，平均任务得分接近完整文本历史基线。这一结论目前主要适用于文中测试的长任务、视觉模型和训练配置。
+      evidence_ids:
+      - A2
+      - A32
+      evidence:
+      - evidence_id: A2
+        quote: RAA renders past interactions as images and dynamically adjusts their
+          resolution at every step according to their relevance to the agent’s upcoming
+          decision, preserving fine-grained information for critical interactions
+          while reducing visual-token consumption for less relevant ones.
+        status: supported
+      - evidence_id: A32
+        quote: Across all backbones, Resolution as Attention consistently achieves
+          the lowest tokens per task while maintaining task performance comparable
+          to Vanilla, reducing the history tokens per task by 57.5%, 51.5%, and 55.9%
+          on Qwen-3.8-27B, Qwen-3.6-27B, and Kimi-K3, respectively.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者指出，现有方法的困难在于：压缩成本时，往往同时限制了以后能读到的细节。检索把历史放在外部存储中，未检索到的交互对智能体不可见；摘要和剪枝会永久丢失部分信息；把文字转成图片的光学压缩虽然节省输入，却常按统一比例或新旧顺序缩放。RAA
+        要回答的是：能否随着任务推进，重新判断每段历史对下一步的重要性，再分别决定读取精度，而不是始终用同一种压缩强度。
+      evidence_ids:
+      - A10
+      - A5
+      evidence:
+      - evidence_id: A10
+        quote: Their effectiveness, however, hinges on the retrieval quality, as episodes
+          that are unrecalled remain invisible to the agent
+        status: supported
+      - evidence_id: A5
+        quote: Such uniformity leads to a waste of visual tokens on irrelevant interactions,
+          or insufficient detail for critical ones, which hinders the agent’s performance.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者的方法保留原始交互，改变的是读取时呈现的副本。一次交互包括推理内容、动作和环境观察；新交互追加到历史，每段历史生成一张规范图片并保留。读取时只缩放副本，下一步仍从规范图片重新生成，因此之前缩小过的内容可以再次放大，不会累积缩放损失。在文中的图像切块近似下，宽高同时缩为原来的某个比例，视觉
+        token 数约缩为该比例的平方，但文字也更难辨认。实际推理中，最新一次交互保留为文本。
+      evidence_ids:
+      - A20
+      - A14
+      - A29
+      evidence:
+      - evidence_id: A20
+        quote: Each resizing starts from the canonical image rather than its last
+          rendering, so that every interaction is perceived at a resolution commensurate
+          with its current relevance.
+        status: supported
+      - evidence_id: A14
+        quote: The number of visual tokens for an interaction therefore decreases
+          quadratically with its scale, while its detail becomes harder to perceive
+          at lower scales.
+        status: supported
+      - evidence_id: A29
+        quote: At inference time, each past interaction is resized to its predicted
+          scale, except for the latest one, which forms the query and is kept as text.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用独立的小模型决定每段历史该看多清楚，无须训练主智能体。相关性估计器从 Qwen3-Reranker-0.6B 初始化，将任务说明和最新交互组成查询，逐段判断历史对下一步决策的相关性，以“是”和“否”的输出概率形成分数。随后，一个可学习、保持分数排序的归一化
+        S 形函数把分数变成缩放比例，所有缩放后的图片共同交给冻结的视觉智能体。每一步查询都会更新，旧交互也会重新评分；各段独立缩放，不要求总 token
+        数满足固定预算。
+      evidence_ids:
+      - A6
+      - A18
+      - A17
+      evidence:
+      - evidence_id: A6
+        quote: We instantiate Resolution as Attention with a lightweight relevance
+          estimator fine-tuned from Qwen3-Reranker-0.6B
+        status: supported
+      - evidence_id: A18
+        quote: Each interaction is scored in isolation, so that its relevance is not
+          diluted by the presence of other interactions in long-horizon tasks.
+        status: supported
+      - evidence_id: A17
+        quote: We therefore scale each interaction independently according to its
+          relevance score, allowing the total visual tokens to vary with the demand
+          of each decision.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者第一阶段训练的是“决策依赖”，而不是一般的语义相似度：主题相近的旧内容未必影响当前动作，措辞不同的内容也可能关键。教师模型查看高分轨迹中的任务与完整历史，预判下一动作，再给每段交互的重要性打分；估计器用按评分密度加权的均方误差拟合这些标签。训练使用来自
+        1,853 个 ClawGym 训练任务的 12,000 份决策历史，教师和冻结主智能体均为 Qwen-3.8-27B。
+      evidence_ids:
+      - A22
+      - A29
+      evidence:
+      - evidence_id: A22
+        quote: These two notions of relevance are related yet distinct, as a past
+          interaction may be semantically related to the query but exert little influence
+          on the decision, and vice versa.
+        status: supported
+      - evidence_id: A29
+        quote: For relevance supervision, we use 12,000 decision histories collected
+          from 1,853 ClawGym training tasks, with interaction-level relevance ratings
+          generated by Qwen-3.8-27B.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者第二阶段联合校准估计器和缩放函数，让分辨率适应主智能体的读图能力。每次只改变一段交互的比例，采样多个候选，其余历史保持不变，再用冻结智能体评估原动作的平均
+        token 对数似然。奖励同时鼓励接近完整文本历史下的动作概率，以及按缩放比例平方估计的视觉 token 节省；成本权重控制两者取舍，采用组相对策略优化更新，共训练
+        150 次。这里的训练目标是维持原决策，不是直接奖励最终任务成功。
+      evidence_ids:
+      - A24
+      - A25
+      - A29
+      evidence:
+      - evidence_id: A24
+        quote: Such sampling is repeated K times while all other interactions keep
+          their predicted scales
+        status: supported
+      - evidence_id: A25
+        quote: The cost weight \lambda governs the trade-off between decision fidelity
+          and token saving, with larger values favoring fewer tokens.
+        status: supported
+      - evidence_id: A29
+        quote: Resolution reinforcement then jointly optimizes the estimator and the
+          resolution mapping for 150 updates.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者主要在 ClawGym-Bench 的六类、200 个长任务上评价方法。任务质量采用代码验证与评分规则评估结合的混合平均分；成本指标分别是每任务累计历史
+        token，以及单次调用历史 token 峰值的任务间平均值。对照包括完整历史 Vanilla、仅留最近五轮的 FIFO、任务条件文本剪枝 LongLLMLingua、旧交互降分辨率的
+        OCR-Memory，以及由智能体选择全局压缩比例的 AgentOCR。所有方法运行于 OpenClaw；三个评测主模型均冻结，温度设为零。
+      evidence_ids:
+      - A27
+      - A29
+      evidence:
+      - evidence_id: A27
+        quote: We primarily evaluate Resolution as Attention on ClawGym-Bench [1],
+          a long-horizon benchmark comprising 200 agentic tasks across six categories.
+        status: supported
+      - evidence_id: A27
+        quote: we score each task by combining code-based verification with rubric-based
+          assessment and report the hybrid average score.
+        status: supported
+      - evidence_id: A29
+        quote: All evaluation backbones remain frozen and use a temperature of 0.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，RAA 在三个主模型上都取得最低的每任务累计历史 token，同时平均分接近完整历史。Qwen-3.8-27B 的平均分从 78.23
+        变为 78.69，累计历史 token 从 89,733 降至 38,169，减少 57.5%；Qwen-3.6-27B 从 67.98 变为 68.31，token
+        从 64,456 降至 31,230，减少 51.5%；Kimi-K3 从 79.93 变为 79.95，token 从 73,183 降至 32,258，减少
+        55.9%。后两个模型未参与训练，也未额外微调，因此结果支持在这两个已测模型上的迁移，而非任意模型上的普遍保证。
+      evidence_ids:
+      - A32
+      - A29
+      evidence:
+      - evidence_id: A32
+        quote: Across all backbones, Resolution as Attention consistently achieves
+          the lowest tokens per task while maintaining task performance comparable
+          to Vanilla, reducing the history tokens per task by 57.5%, 51.5%, and 55.9%
+          on Qwen-3.8-27B, Qwen-3.6-27B, and Kimi-K3, respectively.
+        status: supported
+      - evidence_id: A29
+        quote: To assess cross-agent transfer, we additionally deploy the trained
+          module on Qwen-3.6-27B [19] and Kimi-K3 [26] without further fine-tuning.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的比较也显示，单次输入最小不等于整项任务最省。OCR-Memory 在 Qwen-3.6-27B 和 Kimi-K3 上的峰值分别为 3,987
+        和 5,051 个 token，低于 RAA 的 4,512 和 5,400；但其累计历史 token 比 RAA 多 14.4% 和 10.7%，步骤数多
+        7.0% 和 14.0%。作者将其解释为旧交互细节被遮蔽后需要更多步骤。另外，作者报告相关性估计与渲染仅占端到端延迟的 2.51%；这一时间开销不应与
+        token 节省率混为一谈。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: However, this can obscure critical details, causing OCR-Memory to take
+          7.0% and 14.0% more steps and consume 14.4% and 10.7% more tokens per task
+          than Resolution as Attention on these two backbones.
+        status: supported
+      - evidence_id: A32
+        quote: relevance estimation and rendering account for only 2.51% of the end-to-end
+          latency
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 组件消融支持“按相关性分配精度”，而非仅靠文字转图片。作者报告，在 Qwen-3.8-27B 上，统一缩放比例从 1.00 降至 0.70
+        时，每任务 token 从约 47,800 降至 36,200，但平均分从 77.22 降至 75.81；RAA 则以约 38,200 个 token
+        得到 78.69 分。若改成按相关性只保留前三至五段完整文本，平均分可从 77.63 升至 78.98，但成本也从约 42,600 升至 61,100
+        个 token。保留五段文本略胜 RAA，作者将差异归因于读图文字识别错误。
+      evidence_ids:
+      - A33
+      - A34
+      evidence:
+      - evidence_id: A33
+        quote: Decreasing s from 1.00 to 0.70 reduces the tokens per task from 47.8K
+          to 36.2K at the cost of a drop in average score from 77.22 to 75.81
+        status: supported
+      - evidence_id: A33
+        quote: Increasing k from 3 to 5 raises the average score from 77.63 to 78.98
+          but inflates the tokens per task from 42.6K to 61.1K
+        status: supported
+      - evidence_id: A34
+        quote: The slight performance advantage at k=5 stems from recognition errors
+          introduced when reading text from rendered images.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 训练消融显示，两阶段解决的问题不同。作者报告，未训练模块得到 76.16 分、约 49,000 个 token，预测比例中位数为 0.98，几乎不缩图；仅做相关性监督降至约
+        34,000 个 token、77.12 分，但比例中位数低于 0.5，许多图片过小；仅做强化校准得到 77.92 分，却超过 44,000 个 token。两阶段结合得到
+        78.69 分、约 38,000 个 token。作者据此认为，既要识别影响动作的历史，也要学会将重要性转换成可读精度。
+      evidence_ids:
+      - A35
+      - A36
+      evidence:
+      - evidence_id: A35
+        quote: without training, Resolution as Attention scores 76.16 using about
+          49K tokens per task.
+        status: supported
+      - evidence_id: A35
+        quote: Stage I trains the relevance estimator with relevance supervision,
+          reducing the tokens to about 34K but reaching a score of only 77.12.
+        status: supported
+      - evidence_id: A36
+        quote: Combining both stages achieves the highest score of 78.69 with about
+          38K tokens.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者还报告，RAA 可以叠加在已有记忆管理之后，而不必替代它们。在 Qwen-3.8-27B 上，为摘要方法 ACON、检索方法 A-MEM
+        和观察遮蔽方法加入 RAA 后，每任务历史 token 分别再减少 22.5%、44.7% 和 54.1%，平均分分别提高 1.32、0.26 和
+        0.06 分。这里的节省率各自相对于对应方法，不是相对于完整历史。结果支持作者的分工：原方法决定什么内容仍可用，RAA 决定读取这些内容的精度。
+      evidence_ids:
+      - A38
+      evidence:
+      - evidence_id: A38
+        quote: Score gains and token reductions are measured relative to each method
+          without Resolution as Attention.
+        status: supported
+      - evidence_id: A38
+        quote: As shown in Tab. 3, Resolution as Attention reduces their tokens per
+          task by 22.5% to 54.1% without compromising task performance.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者的参数分析表明，追求更强压缩可能适得其反。将成本权重从 0.0005 提高到 0.004 后，平均分持续下降、步骤增加；虽然峰值 token
+        继续降低，累计 token 却先降至约 33,000，再回升到约 40,000。作者解释，分辨率过低遮蔽决策所需细节，额外步骤抵消了单步节省。因此，RAA
+        的有效性依赖读图能力和节省权重的平衡，不能把缩图越多理解为总体成本越低。
+      evidence_ids:
+      - A37
+      evidence:
+      - evidence_id: A37
+        quote: a larger \lambda progressively reduces the average score and increases
+          the number of steps.
+        status: supported
+      - evidence_id: A37
+        quote: the tokens per task first drop to about 33K and then rise to about
+          40K
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从所给正文能支持的范围看，这更像单项长任务中的历史呈现层，而不是完整的长期记忆系统：它没有展示跨会话个性化、事实冲突更新或主动遗忘机制，保留规范图片也不等于消除了存储增长。平均分接近基线不能保证每类任务都不退化，正文也未报告置信区间。本文虽有完整抽取的正文，但附录内容未提供；AppWorld
+        仅有进一步评测的指向，延迟细节也指向附录，因此无法核验这些扩展实验、完整实现配置或全部图形细节。
+      evidence_ids:
+      - A13
+      - A20
+      - A27
+      evidence:
+      - evidence_id: A13
+        quote: Since every interaction is appended to \mathcal{H}_{t} , the context
+          inflates as the task proceeds.
+        status: supported
+      - evidence_id: A20
+        quote: The canonical images are thus preserved throughout the task, while
+          their perception adapts at every step.
+        status: supported
+      - evidence_id: A27
+        quote: We further evaluate Resolution as Attention on AppWorld [28] in Sec.
+          C.1.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-36f571ac-e043-43eb-a5c0-7dc017691c7c
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261224-2231-51605248584/items/arxiv-bfad962f2641/report.md
+  report_sha256: b6fee172ac16212a1ae7da01d3ab1a7d84d8297b6481dc4a878f594dfdfce05f
+  finished_at: '2026-12-24T14:46:40.810177+00:00'
+  production_accepted: false
+- key: arxiv-db0cdf77d7a4
+  status: deferred
+  reason: OfflineError
+  production_accepted: false
+- key: arxiv-fae7c4756d09
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: a74f99d97e7ddf5772368f6185ef23d44c3618b108500a71c9bd9977c74832b6
+    review_sha256: a88c2fe0c2c83337813995af90591e836a9eb2b4e6e6ff265a7e152df1891e5d
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者提出 MemFolder，用于压缩长期智能体在多轮、跨会话交互中积累的外部文本记忆。它分两步处理成本：RecordFolder 把相关记录合并为更少的检索单元，ContextFolder
+        再缩短每个单元的文本，并检查重要事实能否读出。作者报告，在 Mem0 上减少一半记录后，三个文本基准的平均准确率仍保留原来的 99.0%。这一结果针对已构建记忆库的压缩，不代表所有记忆系统或持续在线更新场景都能达到同样效果。
+      evidence_ids:
+      - A2
+      - A3
+      evidence:
+      - evidence_id: A2
+        quote: We introduce MemFolder, a structure-guided memory folding framework
+          that sequentially reduces record count and context length.
+        status: supported
+      - evidence_id: A3
+        quote: Notably, on Mem0, RecordFolder retains 99.0% of the original average
+          performance across the three text-based benchmarks with 50% fewer records,
+          exceeding the strongest baseline by 1.9 percentage points in performance
+          retention.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者要解决的是“记录更少，却未必读得更少”的问题。记录数量增加会扩大索引和检索空间，取回文本变长则会增加模型处理上下文的计算。直接删除可能丢失证据，合并又可能产生更长的单元：在
+        LoCoMo 上保留一半记录时，MemForest 和 ToMe 的平均单元长度分别达到原来的 2.12 倍和 2.48 倍。因此，即使每次仍取相同数量的最相关单元，输入模型的总文本也可能增加。
+      evidence_ids:
+      - A5
+      evidence:
+      - evidence_id: A5
+        quote: On LoCoMo (Maharana et al., 2024), when 50% of records are retained,
+          units produced by MemForest and ToMe (Bolya et al., 2023) average 2.12\times
+          and 2.48\times the original record length, respectively.
+        status: supported
+      - evidence_id: A5
+        quote: With a fixed top- k retrieval budget, fewer units can still yield a
+          longer context.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: MemFolder 是现有记忆系统的后处理层，而不是新的记忆写入架构。原系统先从交互中抽取候选事实并更新持久记录；MemFolder 接收某一时刻的记录库，将
+        N 条记录变成目标数量 K 个文本单元。压缩结果重新计算向量表示，供后续查询检索，再交给智能体生成回答。它改变的是持久证据的组织和表达，而不只是临时缩短某次提问的提示词；同一批压缩记录可以被多次查询复用。
+      evidence_ids:
+      - A9
+      - A18
+      evidence:
+      - evidence_id: A9
+        quote: Rather than introducing another memory architecture, MemFolder compresses
+          these records within existing systems while preserving text for retrieval
+          and generation.
+        status: supported
+      - evidence_id: A9
+        quote: We study post-construction compression before retrieval, so compressed
+          records can be reused across queries.
+        status: supported
+      - evidence_id: A18
+        quote: Singleton records remain unchanged, and we embed all resulting units
+          for downstream retrieval and later query answering.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: RecordFolder 先统一实体指代，再挑选代表不同内容的“锚点”，即各组的代表记录。模型在会话内结合上下文识别人名、活动和主题，并按会话时间维护标签登记表，以复用旧名称、区分同名对象；残余标签变体再按向量相似度合并。首个锚点兼顾局部密度与相对分离程度，后续锚点则优先覆盖已有锚点未充分代表的内容，直到选满
+        K 个；其余记录先归到最近的锚点。
+      evidence_ids:
+      - A15
+      - A17
+      evidence:
+      - evidence_id: A15
+        quote: Within each session, we process records together to resolve references
+          in context, then process sessions chronologically while carrying earlier
+          labels forward in a registry.
+        status: supported
+      - evidence_id: A17
+        quote: The novelty term favors candidates farther from existing anchors, encouraging
+          complementary coverage.
+        status: supported
+      - evidence_id: A17
+        quote: Nearest-anchor assignment yields the initial partition \pi_{0} , with
+          a_{0}(i) denoting the anchor of m_{i} .
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: RecordFolder 随后利用实体和时间修正纯语义分组。它将文本向量相似度与共享实体信号结合，降低常见实体的权重，强调较少出现的共同对象。对每条非锚点记录，只考虑有限窗口中的较早记录，且候选关联必须强于它与初始锚点的相似度。匈牙利匹配负责选择总收益较高的连接，并限制每条记录至多一个前驱和后继，形成不分叉的时间链；整条链一起分组，最后由模型按时间顺序合并，并用时间戳解析相对日期。
+      evidence_ids:
+      - A17
+      - A18
+      evidence:
+      - evidence_id: A17
+        quote: The affinity upweights rare shared entities and equals cosine similarity
+          when \mu_{ij}=0 .
+        status: supported
+      - evidence_id: A18
+        quote: Hungarian matching maximizes total gain between predecessor and successor
+          copies, allowing each record at most one incoming and one outgoing edge.
+        status: supported
+      - evidence_id: A18
+        quote: An LLM consolidates each multi-record group in one call, reading members
+          chronologically and resolving relative dates from their timestamps.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: ContextFolder 复用分组，但读取各组的原始记录，而非只能继续压缩合并摘要。规划器将内容拆成原子事实，为每项生成核查问题和预期答案，再标记重要程度以及能否从其他信息推得；下游测试题和答案不参与。压缩器按原始文本长度的目标比例分配预算，用统一符号表示日期、状态变化、属性、否定和不确定性。不可推得的高重要性事实始终必保，中等重要事实是否必保则取决于目标保留比例。
+      evidence_ids:
+      - A20
+      - A21
+      evidence:
+      - evidence_id: A20
+        quote: These records are the planner’s only source; downstream test queries
+          and answers do not enter the process.
+        status: supported
+      - evidence_id: A21
+        quote: Non-inferable high-importance facts are always required.
+        status: supported
+      - evidence_id: A21
+        quote: 'The encoding uses @YYYY-MM-DD for event dates, A -> B for state changes,
+          and E: x for attributes.'
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 事实核查通过“盲读”完成：回答模型只看编码、符号说明和问题，不看原始记录或预期答案；另一评判调用再检查回答，名称、日期和数字要求精确。流程最多进行三轮，根据遗漏事实和文本长度反馈改写，优先选能恢复全部必保事实的最短候选，否则按加权恢复率选择。这里并非无损压缩：若选定编码没有缩短原文，系统可能改用遗漏必保事实但更短的候选；没有更短候选才退回原始文本。
+      evidence_ids:
+      - A19
+      - A21
+      - A22
+      evidence:
+      - evidence_id: A19
+        quote: a blind verifier that tests recovery over up to three rounds.
+        status: supported
+      - evidence_id: A21
+        quote: A blind reader receives the encoding, grammar legend, and verification
+          questions, but not the source records or expected answers.
+        status: supported
+      - evidence_id: A22
+        quote: If the selected encoding is no shorter than S_{G} , we use the shortest
+          candidate below S_{G} , even if it misses required facts.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者在 LoCoMo、PersonaMem、LongMemEval 三个文本基准，以及 M3-Bench 的 web 和 robot 两个多模态子集上评测。每种框架内，各方法从相同原始记忆库出发；记录压缩对照包括随机剪枝、KMeans、DART、随机合并、ToMe
+        和 MemForest，上下文压缩对照为 LLMLingua-2 与 BabelTele。实验使用两张 80GB A100，记忆节点合并使用 gpt-4o-mini，结果取三次运行平均。原文给出的未压缩规模包括
+        LoCoMo 全部十个样本的 6,817 条记录，以及 LongMemEval 的 310,120 条记录。
+      evidence_ids:
+      - A23
+      - A4
+      evidence:
+      - evidence_id: A23
+        quote: For each benchmark and memory framework, all methods start from the
+          same store constructed from the original interaction histories.
+        status: supported
+      - evidence_id: A23
+        quote: All experimental results are averaged over three runs.
+        status: supported
+      - evidence_id: A4
+        quote: Our uncompressed stores contain 6,817 records totaling 61,273 tokens
+          across all ten LoCoMo samples (Maharana et al., 2024), and 310,120 records
+          totaling 3.7M tokens across LongMemEval (Wu et al., 2025).
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: Mem0 上的主要优势是减少记录时较好地保住了问答准确率，而非全面提高原始能力。减少 50% 记录后，RecordFolder 的三基准平均准确率为
+        60.5%，未压缩为 61.1%；其 99.0% 保留率比 MemForest 的 97.1% 高 1.9 个百分点。减少 70% 时，两者保留率分别为
+        96.6% 和 93.3%。在 LongMemEval 上，减少一半记录后的准确率为 55.0%，高于 MemForest 的 51.8% 和 ToMe
+        的 50.8%；但这些是作者报告的运行均值，不能当作独立复现或显著性结论。
+      evidence_ids:
+      - A24
+      - A25
+      - A26
+      evidence:
+      - evidence_id: A24
+        quote: 67.9 61.1 100.0
+        status: supported
+      - evidence_id: A25
+        quote: 67.2 60.5 99.0
+        status: supported
+      - evidence_id: A26
+        quote: At 70%, these values are 96.6% and 93.3%, respectively.
+        status: supported
+      - evidence_id: A26
+        quote: At 50% reduction, RecordFolder scores 55.0 on LongMemEval, versus 51.8
+          for MemForest and 50.8 for ToMe.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 迁移到其他框架后，收益幅度发生变化。MemOS 在减少 50% 和 70% 记录时，平均性能保留率分别为 91.0% 和 84.8%，明显低于
+        Mem0 对应结果。M3-Agent 的 robot、web 两子集平均准确率则从 39.1% 升到 39.6% 和 40.1%。多模态结果也不是每个子集都领先：减少一半记录时，RecordFolder
+        在 robot 上为 31.0%，低于 MemForest 的 31.6%，但 web 上为 48.2%，高于其 46.5%。因此，平均优势不应解释成所有任务都改善。
+      evidence_ids:
+      - A30
+      - A29
+      evidence:
+      - evidence_id: A30
+        quote: On MemOS, it retains 91.0% and 84.8% of original performance with 50%
+          and 70% fewer records.
+        status: supported
+      - evidence_id: A30
+        quote: On M3-Agent, mean accuracy across the robot and web subsets rises from
+          39.1 without compression to 39.6 and 40.1 at these reduction ratios.
+        status: supported
+      - evidence_id: A29
+        quote: 31.6 42.6 23.9 43.4 57.1 51.5 46.5
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: ContextFolder 进一步缩短文本，但准确率仍有代价。RecordFolder 减少一半记录后，它将 LoCoMo、LongMemEval
+        的每条记录长度再缩短 40.3% 和 37.9%，分别得到 56.6%、51.8% 准确率及 12.31、13.40 token/条。LongMemEval
+        上，BabelTele 为 45.8% 和 17.2 token/条，说明这一设置下 ContextFolder 同时更短、更准。robot 子集则体现不同取舍：ContextFolder
+        与 LLMLingua-2 同为 29.47% 准确率，长度为 20.9 对 31.7 token/条；BabelTele 更准，达到 32.13%，但需
+        30.2 token/条。
+      evidence_ids:
+      - A27
+      - A32
+      - A30
+      evidence:
+      - evidence_id: A27
+        quote: After RecordFolder halves the record count, ContextFolder further reduces
+          tokens per record by 40.3% and 37.9% on the two benchmarks, respectively.
+        status: supported
+      - evidence_id: A32
+        quote: The full model achieves 56.6 and 51.8 accuracy with 12.31 and 13.40
+          tokens per record on LoCoMo and LongMemEval.
+        status: supported
+      - evidence_id: A27
+        quote: 51.8% at 13.4 tokens per record, versus 45.8% at 17.2.
+        status: supported
+      - evidence_id: A30
+        quote: BabelTele achieves higher accuracy at 32.13% but uses 30.2 tokens per
+          record.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 消融支持“语义分组为主，实体、时间和核查辅助”的判断。在 LoCoMo 与 LongMemEval、减少一半记录的设置下，完整 RecordFolder
+        平均准确率为 57.2%；去掉向量余弦相似度下降 3.4 个百分点，去掉实体信号或时间链分别下降 1.1 和 0.6 点。固定锚点后，合并比仅剪枝高
+        6.1 点。ContextFolder 去掉规划器后，准确率降低且文本变长；去掉验证器虽略省 token，却使两个基准准确率分别下降 1.9 和 1.4
+        点，表明检查机制有收益，但并非免费。
+      evidence_ids:
+      - A32
+      evidence:
+      - evidence_id: A32
+        quote: The full model averages 57.2; removing cosine similarity causes the
+          largest drop of 3.4 points, compared with 1.9, 1.1, and 0.6 points for gain
+          gating, entity affinity, and temporal chaining.
+        status: supported
+      - evidence_id: A32
+        quote: Merging averages 57.2, 6.1 points above pruning and only 0.9 and 0.2
+          points below the uncompressed scores on LoCoMo and LongMemEval.
+        status: supported
+      - evidence_id: A32
+        quote: removing the verifier saves tokens but costs 1.9 and 1.4 points.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者直接测得的效率收益主要是检索延迟下降。五种设置中，保留一半记录带来 1.41—1.86 倍平均加速，保留 30% 带来 1.88—5.34
+        倍。PersonaMem 平均延迟从 1,900 降到 538 毫秒；LongMemEval 的第 95 百分位尾部延迟从 97.5 降到 15.5
+        毫秒。多模态设置的尾部收益较小，作者认为还有其他处理成本。这些测量不能直接换算成整个智能体的响应加速，也没有把压缩阶段多次模型调用的成本计算在内。
+      evidence_ids:
+      - A34
+      evidence:
+      - evidence_id: A34
+        quote: Mean speedups rise from 1.41 – 1.86\times at 50% retention to 1.88–5.34
+          \times at 30%.
+        status: supported
+      - evidence_id: A34
+        quote: PersonaMem falls from 1,900 to 538 ms.
+        status: supported
+      - evidence_id: A34
+        quote: while tail latency falls from 97.5 to 15.5 ms.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 从所给正文看，MemFolder 更适合被理解为可复用的、有损记忆压缩方案，而不是事实完整性的保证。核查问题本身由模型从原文抽取，遗漏的事实未必会进入验证；作者也将盲检称为失败检测启发式，且选择规则允许牺牲必保事实来避免文本膨胀。持续新增记忆时如何增量重分组、处理冲突和遗忘，以及压缩调用成本多久能由后续查询节省抵消，正文尚不足以回答。本次材料覆盖抽取正文，但不含附录，也未独立核验图像和公式渲染，因此附录中的参数、提示词与可靠性案例仍待核实。
+      evidence_ids:
+      - A22
+      - A20
+      evidence:
+      - evidence_id: A22
+        quote: the blind verification loop acts as an asymmetric failure-detection
+          heuristic that guards against silent loss of required names, dates, and
+          state changes
+        status: supported
+      - evidence_id: A20
+        quote: For each group G , an LLM extracts atomic facts from its member records
+          and writes a verification question with an expected answer for each fact.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-40c249b6-b33a-46b4-bda4-db40f81cca13
+  coverage: full_text
+  revision_count: 0
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 2
+  completed_calls: 2
+  report_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261224-2231-51605248584/items/arxiv-fae7c4756d09/report.md
+  report_sha256: c055020ecfca870275294cf1d8b225557d7d5c87ae8ef42c8b16d3a124bd8ae7
+  finished_at: '2026-12-24T14:50:56.650595+00:00'
+  production_accepted: false
+- key: arxiv-b428be3094dc
+  status: test_accepted
+  result_policy: original_quote_gate_v1
+  evidence_projection:
+    schema_version: 3
+    research_sha256: 250d58fc4d68f2854bf333d123fae67b7b89ccc30ceae49f3fcdb2a228d9ad7a
+    review_sha256: 08d3569cbe6dd07c80ec86a7e613e1cedf3a6b9227f9db7c94e35764568ab9d4
+    claims:
+    - kind: author_claim
+      section: overview
+      text: 作者研究大模型融合同源报告时，“每个来源只算一次”的指令是否真的有益。这个问题涉及检索、多智能体共识和智能体记忆：多段文字可能共享信息源，全部当作独立证据会重复计数。作者构造可计算精确后验概率的合成任务，比较同一模型接受指令前后的判断。核心发现是，遵守规则与判断改善可以相反；指令价值取决于原始表现、报告依赖程度及模型对指令的响应。结论首先适用于公开生成机制的受控融合任务，而不是完整的长期记忆系统。
+      evidence_ids:
+      - A2
+      - A9
+      evidence:
+      - evidence_id: A2
+        quote: Language models fuse reports in retrieval, multi-agent consensus and
+          agent memory, where treating shared-source reports as independent can double
+          count evidence.
+        status: supported
+      - evidence_id: A9
+        quote: The same instruction is therefore worth a different amount to each
+          receiver, and the amount depends jointly on the receiver's raw baseline
+          and its response to the instruction.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: problem
+      text: 作者指出，困难不只是识别重复文本，还要区分复制品与同源的新信息。复制品不增加证据，但同一来源经过独立噪声产生的新报告仍可能提供信息：全部计数可能高估，每源只留一条又可能低估。以往重复信息评测多集中于新增信息为零的情况，无法衡量后一种损失。因此，本文分别测量规则本身偏离正确概率多少，以及交给具体模型后，相比模型原来的回答改善多少。
+      evidence_ids:
+      - A6
+      evidence:
+      - evidence_id: A6
+        quote: A noisy report from a shared source has a finite increment, so counting
+          once discards some evidence, and an instruction can err by over-counting
+          or over-discounting.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者提出的生成器独立控制单条报告的可靠性与同源报告的依赖程度。每个世界有隐藏的二元状态，先验取0.25、0.50或0.75；两个来源在给定状态后独立，每个来源产生三条带独立翻转噪声的子报告。单条正确率固定为0.65，同源报告正确与否的相关程度δ取0、0.3、0.6、1。δ为0时，同源标签下的报告实际上条件独立；δ为1时，同源三条报告完全一致，因此可以观察依赖增强时后续报告的信息如何减少。
+      evidence_ids:
+      - A24
+      - A25
+      - A27
+      evidence:
+      - evidence_id: A24
+        quote: Two sources Z1 and Z2 are independent given Y, and each equals Y with
+          probability a.
+        status: supported
+      - evidence_id: A25
+        quote: Reliability r = 0.65 is fixed and dependence δ takes the values 0,
+          0.3, 0.6 and 1.
+        status: supported
+      - evidence_id: A27
+        quote: At δ = 0, a = 1 and e = 0.35, so each source equals Y and the reports
+          are independent given Y.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者用生成机制计算精确后验，即看到全部报告后隐藏状态为1的条件概率。程序枚举64种报告模式并对隐藏来源值求和；模型看到先验、生成参数、来源关系和六条报告，但看不到答案。四种条件分别为原始顺序R、按来源分组G、每源只取最早一条的指令CO，以及提醒避免多算和少算的说明DA。CO不删除报告，只要求忽略每源后续条目；程序同时计算相同“取首条规则”的输出，作为遵从参照。
+      evidence_ids:
+      - A28
+      - A29
+      evidence:
+      - evidence_id: A28
+        quote: All 64 patterns are enumerated, and b is defined for the patterns that
+          have positive likelihood.
+        status: supported
+      - evidence_id: A29
+        quote: All six reports remain on the page. The instruction sets reports aside,
+          and the layout keeps them.
+        status: supported
+      - evidence_id: A29
+        quote: Arm DA adds a note, without numbers, that a copy or rewording adds
+          no new information and that the contribution of different original reports
+          from one source is set by the generating process, so the receiver should
+          avoid both over- and under-counting.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者将遵从与收益分开评分。回答与规则输出相差不超过0.001算遵从；回答概率与精确后验的平方差称为后验失配；原始失配减去指令后失配称为配对收益，正值表示改善。指令后失配可拆成规则的目标风险、偏离规则的平方项和反映偏离方向的交叉项。后两项合称实施项：偏离若朝向正确后验，未遵从反而可能有益。遵从次数描述配额样本，风险与收益则按生成器的自然分布加权，不能混用分母。
+      evidence_ids:
+      - A34
+      - A35
+      evidence:
+      - evidence_id: A34
+        quote: Agreement counts describe this quota sample. Risks and gains average
+          over the natural distribution.
+        status: supported
+      - evidence_id: A35
+        quote: The CO risk is thus the rule's target risk plus the squared deviation
+          plus the cross term 2E[η(qFC − b)], which is negative when deviations point
+          towards b and positive when they point away.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: method
+      text: 作者建议部署时实际运行原始和指令两个版本，而不是凭遵从率采纳策略。有可信生成模型时可计算后验进行审计；没有后验但有真实标签时，可比较Brier分数，即预测概率与0或1标签的平方误差，其差值估计配对收益，但包含结果噪声。作者要求把额外词元成本转换成收益门槛，只有收益区间整体高于门槛才采纳。近乎确定性的模型若存在罕见偏离，普通单元内百分位区间的尾部可能失真，此时应使用按偏离预算拓宽后的区间比较门槛。
+      evidence_ids:
+      - A77
+      evidence:
+      - evidence_id: A77
+        quote: The Brier difference between the arms estimates the paired gain directly,
+          without δ or an exact posterior.
+        status: supported
+      - evidence_id: A77
+        quote: Adopt the instruction when the gain interval lies above this margin.
+        status: supported
+      - evidence_id: A77
+        quote: For a nearly deterministic receiver, rare deviations misplace the tails
+          of within-cell percentile intervals (Supplementary Section S3.3). The interval
+          compared with the margin is then the one widened by a deviation budget as
+          in Table S3k.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者主实验使用2,976个合成世界，每档依赖744个，而非真实记忆数据集。四个闭源配置为claude-opus-5-5、gpt-6.1-sol、claude-haiku-5-5和gpt-6-luna，简称Opus、Sol、Haiku、Luna；它们共享提示模板，输出上限为含推理的4,096个词元。每次请求使用全新上下文，没有实验提供的工具或记忆，因此不测试记忆写入、更新或跨会话读取。连同控制实验，闭源部分有57,600份回答，批处理费用99.45美元；区间来自10,000次按世界分层的重采样。
+      evidence_ids:
+      - A34
+      - A37
+      - A39
+      - A42
+      evidence:
+      - evidence_id: A34
+        quote: The sample contains 744 worlds per δ and 2,976 overall.
+        status: supported
+      - evidence_id: A37
+        quote: Each request is the full rendered prompt as a user message in a fresh
+          context, with no study-supplied system message, tools or memory.
+        status: supported
+      - evidence_id: A39
+        quote: closed-weight total is USD 99.45.
+        status: supported
+      - evidence_id: A42
+        quote: Intervals and tests use a world bootstrap stratified by δ × π × L ×
+          cell, with B = 10,000 resamples,
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者首先在不调用模型的情况下算出，不同规则的优劣随依赖程度变化。按δ从0到1排列，取首条规则的总体失配为0.0447、0.0235、0.0117、0；全部计数为0、0.0092、0.0209、0.0296。每源先取内部多数意见的规则则为0.0188、0.0052、0.0012、0，部分依赖下均优于取首条。这说明“每源一票”的选取方式也有成本；多数意见规则在程序上更好，并不等于相应指令已经在模型上验证有效。
+      evidence_ids:
+      - A31
+      evidence:
+      - evidence_id: A31
+        quote: the first-child rule has population mismatch 0.0447, 0.0235, 0.0117
+          and 0 at δ = 0, 0.3, 0.6 and 1
+        status: supported
+      - evidence_id: A31
+        quote: 'full count: 0, 0.0092, 0.0209 and 0.0296'
+        status: supported
+      - evidence_id: A31
+        quote: 'Root majority has mismatch 0.0188, 0.0052, 0.0012 and 0: smaller than
+          that of first child at each δ below 1'
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，Opus和Sol完全遵从规则却损失准确性。两者在全部2,976个世界中都与规则输出相差不超过0.001，但原始回答本来就几乎等于精确后验。δ为0时，配对收益分别为−0.0440、−0.0441，95%区间均为−0.0481至−0.0401；δ为1、规则精确时收益接近零。作者据此解释，指令把规则自身的信息损失传给了原本会正确融合的模型，而不是改善了其推理。这些逐配置结果属于描述性分析。
+      evidence_ids:
+      - A54
+      evidence:
+      - evidence_id: A54
+        quote: Opus and Sol agreed with the rule's output within 0.001 in all 744
+          worlds at every δ (2,976 of 2,976).
+        status: supported
+      - evidence_id: A54
+        quote: Their paired gains are negative wherever the rule's target risk is
+          positive, −0.0440 [−0.0481, −0.0401] and −0.0441 [−0.0481, −0.0401] at δ
+          = 0,
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者报告，Luna展示低遵从仍有收益，Haiku则随依赖增强由损失转为收益。δ为0时，Luna失配从0.0789降至0.0648，收益0.0140，95%区间为0.0064至0.0219；其165次遵从中164次只是规则输出恰好等于先验。其余三档收益区间都包含零，作者据此保留原始呈现，不能仅凭正点估计采纳指令。Haiku四档收益为−0.0295、−0.0066、0.0095、0.0302，区间均不含零：原始风险随依赖上升，规则风险却下降，因此高遵从可以伴随相反效果。
+      evidence_ids:
+      - A56
+      - A72
+      - A57
+      evidence:
+      - evidence_id: A56
+        quote: was +0.0140 [0.0064, 0.0219]
+        status: supported
+      - evidence_id: A56
+        quote: Of the 165 agreements, 164 fell in worlds where the rule's output equals
+          the prior.
+        status: supported
+      - evidence_id: A72
+        quote: For Luna at δ = 0.3, 0.6 and 1 the interval includes 0
+        status: supported
+      - evidence_id: A57
+        quote: its gain is −0.0295, −0.0066, +0.0095 and +0.0302 at δ = 0, 0.3, 0.6
+          and 1, and all four intervals exclude 0
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者预注册的确认性检验支持较窄的结论：四个闭源配置总体会随依赖改变不同类型证据的相对权重，而非只统一缩放。权重对比为0.259，95%区间0.182至0.337，经Holm多重检验校正后拒绝零值，主要贡献来自Opus和Sol。来源分组的收益在两个依赖端点之间相差0.0004，区间−0.0023至0.0031，未检出差异；这不等于分组处处无效。预先指定的次要指标显示，CO端点收益差为0.0342，区间0.0303至0.0382。
+      evidence_ids:
+      - A44
+      - A47
+      - A59
+      evidence:
+      - evidence_id: A44
+        quote: DR = 0.25941, with a 95% interval of [0.1824, 0.3369].
+        status: supported
+      - evidence_id: A47
+        quote: A positive DR therefore comes mainly from Opus and Sol.
+        status: supported
+      - evidence_id: A44
+        quote: TG = 0.00037, with a 95% interval of [−0.0023, 0.0031] and p = 0.7958.
+        status: supported
+      - evidence_id: A59
+        quote: The endpoint contrast is TCO = 0.0342 [0.0303, 0.0382]
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: results
+      text: 作者的扩展实验进一步表明，必须测量模型响应，不能仅比较原始风险与规则风险。开放权重配置Qwen在δ为0时原始风险低于规则目标风险，却获得正收益；Gemma在δ为0.3时原始风险高于目标风险，却获得负收益，实施项可以反转预期符号。这些是不同模板和预算下的事后描述性结果，不构成严格模型排名。其他控制中，240个父世界上的复制与改写测试支持新增子报告确有信息增量；DA在闭源16个组合中的最差点收益为−0.0002，但CO仍在三个组合更优，没有统一最佳提示。
+      evidence_ids:
+      - A61
+      - A64
+      - A60
+      evidence:
+      - evidence_id: A61
+        quote: including δ = 0, where its raw risk lies below the rule's target risk.
+        status: supported
+      - evidence_id: A61
+        quote: At δ = 0.3 Gemma pairs a raw risk above the rule's target risk with
+          a negative gain.
+        status: supported
+      - evidence_id: A64
+        quote: A new child report has a positive exact increment, and the exact copy-minus-paraphrase
+          difference is 0.
+        status: supported
+      - evidence_id: A60
+        quote: its smallest point gain across the 16 cells of the four closed-weight
+          configurations is −0.0002, against −0.0441 for CO.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: author_claim
+      section: limits
+      text: 作者承认，公开生成参数将证据加权与可靠性、相关性的估计分开，不能直接推广到未知来源关系的真实记忆库。隐藏参数的探索条件下，Opus和Sol接近完整信息后验的回答从998例中的998例降至319例和435例，但提示、运行时期甚至调用渠道同时改变，不能单独归因于参数隐藏。作者将错误来源映射、受控到达顺序、模型间相关错误和跨记忆、检索、消息传递的多跳重复计数列为后续工作，并要求模型或提示配置变化后重新审计。
+      evidence_ids:
+      - A80
+      - A66
+      - A81
+      - A82
+      evidence:
+      - evidence_id: A80
+        quote: Disclosure separates evidence weighting from the estimation of source
+          reliability and correlation,
+        status: supported
+      - evidence_id: A66
+        quote: Each contrast with the main run is a joint difference in prompt and
+          run period,
+        status: supported
+      - evidence_id: A81
+        quote: The third is unknown δ together with an imperfect source map.
+        status: supported
+      - evidence_id: A82
+        quote: The fifth is repeated counting across hops of memory, retrieval and
+          message passing
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+    - kind: inference
+      section: limits
+      text: 据此，这项研究对智能体记忆的直接价值是审计融合策略，而不是提供新的记忆架构：来源标签提示可能重叠，却不能独自决定每条记忆的信息价值。本次依据完整抽取正文及其中的图表说明解读，未读取附录、原始响应或分析代码，不能视为独立复现。作者报告八项预注册后偏离和六项代码修正，其影响仍需补充材料核查；正文中的数据档案保存在私有项目，计划接受后公开，归档声明也不等于完成外部验证。
+      evidence_ids:
+      - A70
+      - A43
+      - A85
+      evidence:
+      - evidence_id: A70
+        quote: Deduplication is exact for zero-increment copies and approximate for
+          new reports from a shared source.
+        status: supported
+      - evidence_id: A43
+        quote: Supplementary Section S6 documents eight post-registration deviations
+          from the registered rules (D1–D8) and six corrections to the registered
+          code (C1–C6)
+        status: supported
+      - evidence_id: A85
+        quote: On acceptance, the archive will be deposited publicly with a DOI.
+        status: supported
+      evidence_status: supported
+      evidence_note: ''
+  source_id: paper-81adea5b-07ad-4947-8333-15a7fcd11306
+  coverage: full_text
+  revision_count: 1
+  models: *id001
+  actual_models:
+  - gpt-6-astra
+  - gpt-6.1-sol
+  reserved_calls: 4
+  completed_calls: 4
+  report_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261224-2231-51605248584/items/arxiv-b428be3094dc/report.md
+  report_sha256: 93f7fa0c52deaf03464e72a3477d6e8ad77705e44d9b48d3215bc49fec8ca946
+  finished_at: '2026-12-24T14:56:04.303733+00:00'
+  production_accepted: false
+reserved_calls: 11
+completed_calls: 11
+actual_models:
+- gpt-6-astra
+- gpt-6.1-sol
+usage:
+- input_tokens: 12937
+  output_tokens: 3744
+  total_tokens: 16681
+- input_tokens: 16408
+  output_tokens: 2568
+  total_tokens: 18976
+- input_tokens: 15537
+  output_tokens: 3761
+  total_tokens: 19298
+- input_tokens: 19059
+  output_tokens: 2452
+  total_tokens: 21511
+- input_tokens: 13452
+  output_tokens: 3785
+  total_tokens: 17237
+- input_tokens: 17056
+  output_tokens: 3964
+  total_tokens: 21020
+- input_tokens: 20752
+  output_tokens: 2858
+  total_tokens: 23610
+- input_tokens: 31167
+  output_tokens: 4018
+  total_tokens: 35185
+- input_tokens: 34932
+  output_tokens: 2897
+  total_tokens: 37829
+- input_tokens: 37722
+  output_tokens: 3957
+  total_tokens: 41679
+- input_tokens: 34916
+  output_tokens: 3078
+  total_tokens: 37994
+monthly_reserved_calls: 0
+effective_month_max_calls: 100
+membership_remaining_quota: null
+api_billed_cost: null
+cost_note: 定时请求占用本周共享上限，不占本地手动月预算；未知请求仍计入。
+all_existing_notes_unchanged: true
+formal_notes_unchanged: true
+receipt_path: reports/test/agent_memory/research-batches/agent_memory-replay-20261224-2231-51605248584/receipt-attempt-1.yaml
+finished_at: '2026-12-24T14:56:05.296142+00:00'
+weekly_budget:
+  slot: replay-20261224-2231-51605248584
+  reserved_calls: 11
+  limit: 500

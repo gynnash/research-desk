@@ -1,0 +1,59 @@
+binding: 23b9c0ae04f753cfb2b9bf282bd2094af07dcccbdd7be5b5a1417b651b3a5e6f
+result:
+  text: '{"claims":[{"section":"overview","kind":"author_claim","text":"作者研究的是：智能体应从自己的历史任务中保留多少经验，才能减少多步骤任务中的重复失误。方法是先从运行轨迹提炼短经验，再合并成操作准则，最后全部注入或按任务选择。作者报告，记忆量的合适大小取决于模型能力：DeepSeek-V3.2使用完整准则集后，任务完成率提高9.5个百分点；gpt-oss-120b则更适合少量筛选后的准则。论文的重点不是提出全新的记忆算法，而是总结基准测试与产品部署中的效果、成本和故障；这些发现不能直接推广成“记忆越多越好”。","evidence":[{"evidence_id":"A2","quote":"The
+    central finding is that the right amount of memory is a property of the model,
+    not the memory."},{"evidence_id":"A5","quote":"The method is not the contribution
+    of this paper."}]},{"section":"problem","kind":"author_claim","text":"作者把主要问题定位为反复发生的操作失误，而非知识缺失：智能体知道接口，却处理错分页；知道用户有联系人，却找错对象；也可能在用户没有提问时擅自回答。直接保存所有历史经验又会产生另一种困难：相似经验不断重复，占满检索名额，挤掉真正不同的指导。因此，研究需要同时回答如何去重而不丢失情境细节，以及如何避免过多指导干扰较弱模型。","evidence":[{"evidence_id":"A4","quote":"These
+    are procedural lapses, and they recur."},{"evidence_id":"A10","quote":"The top-
+    k slots fill with copies of the same lesson. Genuinely different guidance is crowded
+    out."}]},{"section":"method","kind":"author_claim","text":"作者的写入流程以完整任务轨迹为输入，成功和失败案例都保留。模型为每条轨迹提炼一至三条简短、命令式经验；成功或失败的标签由任务评测器判定，不采用模型自述。DeepSeek的147条训练与开发轨迹产生290条经验，其中62条来自失败、228条来自成功。执行任务、提炼经验和合并经验使用同一个模型，没有额外教师模型或人工标注。经验及准则以带类别、理由、触发条件、来源任务和支持数的实体保存，可使用文件系统或支持向量检索的数据库。","evidence":[{"evidence_id":"A9","quote":"For
+    DeepSeek-V3.2, 147 train/dev trajectories yield 290 raw lessons."},{"evidence_id":"A13","quote":"There
+    is no separate teacher model and no human labeling."},{"evidence_id":"A7","quote":"Lessons,
+    and the guidelines consolidated from them, are stored as entities with metadata
+    (category, rationale, trigger, source task, and support) in a pluggable backend:"}]},{"section":"method","kind":"author_claim","text":"合并阶段追求的是保留内容与来源，而不是把经验压成少数通用口号。作者先用向量表示聚类近似重复项，再让模型只在簇内合并执行含义等价的经验。每条准则记录“支持数”，即合入了多少条独立经验，并保留成功、失败或两者兼有的证据属性。系统强制输出支持数之和等于原始经验数，未被模型覆盖的经验原样保留。DeepSeek的290条经验最终成为191条准则，其中144条只出现过一次。这里的守恒保证经验不被悄悄漏掉，并不保证经验正确。","evidence":[{"evidence_id":"A11","quote":"One
+    invariant is enforced: the sum of support over the output equals the number of
+    raw lessons."},{"evidence_id":"A11","quote":"For DeepSeek this turns 290 lessons
+    into 191 guidelines, of which 144 have support one."}]},{"section":"method","kind":"author_claim","text":"读取阶段把“保存什么”与“本次展示什么”分开。准则可以全部静态注入，也可以先固定加入支持数至少为3的核心集，再按来源任务与当前任务的相似度检索额外准则，并去掉已覆盖或重复的候选。支持数阈值只影响本次选择，不删除数据库内容。智能体通过MCP这一工具连接接口读取准则或保存轨迹。相较只检索历史任务记录，这套流程交付的是从历史中提炼的操作指导；产品默认采用高支持核心集加检索，以降低弱模型被过量上下文干扰的风险。","evidence":[{"evidence_id":"A12","quote":"Thresholding
+    by support (“sup2”, “sup3”) happens at selection time and never deletes anything
+    from the store."},{"evidence_id":"A7","quote":"Agents consume memory through an
+    MCP server that exposes tools such as get_guidelines, get_relevant_guidelines,
+    and save_trajectory."},{"evidence_id":"A17","quote":"It defaults conservatively
+    to retrieval with a high-support core, because the failure mode of too much memory
+    on a weak model is silent."}]},{"section":"results","kind":"author_claim","text":"主要评测使用AppWorld：它模拟9类应用、457个接口，任务要求智能体编写并执行Python。作者主要测试168个普通任务，部分实验另测417个挑战任务；基础智能体每一步调用模型生成代码，再接收环境输出。任务完成率TGC要求某任务的所有检查通过，场景完成率SGC更严格，要求同一场景的全部任务变体都通过。8个模型测了基线，6个测了记忆。所有记忆只从训练与开发集提炼，但开发集已被用尽，配置优选直接发生在普通测试集上，因此“测试最优配置”不是独立留出评估；作者另报预先固定的全部注入规则作为参照。","evidence":[{"evidence_id":"A14","quote":"TGC
+    is the fraction of tasks that pass all of their evaluation checks."},{"evidence_id":"A14","quote":"Because
+    dev is consumed by mining, no held-out split was left for choosing a configuration."}]},{"section":"results","kind":"author_claim","text":"DeepSeek的主要结果支持“有能力利用经验的模型可受益于较完整的记忆”。准则数从0增加到12、19、47、191时，TGC依次为79.8%、82.7%、83.9%、85.7%、89.3%；端点相差16个任务，SGC从64.3%升至80.4%。挑战集上TGC也从60.4%升至72.9%。不过相邻配置只差两至四个任务，作者认为单独看仍在噪声范围内。已达92.3%基线的GPT-5.5使用207条自身准则后达到95.2%
+    TGC，但约五个任务的增益接近作者所认定的噪声界限。","evidence":[{"evidence_id":"A16","quote":"Each step
+    is two to four tasks and within noise on its own."},{"evidence_id":"A16","quote":"SGC
+    rises from 64.3 to 80.4."},{"evidence_id":"A16","quote":"The gain holds on the
+    hard split (60.4 \\rightarrow 72.9 TGC, 41.7 \\rightarrow 58.3 SGC)."}]},{"section":"results","kind":"author_claim","text":"较弱模型呈现不同的记忆量曲线。gpt-oss-120b基线TGC为39.9%，全部199条准则达到51.2%，24条核心准则达到53.6%，约29条筛选准则则在两次运行中得到56.0%和54.8%，均值55.4%。其每任务用量约11.6万token，接近基线11万token。并非所有模型都有明显收益：GLM-5加入72条准则后仍为87.5%，Gemma-4-31B总体变化很小，过紧的核心筛选还会使表现下降。因而这些结果支持按模型调节交付量，而不是建立一个普遍最优的准则数。","evidence":[{"evidence_id":"A16","quote":"Its
+    best result comes from about 29 selected guidelines: 55.4 TGC, the mean of two
+    runs (56.0 and 54.8)."},{"evidence_id":"A17","quote":"GLM-5 is saturated: it scores
+    87.5 with or without its 72 guidelines."},{"evidence_id":"A17","quote":"Gemma-4-31B
+    is too weak to apply memory: a wash overall, and hurt by an over-tight core."}]},{"section":"results","kind":"author_claim","text":"压缩对照表明，少见的情境经验可能贡献重要收益。DeepSeek使用最初压缩出的12条通用规则，TGC仅提高2.9个百分点，完整191条则提高9.5个百分点，两者相差11个任务。作者把差异归于大量只出现一次、容易被摘要丢弃的经验，但这并非逐条删除验证。按难度拆分时，DeepSeek中等难度任务的SGC从62.5%升至93.8%；gpt-oss困难任务的SGC则仍仅为9.5%。作者据此认为，记忆更擅长修正接近成功的操作，而非让模型跨越根本无法完成的任务。","evidence":[{"evidence_id":"A20","quote":"Those
+    twelve gave DeepSeek +2.9 TGC. The full set of 191 gave +9.5 and more than doubled
+    the SGC gain."},{"evidence_id":"A18","quote":"Expect memory to convert near-misses,
+    not to lift a model over tasks it cannot do at all."}]},{"section":"results","kind":"author_claim","text":"与ACE的比较更能支持成本优势，而非明确的准确率优势。DeepSeek上两套系统最终TGC为89.3%与80.4%，但无记忆基线已分别为79.8%与72.0%，因为提示模板和示例等智能体框架不同；各自增益其实是9.5和8.4个百分点，SGC增益也近似。每任务token用量则为26.3万对63.4万；gpt-oss上作者将准确率判断为持平，用量为11.6万对77.7万。自身对照中，DeepSeek完整记忆比无记忆多耗78%的token，主要来自每步重发准则；47条准则以27%的额外用量换来5.9个百分点TGC增益，体现准确率与成本的取舍。","evidence":[{"evidence_id":"A25","quote":"The
+    memory contributions are comparable, and the headline gap is mostly scaffold."},{"evidence_id":"A25","quote":"On
+    the weak model we get a tie at one-seventh the tokens (116K vs. 777K)."},{"evidence_id":"A26","quote":"The
+    full 191-guideline set costs 78% more tokens per task than baseline."}]},{"section":"results","kind":"author_claim","text":"作者报告，产品集成的可信效果必须先排除“没有报错但实际没工作”的故障。合并代码曾丢掉支持数等来源字段，也曾因重复索引多算支持数，因此后来加入守恒检查和回归测试。运行系统还出现吞掉HTTP错误、输出预算耗尽导致JSON截断，以及网络空闲断连。CUGA更有一条路径从未调用记忆写入，导致数据库始终停在初始内容，早期50任务无显著效果的评估因此失去解释力。作者建议直接监控异常、调用次数、长任务进度和记忆实体数量增长，不能只相信一份看似正常的日志。","evidence":[{"evidence_id":"A21","quote":"Conservation
+    is now an enforced invariant with a regression test, not a convention."},{"evidence_id":"A27","quote":"The
+    store stayed empty, and memory was silently read-only from cold start."},{"evidence_id":"A30","quote":"An
+    initial 50-task evaluation found no statistically significant effect on pass rate
+    or step count."}]},{"section":"results","kind":"author_claim","text":"修复写入后，产品实验提供了强弱不同的证据。GPT-4.1驱动CUGA的三次试验均值中，AppWorld任务完成率由71.03%升至72.42%；40个零售客服测试任务上，准确率由51.7%升至55.8%，三次均成功才计分的pass³由27.5%升至32.5%，但作者明确认为这些变化不足以确定效果大小。更强的信号来自GLM-5.3-Flash：每组两次运行，164条完整准则使TGC从87.8%升至93.2%，SGC从84.8%升至88.4%，token增加36%，两次记忆运行均超过两次基线。另有一次报销流程跨任务迁移案例，但输入不同，不能把观察到的约39%延迟下降当作受控收益。","evidence":[{"evidence_id":"A31","quote":"They
+    do not establish its size."},{"evidence_id":"A31","quote":"Both memory runs score
+    above both no-memory runs."},{"evidence_id":"A33","quote":"Because the inputs
+    differ, the step and latency values are descriptive rather than a controlled estimate
+    of improvement."}]},{"section":"limits","kind":"author_claim","text":"支持数不是正确性分数，而系统尚缺自动纠错、处理冲突和过时经验的能力。作者报告，一条高支持分页准则要求“返回数少于页上限就停止”，智能体猜页上限为20，接口默认却为5，于是第一页就错误停止，连原本能完成的任务也失败。人工改成显式设置页上限、直到空页才停止后，任务恢复。这说明反复提炼出的经验也可能反复出错；支持数守恒只能保护来源信息，不能代替验证。作者因此不建议在缺少正确性或时效信号时，无人监管地持续运行记忆循环。","evidence":[{"evidence_id":"A22","quote":"Our
+    pipeline has no notion of a guideline being contradicted, stale, or harmful."},{"evidence_id":"A22","quote":"We
+    fixed it by hand."},{"evidence_id":"A23","quote":"We would not run an unattended
+    memory loop without one."}]},{"section":"limits","kind":"author_claim","text":"小幅提升还受到运行随机波动限制，不能仅凭单次分数判胜负。作者报告，即使温度为零并固定种子，相同DeepSeek配置的重复运行仍约有32个任务在168个任务中改变成败，只是总分变化很小；检索相似度也未能预测哪些任务改善，改善与退步任务的平均余弦相似度分别为0.463和0.468。作者据此把少于约五个任务的差异视为噪声，并要求对小差距重复运行。由于主表多数结果仍是单次运行，且最优配置在测试集上选择，更稳妥的结论是较大端点差异和成本差异值得重视，而非所有相邻配置都已证实有优劣。","evidence":[{"evidence_id":"A24","quote":"Across
+    identical DeepSeek runs, roughly 32 of 168 tasks flipped outcome in one direction
+    or the other while the aggregate barely moved."},{"evidence_id":"A24","quote":"We
+    treat differences under about five tasks as noise."},{"evidence_id":"A14","quote":"Results
+    are single runs, the benchmark’s convention, except where noted."}]}'
+  model: gpt-6.1-sol
+  response_id: resp_0ee915f5a7d8c2a4016b2d30520c5487d0a10a46fd228ce4c0
+  usage:
+    input_tokens: 13452
+    output_tokens: 3785
+    total_tokens: 17237

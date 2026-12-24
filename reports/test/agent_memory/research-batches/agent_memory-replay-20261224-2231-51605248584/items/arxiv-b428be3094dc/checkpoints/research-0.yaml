@@ -1,0 +1,65 @@
+binding: 8e263095b6e3f27550130cc038ce8eae19c1b934dd169626691118bee3d15986
+result:
+  text: '{"claims":[{"section":"overview","kind":"author_claim","text":"作者研究的是：大模型合并多份同源报告时，“每个来源只算一次”的指令究竟能否改善判断。这与智能体记忆有关，因为多条记忆可能来自同一原始信息，不能自然视为多份独立证据。作者构造能计算精确后验概率的合成任务，再比较同一模型有无指令时的回答。主要发现是，遵守去重规则不等于判断更准确，甚至可能完全相反；指令的价值取决于模型原来的表现、同源报告的依赖程度，以及模型如何响应指令。结论首先适用于本文公开生成机制的受控任务。","evidence":[{"evidence_id":"A2","quote":"Agreement
+    and gain separate in both\ndirections."},{"evidence_id":"A9","quote":"The same
+    instruction\nis therefore worth a different amount to each receiver, and the amount
+    depends jointly on the\nreceiver''s raw baseline and its response to the instruction."}]},{"section":"problem","kind":"author_claim","text":"作者指出，关键困难是区分“复制品”和“同源但新增的信息”。逐字复制没有新增证据，但同一来源经过独立噪声产生的新报告，仍可能增加信息；全部计数可能高估证据，每源只留一条又可能丢失证据。以往大量重复信息评测集中于新增信息为零的情况，无法衡量后一种损失。本文因此要同时回答两个问题：规则本身偏离正确概率多少，以及把规则交给某个模型后，相比该模型原来的判断究竟改善多少。","evidence":[{"evidence_id":"A6","quote":"A
+    noisy report from a shared source has a finite increment, so counting once\ndiscards
+    some evidence, and an instruction can err by over-counting or over-discounting."}]},{"section":"method","kind":"author_claim","text":"作者提出的生成器把“报告可靠性”和“报告之间的依赖”分开控制。每个合成世界有一个隐藏的二元状态，先验概率取0.25、0.50或0.75；两个来源在给定状态后独立，每个来源再产生三条带独立翻转噪声的子报告。单条报告正确率固定为0.65，同源报告正确与否的相关程度δ取0、0.3、0.6、1。δ为0时，虽然报告带有共同来源标签，却在给定状态后独立；δ为1时，同源三条报告完全一致。这样可以单独观察依赖增强后，后续报告还剩多少信息。","evidence":[{"evidence_id":"A24","quote":"Two
+    sources Z1\nand Z2 are independent given Y, and each equals Y with probability
+    a."},{"evidence_id":"A25","quote":"Reliability r = 0.65 is fixed and dependence
+    δ takes the values 0, 0.3, 0.6 and 1."},{"evidence_id":"A27","quote":"At δ = 1,
+    e = 0 and all reports of a source agree, so no source can split 2:1."}]},{"section":"method","kind":"author_claim","text":"作者用完整生成机制计算精确后验，即看到全部报告后，隐藏状态为1的正确条件概率。程序枚举64种报告模式，对不可见的来源值求和；模型则看到先验、生成参数、来源关系和六条报告，但看不到隐藏状态或后验答案。实验有四种呈现：原始顺序R、按来源分组G、每源只取最早一条的指令CO，以及提醒同时避免多算和少算的说明DA。CO不删除其余报告，只要求忽略它们，程序另行计算同样“取首条规则”的输出作为遵从参照。","evidence":[{"evidence_id":"A28","quote":"All
+    64 patterns\nare enumerated, and b is defined for the patterns that have positive
+    likelihood."},{"evidence_id":"A29","quote":"All six reports\nremain on the page.
+    The instruction sets reports aside, and the layout keeps them."}]},{"section":"method","kind":"author_claim","text":"作者把“遵从”与“收益”放在同一批世界上分别测量。回答与取首条规则相差不超过0.001算遵从；回答概率与精确后验的平方差叫后验失配；原始失配减去指令后失配叫配对收益，正值才表示改善。指令后的失配还可拆成规则自身的目标风险、模型偏离规则的平方项，以及偏离方向形成的交叉项。因此，不遵从未必有害：如果偏离方向朝向精确后验，反而可能减少规则造成的损失。遵从计数描述配额样本，风险和收益则按生成器的自然分布加权，二者不能直接混为一谈。","evidence":[{"evidence_id":"A34","quote":"Agreement
+    counts describe this quota sample. Risks and gains average over the\nnatural distribution."},{"evidence_id":"A35","quote":"The
+    CO risk is thus the rule''s target risk plus the squared deviation plus the cross
+    term 2E[η(qFC −\nb)], which is negative when deviations point towards b and positive
+    when they point away."}]},{"section":"results","kind":"author_claim","text":"作者的主实验不是实际记忆数据集，而是2,976个合成世界，每个依赖水平744个。四个闭源配置为claude-opus-5-5、gpt-6.1-sol、claude-haiku-5-5和gpt-6-luna，下文简称Opus、Sol、Haiku、Luna；它们共享模板，输出上限为含推理的4,096个词元。每次请求都使用全新上下文，没有实验提供的工具或记忆，因此这里评测的是信息融合环节，而不是记忆写入、跨会话读取或更新系统。连同控制实验，闭源部分共57,600份回答，作者报告批处理费用为99.45美元。区间使用10,000次按世界分层的重采样。","evidence":[{"evidence_id":"A34","quote":"The
+    sample contains 744 worlds per δ and\n2,976 overall."},{"evidence_id":"A37","quote":"Each\nrequest
+    is the full rendered prompt as a user message in a fresh context, with no study-supplied\nsystem
+    message, tools or memory."},{"evidence_id":"A39","quote":"closed-weight total
+    is USD 99.45."},{"evidence_id":"A42","quote":"Intervals and tests use a world
+    bootstrap stratified by δ × π × L × cell, with B = 10,000 resamples,"}]},{"section":"results","kind":"author_claim","text":"作者首先计算出，取首条规则在部分依赖下本身就会损失信息，无须调用模型才能发现。δ从0升至1时，该规则的总体后验失配依次为0.0447、0.0235、0.0117、0；全部计数规则则为0、0.0092、0.0209、0.0296，二者的优劣随依赖程度反转。每个来源先取内部多数意见的规则，失配为0.0188、0.0052、0.0012、0，均不高于取首条规则。这说明“每源一票”的具体选取方式很重要，但程序规则更好，不代表相应提示已经在模型上得到验证。","evidence":[{"evidence_id":"A31","quote":"Its
+    mismatch is larger than that of full count at δ = 0 and 0.3 and smaller at δ =
+    0.6\nand 1 (full count: 0, 0.0092, 0.0209 and 0.0296)."},{"evidence_id":"A31","quote":"Root
+    majority has\nmismatch 0.0188, 0.0052, 0.0012 and 0: smaller than that of first
+    child at each δ below 1, less than\nhalf of it at δ = 0, and equal to it at δ
+    = 1."}]},{"section":"results","kind":"author_claim","text":"作者报告，Opus和Sol展示了“完全遵从却变差”的情况：两者在全部2,976个世界中都与取首条规则相差不超过0.001，但原始回答本来就几乎等于精确后验。在δ为0时，两者配对收益分别为−0.0440和−0.0441，95%区间均为−0.0481至−0.0401；在δ为1、规则本身精确时，收益接近零。这里失败的不是执行能力，而是指令让已经会正确融合的模型主动丢弃有用证据。这些逐配置轨迹属于描述性结果。","evidence":[{"evidence_id":"A54","quote":"Opus
+    and Sol agreed with the rule''s output within 0.001 in all 744 worlds at every
+    δ (2,976 of\n2,976)."},{"evidence_id":"A54","quote":"Their paired gains are negative
+    wherever the rule''s target risk is positive, −0.0440 [−0.0481,\n−0.0401] and
+    −0.0441 [−0.0481, −0.0401] at δ = 0,"}]},{"section":"results","kind":"author_claim","text":"作者报告，Luna和Haiku进一步说明，遵从率不能代替效果评估。δ为0时，Luna的失配从0.0789降至0.0648，收益为0.0140，95%区间为0.0064至0.0219；它虽有165次遵从，但其中164次恰好是规则输出等于先验，真正需要偏离先验时只在415例中遵从1例。Haiku则在两个端点都有很高遵从次数，分别为727和729次，但收益从−0.0295变成+0.0302，中间两档为−0.0066和+0.0095。其原始失配随依赖增强而上升，规则风险却下降，两条曲线的相对位置决定收益正负。","evidence":[{"evidence_id":"A55","quote":"Luna''s
+    CO risk fell to 0.0648,"},{"evidence_id":"A56","quote":"Of the 165 agreements,
+    164 fell in worlds where the\nrule''s output equals the prior."},{"evidence_id":"A57","quote":"its
+    gain is −0.0295, −0.0066,\n+0.0095 and +0.0302 at δ = 0, 0.3, 0.6 and 1, and all
+    four intervals exclude 0"}]},{"section":"results","kind":"author_claim","text":"作者预注册的确认性检验支持一个较窄的判断：四个闭源配置的原始回答总体会随依赖程度改变证据权重，而不只是统一缩放所有证据。相应权重对比为0.259，95%区间为0.182至0.337，经Holm多重检验校正后拒绝零值；正文指出主要贡献来自Opus和Sol。仅改变来源分组布局的收益，在δ为1与0之间的差异为0.0004，区间为−0.0023至0.0031，未检出差异，不能改写成“分组在所有条件都无效”。预先指定的次要指标显示，CO的端点收益差为0.0342，区间为0.0303至0.0382。","evidence":[{"evidence_id":"A44","quote":"DR
+    = 0.25941, with a 95% interval of [0.1824, 0.3369]."},{"evidence_id":"A47","quote":"A
+    positive DR therefore comes mainly from Opus and Sol."},{"evidence_id":"A44","quote":"TG
+    =\n0.00037, with a 95% interval of [−0.0023, 0.0031] and p = 0.7958."},{"evidence_id":"A59","quote":"The
+    endpoint contrast is TCO = 0.0342 [0.0303, 0.0382]"}]},{"section":"results","kind":"author_claim","text":"作者的控制实验扩展了观察范围，但没有形成统一的最佳提示。240个父世界的措辞控制区分新增子报告、逐字复制和模板改写：Opus与Sol对新增报告的响应为精确变化的1.00倍，复制与改写之间差异最多0.0006。DA说明在四个闭源配置、四档依赖的16个组合中，最差点收益仅为−0.0002，但CO仍在其中三个组合获得更高收益。开放权重扩展中，Qwen全部依赖水平的CO收益为正，Gemma则从−0.0255变为+0.0429；这些是事后描述性结果，且模板与词元预算不同，不能当作严格同条件的模型排名。","evidence":[{"evidence_id":"A64","quote":"Opus
+    and Sol move by 1.00 times the exact shift for a new child report in both arms\nand
+    at both levels, and they differ by at most 0.0006 between copy and paraphrase."},{"evidence_id":"A60","quote":"its\nsmallest
+    point gain across the 16 cells of the four closed-weight configurations is −0.0002,
+    against\n−0.0441 for CO."},{"evidence_id":"A61","quote":"Gemma''s lay within 0.001
+    in 13 of 2,976 worlds,\nand its ΔCO runs from −0.0255 at δ = 0 to +0.0429 at δ
+    = 1."}]},{"section":"method","kind":"author_claim","text":"作者提出的部署办法是成对审计，而不是直接推广某条去重指令。若系统有可信的可靠性与依赖模型，可据此生成世界、计算后验，再分别运行原始和指令版本；若没有精确后验，但有真实标签，则可比较两版本的Brier分数，即预测概率与0或1标签之间的平方误差，其差值估计配对收益。后一条路径包含标签带来的结果噪声。作者建议把额外词元成本转成收益门槛，只有收益区间整体高于门槛才采用指令，否则保留原始呈现；提示或模型配置变化后应重新评估。","evidence":[{"evidence_id":"A77","quote":"The
+    Brier difference between\nthe arms estimates the paired gain directly, without
+    δ or an exact posterior."},{"evidence_id":"A77","quote":"Adopt the instruction
+    when the gain\ninterval lies above this margin."},{"evidence_id":"A81","quote":"the
+    paired gain\nprotocol is repeated when any part of it changes."}]},{"section":"limits","kind":"author_claim","text":"作者承认，公开生成参数的设计把“如何加权证据”与“如何估计可靠性和相关性”分开了，因此不能直接证明模型在真实、未知来源关系的记忆库中同样有效。隐藏参数的探索条件下，Opus和Sol接近完整信息后验的回答从998例中的998例降至319例和435例；但提示与运行时期同时变化，部分还更换调用渠道，不能把差异单独归因于参数隐藏。错误来源映射、受控到达顺序、模型之间的相关错误，以及记忆和消息传递中跨多跳重复计数，都被作者列为后续工作。","evidence":[{"evidence_id":"A80","quote":"Disclosure
+    separates evidence weighting from the estimation of source reliability and correlation,"},{"evidence_id":"A66","quote":"Each
+    contrast with the main run is a joint difference in prompt and run period,"},{"evidence_id":"A81","quote":"The
+    third is unknown δ together with an imperfect source map."},{"evidence_id":"A82","quote":"The
+    fifth is repeated counting across hops of memory,\nretrieval and message passing"}]},{"section":"limits","kind":"inference","text":"据此，这项研究对智能体记忆最直接的启示是审计融合策略，而不是提供一套长期记忆架构：来源标签只能提示可能重叠，不能自动决定每条记忆的信息价值。证据核验也有边界：本次材料包含抽取正文和图表说明，但没有附录、原始响应或分析代码内容，不能视为独立复现。作者报告的预注册偏离、代码修正和敏感性分析仍需结合补充材料核查；正文所述数据档案当时保存在私有项目中，计划接受后公开，因此归档承诺不等于已经完成外部复核。","evidence":[{"evidence_id":"A70","quote":"Deduplication
+    is exact for zero-increment copies and approximate for new reports from a shared\nsource."},{"evidence_id":"A43","quote":"Supplementary
+    Section S6 documents eight post-registration deviations from the registered rules\n(D1–D8)
+    and six corrections to the registered code (C1–C6)"},{"evidence_id":"A85","quote":"On
+    acceptance, the archive will be deposited\npublicly with a DOI."}]}]}'
+  model: gpt-6.1-sol
+  response_id: resp_0769765f8628ec81016b2d315420b887d0980bf5ba71e08ee4
+  usage:
+    input_tokens: 31167
+    output_tokens: 4018
+    total_tokens: 35185
