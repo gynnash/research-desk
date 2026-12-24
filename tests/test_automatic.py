@@ -52,6 +52,21 @@ class ScheduledPipeline(unittest.TestCase):
         return automatic.run(self.root, collector=self.collector, researcher=self.researcher,
                              insight_runner=self.insight, health_checker=self.health, now=self.now, **kwargs)
 
+    def test_increasing_default_insight_timeout_preserves_an_existing_cycle(self):
+        target = self.root / workbench.SYSTEM_CONFIG
+        system = workbench._read(target)
+        system['insight']['codex']['timeout_seconds'] = 240
+        target.write_bytes(workbench._yaml(system))
+        identity = 'older-insight-timeout'
+        first = self.run_pipeline(event='manual', cycle_id=identity, operation='collect')
+        self.assertEqual(first['status'], 'collected')
+        system['insight']['codex']['timeout_seconds'] = 900
+        target.write_bytes(workbench._yaml(system))
+        resumed = self.run_pipeline(event='manual', cycle_id=identity)
+        self.assertEqual(resumed['status'], 'complete')
+        config = workbench._read(self.root / self.insight.call_args.args[1])
+        self.assertEqual(config['codex']['timeout_seconds'], 240)
+
     def test_disabled_schedule_never_initializes_sources_or_membership(self):
         result = self.run_pipeline()
         self.assertEqual(result['status'], 'skipped')
@@ -81,6 +96,10 @@ class ScheduledPipeline(unittest.TestCase):
         self.assertEqual([r['cycle_id'] for r in fresh['runs']], [
             'agent_memory-replay-20261106-0900-102', 'world-model-replay-20261106-0900-102'])
         self.assertEqual(self.collector.call_count, collected + 2)
+        for run in fresh['runs']:
+            frozen = store.checked_yaml(self.root, run['context_path'])
+            self.assertEqual(frozen['insight_config']['codex']['timeout_seconds'], 900)
+            self.assertEqual(frozen['research_config']['budget']['timeout_seconds'], 240)
         slot, pairs = weekly_budget.occurrence_for_run(self.root, '102')
         with automatic.request_budget.global_budget_lock(self.root):
             for topic, cycle in pairs:

@@ -227,7 +227,7 @@ def _model_budget_change(effective, context):
 
 
 def _compare_frozen_insight_defaults(effective, frozen):
-    """Keep old batches on their pinned prompts after a default upgrade."""
+    """Keep old batches on their pinned Insight defaults after an upgrade."""
     advertised = effective['insight'].get('prompts')
     supported_previous = {
         harness.CONCISE_PROMPT_VERSION: {None},
@@ -249,10 +249,15 @@ def _compare_frozen_insight_defaults(effective, frozen):
     version = advertised.get('version') if isinstance(advertised, dict) else None
     frozen_prompts = frozen.get('prompts', {})
     frozen_version = frozen_prompts.get('version') if isinstance(frozen_prompts, dict) else None
-    if frozen_version not in supported_previous.get(version, ()):
-        return effective
     comparison = deepcopy(effective)
     insight = comparison['insight']
+    # The new deadline applies to new turns in new cycles. A change to the
+    # default deadline alone must not block access to an existing frozen cycle.
+    previous_timeout = frozen.get('codex', {}).get('timeout_seconds')
+    if type(previous_timeout) is int and previous_timeout > 0:
+        insight.setdefault('codex', {})['timeout_seconds'] = previous_timeout
+    if frozen_version not in supported_previous.get(version, ()):
+        return comparison
     if 'prompts' in frozen:
         insight['prompts'] = deepcopy(frozen_prompts)
     else:
